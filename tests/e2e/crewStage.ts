@@ -5,7 +5,7 @@ import type { Page } from "@playwright/test";
  * point its name's anchor follows, on which a glyph's own press target
  * centres. A crewmate's label stands above that point and is as wide as its
  * words, so a label's box is no measure of where its crewmate is
- * (docs/crew-orbits.md, "Crew labels").
+ * (docs/crew-stage.md, "Crew labels").
  */
 export function crewGlyphs(page: Page) {
   return page.evaluate(() =>

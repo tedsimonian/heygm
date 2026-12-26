@@ -8,7 +8,7 @@ import { openSize, openWindow } from "./window";
  * The stage names a work computer that is being updated, or whose connection
  * is being made, with the word every other surface uses (`awayWord`), in the
  * quiet color of its name; only out of reach for no such reason warns
- * (docs/devices.md, "Updating"; docs/crew-orbits.md).
+ * (docs/devices.md, "Updating"; docs/crew-stage.md).
  */
 
 const MINI_BASE: DeviceView = {

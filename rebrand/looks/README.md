@@ -5,19 +5,19 @@ It is the one place to change them, so the computer, the cards, iPhone and Andro
 
 | File | What it is |
 | --- | --- |
-| `original.json` | What the app wears now: the space look it was forked with. |
-| `overworld.json` | A try at the Overworld look. Not chosen and not applied. |
+| `cartridge.json` | What the app wears now: The Cartridge, HeyGM's own look. |
+| `original.json` | The space look the app was forked with. |
 
 ## Try a look
 
 ```sh
-node rebrand/apply-look.mjs rebrand/looks/overworld.json
+node rebrand/apply-look.mjs rebrand/looks/original.json
 node rebrand/check-look.mjs
 pnpm build
 ```
 
 `apply-look.mjs` fetches a font it does not have from Google Fonts, which serves only free fonts.
-Applying `original.json` puts the first look back, and `git status` lists any font file to delete.
+Applying `cartridge.json` puts HeyGM's own look back, and `git status` lists any font file to delete.
 
 ## What a file holds
 

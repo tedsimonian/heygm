@@ -47,7 +47,7 @@ export type ButtonProps = {
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "style">;
 
 const base: React.CSSProperties = {
-  fontFamily: "var(--font-title)",
+  fontFamily: "var(--button-font)",
   fontSize: "var(--text-base)",
   fontWeight: "var(--weight-button)",
   borderRadius: "var(--button-radius)",
@@ -55,7 +55,7 @@ const base: React.CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   gap: 8,
-  border: "1px solid transparent",
+  border: "var(--button-line) solid transparent",
   transition:
     "background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)",
   lineHeight: 1,
@@ -66,7 +66,11 @@ const base: React.CSSProperties = {
 };
 
 const variants: Record<ButtonVariant, React.CSSProperties> = {
-  primary: { background: "var(--accent)", color: "var(--on-accent)", borderColor: "transparent" },
+  primary: {
+    background: "var(--button-main)",
+    color: "var(--on-button-main)",
+    borderColor: "transparent",
+  },
   secondary: {
     background: "var(--button-second-bg)",
     color: "var(--fg-1)",
@@ -185,7 +189,7 @@ export function Button({
   const hoverStyle: React.CSSProperties =
     hover && !unavailable && !off
       ? variant === "primary"
-        ? { background: "var(--accent-hover)" }
+        ? { background: "var(--button-main-hover)" }
         : variant === "danger"
           ? { background: "var(--danger-dim)" }
           : { background: "var(--bg-3)", color: "var(--fg-1)" }
@@ -194,6 +198,7 @@ export function Button({
     <button
       {...restLabel}
       type="button"
+      data-button={variant}
       disabled={unavailable}
       aria-busy={pending || undefined}
       aria-disabled={off || ariaDisabled || undefined}

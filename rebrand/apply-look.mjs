@@ -26,7 +26,7 @@ const LIGHT = '[data-theme="light"]';
 const read = (path) => readFileSync(join(root, path), "utf8");
 const write = (path, text) => writeFileSync(join(root, path), text);
 const quoted = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const bare = (value) => value.replaceAll(" ", "");
+const bare = (value) => value.replace(/\s+/g, "");
 const declared = (name) => new RegExp(`(?<![\\w-])${quoted(name)}(\\s*:\\s*)([^;]+);`);
 
 /** colors.css as its dark part and everything from the first light scope on. */
@@ -43,13 +43,26 @@ function set(css, name, value, where) {
 }
 
 const SCALES = { sizes: ["typography.css", "--text-"], corners: ["effects.css", "--radius-"] };
+/** Values with no scale of their own. A `[dark, light]` pair sets each side, one value sets the dark side, which light then keeps. */
 const LOOSE = {
+  "--focus-ring": "colors.css",
   "--weight-display": "typography.css",
   "--weight-title": "typography.css",
   "--weight-button": "typography.css",
+  "--button-font": "typography.css",
+  "--tracking-display": "typography.css",
   "--button-radius": "effects.css",
   "--button-second-bg": "effects.css",
   "--button-second-line": "effects.css",
+  "--button-line": "effects.css",
+  "--button-shadow": "effects.css",
+  "--button-press": "effects.css",
+  "--shadow-1": "effects.css",
+  "--shadow-2": "effects.css",
+  "--shadow-card": "effects.css",
+  "--acrylic-border": "effects.css",
+  "--acrylic-line": "effects.css",
+  "--acrylic-shadow": "effects.css",
 };
 
 function readLook() {
@@ -74,13 +87,19 @@ function readLook() {
     sizes: scale(SCALES.sizes[1]),
     corners: scale(SCALES.corners[1]),
     more: Object.fromEntries(
-      Object.entries(LOOSE).map(([name, file]) => [name, declared(name).exec(read(`${tokens}/${file}`))[2]]),
+      Object.entries(LOOSE).map(([name, file]) => {
+        const css = read(`${tokens}/${file}`);
+        const [dark, light] = (file === "typography.css" ? [css, ""] : scopes(css)).map((part) =>
+          declared(name).exec(part)?.[2].replace(/\s+/g, " "),
+        );
+        return [name, dark === undefined || light === undefined ? (dark ?? light) : [dark, light]];
+      }),
     ),
   };
 }
 
 /** Fetches a family Google Fonts serves under the Open Font License and declares its faces. */
-async function addFamily(family, weights) {
+async function addFamily(family, weights, subsets) {
   const has = new RegExp(`font-family:\\s*["']${quoted(family)}["']`);
   const missing = HOMES.filter((home) => !has.test(read(`${home}/tokens/fonts.css`)));
   if (missing.length === 0) return;
@@ -92,6 +111,7 @@ async function addFamily(family, weights) {
   const css = await fetched.text();
   const faces = [];
   for (const [, subset, body] of css.matchAll(/\/\* ([\w-]+) \*\/\s*(@font-face \{[^}]+\})/g)) {
+    if (subsets && !subsets.includes(subset)) continue;
     const file = `${family.toLowerCase().replaceAll(" ", "")}-${subset}.woff2`;
     const url = /url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/.exec(body)?.[1];
     if (!url) throw new Error(`${family} ${subset}: no font file`);
@@ -121,7 +141,7 @@ function add(css, name, value) {
 
 async function applyLook(look) {
   const worn = readLook();
-  for (const [slot, family] of Object.entries(look.fonts)) await addFamily(family, look.fontWeights?.[slot]);
+  for (const [slot, family] of Object.entries(look.fonts)) await addFamily(family, look.fontWeights?.[slot], look.fontSubsets?.[slot]);
   for (const home of HOMES) {
     const at = (file) => `${home}/tokens/${file}`;
     let [dark, light] = scopes(read(at("colors.css")));
@@ -133,11 +153,21 @@ async function applyLook(look) {
       if (declared(name).test(light)) light = set(light, name, l, at("colors.css"));
       else if (l !== worn.colors[name][1]) light = add(light, name, l);
     }
-    write(at("colors.css"), dark + light);
-    const files = { "typography.css": read(at("typography.css")), "effects.css": read(at("effects.css")) };
+    const files = {
+      "colors.css": dark + light,
+      "typography.css": read(at("typography.css")),
+      "effects.css": read(at("effects.css")),
+    };
     for (const [part, [file]] of Object.entries(SCALES))
       for (const [name, px] of Object.entries(look[part])) files[file] = set(files[file], name, `${px}px`, at(file));
-    for (const [name, value] of Object.entries(look.more)) files[LOOSE[name]] = set(files[LOOSE[name]], name, value, at(LOOSE[name]));
+    for (const [name, value] of Object.entries(look.more)) {
+      const file = LOOSE[name];
+      if (Array.isArray(value)) {
+        const [first, second] = scopes(files[file]);
+        files[file] = set(first, name, value[0], at(file)) + (declared(name).test(second) ? set(second, name, value[1], at(file)) : second.replace("{", `{\n  ${name}: ${value[1]};`));
+      } else files[file] = set(files[file], name, value, at(file));
+    }
+    write(at("colors.css"), files["colors.css"]);
     let type = set(files["typography.css"], "--font-ui-face", `"${look.fonts.text}"`, at("typography.css"));
     const title = look.fonts.title === look.fonts.text ? "var(--font-ui-face)" : `"${look.fonts.title}"`;
     type = set(type, "--font-title-face", title, at("typography.css"));

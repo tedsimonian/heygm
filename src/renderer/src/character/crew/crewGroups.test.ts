@@ -2,7 +2,6 @@ import type { DeviceView } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../../../../tests/helpers/seededRandom";
-import { ComputerOrbits, HOME_COMPUTER } from "./computers";
 import {
   builtInProject,
   type CrewGroupingInput,
@@ -11,10 +10,10 @@ import {
   groupPlanOf,
 } from "./crewGroups";
 import { applyCrewEvent } from "./crewSignal";
-import { lightFrame, OUT_OF_FOCUS_LIGHT, restedLight } from "./focusLight";
-import type { OrbitFrame } from "./orbit";
+import { lightTarget, OUT_OF_FOCUS_LIGHT, restedLight } from "./focusLight";
+import { CrewRoster, HOME_COMPUTER, type RosterFrame } from "./roster";
 
-// Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"), as
+// Grouping the crew animation (docs/crew-stage.md, "Grouping the crew"), as
 // the captain approved it on INF-6955: the middle ring holds the only project
 // of their own with crew, else the focused one; "the default built-in
 // projects should always stay with first mate"; an away computer's crew keep
@@ -172,25 +171,24 @@ const device = (id: string, patch: Partial<DeviceView> = {}): DeviceView => ({
   ...patch,
 });
 function stage(ids: string[], focus: string | null = null, grouping = input(focus)) {
-  const model = new ComputerOrbits(0);
+  const model = new CrewRoster();
   model.configure([device("studio"), device("away-mac", { inReach: false })]);
   for (const id of ids) {
     const at = crewAt(id).computer;
     model.setPlacement(id, at === HOME_COMPUTER ? null : at);
     model.spawn(id, "working", 0, true, "high");
   }
-  model.settleBootRoster(0);
   model.setGrouping(grouping);
   return model;
 }
 // A stage on one ring draws its frame unclustered, naming no computer for
 // anyone, which is the first mate's ring; a crewmate missing from the frame
 // reads "not drawn", never that ring.
-const drawnIn = (frame: OrbitFrame, id: string) => {
+const drawnIn = (frame: RosterFrame, id: string) => {
   const crewmate = frame.crew.find((c) => c.id === id);
   return crewmate ? (crewmate.computerId ?? HOME_COMPUTER) : "not drawn";
 };
-const clusterOf = (model: ComputerOrbits, id: string) => drawnIn(model.update(0, true), id);
+const clusterOf = (model: CrewRoster, id: string) => drawnIn(model.update(0, true), id);
 
 describe("the stage grouped by project", () => {
   it("draws one project's crew from two computers in one group named for the project", () => {
@@ -208,7 +206,7 @@ describe("the stage grouped by project", () => {
   // The captain's answer on the review of INF-6955's build: the first mate's
   // ring is named for the project sitting there, else it has no name.
   it("names the first mate's ring for the middle project sitting there, and leaves it unnamed with none", () => {
-    const labels = (model: ComputerOrbits) => {
+    const labels = (model: CrewRoster) => {
       model.update(0, true);
       return model.labeled().map((c) => [c.id, c.name]);
     };
@@ -313,30 +311,17 @@ describe("the stage grouped by project", () => {
     expect(model.groupOf("web-studio")).toBe(HOME_COMPUTER);
   });
 
-  it("draws a program whose parts run on two computers once, in its project's group", () => {
-    const model = stage(["web-home", "web-studio", "shop-home"]);
-    const parts = ["web-home", "web-studio"].map((id) => ({ id, state: "live" as const }));
-    model.setPrograms([{ id: "program", state: "live", parts }], 0);
-    expect(model.update(0, true).programs.filter((p) => p.id === "program")).toHaveLength(1);
-    model.setGrouping(null);
-    expect(model.update(0, true).programs.filter((p) => p.id === "program")).toHaveLength(2);
-  });
-
   // The approved plan keeps the fall home's path and trip, so the cue must
   // reach the first mate once it lands.
   it("keeps a project group on the stage until its last crewmate's fall home lands", () => {
     const model = stage(["web-home", "shop-home", "shop-studio"]);
     model.update(0);
-    model.takeCues();
+    model.takeMove();
     model.leave("web-home", "home", 16);
     expect(model.clusters().some((c) => c.id === "project:website")).toBe(true);
-    const cues = [];
-    for (let now = 32; now < 2000; now += 16) {
-      model.update(now);
-      cues.push(...model.takeCues());
-    }
+    for (let now = 32; now < 2000; now += 16) model.update(now);
     expect(model.has("web-home")).toBe(false);
-    expect(cues).toContainEqual({ kind: "receive" });
+    expect(model.takeMove()).toBe(true);
   });
 
   // The approved plan: "The spark and the fall home keep the remote path and
@@ -344,7 +329,7 @@ describe("the stage grouped by project", () => {
   it("keeps a crewmate in its project group when the board stops naming it, so it falls home from there", () => {
     const model = stage(["web-home", "shop-home", "shop-studio"]);
     model.update(0);
-    model.takeCues();
+    model.takeMove();
     model.setGrouping({
       ...input(),
       projectOf: (id) => (id === "web-home" ? undefined : PROJECT_OF[id]),
@@ -352,13 +337,9 @@ describe("the stage grouped by project", () => {
     expect(clusterOf(model, "web-home")).toBe("project:website");
     model.leave("web-home", "home", 16);
     expect(model.clusters().some((c) => c.id === "project:website")).toBe(true);
-    const cues = [];
-    for (let now = 32; now < 2000; now += 16) {
-      model.update(now);
-      cues.push(...model.takeCues());
-    }
+    for (let now = 32; now < 2000; now += 16) model.update(now);
     expect(model.has("web-home")).toBe(false);
-    expect(cues).toContainEqual({ kind: "receive" });
+    expect(model.takeMove()).toBe(true);
   });
 
   // A start's spawn can reach the stage before its placement and its board
@@ -371,7 +352,7 @@ describe("the stage grouped by project", () => {
       projectOf: (id) => (id === "web-studio" ? undefined : PROJECT_OF[id]),
     });
     model.spawn("web-studio", "working", 0, false, "high");
-    expect(model.isHome("web-studio")).toBe(true);
+    expect(model.groupOf("web-studio")).toBe(HOME_COMPUTER);
     model.setPlacement("web-studio", "studio");
     expect(clusterOf(model, "web-studio")).toBe("studio");
   });
@@ -383,7 +364,7 @@ describe("the stage grouped by project", () => {
     (closing) => {
       const model = stage(["scratch-studio", "web-studio", "web-home", "shop-home"], "website");
       model.update(0);
-      model.takeCues();
+      model.takeMove();
       expect(clusterOf(model, closing)).toBe(HOME_COMPUTER);
       model.setGrouping({
         ...input("website"),
@@ -392,31 +373,25 @@ describe("the stage grouped by project", () => {
       expect(clusterOf(model, closing)).toBe(HOME_COMPUTER);
       model.leave(closing, "home", 16);
       expect(model.clusters().some((c) => c.id === "studio")).toBe(false);
-      const cues = [];
-      for (let now = 32; now < 2000; now += 16) {
-        model.update(now);
-        cues.push(...model.takeCues());
-      }
+      for (let now = 32; now < 2000; now += 16) model.update(now);
       expect(model.has(closing)).toBe(false);
-      expect(cues).toContainEqual({ kind: "receive" });
+      expect(model.takeMove()).toBe(true);
     },
   );
 
-  // The captain's report on INF-7599: after picking a project, crew waiting on
-  // checks or the batch glowed as working until each task next changed.
-  it("keeps each moved crewmate's wait when picking a project moves it to the first mate's ring", () => {
+  it("keeps each moved crewmate's wait when picking a project moves it to the GM's group", () => {
     const model = stage(["web-home", "web-studio", "shop-home"]);
     model.setWait("web-home", "checks");
     model.setWait("web-studio", "batch");
     const look = (id: string) => {
       const c = model.update(0, true).crew.find((each) => each.id === id);
-      return { group: c?.computerId, work: c?.work, wait: c?.wait, batch: c?.batch === true };
+      return { group: c?.computerId, wait: c?.wait };
     };
-    expect(look("web-home")).toEqual({ group: "project:website", work: 0, wait: 1, batch: false });
-    expect(look("web-studio")).toEqual({ group: "project:website", work: 0, wait: 1, batch: true });
+    expect(look("web-home")).toEqual({ group: "project:website", wait: "checks" });
+    expect(look("web-studio")).toEqual({ group: "project:website", wait: "batch" });
     model.setGrouping(input("website"));
-    expect(look("web-home")).toEqual({ group: HOME_COMPUTER, work: 0, wait: 1, batch: false });
-    expect(look("web-studio")).toEqual({ group: HOME_COMPUTER, work: 0, wait: 1, batch: true });
+    expect(look("web-home")).toEqual({ group: HOME_COMPUTER, wait: "checks" });
+    expect(look("web-studio")).toEqual({ group: HOME_COMPUTER, wait: "batch" });
   });
 
   it("goes back to each computer's group when the switch turns off", () => {
@@ -428,21 +403,14 @@ describe("the stage grouped by project", () => {
 
   it("lights the rested crewmate's computer's crew across every group", () => {
     const model = stage(["web-home", "shop-home", "web-studio"]);
-    const frame = model.update(0, true);
-    const lit = lightFrame(
-      frame,
-      restedLight({ project: null, projectOf: (id) => PROJECT_OF[id] }, "web-studio", (id) =>
-        model.computerOf(id),
-      ),
-      new Map(),
-      0,
-      0,
+    const light = restedLight(
+      { project: null, projectOf: (id) => PROJECT_OF[id] },
+      "web-studio",
+      (id) => model.computerOf(id),
     );
-    const alpha = (f: typeof frame, id: string) =>
-      f.crew.find((c) => c.id === id)?.alpha ?? Number.NaN;
-    expect(alpha(lit, "web-studio")).toBe(alpha(frame, "web-studio"));
-    expect(alpha(lit, "web-home")).toBeCloseTo(alpha(frame, "web-home") * OUT_OF_FOCUS_LIGHT);
-    expect(alpha(lit, "shop-home")).toBeCloseTo(alpha(frame, "shop-home") * OUT_OF_FOCUS_LIGHT);
+    expect(lightTarget(light, "web-studio")).toBe(1);
+    expect(lightTarget(light, "web-home")).toBe(OUT_OF_FOCUS_LIGHT);
+    expect(lightTarget(light, "shop-home")).toBe(OUT_OF_FOCUS_LIGHT);
   });
 });
 
@@ -515,13 +483,12 @@ describe("No grouping's rule over generated rosters", () => {
         projectOf: (id) => roster.find((cm) => cm.id === id)?.project,
         focus,
       };
-      const model = new ComputerOrbits(0);
+      const model = new CrewRoster();
       model.configure(devices);
       for (const cm of roster) {
         model.setPlacement(cm.id, cm.computer === HOME_COMPUTER ? null : cm.computer);
         model.spawn(cm.id, "working", 0, true, "high");
       }
-      model.settleBootRoster(0);
       model.setGrouping(grouping);
       const frame = model.update(0, true);
       for (const cm of roster) {

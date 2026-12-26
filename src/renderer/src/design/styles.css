@@ -115,8 +115,40 @@ html[data-window-material="translucent"] body {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* A button stands on an edge and sinks onto it while pressed
+   (--button-shadow, --button-press). A ghost button has no edge. */
+[data-button]:where(:not([data-button="ghost"])) {
+  box-shadow: var(--button-shadow);
+}
+[data-button]:where(:not([data-button="ghost"])):focus-visible {
+  box-shadow: var(--focus-ring), var(--button-shadow);
+}
+[data-button]:where(:not([data-button="ghost"])):active:enabled:not([aria-disabled="true"]) {
+  transform: translateY(var(--button-press));
+  box-shadow: 0 0 transparent;
+}
 [data-stage-entry="shown"] {
   border-radius: var(--radius-l);
+}
+/* A card is a cartridge: a notch in its top edge to hold it by, and the gold
+   contacts along its foot, in the air every card keeps there. */
+[data-card-shell] {
+  background-image:
+    linear-gradient(var(--acrylic-border), var(--acrylic-border)),
+    repeating-linear-gradient(90deg, var(--card-contacts) 0 9px, transparent 9px 15px);
+  background-repeat: no-repeat;
+  background-position:
+    50% 0,
+    50% 100%;
+  background-size:
+    72px 4px,
+    min(324px, 70%) 5px;
+}
+/* Icons take the pixel look's square ends and corners. */
+svg[stroke-linecap="round"],
+svg [stroke-linecap="round"] {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 /* A card's body takes focus as the place to read it (Go to the card's
    body). The card clips what lies outside its body, so the body draws the
@@ -262,7 +294,7 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
 /* Only what a rail draws takes the pointer: its panels, the create-your-own-
    panel slot and More. The rest of its column, such as the space above
    collapsed headers at its foot, is the stage, where the crew under it are
-   read and pressed as anywhere else (docs/crew-orbits.md). */
+   read and pressed as anywhere else (docs/crew-stage.md). */
 [data-rail] {
   flex: 0 0 auto;
   box-sizing: border-box;

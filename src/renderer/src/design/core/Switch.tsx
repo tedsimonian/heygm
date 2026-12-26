@@ -68,7 +68,7 @@ export function Switch({
         style={{
           width: 36,
           height: 20,
-          borderRadius: "var(--radius-pill)",
+          borderRadius: "var(--radius-s)",
           background: checked ? "var(--accent)" : "var(--bg-3)",
           border: `1px solid ${checked ? "transparent" : "var(--line-1)"}`,
           position: "relative",
@@ -85,7 +85,7 @@ export function Switch({
             left: checked ? 17 : 2,
             width: 14,
             height: 14,
-            borderRadius: "50%",
+            borderRadius: "var(--radius-xs)",
             background: checked ? "var(--on-accent)" : "var(--fg-2)",
             transition:
               "left var(--dur-med) var(--ease-out),background var(--dur-med) var(--ease-out)",

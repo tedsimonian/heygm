@@ -1,11 +1,10 @@
 import type { RefObject } from "react";
 import { crewHit } from "./hover";
-import { stageMarks } from "./marks";
-import type { OrbitFrame } from "./orbit";
 import { boundCamera, type Camera, type CameraFrame } from "./sceneCamera";
 import { followSceneBrowsing, followSceneCamera } from "./sceneCameraInput";
+import type { StageFrame } from "./stageFrame";
 
-// The pointer over the crew (./CrewOrbit.tsx): which crewmate or program mark
+// The pointer over the crew (./CrewStage.tsx): which crewmate
 // it rests on, the press that opens one, and the camera's drags and keys. The
 // crew canvases ignore the pointer, so pointing is a hit test (./hover.ts)
 // against the painted frames, run on pointer movement only: a crewmate
@@ -14,8 +13,7 @@ import { followSceneBrowsing, followSceneCamera } from "./sceneCameraInput";
 
 /** The class a crewmate's name button takes while it stands in for its glyph. */
 export const GLYPH_TARGET_CLASS = "fm-computer-crew-target";
-const targetId = (target: Element | null) =>
-  target?.getAttribute("data-crew-model-name") ?? target?.getAttribute("data-crew-mark") ?? null;
+const targetId = (target: Element | null) => target?.getAttribute("data-crew-model-name") ?? null;
 
 /** The painted stage a pointer is read against, and what its rest and its press change. */
 export type CrewPointer = {
@@ -26,7 +24,7 @@ export type CrewPointer = {
   layerRef: RefObject<HTMLDivElement | null>;
   interactiveRef: RefObject<boolean>;
   /** The last painted frame and its fit, for the hit tests. */
-  viewRef: RefObject<{ frame: OrbitFrame; scale: number } | null>;
+  viewRef: RefObject<{ frame: StageFrame; scale: number } | null>;
   cameraFrame: RefObject<CameraFrame | null>;
   camera: RefObject<Camera | null>;
   paintedCenter: RefObject<{ x: number; y: number } | null>;
@@ -38,7 +36,6 @@ export type CrewPointer = {
   hoveredRef: RefObject<string | null>;
   setHovered: (id: string | null) => void;
   nameRefs: RefObject<Map<string, HTMLButtonElement>>;
-  markRefs: RefObject<Map<string, HTMLDivElement>>;
   onOpenRef: RefObject<((taskId: string) => void) | undefined>;
 };
 
@@ -58,7 +55,6 @@ export function followCrewPointer({
   hoveredRef,
   setHovered,
   nameRefs,
-  markRefs,
   onOpenRef,
 }: CrewPointer): () => void {
   // The formation's box is re-measured on layout changes and at most every
@@ -136,15 +132,15 @@ export function followCrewPointer({
     const view = viewRef.current;
     // A name is part of its crewmate: pointing at it points at the crewmate.
     // A glyph target is only the keyboard's way to a crewmate: it keeps at
-    // least 24 px where a crowded galaxy draws crew closer than that, so
+    // least 24 px where a crowded case holds crew closer than that, so
     // the pointer takes the nearest painted crewmate under it instead.
-    const named = e.target.closest("[data-crew-model-name], [data-crew-mark]");
+    const named = e.target.closest("[data-crew-model-name]");
     const glyphTarget = named?.classList.contains(GLYPH_TARGET_CLASS) ?? false;
     const own = targetId(named);
     let id =
       (named && !glyphTarget) || !view
         ? own
-        : (crewHit(stageMarks(view.frame), x, y, view.scale, hoveredRef.current) ?? own);
+        : (crewHit(view.frame.crew, x, y, view.scale, hoveredRef.current) ?? own);
     if (dismissedRef.current) {
       if (id === dismissedRef.current) id = null;
       else dismissedRef.current = null;
@@ -173,14 +169,14 @@ export function followCrewPointer({
     const wrap = wrapRef.current;
     const view = viewRef.current;
     if (!wrap || !view || !onBareStage(e.target)) return;
-    const named = e.target.closest("[data-crew-model-name], [data-crew-mark]");
+    const named = e.target.closest("[data-crew-model-name]");
     if (named && !named.classList.contains(GLYPH_TARGET_CLASS)) return;
     const box = wrap.getBoundingClientRect();
     // Measured from where the stage is painted, as a pointer's move is.
     const center = camera.current ? paintedCenter.current : null;
     landed =
       crewHit(
-        stageMarks(view.frame),
+        view.frame.crew,
         e.clientX - (center?.x ?? box.left + box.width / 2),
         e.clientY - (center?.y ?? box.top + box.height / 2),
         view.scale,
@@ -188,13 +184,12 @@ export function followCrewPointer({
       ) ?? targetId(named);
     if (landed) e.stopPropagation();
   };
-  // Preserve native button focus unless a different button covers the painted crew or program mark.
+  // Preserve native button focus unless a different button covers the painted crewmate.
   const onPress = (e: MouseEvent) => {
     if (e.button !== 0 || !landed || !(e.target instanceof Element)) return;
     const target = e.target.closest(`.${GLYPH_TARGET_CLASS}`);
     if (!target || targetId(target) === landed) return;
-    const button =
-      nameRefs.current.get(landed) ?? markRefs.current.get(landed)?.querySelector("button");
+    const button = nameRefs.current.get(landed);
     if (!button) return;
     e.preventDefault();
     button.focus({ preventScroll: true });

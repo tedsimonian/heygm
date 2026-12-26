@@ -1473,7 +1473,7 @@ export const KEYBOARD_COMMANDS = {
     },
   },
   // Settings → Appearance's Group crew animation, one command for each of its
-  // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
+  // three choices (docs/crew-stage.md, "Grouping the crew"). No default keys.
   "crew-grouping.computer": {
     get label() {
       return m.commandCrewGroupingComputer();

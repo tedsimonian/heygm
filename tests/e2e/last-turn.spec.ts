@@ -189,7 +189,7 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
     expect(seen.slice(0, reply), said).toContain("mate:working");
     expect(seen.indexOf("busy:false", reply), said).toBeGreaterThan(reply);
     await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-    // Once the turn is over, the mark stops spinning (INF-2483).
+    // Once the turn is over, the mark rests (INF-2483).
     await expect(mateBubble(page)).not.toHaveAttribute("data-working");
     await expect(page.locator("[data-last-turn] [data-last-turn-mark][data-working]")).toHaveCount(
       0,
@@ -321,10 +321,10 @@ test("under reduced motion a turn still shows working, then the reply, while the
   const seen = await saw(page, "mate:reply", from);
   expect(seen, seen.join(" > ")).toContain("mate:working");
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-  // The character never left its still frame: no state change from before
-  // the captain typed until the reply was in place.
+  // The console stood still: its face went to listening, working and rest,
+  // and no passing face, the asked salute included, came between them.
   expect(
-    seen.filter((entry) => entry.startsWith("state:")),
+    seen.filter((entry) => /^state:(?!.*(listening|working|idle)$)/.test(entry)),
     seen.join(" > "),
   ).toEqual([]);
 });

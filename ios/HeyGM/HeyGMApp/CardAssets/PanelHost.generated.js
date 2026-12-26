@@ -59394,37 +59394,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandCrewGroupingComputerWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `طاقم, رسوم متحركة, مدار, حاسوب, تجميع`;
+        return `طاقم, رسوم متحركة, حاسوب, تجميع`;
       case "cs":
-        return `posádka, animace, oběžná dráha, počítač, skupina`;
+        return `posádka, animace, počítač, skupina`;
       case "de":
-        return `Crew, Animation, Umlaufbahn, Computer, Gruppe`;
+        return `Crew, Animation, Computer, Gruppe`;
       case "es":
-        return `tripulación, animación, órbita, computadora, agrupar`;
+        return `tripulación, animación, computadora, agrupar`;
       case "fr":
-        return `équipage, animation, orbite, ordinateur, grouper`;
+        return `équipage, animation, ordinateur, grouper`;
       case "ja":
-        return `乗組員, アニメーション, 軌道, コンピューター, グループ`;
+        return `乗組員, アニメーション, コンピューター, グループ`;
       case "ko":
-        return `선원, 애니메이션, 궤도, 컴퓨터, 그룹`;
+        return `선원, 애니메이션, 컴퓨터, 그룹`;
       case "pl":
-        return `załoga, animacja, orbita, komputer, grupuj`;
+        return `załoga, animacja, komputer, grupuj`;
       case "pt-BR":
-        return `tripulação, animação, órbita, computador, agrupar`;
+        return `tripulação, animação, computador, agrupar`;
       case "ru":
-        return `экипаж, анимация, орбита, компьютер, группа`;
+        return `экипаж, анимация, компьютер, группа`;
       case "vi":
-        return `thủy thủ đoàn, hình động, quỹ đạo, máy tính, nhóm`;
+        return `thủy thủ đoàn, hình động, máy tính, nhóm`;
       case "zh-Hans":
-        return `船员, 动画, 轨道, 电脑, 分组`;
+        return `船员, 动画, 电脑, 分组`;
       case "zh-Hant":
-        return `船員, 動畫, 軌道, 電腦, 分組`;
+        return `船員, 動畫, 電腦, 分組`;
       case "en-XA":
-        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, çöɱþûţéŕ, ĝŕöûþ ~~~~~~~~~~~~~]`;
+        return `[çŕéŵ, áñîɱáţîöñ, çöɱþûţéŕ, ĝŕöûþ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮crew, animation, orbit, computer, group‬`;
+        return `‮crew, animation, computer, group‬`;
     }
-    return `crew, animation, orbit, computer, group`;
+    return `crew, animation, computer, group`;
   }
   function commandCrewGroupingNone() {
     switch (currentLanguage()) {
@@ -59464,37 +59464,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandCrewGroupingNoneWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `طاقم, رسوم متحركة, مدار, بلا تجميع, معًا, نائب القبطان`;
+        return `طاقم, رسوم متحركة, بلا تجميع, معًا, نائب القبطان`;
       case "cs":
-        return `posádka, animace, oběžná dráha, zrušit seskupení, dohromady, první důstojník`;
+        return `posádka, animace, zrušit seskupení, dohromady, první důstojník`;
       case "de":
-        return `Crew, Animation, Umlaufbahn, nicht gruppieren, zusammen, erster Offizier`;
+        return `Crew, Animation, nicht gruppieren, zusammen, erster Offizier`;
       case "es":
-        return `tripulación, animación, órbita, desagrupar, juntos, primer oficial`;
+        return `tripulación, animación, desagrupar, juntos, primer oficial`;
       case "fr":
-        return `équipage, animation, orbite, dégrouper, ensemble, second`;
+        return `équipage, animation, dégrouper, ensemble, second`;
       case "ja":
-        return `乗組員, アニメーション, 軌道, まとめない, 一緒, 一等航海士`;
+        return `乗組員, アニメーション, まとめない, 一緒, 一等航海士`;
       case "ko":
-        return `선원, 애니메이션, 궤도, 묶지 않기, 함께, 일등항해사`;
+        return `선원, 애니메이션, 묶지 않기, 함께, 일등항해사`;
       case "pl":
-        return `załoga, animacja, orbita, rozgrupuj, razem, pierwszy oficer`;
+        return `załoga, animacja, rozgrupuj, razem, pierwszy oficer`;
       case "pt-BR":
-        return `tripulação, animação, órbita, desagrupar, juntos, imediato`;
+        return `tripulação, animação, desagrupar, juntos, imediato`;
       case "ru":
-        return `экипаж, анимация, орбита, без групп, вместе, старпом`;
+        return `экипаж, анимация, без групп, вместе, старпом`;
       case "vi":
-        return `thủy thủ đoàn, hình động, quỹ đạo, không nhóm, cùng nhau, thuyền phó`;
+        return `thủy thủ đoàn, hình động, không nhóm, cùng nhau, thuyền phó`;
       case "zh-Hans":
-        return `船员, 动画, 轨道, 不分组, 一起, 大副`;
+        return `船员, 动画, 不分组, 一起, 大副`;
       case "zh-Hant":
-        return `船員, 動畫, 軌道, 不分組, 一起, 大副`;
+        return `船員, 動畫, 不分組, 一起, 大副`;
       case "en-XA":
-        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, ûñĝŕöûþ, ţöĝéţĥéŕ, ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~~~]`;
+        return `[çŕéŵ, áñîɱáţîöñ, ûñĝŕöûþ, ţöĝéţĥéŕ, ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮crew, animation, orbit, ungroup, together, first mate‬`;
+        return `‮crew, animation, ungroup, together, first mate‬`;
     }
-    return `crew, animation, orbit, ungroup, together, first mate`;
+    return `crew, animation, ungroup, together, first mate`;
   }
   function commandCrewGroupingProject() {
     switch (currentLanguage()) {
@@ -59534,37 +59534,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandCrewGroupingProjectWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `طاقم, رسوم متحركة, مدار, مشروع, تجميع`;
+        return `طاقم, رسوم متحركة, مشروع, تجميع`;
       case "cs":
-        return `posádka, animace, oběžná dráha, projekt, skupina`;
+        return `posádka, animace, projekt, skupina`;
       case "de":
-        return `Crew, Animation, Umlaufbahn, Projekt, Gruppe`;
+        return `Crew, Animation, Projekt, Gruppe`;
       case "es":
-        return `tripulación, animación, órbita, proyecto, agrupar`;
+        return `tripulación, animación, proyecto, agrupar`;
       case "fr":
-        return `équipage, animation, orbite, projet, grouper`;
+        return `équipage, animation, projet, grouper`;
       case "ja":
-        return `乗組員, アニメーション, 軌道, プロジェクト, グループ`;
+        return `乗組員, アニメーション, プロジェクト, グループ`;
       case "ko":
-        return `선원, 애니메이션, 궤도, 프로젝트, 그룹`;
+        return `선원, 애니메이션, 프로젝트, 그룹`;
       case "pl":
-        return `załoga, animacja, orbita, projekt, grupuj`;
+        return `załoga, animacja, projekt, grupuj`;
       case "pt-BR":
-        return `tripulação, animação, órbita, projeto, agrupar`;
+        return `tripulação, animação, projeto, agrupar`;
       case "ru":
-        return `экипаж, анимация, орбита, проект, группа`;
+        return `экипаж, анимация, проект, группа`;
       case "vi":
-        return `thủy thủ đoàn, hình động, quỹ đạo, dự án, nhóm`;
+        return `thủy thủ đoàn, hình động, dự án, nhóm`;
       case "zh-Hans":
-        return `船员, 动画, 轨道, 项目, 分组`;
+        return `船员, 动画, 项目, 分组`;
       case "zh-Hant":
-        return `船員, 動畫, 軌道, 專案, 分組`;
+        return `船員, 動畫, 專案, 分組`;
       case "en-XA":
-        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, þŕöĵéçţ, ĝŕöûþ ~~~~~~~~~~~~~]`;
+        return `[çŕéŵ, áñîɱáţîöñ, þŕöĵéçţ, ĝŕöûþ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮crew, animation, orbit, project, group‬`;
+        return `‮crew, animation, project, group‬`;
     }
-    return `crew, animation, orbit, project, group`;
+    return `crew, animation, project, group`;
   }
   function commandDevicesTryAgain() {
     switch (currentLanguage()) {
@@ -68268,6 +68268,216 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${finished}‮ finished, ‬${running}‮ running, ‬${waiting}‮ waiting‬`;
     }
     return `${finished} finished, ${running} running, ${waiting} waiting`;
+  }
+  function crewPlaceArt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرسوم`;
+      case "cs":
+        return `Grafika`;
+      case "de":
+        return `Grafik`;
+      case "es":
+        return `Arte`;
+      case "fr":
+        return `Art`;
+      case "ja":
+        return `アート`;
+      case "ko":
+        return `아트`;
+      case "pl":
+        return `Grafika`;
+      case "pt-BR":
+        return `Arte`;
+      case "ru":
+        return `Графика`;
+      case "vi":
+        return `Hình ảnh`;
+      case "zh-Hans":
+        return `美术`;
+      case "zh-Hant":
+        return `美術`;
+      case "en-XA":
+        return `[Åŕţ ~]`;
+      case "ar-XB":
+        return `‮Art‬`;
+    }
+    return `Art`;
+  }
+  function crewPlaceCode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشيفرة`;
+      case "cs":
+        return `Kód`;
+      case "de":
+        return `Code`;
+      case "es":
+        return `Código`;
+      case "fr":
+        return `Code`;
+      case "ja":
+        return `コード`;
+      case "ko":
+        return `코드`;
+      case "pl":
+        return `Kod`;
+      case "pt-BR":
+        return `Código`;
+      case "ru":
+        return `Код`;
+      case "vi":
+        return `Mã`;
+      case "zh-Hans":
+        return `代码`;
+      case "zh-Hant":
+        return `程式碼`;
+      case "en-XA":
+        return `[Çöðé ~~]`;
+      case "ar-XB":
+        return `‮Code‬`;
+    }
+    return `Code`;
+  }
+  function crewPlaceLevels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراحل`;
+      case "cs":
+        return `Úrovně`;
+      case "de":
+        return `Level`;
+      case "es":
+        return `Niveles`;
+      case "fr":
+        return `Niveaux`;
+      case "ja":
+        return `ステージ`;
+      case "ko":
+        return `레벨`;
+      case "pl":
+        return `Poziomy`;
+      case "pt-BR":
+        return `Fases`;
+      case "ru":
+        return `Уровни`;
+      case "vi":
+        return `Màn chơi`;
+      case "zh-Hans":
+        return `关卡`;
+      case "zh-Hant":
+        return `關卡`;
+      case "en-XA":
+        return `[Ļéṽéļš ~~]`;
+      case "ar-XB":
+        return `‮Levels‬`;
+    }
+    return `Levels`;
+  }
+  function crewPlaceSound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت`;
+      case "cs":
+        return `Zvuk`;
+      case "de":
+        return `Sound`;
+      case "es":
+        return `Sonido`;
+      case "fr":
+        return `Son`;
+      case "ja":
+        return `サウンド`;
+      case "ko":
+        return `사운드`;
+      case "pl":
+        return `Dźwięk`;
+      case "pt-BR":
+        return `Som`;
+      case "ru":
+        return `Звук`;
+      case "vi":
+        return `Âm thanh`;
+      case "zh-Hans":
+        return `声音`;
+      case "zh-Hant":
+        return `聲音`;
+      case "en-XA":
+        return `[Šöûñð ~~]`;
+      case "ar-XB":
+        return `‮Sound‬`;
+    }
+    return `Sound`;
+  }
+  function crewPlaceStory() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القصة`;
+      case "cs":
+        return `Příběh`;
+      case "de":
+        return `Story`;
+      case "es":
+        return `Historia`;
+      case "fr":
+        return `Histoire`;
+      case "ja":
+        return `ストーリー`;
+      case "ko":
+        return `스토리`;
+      case "pl":
+        return `Fabuła`;
+      case "pt-BR":
+        return `História`;
+      case "ru":
+        return `Сюжет`;
+      case "vi":
+        return `Cốt truyện`;
+      case "zh-Hans":
+        return `剧情`;
+      case "zh-Hant":
+        return `劇情`;
+      case "en-XA":
+        return `[Šţöŕý ~~]`;
+      case "ar-XB":
+        return `‮Story‬`;
+    }
+    return `Story`;
+  }
+  function crewPlaceTests() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاختبارات`;
+      case "cs":
+        return `Testy`;
+      case "de":
+        return `Tests`;
+      case "es":
+        return `Pruebas`;
+      case "fr":
+        return `Tests`;
+      case "ja":
+        return `テスト`;
+      case "ko":
+        return `테스트`;
+      case "pl":
+        return `Testy`;
+      case "pt-BR":
+        return `Testes`;
+      case "ru":
+        return `Тесты`;
+      case "vi":
+        return `Kiểm thử`;
+      case "zh-Hans":
+        return `测试`;
+      case "zh-Hant":
+        return `測試`;
+      case "en-XA":
+        return `[Ţéšţš ~~]`;
+      case "ar-XB":
+        return `‮Tests‬`;
+    }
+    return `Tests`;
   }
   function crewPreviousComputers() {
     switch (currentLanguage()) {
@@ -203215,37 +203425,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceCrewGroupingDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `أي أفراد الطاقم يدورون معًا في رسوم الطاقم المتحركة. مضبوط على هذا الحاسوب فقط.`;
+        return `أي أفراد الطاقم يجلسون معًا في رسوم الطاقم المتحركة. مضبوط على هذا الحاسوب فقط.`;
       case "cs":
-        return `Kteří členové posádky v animaci posádky obíhají společně. Platí jen pro tento počítač.`;
+        return `Kteří členové posádky jsou v animaci posádky pohromadě. Platí jen pro tento počítač.`;
       case "de":
-        return `Welche Crew in der Crew-Animation gemeinsam kreist. Nur auf diesem Computer eingestellt.`;
+        return `Welche Crew in der Crew-Animation zusammensitzt. Nur auf diesem Computer eingestellt.`;
       case "es":
-        return `Qué tripulantes orbitan juntos en la animación de la tripulación. Solo se aplica en esta computadora.`;
+        return `Qué tripulantes están juntos en la animación de la tripulación. Solo se aplica en esta computadora.`;
       case "fr":
-        return `Quels équipiers gravitent ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.`;
+        return `Quels équipiers sont placés ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.`;
       case "ja":
-        return `乗組員のアニメーションで一緒に周回する乗組員の決め方です。このコンピューターでのみ設定されます。`;
+        return `乗組員のアニメーションで一緒に並ぶ乗組員の決め方です。このコンピューターでのみ設定されます。`;
       case "ko":
-        return `선원 애니메이션에서 함께 궤도를 도는 선원을 정해요. 이 컴퓨터에서만 설정돼요.`;
+        return `선원 애니메이션에서 함께 모여 있을 선원을 정해요. 이 컴퓨터에서만 설정돼요.`;
       case "pl":
-        return `Którzy członkowie załogi krążą razem w animacji załogi. Ustawione tylko na tym komputerze.`;
+        return `Którzy członkowie załogi są razem w animacji załogi. Ustawione tylko na tym komputerze.`;
       case "pt-BR":
-        return `Quais tripulantes orbitam juntos na animação da tripulação. Definido só neste computador.`;
+        return `Quais tripulantes ficam juntos na animação da tripulação. Definido só neste computador.`;
       case "ru":
-        return `Какой экипаж движется по общей орбите в анимации. Действует только на этом компьютере.`;
+        return `Какой экипаж находится вместе в анимации. Действует только на этом компьютере.`;
       case "vi":
-        return `Những thủy thủ nào xoay quanh cùng nhau trong hình động thủy thủ đoàn. Chỉ áp dụng trên máy tính này.`;
+        return `Những thủy thủ nào ở cùng nhau trong hình động thủy thủ đoàn. Chỉ áp dụng trên máy tính này.`;
       case "zh-Hans":
-        return `船员动画中哪些船员一起环绕。仅在这台电脑上设置。`;
+        return `船员动画中哪些船员待在一起。仅在这台电脑上设置。`;
       case "zh-Hant":
-        return `船員動畫中哪些船員一起環繞。只套用在這台電腦上。`;
+        return `船員動畫中哪些船員待在一起。只套用在這台電腦上。`;
       case "en-XA":
-        return `[Ŵĥîçĥ çŕéŵ öŕƀîţ ţöĝéţĥéŕ îñ ţĥé çŕéŵ áñîɱáţîöñ. Šéţ öñ ţĥîš çöɱþûţéŕ öñļý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîçĥ çŕéŵ šîţ ţöĝéţĥéŕ îñ ţĥé çŕéŵ áñîɱáţîöñ. Šéţ öñ ţĥîš çöɱþûţéŕ öñļý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Which crew orbit together in the crew animation. Set on this computer only.‬`;
+        return `‮Which crew sit together in the crew animation. Set on this computer only.‬`;
     }
-    return `Which crew orbit together in the crew animation. Set on this computer only.`;
+    return `Which crew sit together in the crew animation. Set on this computer only.`;
   }
   function settingsAppearanceCrewGroupingNone() {
     switch (currentLanguage()) {
@@ -203352,41 +203562,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Crew labels`;
   }
-  function settingsAppearanceCrewLabelsDescription(input2) {
-    const count = input2.count;
+  function settingsAppearanceCrewLabelsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما تعرضه تسمية كل فرد من الطاقم ما دام في المدار الواحد ${count} من أفراد الطاقم أو أقل.`;
+        return `ما تعرضه تسمية كل فرد من الطاقم. لا تظهر التسميات حيث يزدحم أفراد الطاقم.`;
       case "cs":
-        return `Co ukazuje popisek každého člena posádky, dokud počet členů posádky na jedné oběžné dráze nepřesáhne ${count}.`;
+        return `Co ukazuje popisek každého člena posádky. Kde je jich moc pohromadě, popisky chybí.`;
       case "de":
-        return `Was die Beschriftung jedes Crewmitglieds zeigt, solange eine Umlaufbahn ${count} Crewmitglieder oder weniger hat.`;
+        return `Was die Beschriftung jedes Crewmitglieds zeigt. Wo es eng wird, fehlen die Beschriftungen.`;
       case "es":
-        return `Lo que muestra la etiqueta de cada tripulante mientras una órbita tiene ${count} tripulantes o menos.`;
+        return `Lo que muestra la etiqueta de cada tripulante. Donde hay muchos juntos no se ven etiquetas.`;
       case "fr":
-        return `Ce qu’affiche l’étiquette de chaque équipier tant qu’une orbite compte ${count} équipiers ou moins.`;
+        return `Ce qu’affiche l’étiquette de chaque équipier. Là où ils sont nombreux, il n’y a pas d’étiquettes.`;
       case "ja":
-        return `1つの軌道の乗組員が${count}人以下のとき、各乗組員のラベルに表示する内容です。`;
+        return `各乗組員のラベルに表示する内容です。混み合った場所ではラベルを表示しません。`;
       case "ko":
-        return `궤도 하나에 선원이 ${count}명 이하일 때 각 선원의 라벨에 보여 줄 내용이에요.`;
+        return `각 선원의 라벨에 보여 줄 내용이에요. 선원이 많이 모인 곳에는 라벨이 보이지 않아요.`;
       case "pl":
-        return `Co pokazuje podpis każdego członka załogi, dopóki liczba członków załogi na jednej orbicie nie przekracza ${count}.`;
+        return `Co pokazuje podpis każdego członka załogi. Tam, gdzie jest tłoczno, podpisów nie ma.`;
       case "pt-BR":
-        return `O que o rótulo de cada tripulante mostra enquanto uma órbita tem ${count} tripulantes ou menos.`;
+        return `O que o rótulo de cada tripulante mostra. Onde há muitos juntos, os rótulos não aparecem.`;
       case "ru":
-        return `Что показывает подпись каждого члена экипажа, пока на одной орбите не больше ${count} членов экипажа.`;
+        return `Что показывает подпись каждого члена экипажа. Там, где тесно, подписей нет.`;
       case "vi":
-        return `Nội dung nhãn của mỗi thủy thủ khi một quỹ đạo có từ ${count} thủy thủ trở xuống.`;
+        return `Nội dung nhãn của mỗi thủy thủ. Nơi đông thủy thủ thì không hiện nhãn.`;
       case "zh-Hans":
-        return `一个轨道上的船员不超过 ${count} 位时，每位船员的标签显示的内容。`;
+        return `每位船员的标签显示的内容。船员拥挤的地方不显示标签。`;
       case "zh-Hant":
-        return `一個軌道上的船員不超過 ${count} 位時，每位船員的標籤顯示的內容。`;
+        return `每位船員的標籤顯示的內容。船員擁擠的地方不顯示標籤。`;
       case "en-XA":
-        return `[Ŵĥáţ éáçĥ çŕéŵɱáţé'š ļáƀéļ šĥöŵš ŵĥîļé öñé öŕƀîţ ĥöļðš ${count} çŕéŵ öŕ ƒéŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ éáçĥ çŕéŵɱáţé'š ļáƀéļ šĥöŵš. Å çŕöŵðéð þļáçé šĥöŵš ñö ļáƀéļš. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What each crewmate's label shows while one orbit holds ‬${count}‮ crew or fewer.‬`;
+        return `‮What each crewmate's label shows. A crowded place shows no labels.‬`;
     }
-    return `What each crewmate's label shows while one orbit holds ${count} crew or fewer.`;
+    return `What each crewmate's label shows. A crowded place shows no labels.`;
   }
   function settingsAppearanceCrewLabelsKey() {
     switch (currentLanguage()) {
@@ -311631,37 +311840,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageWrappedColorsSpace() {
     switch (currentLanguage()) {
       case "ar":
-        return `الفضاء العميق`;
+        return `ليل`;
       case "cs":
-        return `Hluboký vesmír`;
+        return `Noc`;
       case "de":
-        return `Tiefer Raum`;
+        return `Nacht`;
       case "es":
-        return `Espacio profundo`;
+        return `Noche`;
       case "fr":
-        return `Espace lointain`;
+        return `Nuit`;
       case "ja":
-        return `深宇宙`;
+        return `夜`;
       case "ko":
-        return `심우주`;
+        return `밤`;
       case "pl":
-        return `Głęboki kosmos`;
+        return `Noc`;
       case "pt-BR":
-        return `Espaço profundo`;
+        return `Noite`;
       case "ru":
-        return `Глубокий космос`;
+        return `Ночь`;
       case "vi":
-        return `Không gian sâu`;
+        return `Đêm`;
       case "zh-Hans":
-        return `深空`;
+        return `夜晚`;
       case "zh-Hant":
-        return `深空`;
+        return `夜晚`;
       case "en-XA":
-        return `[Ðééþ šþáçé ~~~~]`;
+        return `[Ñîĝĥţ ~~]`;
       case "ar-XB":
-        return `‮Deep space‬`;
+        return `‮Night‬`;
     }
-    return `Deep space`;
+    return `Night`;
   }
   function settingsUsageWrappedCopied() {
     switch (currentLanguage()) {
@@ -311911,37 +312120,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageWrappedLookOrbit() {
     switch (currentLanguage()) {
       case "ar":
-        return `مدار الطاقم`;
+        return `طاولة الطاقم`;
       case "cs":
-        return `Oběžná dráha posádky`;
+        return `Stůl posádky`;
       case "de":
-        return `Crew-Umlaufbahn`;
+        return `Crew-Tisch`;
       case "es":
-        return `Órbita de la tripulación`;
+        return `Mesa de la tripulación`;
       case "fr":
-        return `Orbite de l’équipage`;
+        return `Table de l’équipage`;
       case "ja":
-        return `乗組員の軌道`;
+        return `乗組員のテーブル`;
       case "ko":
-        return `선원 궤도`;
+        return `선원 테이블`;
       case "pl":
-        return `Orbita załogi`;
+        return `Stół załogi`;
       case "pt-BR":
-        return `Órbita da tripulação`;
+        return `Mesa da tripulação`;
       case "ru":
-        return `Орбита экипажа`;
+        return `Стол экипажа`;
       case "vi":
-        return `Quỹ đạo thủy thủ đoàn`;
+        return `Bàn thủy thủ đoàn`;
       case "zh-Hans":
-        return `船员轨道`;
+        return `船员桌面`;
       case "zh-Hant":
-        return `船員軌道`;
+        return `船員桌面`;
       case "en-XA":
-        return `[Çŕéŵ öŕƀîţ ~~~~]`;
+        return `[Çŕéŵ ţáƀļé ~~~~]`;
       case "ar-XB":
-        return `‮Crew orbit‬`;
+        return `‮Crew table‬`;
     }
-    return `Crew orbit`;
+    return `Crew table`;
   }
   function settingsUsageWrappedLookRing() {
     switch (currentLanguage()) {
@@ -366084,6 +366293,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewOrbitLabel,
     crewOutOfReach,
     crewPartsCount,
+    crewPlaceArt,
+    crewPlaceCode,
+    crewPlaceLevels,
+    crewPlaceSound,
+    crewPlaceStory,
+    crewPlaceTests,
     crewPreviousComputers,
     crewPreviousProjects,
     crewProgramsAndParts,
@@ -375405,6 +375620,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewOrbitLabel": ["idle", "working"],
     "crewOutOfReach": [],
     "crewPartsCount": ["finished", "running", "waiting"],
+    "crewPlaceArt": [],
+    "crewPlaceCode": [],
+    "crewPlaceLevels": [],
+    "crewPlaceSound": [],
+    "crewPlaceStory": [],
+    "crewPlaceTests": [],
     "crewPreviousComputers": [],
     "crewPreviousProjects": [],
     "crewProgramsAndParts": [],
@@ -378920,7 +379141,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewGroupingNone": [],
     "settingsAppearanceCrewGroupingProject": [],
     "settingsAppearanceCrewLabels": [],
-    "settingsAppearanceCrewLabelsDescription": ["count"],
+    "settingsAppearanceCrewLabelsDescription": [],
     "settingsAppearanceCrewLabelsKey": [],
     "settingsAppearanceCrewLabelsModel": [],
     "settingsAppearanceCrewLabelsOff": [],
@@ -384681,7 +384902,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     },
     // Settings → Appearance's Group crew animation, one command for each of its
-    // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
+    // three choices (docs/crew-stage.md, "Grouping the crew"). No default keys.
     "crew-grouping.computer": {
       get label() {
         return commandCrewGroupingComputer();
@@ -400550,7 +400771,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       workPosture: workPostureSchema.optional(),
       /**
        * A work task's served slot as the board reads it (`TaskView.tier`),
-       * so the crew orbit can paint the crewmate's solid; null when it never
+       * so the stage can pick its cartridge's shell; null when it never
        * routed. Absent on a non-work row.
        */
       tier: slotSchema.nullable().optional(),
@@ -400605,7 +400826,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     /**
      * The Firstmate agent's own busy state (drives the thinking phase), and
-     * whether it is shortening its conversation now (the character's cinch);
+     * whether it is shortening its conversation now (the character's thinking face);
      * absent means not.
      */
     object({
@@ -404023,7 +404244,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The intelligence slot the task's crewmate is served on: its newest
      * routing decision's served slot - the weaker one when the ladder fell
      * back - or, on a row routed before `served` was recorded, the slot it
-     * asked for. Null when the task never routed. The crew orbit paints it
+     * asked for. Null when the task never routed. The crew stage paints it
      * as the crewmate's solid.
      */
     tier: slotSchema.nullable(),
@@ -407091,97 +407312,103 @@ details[open]::details-content {
     transform var(--dur-fast) var(--ease-out);
 }
 `;
-  const colorsCss = `/* HeyGM — color system. Dark ("deep space") is the default theme; light opts in via [data-theme="light"]. */
+  const colorsCss = `/* HeyGM — color system. Dark is the default theme; light opts in via [data-theme="light"]. */
 :root {
-  --bg-0: #05070d; /* void — the opaque fallback behind --material-tint */
-  --material-tint: rgba(5, 7, 13, 1); /* opaque tint mixed toward clear by wash percentage */
-  --bg-1: #0a0e18; /* surface — panels, input shell */
-  --bg-2: #0f1424; /* raised — cards */
-  --bg-3: #161c30; /* overlay hover */
-  --line-1: rgba(150, 180, 255, 0.2); /* hairline borders, set for the material */
-  --line-2: rgba(150, 180, 255, 0.24); /* focused / active borders */
-  --fg-1: #e9eef8; /* primary text */
-  --fg-2: #98a4bd; /* secondary text */
-  --fg-3: #7a86a0; /* tertiary / placeholder, lifted for the material */
+  --bg-0: #1a171d; /* void — the opaque fallback behind --material-tint */
+  --material-tint: rgba(26, 23, 29, 1); /* opaque tint mixed toward clear by wash percentage */
+  --bg-1: #232026; /* surface — panels, input shell */
+  --bg-2: #2c2830; /* raised — cards */
+  --bg-3: #3a3540; /* overlay hover */
+  --line-1: rgba(246, 240, 234, 0.16); /* hairline borders, set for the material */
+  --line-2: rgba(246, 240, 234, 0.28); /* focused / active borders */
+  --fg-1: #f6f0ea; /* primary text */
+  --fg-2: #c8bfc9; /* secondary text */
+  --fg-3: #a297a6; /* tertiary / placeholder, lifted for the material */
   /* accent — ice cyan, the Firstmate's light */
-  --accent: #7fdcff;
-  --accent-strong: #38aae6;
-  --accent-hover: #38aae6; /* an accent-filled control under the pointer; --on-accent reads at least 4.5:1 on it */
-  --accent-dim: rgba(127, 220, 255, 0.14);
-  --accent-glow: rgba(127, 220, 255, 0.35);
-  --on-accent: #05070d; /* words and marks on an accent-filled control */
+  --accent: #7fd8b5;
+  --accent-strong: #5cc49c;
+  --accent-hover: #9be3c7; /* an accent-filled control under the pointer; --on-accent reads at least 4.5:1 on it */
+  --accent-dim: rgba(127, 216, 181, 0.14);
+  --accent-glow: rgba(127, 216, 181, 0.35);
+  --on-accent: #1a171d; /* words and marks on an accent-filled control */
   /* semantic — two chromatic families only: ice cyan (calm) and ember (hot) */
-  --ok: #7fdcff; /* calm cyan — done, pace ahead (same family as accent) */
-  --ok-dim: rgba(127, 220, 255, 0.14);
-  --hot: #ffa257; /* ember — the one hot color: energy, sun, fire */
-  --hot-dim: rgba(255, 162, 87, 0.14);
-  --hot-glow: rgba(255, 148, 66, 0.35);
-  --warn: #ffa257; /* attention, pace behind — ember */
-  --warn-dim: rgba(255, 162, 87, 0.14);
-  --danger: #ff6b52; /* lava — errors, exhausted quota (hot family, redder) */
-  --danger-dim: rgba(255, 107, 82, 0.12);
-  --captain: #b99aff; /* violet — the captain's own activity */
-  --captain-dim: rgba(185, 154, 255, 0.14);
-  --idle: #5d6884; /* dormant crewmates, inactive */
+  --button-main: #ffc83d;
+  --button-main-hover: #ffd566;
+  --on-button-main: #2a212c;
+  --ok: #7fd8b5; /* calm cyan — done, pace ahead (same family as accent) */
+  --ok-dim: rgba(127, 216, 181, 0.14);
+  --hot: #a3c2ff; /* ember — the one hot color: energy, sun, fire */
+  --hot-dim: rgba(163, 194, 255, 0.14);
+  --hot-glow: rgba(163, 194, 255, 0.35);
+  --warn: #ffc83d; /* attention, pace behind — ember */
+  --warn-dim: rgba(255, 200, 61, 0.14);
+  --danger: #ffb0a3; /* lava — errors, exhausted quota (hot family, redder) */
+  --danger-dim: rgba(255, 176, 163, 0.14);
+  --captain: #e0b8f0; /* violet — the captain's own activity */
+  --captain-dim: rgba(224, 184, 240, 0.14);
+  --idle: #8d8494; /* dormant crewmates, inactive */
   /* intelligence slots - celestial: supernova (lava) / sun / earth / moon.
      supernova sits above the sun and is the one slot the app never reaches
      for on its own. --bucket-* aliases keep older mocks working. */
-  --slot-premium: #ff6b52;
-  --slot-high: #ffa257;
-  --slot-medium: #7fdcff;
-  --slot-low: #8a93a8;
+  --slot-premium: #ff9dab;
+  --slot-high: #ffc83d;
+  --slot-medium: #a3c2ff;
+  --slot-low: #a297a6;
   --bucket-premium: var(--slot-premium);
   --bucket-high: var(--slot-high);
   --bucket-medium: var(--slot-medium);
   --bucket-low: var(--slot-low);
   /* wireframe characters (canvas) */
-  --wire-accent: #7fdcff;
-  --wire-hot: #ffa257;
-  --wire-dim: #2e6a8c; /* far side — same cyan family, darker */
+  --wire-accent: #7fd8b5;
+  --wire-hot: #a3c2ff;
+  --wire-dim: #5f5668; /* far side — same cyan family, darker */
   --wire-boost: 1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
   --halo-boost: 1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg-0: #eef1f7;
-  --material-tint: rgba(238, 241, 247, 1);
-  --bg-1: #f7f9fc;
-  --bg-2: #ffffff;
-  --bg-3: #e7ecf5;
-  --line-1: rgba(30, 50, 90, 0.18);
-  --line-2: rgba(30, 50, 90, 0.26);
-  --fg-1: #151b2b;
-  --fg-2: #4d5a75;
-  --fg-3: #6c7891;
-  --accent: #0e8fd0;
-  --accent-strong: #0a72a8;
-  --accent-hover: #0c80bc; /* halfway to --accent-strong: --accent-strong itself leaves --on-accent at 3.8:1 */
-  --accent-dim: rgba(14, 143, 208, 0.1);
-  --accent-glow: rgba(14, 143, 208, 0.25);
-  --on-accent: #05070d;
-  --ok: #0e8fd0;
-  --ok-dim: rgba(14, 143, 208, 0.1);
-  --hot: #d97a1f;
-  --hot-dim: rgba(217, 122, 31, 0.12);
-  --hot-glow: rgba(217, 122, 31, 0.28);
-  --warn: #d97a1f;
-  --warn-dim: rgba(217, 122, 31, 0.12);
-  --danger: #cf4a2e;
-  --danger-dim: rgba(207, 74, 46, 0.1);
-  --captain: #7254c9;
-  --captain-dim: rgba(114, 84, 201, 0.12);
-  --idle: #8b96ad;
-  --slot-premium: #cf4a2e;
-  --slot-high: #d97a1f;
-  --slot-medium: #0e8fd0;
-  --slot-low: #8b96ad;
+  --bg-0: #f3efee;
+  --material-tint: rgba(243, 239, 238, 1);
+  --bg-1: #faf6f2;
+  --bg-2: #fffdf8;
+  --bg-3: #ebe4e0;
+  --line-1: rgba(47, 38, 48, 0.18);
+  --line-2: rgba(47, 38, 48, 0.34);
+  --fg-1: #2a212c;
+  --fg-2: #5e525f;
+  --fg-3: #776a78;
+  --accent: #0f6b4c;
+  --accent-strong: #0a5139;
+  --accent-hover: #0a5139; /* halfway to --accent-strong: --accent-strong itself leaves --on-accent at 3.8:1 */
+  --accent-dim: rgba(15, 107, 76, 0.1);
+  --accent-glow: rgba(15, 107, 76, 0.25);
+  --on-accent: #ffffff;
+  --button-main: #ffc83d;
+  --button-main-hover: #f5b92a;
+  --on-button-main: #2a212c;
+  --ok: #0f6b4c;
+  --ok-dim: rgba(15, 107, 76, 0.1);
+  --hot: #2557a8;
+  --hot-dim: rgba(37, 87, 168, 0.1);
+  --hot-glow: rgba(37, 87, 168, 0.25);
+  --warn: #8a5a00;
+  --warn-dim: rgba(138, 90, 0, 0.12);
+  --danger: #b3261a;
+  --danger-dim: rgba(179, 38, 26, 0.1);
+  --captain: #7a3f96;
+  --captain-dim: rgba(122, 63, 150, 0.1);
+  --idle: #8f8492;
+  --slot-premium: #b83a56;
+  --slot-high: #9a6500;
+  --slot-medium: #2557a8;
+  --slot-low: #776a78;
   --bucket-premium: var(--slot-premium);
   --bucket-high: var(--slot-high);
   --bucket-medium: var(--slot-medium);
   --bucket-low: var(--slot-low);
-  --wire-accent: #0a72a8;
-  --wire-hot: #e8760a;
-  --wire-dim: #82b4cf; /* far side — same cyan family, lighter/desaturated */
+  --wire-accent: #0f6b4c;
+  --wire-hot: #2557a8;
+  --wire-dim: #c4b9c2; /* far side — same cyan family, lighter/desaturated */
   --wire-boost: 1.4; /* @kind other */
   --halo-boost: 1.2; /* @kind other */
   color-scheme: light;
@@ -407194,7 +407421,7 @@ details[open]::details-content {
   --text-body: var(--fg-1);
   --text-muted: var(--fg-2);
   --text-faint: var(--fg-3);
-  --focus-ring: 0 0 0 1px var(--line-2), 0 0 24px -6px var(--accent-glow);
+  --focus-ring: 0 0 0 2px var(--bg-0), 0 0 0 4px var(--accent);
   /* The same ring, drawn inside an edge that cuts it. */
   --focus-ring-inset: inset 0 0 0 1px var(--line-2), inset 0 0 24px -6px var(--accent-glow);
 }
@@ -407207,17 +407434,22 @@ details[open]::details-content {
   --radius-l: 16px; /* cards, panels */
   --radius-pill: 999px; /* voice input shell, pills */
   --button-radius: 10px; /* text buttons, so a look can round them alone */
-  --button-second-bg: transparent; /* a secondary button's fill */
-  --button-second-line: var(--line-2);
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-2: 0 8px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-card: 0 12px 40px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(150, 180, 255, 0.06) inset;
+  --button-second-bg: var(--bg-2); /* a secondary button's fill */
+  --button-second-line: var(--acrylic-border);
+  --button-line: 2px; /* how wide a button's outline is */
+  --button-shadow: 0 3px 0 #0c0a0e; /* a filled or outlined button's edge underneath */
+  --button-press: 3px; /* how far a pressed button sinks */
+  --shadow-1: 0 2px 0 #0c0a0e;
+  --shadow-2: 0 5px 0 #0c0a0e;
+  --shadow-card: 0 6px 0 #0c0a0e;
   --glow-accent: 0 0 32px -8px var(--accent-glow);
   /* solid card material (legacy acrylic token names) */
   --acrylic-bg: var(--bg-2);
   --acrylic-blur: none; /* @kind other */
-  --acrylic-border: var(--line-1);
-  --acrylic-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  --acrylic-border: #857c8e;
+  --card-contacts: #8f7440; /* the gold contacts along a card's foot */
+  --acrylic-line: 2px; /* how wide a card's outline is */
+  --acrylic-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 0 rgba(12, 10, 14, 1);
   --blur-overlay: blur(16px); /* @kind other */
   /* motion — 160 in place, 360 for a surface, 700 for a dissolve; the card
      stack, popovers, summaries and button labels have their own moves below */
@@ -407244,15 +407476,15 @@ details[open]::details-content {
   --scale-pop: 0.94; /* @kind other — a popover grows from this size */
 }
 [data-theme="light"] {
-  --shadow-1: 0 1px 2px rgba(20, 30, 60, 0.1);
-  --shadow-2: 0 8px 30px -12px rgba(20, 30, 60, 0.18);
-  --shadow-card: 0 12px 40px -16px rgba(20, 30, 60, 0.22);
+  --button-shadow: 0 3px 0 #2f2630;
+  --shadow-1: 0 2px 0 rgba(47, 38, 48, 0.3);
+  --shadow-2: 0 5px 0 rgba(47, 38, 48, 0.85);
+  --shadow-card: 0 6px 0 #2f2630;
   --acrylic-bg: var(--bg-2);
   --acrylic-blur: none; /* @kind other */
-  --acrylic-border: var(--line-1);
-  --acrylic-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px -12px rgba(20, 30, 60, 0.28),
-    0 2px 8px -2px rgba(20, 30, 60, 0.1);
+  --acrylic-border: #2f2630;
+  --card-contacts: #c9a55c;
+  --acrylic-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 0 rgba(47, 38, 48, 1);
 }
 
 /* Shared by the shell and every frame. Character motion has its own guard.
@@ -407270,8 +407502,238 @@ details[open]::details-content {
   }
 }
 `;
-  const fontsCss = '/* HeyGM webfonts - Space Grotesk (UI/display) + JetBrains Mono (data/code).\n   Vendored locally from Google Fonts (SIL Open Font License 1.1) so the package is offline-complete.\n   Binaries live in assets/fonts/; regenerate by re-fetching the css2 URL below with a woff2-capable UA.\n   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap */\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n';
-  const spacingCss = "/* HeyGM — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: calc(var(--prompt-height) / 2);\n  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: calc(var(--reply-height) / 2);\n}\n";
+  const fontsCss = `/* HeyGM webfonts - Pixelify Sans (titles; Handjet for Vietnamese ones), Onest (words) and
+   JetBrains Mono (data/code). Space Grotesk is the phone apps' typeface.
+   Vendored locally from Google Fonts (SIL Open Font License 1.1) so the package is offline-complete.
+   Binaries live in assets/fonts/; regenerate by re-fetching the css2 URL below with a woff2-capable UA.
+   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic-ext.woff2) format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-italic-greek.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-italic-vietnamese.woff2) format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-italic-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-italic-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic-ext.woff2) format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-normal-greek.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-normal-vietnamese.woff2) format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-normal-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/jetbrainsmono-normal-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/spacegrotesk-vietnamese.woff2) format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/spacegrotesk-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/spacegrotesk-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/pixelifysans-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/pixelifysans-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/pixelifysans-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/onest-cyrillic-ext.woff2) format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/onest-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/onest-vietnamese.woff2) format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/onest-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/onest-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Handjet";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/handjet-vietnamese.woff2) format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Handjet";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/handjet-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Handjet";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/handjet-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+`;
+  const spacingCss = "/* HeyGM — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line's height, and one corner at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: var(--radius-l);\n  /* layout - a card's reply field: one line of --text-sm (2px is its hairline), and one corner at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: var(--radius-m);\n}\n";
   const typographyCss = `/* HeyGM — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
 /* Each stack is the chosen face, then the faces for other scripts, then the
    computer's own. The faces are HeyGM's until the captain chooses a font
@@ -407279,8 +407741,8 @@ details[open]::details-content {
    --font-text is what the crew writes on cards, and follows the app's face
    unless a reading font is chosen. */
 :root {
-  --font-ui-face: "Space Grotesk";
-  --font-title-face: var(--font-ui-face);
+  --font-ui-face: "Onest";
+  --font-title-face: "Pixelify Sans";
   --font-text-face: var(--font-ui-face);
   --font-mono-face: "JetBrains Mono";
   --font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
@@ -407290,26 +407752,28 @@ details[open]::details-content {
   --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
     var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
-  --text-xs: 11px; /* micro labels, uppercase tracked */
-  --text-sm: 12.5px; /* secondary, metadata */
-  --text-base: 14px; /* body */
-  --text-md: 16px; /* card titles, input text */
-  --text-lg: 20px; /* section titles */
-  --text-xl: 28px; /* card headlines */
-  --text-display: 44px; /* null-state greeting */
+  --text-xs: 12px; /* micro labels, uppercase tracked */
+  --text-sm: 13px; /* secondary, metadata */
+  --text-base: 14.5px; /* body */
+  --text-md: 17px; /* card titles, input text */
+  --text-lg: 21px; /* section titles */
+  --text-xl: 30px; /* card headlines */
+  --text-display: 46px; /* null-state greeting */
   --leading-tight: 1.15;
   --leading-body: 1.55;
   --tracking-label: 0.09em; /* uppercase micro labels */
-  --tracking-display: -0.02em;
+  --tracking-display: 0;
   --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-display: 300; /* the greeting */
-  --weight-title: 500; /* card titles and headings */
-  --weight-button: 500;
+  --weight-display: 600; /* the greeting */
+  --weight-title: 600; /* card titles and headings */
+  --weight-button: 650;
+  --button-font: var(--font-ui); /* the words on a button */
 }
 body {
+  font-variant-ligatures: no-common-ligatures; /* the title face joins "fi" into a shape that reads as "A" */
   font-family: var(--font-ui);
   font-size: var(--text-base);
   line-height: var(--leading-body);
@@ -407347,6 +407811,9 @@ a:hover {
 :root:lang(ko) {
   --font-script-ui: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic";
   --font-script-mono: "Apple SD Gothic Neo", "Noto Sans Mono CJK KR";
+}
+:root:lang(vi) {
+  --font-title-face: "Handjet"; /* Pixelify Sans draws no Vietnamese */
 }
 :root:lang(ar) {
   --font-script-ui: "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Segoe UI";
@@ -407869,41 +408336,44 @@ svg { ${pinned} }
 `;
   }
   const COLOR_TOKENS = [
-    { name: "--bg-0", dark: "#05070d", light: "#eef1f7" },
-    { name: "--material-tint", dark: "rgba(5, 7, 13, 1)", light: "rgba(238, 241, 247, 1)" },
-    { name: "--bg-1", dark: "#0a0e18", light: "#f7f9fc" },
-    { name: "--bg-2", dark: "#0f1424", light: "#ffffff" },
-    { name: "--bg-3", dark: "#161c30", light: "#e7ecf5" },
-    { name: "--line-1", dark: "rgba(150, 180, 255, 0.2)", light: "rgba(30, 50, 90, 0.18)" },
-    { name: "--line-2", dark: "rgba(150, 180, 255, 0.24)", light: "rgba(30, 50, 90, 0.26)" },
-    { name: "--fg-1", dark: "#e9eef8", light: "#151b2b" },
-    { name: "--fg-2", dark: "#98a4bd", light: "#4d5a75" },
-    { name: "--fg-3", dark: "#7a86a0", light: "#6c7891" },
-    { name: "--accent", dark: "#7fdcff", light: "#0e8fd0" },
-    { name: "--accent-strong", dark: "#38aae6", light: "#0a72a8" },
-    { name: "--accent-hover", dark: "#38aae6", light: "#0c80bc" },
-    { name: "--accent-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
-    { name: "--accent-glow", dark: "rgba(127, 220, 255, 0.35)", light: "rgba(14, 143, 208, 0.25)" },
-    { name: "--on-accent", dark: "#05070d", light: "#05070d" },
-    { name: "--ok", dark: "#7fdcff", light: "#0e8fd0" },
-    { name: "--ok-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
-    { name: "--hot", dark: "#ffa257", light: "#d97a1f" },
-    { name: "--hot-dim", dark: "rgba(255, 162, 87, 0.14)", light: "rgba(217, 122, 31, 0.12)" },
-    { name: "--hot-glow", dark: "rgba(255, 148, 66, 0.35)", light: "rgba(217, 122, 31, 0.28)" },
-    { name: "--warn", dark: "#ffa257", light: "#d97a1f" },
-    { name: "--warn-dim", dark: "rgba(255, 162, 87, 0.14)", light: "rgba(217, 122, 31, 0.12)" },
-    { name: "--danger", dark: "#ff6b52", light: "#cf4a2e" },
-    { name: "--danger-dim", dark: "rgba(255, 107, 82, 0.12)", light: "rgba(207, 74, 46, 0.1)" },
-    { name: "--captain", dark: "#b99aff", light: "#7254c9" },
-    { name: "--captain-dim", dark: "rgba(185, 154, 255, 0.14)", light: "rgba(114, 84, 201, 0.12)" },
-    { name: "--idle", dark: "#5d6884", light: "#8b96ad" },
-    { name: "--slot-premium", dark: "#ff6b52", light: "#cf4a2e" },
-    { name: "--slot-high", dark: "#ffa257", light: "#d97a1f" },
-    { name: "--slot-medium", dark: "#7fdcff", light: "#0e8fd0" },
-    { name: "--slot-low", dark: "#8a93a8", light: "#8b96ad" },
-    { name: "--wire-accent", dark: "#7fdcff", light: "#0a72a8" },
-    { name: "--wire-hot", dark: "#ffa257", light: "#e8760a" },
-    { name: "--wire-dim", dark: "#2e6a8c", light: "#82b4cf" }
+    { name: "--bg-0", dark: "#1a171d", light: "#f3efee" },
+    { name: "--material-tint", dark: "rgba(26, 23, 29, 1)", light: "rgba(243, 239, 238, 1)" },
+    { name: "--bg-1", dark: "#232026", light: "#faf6f2" },
+    { name: "--bg-2", dark: "#2c2830", light: "#fffdf8" },
+    { name: "--bg-3", dark: "#3a3540", light: "#ebe4e0" },
+    { name: "--line-1", dark: "rgba(246, 240, 234, 0.16)", light: "rgba(47, 38, 48, 0.18)" },
+    { name: "--line-2", dark: "rgba(246, 240, 234, 0.28)", light: "rgba(47, 38, 48, 0.34)" },
+    { name: "--fg-1", dark: "#f6f0ea", light: "#2a212c" },
+    { name: "--fg-2", dark: "#c8bfc9", light: "#5e525f" },
+    { name: "--fg-3", dark: "#a297a6", light: "#776a78" },
+    { name: "--accent", dark: "#7fd8b5", light: "#0f6b4c" },
+    { name: "--accent-strong", dark: "#5cc49c", light: "#0a5139" },
+    { name: "--accent-hover", dark: "#9be3c7", light: "#0a5139" },
+    { name: "--accent-dim", dark: "rgba(127, 216, 181, 0.14)", light: "rgba(15, 107, 76, 0.1)" },
+    { name: "--accent-glow", dark: "rgba(127, 216, 181, 0.35)", light: "rgba(15, 107, 76, 0.25)" },
+    { name: "--on-accent", dark: "#1a171d", light: "#ffffff" },
+    { name: "--button-main", dark: "#ffc83d", light: "#ffc83d" },
+    { name: "--button-main-hover", dark: "#ffd566", light: "#f5b92a" },
+    { name: "--on-button-main", dark: "#2a212c", light: "#2a212c" },
+    { name: "--ok", dark: "#7fd8b5", light: "#0f6b4c" },
+    { name: "--ok-dim", dark: "rgba(127, 216, 181, 0.14)", light: "rgba(15, 107, 76, 0.1)" },
+    { name: "--hot", dark: "#a3c2ff", light: "#2557a8" },
+    { name: "--hot-dim", dark: "rgba(163, 194, 255, 0.14)", light: "rgba(37, 87, 168, 0.1)" },
+    { name: "--hot-glow", dark: "rgba(163, 194, 255, 0.35)", light: "rgba(37, 87, 168, 0.25)" },
+    { name: "--warn", dark: "#ffc83d", light: "#8a5a00" },
+    { name: "--warn-dim", dark: "rgba(255, 200, 61, 0.14)", light: "rgba(138, 90, 0, 0.12)" },
+    { name: "--danger", dark: "#ffb0a3", light: "#b3261a" },
+    { name: "--danger-dim", dark: "rgba(255, 176, 163, 0.14)", light: "rgba(179, 38, 26, 0.1)" },
+    { name: "--captain", dark: "#e0b8f0", light: "#7a3f96" },
+    { name: "--captain-dim", dark: "rgba(224, 184, 240, 0.14)", light: "rgba(122, 63, 150, 0.1)" },
+    { name: "--idle", dark: "#8d8494", light: "#8f8492" },
+    { name: "--slot-premium", dark: "#ff9dab", light: "#b83a56" },
+    { name: "--slot-high", dark: "#ffc83d", light: "#9a6500" },
+    { name: "--slot-medium", dark: "#a3c2ff", light: "#2557a8" },
+    { name: "--slot-low", dark: "#a297a6", light: "#776a78" },
+    { name: "--wire-accent", dark: "#7fd8b5", light: "#0f6b4c" },
+    { name: "--wire-hot", dark: "#a3c2ff", light: "#2557a8" },
+    { name: "--wire-dim", dark: "#5f5668", light: "#c4b9c2" }
   ];
   const BUILT_IN_THEMES = {
     "rose-pine": {
@@ -408262,6 +408732,9 @@ svg { ${pinned} }
       "--accent-hover": accentHover,
       "--accent-dim": rgba(accent, dim),
       "--accent-glow": rgba(accent, dark ? 0.35 : 0.25),
+      "--button-main": accent,
+      "--button-main-hover": accentHover,
+      "--on-button-main": onAccent,
       "--ok": accent,
       "--ok-dim": rgba(accent, dim),
       "--hot": hot,

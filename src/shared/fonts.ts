@@ -50,8 +50,8 @@ export const COMPUTER_FONTS: Readonly<Record<FontSlot, string>> = {
 
 /** HeyGM's own font for each slot (the design skill's type tokens). */
 export const OWN_FONTS: Readonly<Record<FontSlot, string>> = {
-  app: "Space Grotesk",
-  reading: "Space Grotesk",
+  app: "Onest",
+  reading: "Onest",
   code: "JetBrains Mono",
 };
 

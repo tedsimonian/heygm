@@ -65,6 +65,18 @@
       "#05070d",
       "#05070d"
     ],
+    "--button-main": [
+      "#7fdcff",
+      "#0e8fd0"
+    ],
+    "--button-main-hover": [
+      "#38aae6",
+      "#0c80bc"
+    ],
+    "--on-button-main": [
+      "#05070d",
+      "#05070d"
+    ],
     "--ok": [
       "#7fdcff",
       "#0e8fd0"
@@ -163,11 +175,38 @@
     "--radius-pill": 999
   },
   "more": {
+    "--focus-ring": "0 0 0 1px var(--line-2), 0 0 24px -6px var(--accent-glow)",
     "--weight-display": "300",
     "--weight-title": "500",
     "--weight-button": "500",
+    "--button-font": "var(--font-ui)",
+    "--tracking-display": "-0.02em",
     "--button-radius": "10px",
     "--button-second-bg": "transparent",
-    "--button-second-line": "var(--line-2)"
+    "--button-second-line": "var(--line-2)",
+    "--button-line": "1px",
+    "--button-shadow": "0 0 transparent",
+    "--button-press": "0px",
+    "--shadow-1": [
+      "0 1px 2px rgba(0, 0, 0, 0.35)",
+      "0 1px 2px rgba(20, 30, 60, 0.1)"
+    ],
+    "--shadow-2": [
+      "0 8px 30px -12px rgba(0, 0, 0, 0.6)",
+      "0 8px 30px -12px rgba(20, 30, 60, 0.18)"
+    ],
+    "--shadow-card": [
+      "0 12px 40px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(150, 180, 255, 0.06) inset",
+      "0 12px 40px -16px rgba(20, 30, 60, 0.22)"
+    ],
+    "--acrylic-border": [
+      "var(--line-1)",
+      "var(--line-1)"
+    ],
+    "--acrylic-line": "1px",
+    "--acrylic-shadow": [
+      "inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 48px -24px rgba(0, 0, 0, 0.6)",
+      "inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px -12px rgba(20, 30, 60, 0.28), 0 2px 8px -2px rgba(20, 30, 60, 0.1)"
+    ]
   }
 }

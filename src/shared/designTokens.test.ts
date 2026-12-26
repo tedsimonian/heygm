@@ -60,23 +60,23 @@ describe("the token table mirrors the stylesheets", () => {
 
 describe("naming the nearest token", () => {
   it("recognises a token's own value, in either theme", () => {
-    expect(nearestColorToken("#7fdcff")).toBe("--accent");
-    expect(nearestColorToken("#0e8fd0")).toBe("--accent");
-    expect(nearestColorToken("rgb(255, 162, 87)")).toBe("--hot");
+    expect(nearestColorToken("#7fd8b5")).toBe("--accent");
+    expect(nearestColorToken("#0f6b4c")).toBe("--accent");
+    expect(nearestColorToken("rgb(163, 194, 255)")).toBe("--hot");
   });
 
   it("names a neighbour for a value the scale does not have", () => {
-    // A slightly-off cyan and a slightly-off ember, as a hand-written panel
+    // A slightly-off mint and a slightly-off blue, as a hand-written panel
     // tends to produce.
-    expect(nearestColorToken("#80ddff")).toBe("--accent");
-    expect(nearestColorToken("#ff9f50")).toBe("--hot");
+    expect(nearestColorToken("#80d9b6")).toBe("--accent");
+    expect(nearestColorToken("#a2c0ff")).toBe("--hot");
     expect(nearestColorToken("#000000")).toBe("--bg-0");
     expect(nearestColorToken("not a color")).toBeUndefined();
   });
 
   it("rounds a raw size to the scale rung beside it", () => {
-    expect(nearestTextSizeToken(12)).toBe("--text-sm");
-    expect(nearestTextSizeToken(13.5)).toBe("--text-base");
+    expect(nearestTextSizeToken(13)).toBe("--text-sm");
+    expect(nearestTextSizeToken(14)).toBe("--text-base");
     expect(nearestRadiusToken(9)).toBe("--radius-m");
     expect(nearestRadiusToken(4)).toBe("--radius-xs");
   });

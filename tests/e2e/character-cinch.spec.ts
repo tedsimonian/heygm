@@ -8,9 +8,9 @@ import { CONTEXT_OVERFLOW_PROMPT_MARKER, contextOverflow } from "./scenarios/con
 import { slowShortening } from "./scenarios/slowShortening";
 import { closeOpenCards, shownCard } from "./stack";
 
-/** INF-3011: while the first mate shortens its conversation, the character draws itself tight (the cinch) for the whole shortening, then springs back.
+/** INF-3011: while the first mate shortens its conversation, the GM's screen shows it thinking for the whole shortening, then its work again.
  * Fixture: real boxed Claude client, dummy subscription, isolated HOME/userData and a loopback provider that refuses the conversation as too long, then takes its time over the summary.
- * Completion: the window hears the shortening start and end inside the turn, the character's ink draws in between them, and the turn ends (the busy state falls) after the answer card arrives.
+ * Completion: the window hears the shortening start and end inside the turn, the thinking face shows between them, and the turn ends (the busy state falls) after the answer card arrives.
  * Prerequisites: Electron and the SDK's client on macOS/Linux; no shared resources or real sign-in.
  */
 
@@ -18,21 +18,18 @@ declare global {
   interface Window {
     /** Each firstmate_state the window hears, in order. */
     __fmStates?: { busy: boolean; folding?: boolean }[];
-    /** The character's ink reach on each sampled frame, with whether a shortening was running. */
-    __fmReach?: { folding: boolean; reach: number }[];
+    /** Each face the GM's screen showed, with whether a shortening was running. */
+    __fmFaces?: { folding: boolean; face: string }[];
   }
 }
 
-/**
- * Records what the window hears and, every few drawing frames, how far the
- * character's solid ink reaches from the canvas's centre as a share of its half width.
- */
+/** Records what the window hears and each face the GM's screen shows. */
 async function watch(page: Page): Promise<void> {
   await page.evaluate(() => {
     const states: { busy: boolean; folding?: boolean }[] = [];
-    const reach: { folding: boolean; reach: number }[] = [];
+    const faces: { folding: boolean; face: string }[] = [];
     window.__fmStates = states;
-    window.__fmReach = reach;
+    window.__fmFaces = faces;
     let folding = false;
     window.heygm.events.on((event) => {
       if (event.type !== "firstmate_state") return;
@@ -43,27 +40,11 @@ async function watch(page: Page): Promise<void> {
       );
       folding = event.folding === true;
     });
-    let frame = 0;
     const sample = () => {
-      frame += 1;
-      const canvas = document.querySelector<HTMLCanvasElement>(
-        'canvas[aria-label^="First mate - "]',
-      );
-      const ctx = canvas?.getContext("2d");
-      if (canvas && ctx && frame % 3 === 0 && canvas.width > 0) {
-        const { width, height } = canvas;
-        const data = ctx.getImageData(0, 0, width, height).data;
-        const cx = width / 2;
-        const cy = height / 2;
-        let far = 0;
-        for (let y = 0; y < height; y += 2) {
-          for (let x = 0; x < width; x += 2) {
-            if ((data[(y * width + x) * 4 + 3] ?? 0) < 160) continue;
-            far = Math.max(far, Math.hypot(x - cx, y - cy));
-          }
-        }
-        if (far > 0) reach.push({ folding, reach: far / cx });
-      }
+      const face = document.querySelector<HTMLCanvasElement>('canvas[aria-label^="First mate - "]')
+        ?.dataset.face;
+      const last = faces.at(-1);
+      if (face && (last?.face !== face || last.folding !== folding)) faces.push({ folding, face });
       requestAnimationFrame(sample);
     };
     requestAnimationFrame(sample);
@@ -71,12 +52,12 @@ async function watch(page: Page): Promise<void> {
 }
 
 const states = (page: Page) => page.evaluate(() => window.__fmStates ?? []);
-const reaches = (page: Page) => page.evaluate(() => window.__fmReach ?? []);
+const faces = (page: Page) => page.evaluate(() => window.__fmFaces ?? []);
 
 const restart = (page: Page) =>
   page.evaluate(() => {
     window.__fmStates?.splice(0);
-    window.__fmReach?.splice(0);
+    window.__fmFaces?.splice(0);
   });
 
 /**
@@ -88,7 +69,7 @@ const restart = (page: Page) =>
 const turnEnded = (page: Page) =>
   expect.poll(async () => (await states(page)).at(-1)?.busy, { timeout: 45_000 }).toBe(false);
 
-test("the first mate draws itself tight while it shortens its conversation", async () => {
+test("the GM's screen shows it thinking while it shortens its conversation", async () => {
   const evidence = process.env.HEYGM_CINCH_EVIDENCE_DIR;
   const mockProvider = await startMockProvider({ scenarios: [contextOverflow, slowShortening] });
   let launched: LaunchedApp | undefined;
@@ -111,17 +92,9 @@ test("the first mate draws itself tight while it shortens its conversation", asy
         timeout: 45_000,
       })
       .toBe(true);
-    // Before it: the character as it works, at its own size.
-    const before = (await reaches(page)).filter((sample) => !sample.folding);
-    expect(before.length).toBeGreaterThan(0);
-    const rest = Math.min(...before.map((sample) => sample.reach));
-    await expect
-      .poll(async () =>
-        Math.min(
-          ...(await reaches(page)).filter((sample) => sample.folding).map((sample) => sample.reach),
-        ),
-      )
-      .toBeLessThan(rest * 0.8);
+    // Before it: the working face. While it lasts: the thinking one.
+    expect(await faces(page)).toContainEqual({ folding: false, face: "work" });
+    await expect.poll(() => faces(page)).toContainEqual({ folding: true, face: "think" });
     if (evidence) {
       await regionShot(character, join(evidence, "character-cinch-after.png"));
       await heroShot(app, page, { region: character, name: "character-cinch" });
@@ -135,12 +108,9 @@ test("the first mate draws itself tight while it shortens its conversation", asy
       { busy: true, folding: false },
       { busy: false },
     ]);
-    // The answer card hides the character, which may stop it mid spring-back;
-    // with the card put away it is drawn back out past the line it drew in under.
+    // With the card put away, the screen rests.
     await closeOpenCards(page);
-    await expect
-      .poll(async () => (await reaches(page)).at(-1)?.reach ?? 0)
-      .toBeGreaterThanOrEqual(rest * 0.8);
+    await expect.poll(async () => (await faces(page)).at(-1)?.face).toMatch(/rest|yes|hello|wink/);
   } finally {
     await launched?.close();
     await mockProvider.close();

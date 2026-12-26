@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "cartridge-look",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "HeyGM looks like a game studio",
+      "body": "Your GM is now a red game console, and each helper is a game cartridge on its table. A cartridge clicks into the slot of its job (Art, Story, Levels, Sound, Code or Tests), pops up when it needs you, rests in the case, and goes home for a star when it is done. The whole app has new letters, soft dark and light colors, and buttons to match.",
+      "picture": {
+        "dark": "cartridge-look-dark.webp",
+        "light": "cartridge-look-light.webp",
+        "alt": "Home with the GM's console showing a question mark, cartridges working in the Art, Story, Sound, Code and Tests slots, one popped up in Levels, and two resting in a red case"
+      },
+      "noDocsSite": "docs-site/ is the original project's site, which this fork does not publish.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "space-animations-removed",
+      "kind": "removal",
+      "area": "crewmates",
+      "title": "Helpers no longer circle",
+      "body": "The spinning first mate, the circling helpers, and their galaxies, black holes and meteors are gone from the desktop app. A helper now moves only when something happens to its work.",
+      "noPicture": "The new table that takes their place is pictured in \"HeyGM looks like a game studio\".",
+      "noDocsSite": "docs-site/ is the original project's site, which this fork does not publish.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

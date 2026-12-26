@@ -70,7 +70,7 @@ function HomeScreen({phase,setPhase,cardIdx,setCardIdx,dismiss}){
   return <div data-screen-label={showCards?"Working":listening?"Listening":"Null state"} style={{position:"absolute",inset:0}}>
     {/* Firstmate stays put in the back — cards float in front; when the stack empties he's revealed again */}
     <div style={{position:"absolute",left:"50%",top:lift,transform:"translate(-50%,-50%)",opacity:showCards?0.45:1,filter:showCards?"blur(3px)":"none",transition:"opacity var(--dur-slow) var(--ease-out),filter var(--dur-slow) var(--ease-out),"+liftEase}}>
-      <Firstmate state={listening?"listening":working?"working":"idle"} size={300} level={phase==="recording"?0.6:0} kick={kick}/>
+      <Firstmate state={listening?"listening":working?"working":"idle"} size={300}/>
     </div>
     {showCards&&<div style={{position:"absolute",left:"50%",top:lift,transform:"translate(-50%,-50%)",transition:liftEase}}>
       <CardStack index={cardIdx} count={DEMO_CARDS.length} width={560}

@@ -235,7 +235,7 @@ export function wrappedTitle(read: UsageWrapped): string {
   }
 }
 
-/** The period alone, for Crew orbit's title: "2026", "Last 30 days" or "All time". */
+/** The period alone, for Crew table's title: "2026", "Last 30 days" or "All time". */
 export function wrappedWhen(read: UsageWrapped): string {
   if (read.query.period === "year") return yearOf(read);
   return WRAPPED_PERIOD_WORDS[read.query.period];

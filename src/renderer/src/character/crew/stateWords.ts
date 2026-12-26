@@ -1,5 +1,6 @@
 import type { CrewWord } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
+import type { CrewMember } from "./roster";
 
 /**
  * The crewmate's state words (captain's call of 2026-10-01, task FI3-436;
@@ -39,18 +40,8 @@ export const CREW_STATE_WORD = {
   stallMs: 1500,
 } as const;
 
-/** A crewmate's blend within this of its target counts as settled. */
-const SETTLED = 0.02;
-
-/** The fields of an orbit frame's crewmate the rule reads (./orbit.ts `CrewmateFrame`). */
-export type StateWordCrew = {
-  id: string;
-  status: "working" | "idle";
-  phase: "spawning" | "orbiting" | "leaving";
-  /** 0..1 eased working blend. */
-  work: number;
-  activityUnknown?: boolean;
-};
+/** What the rule reads of a crewmate. */
+export type StateWordCrew = Pick<CrewMember, "id" | "status" | "phase" | "activityUnknown">;
 
 export type StateWordInput = {
   now: number;
@@ -61,8 +52,6 @@ export type StateWordInput = {
   visible: boolean;
   /** The crewmate whose summary is open, if any. */
   summaryOf: string | null;
-  /** Reduced motion has no blend to wait for. */
-  reducedMotion: boolean;
 };
 
 export type StateWordState = {
@@ -91,20 +80,16 @@ export type StateWordStep = {
   taught: CrewWord | null;
 };
 
-/** The word a crewmate could carry now: settled on its orbit in a state. */
-function settledWord(crew: StateWordCrew, reducedMotion: boolean): CrewWord | null {
-  if (crew.phase !== "orbiting" || crew.activityUnknown) return null;
-  const target = crew.status === "working" ? 1 : 0;
-  if (!reducedMotion && Math.abs(crew.work - target) > SETTLED) return null;
-  return crew.status;
-}
+/** The word a crewmate could carry now: in its place, in a state that is known. */
+const settledWord = (crew: StateWordCrew): CrewWord | null =>
+  crew.phase === "landed" && !crew.activityUnknown ? crew.status : null;
 
 export function stepStateWord(state: StateWordState, input: StateWordInput): StateWordStep {
   const { now } = input;
   const stalled = state.lastAt !== null && now - state.lastAt > CREW_STATE_WORD.stallMs;
   const eligible = new Map<string, CrewWord>();
   for (const crew of input.crew) {
-    const word = settledWord(crew, input.reducedMotion);
+    const word = settledWord(crew);
     if (word !== null && !input.taught[word]) eligible.set(crew.id, word);
   }
   const held: Record<string, { word: CrewWord; since: number }> = {};

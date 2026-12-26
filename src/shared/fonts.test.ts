@@ -30,12 +30,12 @@ describe("scriptOrder", () => {
 describe("fontDeclarations", () => {
   it("sets each chosen face with HeyGM's own after it, and leaves the rest to the tokens", () => {
     expect(fontDeclarations({ app: "Inter", code: "ui-monospace" }, [])).toEqual({
-      "--font-ui-face": '"Inter", "Space Grotesk"',
+      "--font-ui-face": '"Inter", "Onest"',
       "--font-mono-face": 'ui-monospace, "JetBrains Mono"',
       "--font-title-face": '"Inter"',
     });
     expect(fontDeclarations({ reading: "Iowan Old Style" }, [])).toEqual({
-      "--font-text-face": '"Iowan Old Style", "Space Grotesk"',
+      "--font-text-face": '"Iowan Old Style", "Onest"',
     });
     expect(fontDeclarations({}, [])).toEqual({});
   });
@@ -51,8 +51,8 @@ describe("fontDeclarations", () => {
   });
 
   it("writes a frame rule that wins over the tokens' own language rules", () => {
-    expect(fontStyleRule({ "--font-ui-face": '"Inter", "Space Grotesk"' })).toBe(
-      ':root { --font-ui-face: "Inter", "Space Grotesk" !important; }',
+    expect(fontStyleRule({ "--font-ui-face": '"Inter", "Onest"' })).toBe(
+      ':root { --font-ui-face: "Inter", "Onest" !important; }',
     );
     expect(fontStyleRule({})).toBe("");
   });
