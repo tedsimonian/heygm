@@ -102688,6 +102688,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You picked a style`;
   }
+  function gameConsoleNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.`;
+      case "cs":
+        return `Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.`;
+      case "de":
+        return `Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.`;
+      case "es":
+        return `Un fabricante de consolas, como Nintendo, Sony o Microsoft, tiene que aceptarte primero. Haz antes la versión de ordenador, así puedes jugar y probar mientras esperas.`;
+      case "fr":
+        return `Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.`;
+      case "ja":
+        return `任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。`;
+      case "ko":
+        return `Nintendo, Sony, Microsoft 같은 콘솔 제조사의 승인을 먼저 받아야 해요. 컴퓨터 버전을 먼저 만들면 기다리는 동안 해 보고 시험할 수 있어요.`;
+      case "pl":
+        return `Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.`;
+      case "pt-BR":
+        return `Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.`;
+      case "ru":
+        return `Производитель консоли, например Nintendo, Sony или Microsoft, должен сначала вас принять. Сделайте сначала версию для компьютера, чтобы играть и проверять, пока ждёте.`;
+      case "vi":
+        return `Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.`;
+      case "zh-Hans":
+        return `任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。`;
+      case "zh-Hant":
+        return `任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。`;
+      case "en-XA":
+        return `[Å çöñšöļé ɱáķéŕ, šûçĥ áš Ñîñţéñðö, Šöñý öŕ Ṁîçŕöšöƒţ, ɱûšţ áççéþţ ýöû ƒîŕšţ. Ṁáķé ţĥé çöɱþûţéŕ ṽéŕšîöñ ƒîŕšţ, šö ýöû çáñ þļáý áñð ţéšţ ŵĥîļé ýöû ŵáîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.‬`;
+    }
+    return `A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.`;
+  }
   function gameContinue() {
     switch (currentLanguage()) {
       case "ar":
@@ -106310,6 +106345,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not sure yet`;
   }
+  function gameNoteConsole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج نسخة أجهزة الألعاب إلى مساعدة خارجية.`;
+      case "cs":
+        return `Verze pro konzoli potřebuje pomoc zvenčí.`;
+      case "de":
+        return `Für eine Konsolenversion brauchst du Hilfe von außen.`;
+      case "es":
+        return `Una versión para consola necesita ayuda externa.`;
+      case "fr":
+        return `Une version console demande une aide extérieure.`;
+      case "ja":
+        return `家庭用ゲーム機版には外部の助けが必要です。`;
+      case "ko":
+        return `콘솔 버전은 외부의 도움이 필요해요.`;
+      case "pl":
+        return `Wersja na konsolę wymaga pomocy z zewnątrz.`;
+      case "pt-BR":
+        return `Uma versão para console precisa de ajuda externa.`;
+      case "ru":
+        return `Для консольной версии нужна помощь со стороны.`;
+      case "vi":
+        return `Bản cho máy chơi game cần trợ giúp từ bên ngoài.`;
+      case "zh-Hans":
+        return `主机版需要外部的帮助。`;
+      case "zh-Hant":
+        return `主機版需要外部的協助。`;
+      case "en-XA":
+        return `[Å çöñšöļé ṽéŕšîöñ ñééðš ĥéļþ ƒŕöɱ öûţšîðé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A console version needs help from outside.‬`;
+    }
+    return `A console version needs help from outside.`;
+  }
   function gameNoteExperimental(input2) {
     const place = input2.place;
     switch (currentLanguage()) {
@@ -107958,6 +108028,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Android phone‬`;
     }
     return `Android phone`;
+  }
+  function gamePlatformConsole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جهاز ألعاب منزلي`;
+      case "cs":
+        return `Konzole`;
+      case "de":
+        return `Konsole`;
+      case "es":
+        return `Consola`;
+      case "fr":
+        return `Console`;
+      case "ja":
+        return `家庭用ゲーム機`;
+      case "ko":
+        return `콘솔 게임기`;
+      case "pl":
+        return `Konsola`;
+      case "pt-BR":
+        return `Console`;
+      case "ru":
+        return `Консоль`;
+      case "vi":
+        return `Máy chơi game`;
+      case "zh-Hans":
+        return `游戏主机`;
+      case "zh-Hant":
+        return `遊戲主機`;
+      case "en-XA":
+        return `[Çöñšöļé ~~~]`;
+      case "ar-XB":
+        return `‮Console‬`;
+    }
+    return `Console`;
   }
   function gamePlatformWeb() {
     switch (currentLanguage()) {
@@ -359517,6 +359622,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameCheckPlatforms,
     gameCheckRough,
     gameCheckStyle,
+    gameConsoleNote,
     gameContinue,
     gameCreate,
     gameDemoTitle,
@@ -359620,6 +359726,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNewWhy,
     gameNotKept,
     gameNotSure,
+    gameNoteConsole,
     gameNoteExperimental,
     gameNoteGenre,
     gameNoteGodotWeb,
@@ -359667,6 +359774,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePlanWhole,
     gamePlanWhy,
     gamePlatformAndroid,
+    gamePlatformConsole,
     gamePlatformWeb,
     gamePlatformsTitle,
     gamePlatformsWhy,
@@ -368631,6 +368739,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameCheckPlatforms": [],
     "gameCheckRough": [],
     "gameCheckStyle": [],
+    "gameConsoleNote": [],
     "gameContinue": [],
     "gameCreate": [],
     "gameDemoTitle": [],
@@ -368734,6 +368843,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNewWhy": [],
     "gameNotKept": [],
     "gameNotSure": [],
+    "gameNoteConsole": [],
     "gameNoteExperimental": ["place"],
     "gameNoteGenre": [],
     "gameNoteGodotWeb": [],
@@ -368781,6 +368891,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePlanWhole": [],
     "gamePlanWhy": [],
     "gamePlatformAndroid": [],
+    "gamePlatformConsole": [],
     "gamePlatformWeb": [],
     "gamePlatformsTitle": [],
     "gamePlatformsWhy": [],
