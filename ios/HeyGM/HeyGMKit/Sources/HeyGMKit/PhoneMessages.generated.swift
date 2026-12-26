@@ -5004,6 +5004,36 @@ public enum PhoneMessages {
     public static func `planStepClosed`() -> String { PhoneWords.format("planStepClosed", []) }
     public static func `planStepCommand`() -> String { PhoneWords.format("planStepCommand", []) }
     public static func `planStepYou`() -> String { PhoneWords.format("planStepYou", []) }
+    public static func `playtestAllowed`() -> String { PhoneWords.format("playtestAllowed", []) }
+    public static func `playtestAskAct`() -> String { PhoneWords.format("playtestAskAct", []) }
+    public static func `playtestAskAgain`() -> String { PhoneWords.format("playtestAskAgain", []) }
+    public static func `playtestAskAgainLabel`(`game`: String) -> String { PhoneWords.format("playtestAskAgainLabel", [`game`]) }
+    public static func `playtestAskAlways`() -> String { PhoneWords.format("playtestAskAlways", []) }
+    public static func `playtestAskTitle`(`game`: String) -> String { PhoneWords.format("playtestAskTitle", [`game`]) }
+    public static func `playtestAskWhat`() -> String { PhoneWords.format("playtestAskWhat", []) }
+    public static func `playtestAskWhatText`() -> String { PhoneWords.format("playtestAskWhatText", []) }
+    public static func `playtestAskWork`() -> String { PhoneWords.format("playtestAskWork", []) }
+    public static func `playtestAskWorkText`() -> String { PhoneWords.format("playtestAskWorkText", []) }
+    public static func `playtestChooseFolder`() -> String { PhoneWords.format("playtestChooseFolder", []) }
+    public static func `playtestChooseLabel`(`engine`: String) -> String { PhoneWords.format("playtestChooseLabel", [`engine`]) }
+    public static func `playtestCouldNotTell`() -> String { PhoneWords.format("playtestCouldNotTell", []) }
+    public static func `playtestError`() -> String { PhoneWords.format("playtestError", []) }
+    public static func `playtestFailed`() -> String { PhoneWords.format("playtestFailed", []) }
+    public static func `playtestGet`() -> String { PhoneWords.format("playtestGet", []) }
+    public static func `playtestGetLabel`(`engine`: String) -> String { PhoneWords.format("playtestGetLabel", [`engine`]) }
+    public static func `playtestInstalled`() -> String { PhoneWords.format("playtestInstalled", []) }
+    public static func `playtestLatest`() -> String { PhoneWords.format("playtestLatest", []) }
+    public static func `playtestLook`() -> String { PhoneWords.format("playtestLook", []) }
+    public static func `playtestLookAgain`() -> String { PhoneWords.format("playtestLookAgain", []) }
+    public static func `playtestLookNote`() -> String { PhoneWords.format("playtestLookNote", []) }
+    public static func `playtestLooking`() -> String { PhoneWords.format("playtestLooking", []) }
+    public static func `playtestMissing`() -> String { PhoneWords.format("playtestMissing", []) }
+    public static func `playtestMissingCount`(`count`: String) -> String { PhoneWords.format("playtestMissingCount", [`count`]) }
+    public static func `playtestNotTested`() -> String { PhoneWords.format("playtestNotTested", []) }
+    public static func `playtestPassed`() -> String { PhoneWords.format("playtestPassed", []) }
+    public static func `playtestScreen`() -> String { PhoneWords.format("playtestScreen", []) }
+    public static func `playtestScreenNote`() -> String { PhoneWords.format("playtestScreenNote", []) }
+    public static func `playtestSection`() -> String { PhoneWords.format("playtestSection", []) }
     public static func `policyAsksFirst`() -> String { PhoneWords.format("policyAsksFirst", []) }
     public static func `policyCareBound`() -> String { PhoneWords.format("policyCareBound", []) }
     public static func `policyHelper`() -> String { PhoneWords.format("policyHelper", []) }
@@ -15536,6 +15566,36 @@ extension PhoneWords {
         "planStepClosed": [],
         "planStepCommand": [],
         "planStepYou": [],
+        "playtestAllowed": [],
+        "playtestAskAct": [],
+        "playtestAskAgain": [],
+        "playtestAskAgainLabel": ["game"],
+        "playtestAskAlways": [],
+        "playtestAskTitle": ["game"],
+        "playtestAskWhat": [],
+        "playtestAskWhatText": [],
+        "playtestAskWork": [],
+        "playtestAskWorkText": [],
+        "playtestChooseFolder": [],
+        "playtestChooseLabel": ["engine"],
+        "playtestCouldNotTell": [],
+        "playtestError": [],
+        "playtestFailed": [],
+        "playtestGet": [],
+        "playtestGetLabel": ["engine"],
+        "playtestInstalled": [],
+        "playtestLatest": [],
+        "playtestLook": [],
+        "playtestLookAgain": [],
+        "playtestLookNote": [],
+        "playtestLooking": [],
+        "playtestMissing": [],
+        "playtestMissingCount": ["count"],
+        "playtestNotTested": [],
+        "playtestPassed": [],
+        "playtestScreen": [],
+        "playtestScreenNote": [],
+        "playtestSection": [],
         "policyAsksFirst": [],
         "policyCareBound": [],
         "policyHelper": [],

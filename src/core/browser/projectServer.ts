@@ -60,7 +60,29 @@ function requestedPath(rawUrl: string | undefined): string | undefined {
   }
 }
 
-export function serveProjectFolder(folder: string): Promise<ProjectServer> {
+/** Files an engine's web build packed ahead of time, which a browser unpacks when told how. */
+const PACKED: Record<string, string> = { ".gz": "gzip", ".br": "br" };
+
+/**
+ * What a web game's host adds (docs/playtest.md, "Web games"): the two
+ * headers a page needs before it may use threads, as an engine's threaded
+ * build does, and how a packed file is packed.
+ */
+function gameHeaders(file: string): Record<string, string> {
+  const packed = PACKED[extname(file).toLowerCase()];
+  const inside = packed && CONTENT_TYPES[extname(file.slice(0, -3)).toLowerCase()];
+  return {
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Embedder-Policy": "require-corp",
+    ...(packed ? { "Content-Encoding": packed } : {}),
+    ...(inside ? { "Content-Type": inside } : {}),
+  };
+}
+
+export function serveProjectFolder(
+  folder: string,
+  options: { forGame?: boolean } = {},
+): Promise<ProjectServer> {
   return new Promise((resolve, reject) => {
     let host = "";
     const server = createServer((request, response) => {
@@ -80,6 +102,7 @@ export function serveProjectFolder(folder: string): Promise<ProjectServer> {
           CONTENT_TYPES[extname(found.file).toLowerCase()] ?? "application/octet-stream",
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
+        ...(options.forGame ? gameHeaders(found.file) : {}),
       });
       if (request.method === "HEAD") return response.end();
       createReadStream(found.file)

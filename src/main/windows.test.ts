@@ -14,6 +14,7 @@ const all = vi.hoisted(() => ({ windows: [] as unknown[] }));
 vi.mock("electron", () => ({
   BrowserWindow: { getAllWindows: () => all.windows, getFocusedWindow: () => null },
 }));
+vi.mock("./host/playtestPage", () => ({ isPlaytestWindow: () => false }));
 vi.mock("./host/taskBrowser", () => ({ isTaskBrowserWindow: () => false }));
 vi.mock("./mediaProbe", () => ({ isMediaProbeWindow: () => false }));
 
