@@ -86,11 +86,11 @@ describe("GamePaths", () => {
     expect(existsSync(join(game, "engine.md"))).toBe(false);
     await paths.change("r1", { set: { engine: { kind: "none" } } });
     expect(read("engine.md")).toContain("no engine, plain code");
-    expect(read("concept.md")).toContain("- **Rough game:** nobody has played it yet");
+    expect(read("concept.md")).toContain("- **Core game loop:** nobody has played it yet");
     expect(existsSync(join(game, "look.md"))).toBe(false);
     await paths.change("r1", { set: { style: "paper", roughGame: "yes" } });
     expect(read("look.md")).toContain("paper cut-outs");
-    expect(read("concept.md")).toContain("- **Rough game:** played, and people want more");
+    expect(read("concept.md")).toContain("- **Core game loop:** played, and people want more");
     await paths.change("r1", { clear: ["engine"] });
     expect(read("engine.md")).toContain("- **Engine:** _Not answered yet._");
   });

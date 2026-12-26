@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** The closed answers of the path's first three steps (docs/game-path.md, "The questions"). */
+/** The closed answers of the path's first five steps (docs/game-path.md, "The questions"). */
 export const GAME_WAYS = ["idea", "help", "picture", "existing"] as const;
 export const SKILLS = ["design", "code", "art", "release"] as const;
 export const SKILL_LEVELS = ["never", "little", "comfortable", "professional"] as const;
@@ -44,6 +44,7 @@ export const PALETTES = ["dusk", "forest", "candy", "ink"] as const;
 export const ARTISTS = ["helpers", "me", "free"] as const;
 /** What happened when somebody played it. */
 export const PLAYED = ["yes", "change", "not_yet"] as const;
+export const READY = ["yes", "not_yet"] as const;
 export const WORK_WAYS = ["agent", "visual", "code"] as const;
 export const LANGUAGES_KNOWN = [
   "none",
@@ -173,9 +174,13 @@ export const pathAnswersSchema = z
     engine: engineChoiceSchema,
     /** The person says the engine is on their computer, or the app found it there. */
     engineReady: z.boolean(),
-    /** Whether someone wanted to play the rough game again. */
+    /** Whether the core game loop is fun, by someone who played it. */
     roughGame: z.enum(PLAYED),
-    /** Whether new people enjoyed the demo. */
+    /** The plan for the whole game is there. */
+    gamePlan: z.enum(READY),
+    /** The part built in this round looks and feels finished. */
+    gamePart: z.enum(READY),
+    /** Whether new people enjoyed this round's demo. */
     demoGame: z.enum(PLAYED),
   })
   .partial();
