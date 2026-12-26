@@ -94,12 +94,12 @@ describe("the task graph (R1)", () => {
     });
 
     it("starts at once, and says why, when the Firstmate's seat cannot answer", async () => {
-      const { supervisor, tasks, task, notes, inbox } = hooked("your first mate is paused");
+      const { supervisor, tasks, task, notes, inbox } = hooked("your GM is paused");
       expect(supervisor.hostOps.runTaskOp(task.id, "start-task")).toBeUndefined();
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(notes()).toContain(
-        "started without applying your standing directions: your first mate is paused",
+        "started without applying your standing directions: your GM is paused",
       );
       expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(0);
     });
@@ -354,11 +354,11 @@ describe("the task graph (R1)", () => {
     );
 
     it("starts at once as it is, said on Activity, when the first mate cannot answer", async () => {
-      const { tasks, task, rows, notes, sweep } = ready("your first mate is paused");
+      const { tasks, task, rows, notes, sweep } = ready("your GM is paused");
       await sweep();
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
-      expect(notes()).toContain(`${AS_IS}your first mate is paused`);
+      expect(notes()).toContain(`${AS_IS}your GM is paused`);
       expect(rows()).toEqual([]);
     });
 

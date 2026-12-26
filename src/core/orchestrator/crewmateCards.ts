@@ -42,6 +42,7 @@ import { appTool } from "../axi/appToolWords";
 import { withoutBrowserActions } from "../browser/browserPolicy";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { CaptainPlace } from "../devices/captainPlaces";
+import { gameCheckRefusal } from "../factory/gameCheckWords";
 import { crewmateCardPicturesDir } from "../paths";
 import { lintCrewmateCard } from "../pi/cardLint";
 import {
@@ -850,6 +851,22 @@ export class CrewmateCards {
           `Card refused: this task still waits on open work, so the merge would be refused. ${waiting.text} Report under the five headings with report instead; the first mate clears the wait and tells you when to emit the merge card. ${softHoldWords("waits", "crewmate")}`,
         );
       }
+    }
+    // A game with a map is offered only at a version HeyGM checked itself
+    // (docs/game-map.md); show_merge_card runs those checks.
+    if (
+      mergesOwn(input.actions) &&
+      record?.delivery?.ci !== "merged" &&
+      this.options.gameChecks?.applies(task.id)
+    ) {
+      const offeredHead = presentationChecked?.head ?? checkedHead ?? record?.delivery?.headSha;
+      const unchecked = gameCheckRefusal(record, offeredHead ?? "", "crewmate");
+      if (unchecked)
+        throw new CardRefusedError(
+          `Card refused: ${unchecked}`,
+          "shape",
+          "HeyGM has not passed the game at this version",
+        );
     }
     // A card that asks to send a kept write asks for exactly one, and
     // nothing else that sends (FI3-1571 piece 4); the ask must be this

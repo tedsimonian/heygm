@@ -929,9 +929,7 @@ describe("the task protocol (task-system P3)", () => {
     // its Activity line does; one it took says the app tries again.
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.");
-    expect(protocol.detail("a").problem).toBe(
-      "Could not reach the provider - your GM is told.",
-    );
+    expect(protocol.detail("a").problem).toBe("Could not reach the provider - your GM is told.");
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.", undefined, {
       failures: 3,

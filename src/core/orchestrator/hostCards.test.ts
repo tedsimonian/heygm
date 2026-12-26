@@ -62,7 +62,7 @@ describe("CardService", () => {
     };
     cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your GM right now.",
       accountId: "acct_claude",
       providerName: "Claude",
     });
@@ -90,9 +90,7 @@ describe("CardService", () => {
       "card-fm-move-back",
     ];
     for (const id of ids) gatedOn(id);
-    expect(cards.get("card-fm-no-headroom")?.title).toBe(
-      "Your GM needs you to sign in again",
-    );
+    expect(cards.get("card-fm-no-headroom")?.title).toBe("Your GM needs you to sign in again");
 
     // The pause is over: its three cards and their rows go; the way back's card stays.
     cards.hostCards.withdrawFirstmatePauseCards("serves again");
@@ -112,7 +110,7 @@ describe("CardService", () => {
     const cards = make();
     cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your GM right now.",
       accountId: "acct_claude",
       providerName: "Claude",
     });

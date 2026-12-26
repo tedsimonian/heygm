@@ -8011,6 +8011,8 @@
 "settingsRunbookFormalVerificationName" = "Formální verifikace";
 "settingsRunbookGameCraftDescription" = "Jak hru naplánovat, vytvořit, otestovat a vyladit, se skillem pro každou část práce.";
 "settingsRunbookGameCraftName" = "Tvorba her";
+"settingsRunbookGameFunDescription" = "Zjistí, proč hra nebaví nebo působí divně, a ukáže opravy na výběr.";
+"settingsRunbookGameFunName" = "Když hra nesedí";
 "settingsRunbookHeartbeatDescription" = "Když práce začne čekat a nic ji znovu nepřipomene, nebo po 55 minutách klidu ji váš GM projde, posune dál, nebo se vás jednou zeptá.";
 "settingsRunbookHeartbeatName" = "Tep";
 "settingsRunbookLessonsDescription" = "Návody a části karet pro učení a procvičování.";
@@ -8866,6 +8868,17 @@
 "settleFollowupDeferred" = "po tomto sloučení čeká na vaše „Spustit“";
 "settleFollowupDeferredSentence" = "Čeká, až se tato změna sloučí, a pak na vaše „Spustit“. Toto sloučení nezdržuje.";
 "settleFollowupFilingVerdict" = "Verdikt vašeho GM: %1$@";
+"settleGameCheckCouldNotTell" = "nelze určit";
+"settleGameCheckEarlier" = "proběhla na starší verzi";
+"settleGameCheckFailed" = "neprošla";
+"settleGameCheckLabel" = "Kontrola hry";
+"settleGameCheckNotPlayed" = "Tuto verzi ještě nikdo nehrál.";
+"settleGameCheckPartlyTested" = "část nevyzkoušena";
+"settleGameCheckPassed" = "prošla";
+"settleGameCheckRowCouldNotTell" = "%1$@: nelze určit.";
+"settleGameCheckRowFailed" = "%1$@: selhalo.";
+"settleGameCheckRowNotTested" = "%1$@: nevyzkoušeno.";
+"settleGameCheckRowPassed" = "%1$@: v pořádku.";
 "settleHoldAllowance" = "čeká, až se obnoví limit vašeho tarifu – počkejte, nebo ji slučte sami";
 "settleHoldAlreadyMerged" = "už je sloučená";
 "settleHoldAnswerTask" = "jejím výsledkem je odpověď, ne změna, takže není co sloučit";
@@ -9311,6 +9324,7 @@
 "taskHoldChecks" = "kontroly";
 "taskHoldCostLimit" = "limit nákladů";
 "taskHoldDecisions" = "otevřená rozhodnutí";
+"taskHoldGameCheck" = "kontrolu hry";
 "taskHoldLoadLine" = "fronta náročných běhů";
 "taskHoldParts" = "otevřené části";
 "taskHoldProof" = "důkaz doručení";

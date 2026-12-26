@@ -377,7 +377,7 @@ describe("a crewmate's turn after its conversation folded into a summary", () =>
  */
 describe("the captain's computers, as a crewmate's turns carry them", () => {
   const MINI_LISTED =
-    "The captain's computers: the computer where your first mate lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work.";
+    "The captain's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work.";
 
   /** A crewmate in its first turn while `listed` runs work; `list` changes which computers do. */
   async function crewOn(listed: string[]) {
@@ -444,7 +444,7 @@ describe("the captain's computers, as a crewmate's turns carry them", () => {
     list(["mini", "book"]);
     const joined = await steer("Carry on with the meter.");
     expect(joined).toContain(
-      "The captain's computers: the computer where your first mate lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work; Kun's MacBook Pro (2), which runs work.",
+      "The captain's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work; Kun's MacBook Pro (2), which runs work.",
     );
     expect(joined).toContain("it supersedes earlier copies in this conversation.");
     await read();
@@ -453,7 +453,7 @@ describe("the captain's computers, as a crewmate's turns carry them", () => {
 
     list([]);
     expect(await steer("Open the pull request.")).toContain(
-      "The captain's computers: only the computer where your first mate lives, which keeps the task record and every project's folder; no other computer runs work now.",
+      "The captain's computers: only the computer where your GM lives, which keeps the task record and every project's folder; no other computer runs work now.",
     );
     await read();
     expect(await steer("Report when it passes.")).not.toContain("The captain's computers");

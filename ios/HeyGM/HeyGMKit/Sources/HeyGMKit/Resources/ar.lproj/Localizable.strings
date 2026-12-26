@@ -8011,6 +8011,8 @@
 "settingsRunbookFormalVerificationName" = "التحقق الرسمي";
 "settingsRunbookGameCraftDescription" = "كيفية تخطيط لعبة وبنائها واختبارها وصقلها، مع مهارة لكل جزء من العمل.";
 "settingsRunbookGameCraftName" = "صناعة الألعاب";
+"settingsRunbookGameFunDescription" = "يكتشف لماذا لا تكون اللعبة ممتعة أو تبدو غريبة، ويعرض إصلاحات للاختيار.";
+"settingsRunbookGameFunName" = "عندما لا تبدو اللعبة ممتعة";
 "settingsRunbookHeartbeatDescription" = "حين يبدأ العمل بالانتظار دون ما يعيده إلى الواجهة، أو بعد 55 دقيقة هادئة، يراجعه GM، أو يدفعه إلى الأمام، أو يسألك مرة واحدة.";
 "settingsRunbookHeartbeatName" = "نبض القلب";
 "settingsRunbookLessonsDescription" = "إرشادات وأجزاء بطاقات للتعلم والتمرين.";
@@ -8866,6 +8868,17 @@
 "settleFollowupDeferred" = "بعد دمج هذا، تنتظر أن تضغط على بدء";
 "settleFollowupDeferredSentence" = "تنتظر دمج هذا، ثم تنتظر أن تضغط على بدء. لا تؤخر هذا الدمج.";
 "settleFollowupFilingVerdict" = "حكم GM: %1$@";
+"settleGameCheckCouldNotTell" = "تعذّر الحكم";
+"settleGameCheckEarlier" = "أُجري على إصدار سابق";
+"settleGameCheckFailed" = "فشل";
+"settleGameCheckLabel" = "فحص اللعبة";
+"settleGameCheckNotPlayed" = "لم يلعب أحد هذا الإصدار بعد.";
+"settleGameCheckPartlyTested" = "لم يُختبر جزء منها";
+"settleGameCheckPassed" = "نجح";
+"settleGameCheckRowCouldNotTell" = "%1$@: تعذّر الحكم.";
+"settleGameCheckRowFailed" = "%1$@: فشل.";
+"settleGameCheckRowNotTested" = "%1$@: لم يُختبر.";
+"settleGameCheckRowPassed" = "%1$@: نجح.";
 "settleHoldAllowance" = "تنتظر عودة رصيد باقتك - انتظر، أو ادمجها بنفسك";
 "settleHoldAlreadyMerged" = "سبق دمجها";
 "settleHoldAnswerTask" = "نتيجتها إجابة وليست تغييرًا، فلا يوجد ما يُدمج";
@@ -9311,6 +9324,7 @@
 "taskHoldChecks" = "الفحوصات";
 "taskHoldCostLimit" = "حد التكلفة";
 "taskHoldDecisions" = "القرارات المفتوحة";
+"taskHoldGameCheck" = "فحص اللعبة";
 "taskHoldLoadLine" = "طابور التشغيلات الثقيلة";
 "taskHoldParts" = "الأجزاء المفتوحة";
 "taskHoldProof" = "إثبات التسليم";

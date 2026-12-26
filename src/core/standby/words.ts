@@ -110,8 +110,7 @@ export const TAKE_OVER_WORDS = {
   newerMoved: (other: string) =>
     `${other}'s newer copy kept changing while it was brought in, so your GM's computer may still be running. Nothing is taken over.`,
   failed: (why: string) => `This computer could not take over, and its copy is as it was. ${why}`,
-  restarted:
-    "Your GM runs here now: taking over finished after this computer started again.",
+  restarted: "Your GM runs here now: taking over finished after this computer started again.",
   cutShort:
     "Taking over stopped when this computer started again, so it is undone and its copy is as it was. Take over again.",
 };

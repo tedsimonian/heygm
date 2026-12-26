@@ -51,7 +51,7 @@ export const PANEL_CHANGES = {
   "device-hours": true,
   "device-ability": [
     "consent",
-    "Decides whether another computer may control your first mate or take work",
+    "Decides whether another computer may control your GM or take work",
   ],
   "device-scheduler": ["consent", "Decides whether heavy runs on a computer wait their turn"],
   "device-update": ["other-computer", "Installs a new version on another computer"],

@@ -134,6 +134,7 @@
   "taskHoldChecks": "the checks",
   "taskHoldCostLimit": "the cost limit",
   "taskHoldDecisions": "the open decisions",
+  "taskHoldGameCheck": "the game check",
   "taskHoldLoadLine": "the heavy-run line",
   "taskHoldParts": "the open parts",
   "taskHoldProof": "the delivery proof",

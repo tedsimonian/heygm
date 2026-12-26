@@ -149,6 +149,7 @@
   "taskHoldChecks": "as verificações",
   "taskHoldCostLimit": "o limite de custo",
   "taskHoldDecisions": "as decisões em aberto",
+  "taskHoldGameCheck": "o teste do jogo",
   "taskHoldLoadLine": "a fila de execuções pesadas",
   "taskHoldParts": "as partes em aberto",
   "taskHoldProof": "a prova de entrega",

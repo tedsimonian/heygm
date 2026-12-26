@@ -9210,6 +9210,8 @@
     <string name="settingsRunbookFormalVerificationName">Formale Verifikation</string>
     <string name="settingsRunbookGameCraftDescription">Wie man ein Spiel plant, baut, testet und verfeinert, mit einem Skill für jeden Teil der Arbeit.</string>
     <string name="settingsRunbookGameCraftName">Spielentwicklung</string>
+    <string name="settingsRunbookGameFunDescription">Findet heraus, warum ein Spiel keinen Spaß macht oder sich falsch anfühlt, und zeigt Lösungen zur Auswahl.</string>
+    <string name="settingsRunbookGameFunName">Wenn sich das Spiel nicht gut anfühlt</string>
     <string name="settingsRunbookHeartbeatDescription">Wenn Arbeit zu warten beginnt und nichts sie wieder aufbringt, oder nach 55 ruhigen Minuten, sieht dein GM sie durch, bringt sie voran oder fragt dich einmal.</string>
     <string name="settingsRunbookHeartbeatName">Herzschlag</string>
     <string name="settingsRunbookLessonsDescription">Anleitung und Kartenteile zum Lernen und Üben.</string>
@@ -10149,6 +10151,17 @@
     <string name="settleFollowupDeferred">nach dem Zusammenführen wartet sie auf dein Starten</string>
     <string name="settleFollowupDeferredSentence">Sie wartet, bis dies zusammengeführt ist, danach auf dein Starten. Sie hält dieses Zusammenführen nicht auf.</string>
     <string name="settleFollowupFilingVerdict">Urteil deines GM: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">unklar</string>
+    <string name="settleGameCheckEarlier">lief auf einer früheren Version</string>
+    <string name="settleGameCheckFailed">fehlgeschlagen</string>
+    <string name="settleGameCheckLabel">Spieltest</string>
+    <string name="settleGameCheckNotPlayed">Diese Version hat noch niemand gespielt.</string>
+    <string name="settleGameCheckPartlyTested">teilweise nicht getestet</string>
+    <string name="settleGameCheckPassed">bestanden</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s: unklar.</string>
+    <string name="settleGameCheckRowFailed">%1$s: fehlgeschlagen.</string>
+    <string name="settleGameCheckRowNotTested">%1$s: nicht getestet.</string>
+    <string name="settleGameCheckRowPassed">%1$s: bestanden.</string>
     <string name="settleHoldAllowance">sie wartet, bis das Kontingent deines Tarifs wieder verfügbar ist – warte darauf oder führe sie selbst zusammen</string>
     <string name="settleHoldAlreadyMerged">sie ist bereits zusammengeführt</string>
     <string name="settleHoldAnswerTask">sie liefert eine Antwort, keine Änderung, also gibt es nichts zusammenzuführen</string>
@@ -10682,6 +10695,7 @@
     <string name="taskHoldChecks">die Überprüfungen</string>
     <string name="taskHoldCostLimit">die Kostengrenze</string>
     <string name="taskHoldDecisions">die offenen Entscheidungen</string>
+    <string name="taskHoldGameCheck">den Spieltest</string>
     <string name="taskHoldLoadLine">die Warteschlange für aufwendige Läufe</string>
     <string name="taskHoldParts">die offenen Teile</string>
     <string name="taskHoldProof">der Nachweis der Auslieferung</string>

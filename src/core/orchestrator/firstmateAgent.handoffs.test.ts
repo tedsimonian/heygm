@@ -177,7 +177,7 @@ describe("FirstmateAgent", () => {
     expect((await change("device-invite", { how: "another-user" })).text).toMatch(/offered on/);
     const user = card("Run work as another user on this computer");
     expect(user.body).toBe(
-      "<p>Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.</p>\n<p>That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents.</p>\n<p>Make the user in System Settings first. Then make the command here, and run it once as that user.</p>",
+      "<p>Its work then runs as that user, with sign-ins of its own, and cannot control your GM.</p>\n<p>That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents.</p>\n<p>Make the user in System Settings first. Then make the command here, and run it once as that user.</p>",
     );
     expect(user.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",

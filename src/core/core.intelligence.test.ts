@@ -114,7 +114,7 @@ describe("the core, driven with no Electron in the process", () => {
         })
       ).text,
     ).toBe(
-      "Work is a Grok account, and your first mate answers with Codex. Choose a Grok model for your GM first.",
+      "Work is a Grok account, and your GM answers with Codex. Choose a Grok model for your GM first.",
     );
     expect(core.services.settings.getFirstmateAccount()).toBe(seatBefore);
     expect(core.services.tasks.list().filter((t) => t.kind === "operation")).toHaveLength(

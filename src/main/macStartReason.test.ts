@@ -57,9 +57,7 @@ describe("the stopped notice's macOS reason", () => {
         byWindow: true,
         ...(unreadable ? { macStartDiagnostic: unreadable } : {}),
       }),
-    ).toBe(
-      "Your GM could not start. This account cannot read the macOS log that may say why.",
-    );
+    ).toBe("Your GM could not start. This account cannot read the macOS log that may say why.");
   });
 
   it("shows launchd's on-demand-only hold in the stopped notice (issue #198)", () => {

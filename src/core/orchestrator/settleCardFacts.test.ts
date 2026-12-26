@@ -456,6 +456,29 @@ describe("a merge card's other states in the reader's language", () => {
     expect(ja).toContain("レビュー 進行中");
   });
 
+  // Ted's approved factory design: a part nobody tested is never read as a pass.
+  it("shows HeyGM's own check of a game by its weakest answer, each check on rest", () => {
+    const row = (kind: "rules" | "play", result: "passed" | "not-tested", what: string) => ({
+      id: kind,
+      kind,
+      what,
+      result,
+    });
+    const rows = [
+      row("rules", "passed", "Clearing a row gives points"),
+      row("play", "not-tested", "A round from start to loss"),
+    ];
+    const html = strip({ gameCheck: { head: HEAD, at: now, rows } });
+    expect(html).toMatch(/data-fact="game-check" data-level="warn"/);
+    expect(drawn("en", html)).toContain("Game check partly not tested");
+    expect(drawn("en", html)).toContain(
+      "Nobody has played this version yet. Clearing a row gives points: passed. A round from start to loss: not tested.",
+    );
+    expect(drawn("de", html)).toContain("Spieltest teilweise nicht getestet");
+    const older = strip({ gameCheck: { head: EARLIER, at: now, rows: rows.slice(0, 1) } });
+    expect(drawn("en", older)).toContain("Game check ran on an earlier version");
+  });
+
   it("words the line under a check main fails too in German and Japanese", () => {
     const html = strip();
     expect(drawn("de", html)).toContain(

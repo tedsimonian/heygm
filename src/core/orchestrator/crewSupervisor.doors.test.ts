@@ -263,7 +263,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       },
     });
     expect(text).toContain(
-      `Revised card "Remove the job host from the shell PC" (${cardId}) as your first mate.`,
+      `Revised card "Remove the job host from the shell PC" (${cardId}) as your GM.`,
     );
     const cards = cardStore.listOpen();
     expect(cards.map((card) => card.id)).toEqual([cardId]);
@@ -271,7 +271,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       "Run the remover in the FleetCheckSetup folder as an administrator.",
     );
     expect(cards[0]?.body).toContain(
-      "Corrected by your first mate: The remover lives under FleetCheckSetup",
+      "Corrected by your GM: The remover lives under FleetCheckSetup",
     );
   });
 });

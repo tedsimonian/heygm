@@ -272598,6 +272598,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Game craft`;
   }
+  function settingsRunbookGameFunDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتشف لماذا لا تكون اللعبة ممتعة أو تبدو غريبة، ويعرض إصلاحات للاختيار.`;
+      case "cs":
+        return `Zjistí, proč hra nebaví nebo působí divně, a ukáže opravy na výběr.`;
+      case "de":
+        return `Findet heraus, warum ein Spiel keinen Spaß macht oder sich falsch anfühlt, und zeigt Lösungen zur Auswahl.`;
+      case "es":
+        return `Averigua por qué un juego no divierte o se siente raro, y muestra arreglos para elegir.`;
+      case "fr":
+        return `Cherche pourquoi un jeu n’est pas amusant ou semble bizarre, et montre des solutions au choix.`;
+      case "ja":
+        return `ゲームが楽しくない、しっくりこない理由を探し、選べる改善案を見せます。`;
+      case "ko":
+        return `게임이 재미없거나 어색한 이유를 찾고, 고를 수 있는 해결책을 보여 줍니다.`;
+      case "pl":
+        return `Sprawdza, dlaczego gra nie bawi albo sprawia złe wrażenie, i pokazuje poprawki do wyboru.`;
+      case "pt-BR":
+        return `Descobre por que um jogo não diverte ou parece estranho, e mostra correções para escolher.`;
+      case "ru":
+        return `Выясняет, почему игра не увлекает или кажется странной, и показывает исправления на выбор.`;
+      case "vi":
+        return `Tìm hiểu vì sao trò chơi không vui hoặc có gì đó không ổn, rồi đưa ra các cách sửa để chọn.`;
+      case "zh-Hans":
+        return `找出游戏不好玩或感觉不对的原因，并展示可供选择的改法。`;
+      case "zh-Hant":
+        return `找出遊戲不好玩或感覺不對的原因，並展示可供選擇的改法。`;
+      case "en-XA":
+        return `[Ƒîñðš öûţ ŵĥý á ĝáɱé îš ñöţ ƒûñ öŕ ƒééļš ŵŕöñĝ, áñð šĥöŵš ƒîẋéš ţö çĥööšé ƒŕöɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Finds out why a game is not fun or feels wrong, and shows fixes to choose from.‬`;
+    }
+    return `Finds out why a game is not fun or feels wrong, and shows fixes to choose from.`;
+  }
+  function settingsRunbookGameFunName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عندما لا تبدو اللعبة ممتعة`;
+      case "cs":
+        return `Když hra nesedí`;
+      case "de":
+        return `Wenn sich das Spiel nicht gut anfühlt`;
+      case "es":
+        return `Cuando el juego no convence`;
+      case "fr":
+        return `Quand le jeu sonne faux`;
+      case "ja":
+        return `ゲームに違和感があるとき`;
+      case "ko":
+        return `게임이 어색하게 느껴질 때`;
+      case "pl":
+        return `Gdy z grą jest coś nie tak`;
+      case "pt-BR":
+        return `Quando o jogo não agrada`;
+      case "ru":
+        return `Когда с игрой что-то не так`;
+      case "vi":
+        return `Khi trò chơi thấy chưa ổn`;
+      case "zh-Hans":
+        return `游戏感觉不对时`;
+      case "zh-Hant":
+        return `遊戲感覺不對時`;
+      case "en-XA":
+        return `[Ŵĥéñ ţĥé ĝáɱé ƒééļš öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When the game feels off‬`;
+    }
+    return `When the game feels off`;
+  }
   function settingsRunbookHeartbeatDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -305597,6 +305667,395 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM’s verdict: ${verdict}`;
   }
+  function settleGameCheckCouldNotTell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الحكم`;
+      case "cs":
+        return `nelze určit`;
+      case "de":
+        return `unklar`;
+      case "es":
+        return `sin resultado claro`;
+      case "fr":
+        return `résultat incertain`;
+      case "ja":
+        return `判定できず`;
+      case "ko":
+        return `판단할 수 없음`;
+      case "pl":
+        return `wynik niejasny`;
+      case "pt-BR":
+        return `resultado incerto`;
+      case "ru":
+        return `не удалось понять`;
+      case "vi":
+        return `không kết luận được`;
+      case "zh-Hans":
+        return `无法判断`;
+      case "zh-Hant":
+        return `無法判斷`;
+      case "en-XA":
+        return `[çöûļð ñöţ ţéļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮could not tell‬`;
+    }
+    return `could not tell`;
+  }
+  function settleGameCheckEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُجري على إصدار سابق`;
+      case "cs":
+        return `proběhla na starší verzi`;
+      case "de":
+        return `lief auf einer früheren Version`;
+      case "es":
+        return `hecha en una versión anterior`;
+      case "fr":
+        return `fait sur une version précédente`;
+      case "ja":
+        return `以前のバージョンで実行`;
+      case "ko":
+        return `이전 버전에서 실행됨`;
+      case "pl":
+        return `wykonany na wcześniejszej wersji`;
+      case "pt-BR":
+        return `feito em uma versão anterior`;
+      case "ru":
+        return `выполнена на более ранней версии`;
+      case "vi":
+        return `đã chạy trên phiên bản cũ hơn`;
+      case "zh-Hans":
+        return `在较早版本上运行`;
+      case "zh-Hant":
+        return `在較早版本上執行`;
+      case "en-XA":
+        return `[ŕáñ öñ áñ éáŕļîéŕ ṽéŕšîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮ran on an earlier version‬`;
+    }
+    return `ran on an earlier version`;
+  }
+  function settleGameCheckFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل`;
+      case "cs":
+        return `neprošla`;
+      case "de":
+        return `fehlgeschlagen`;
+      case "es":
+        return `fallida`;
+      case "fr":
+        return `échoué`;
+      case "ja":
+        return `不合格`;
+      case "ko":
+        return `실패`;
+      case "pl":
+        return `niezaliczony`;
+      case "pt-BR":
+        return `falhou`;
+      case "ru":
+        return `не пройдена`;
+      case "vi":
+        return `không đạt`;
+      case "zh-Hans":
+        return `未通过`;
+      case "zh-Hant":
+        return `未通過`;
+      case "en-XA":
+        return `[ƒáîļéð ~~]`;
+      case "ar-XB":
+        return `‮failed‬`;
+    }
+    return `failed`;
+  }
+  function settleGameCheckLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحص اللعبة`;
+      case "cs":
+        return `Kontrola hry`;
+      case "de":
+        return `Spieltest`;
+      case "es":
+        return `Prueba del juego`;
+      case "fr":
+        return `Test du jeu`;
+      case "ja":
+        return `ゲームのチェック`;
+      case "ko":
+        return `게임 확인`;
+      case "pl":
+        return `Test gry`;
+      case "pt-BR":
+        return `Teste do jogo`;
+      case "ru":
+        return `Проверка игры`;
+      case "vi":
+        return `Kiểm tra trò chơi`;
+      case "zh-Hans":
+        return `游戏检查`;
+      case "zh-Hant":
+        return `遊戲檢查`;
+      case "en-XA":
+        return `[Ĝáɱé çĥéçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Game check‬`;
+    }
+    return `Game check`;
+  }
+  function settleGameCheckNotPlayed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يلعب أحد هذا الإصدار بعد.`;
+      case "cs":
+        return `Tuto verzi ještě nikdo nehrál.`;
+      case "de":
+        return `Diese Version hat noch niemand gespielt.`;
+      case "es":
+        return `Nadie ha jugado aún a esta versión.`;
+      case "fr":
+        return `Personne n’a encore joué à cette version.`;
+      case "ja":
+        return `このバージョンはまだ誰もプレイしていません。`;
+      case "ko":
+        return `아직 아무도 이 버전을 플레이하지 않았습니다.`;
+      case "pl":
+        return `Nikt jeszcze nie grał w tę wersję.`;
+      case "pt-BR":
+        return `Ninguém jogou esta versão ainda.`;
+      case "ru":
+        return `В эту версию ещё никто не играл.`;
+      case "vi":
+        return `Chưa có ai chơi phiên bản này.`;
+      case "zh-Hans":
+        return `还没有人玩过这个版本。`;
+      case "zh-Hant":
+        return `還沒有人玩過這個版本。`;
+      case "en-XA":
+        return `[Ñöƀöðý ĥáš þļáýéð ţĥîš ṽéŕšîöñ ýéţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody has played this version yet.‬`;
+    }
+    return `Nobody has played this version yet.`;
+  }
+  function settleGameCheckPartlyTested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُختبر جزء منها`;
+      case "cs":
+        return `část nevyzkoušena`;
+      case "de":
+        return `teilweise nicht getestet`;
+      case "es":
+        return `sin probar en parte`;
+      case "fr":
+        return `en partie non testé`;
+      case "ja":
+        return `一部未テスト`;
+      case "ko":
+        return `일부 테스트 안 됨`;
+      case "pl":
+        return `częściowo nieprzetestowane`;
+      case "pt-BR":
+        return `em parte não testado`;
+      case "ru":
+        return `проверено не всё`;
+      case "vi":
+        return `một phần chưa kiểm tra`;
+      case "zh-Hans":
+        return `部分未测试`;
+      case "zh-Hant":
+        return `部分未測試`;
+      case "en-XA":
+        return `[þáŕţļý ñöţ ţéšţéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮partly not tested‬`;
+    }
+    return `partly not tested`;
+  }
+  function settleGameCheckPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح`;
+      case "cs":
+        return `prošla`;
+      case "de":
+        return `bestanden`;
+      case "es":
+        return `superada`;
+      case "fr":
+        return `réussi`;
+      case "ja":
+        return `合格`;
+      case "ko":
+        return `통과`;
+      case "pl":
+        return `zaliczony`;
+      case "pt-BR":
+        return `passou`;
+      case "ru":
+        return `пройдена`;
+      case "vi":
+        return `đạt`;
+      case "zh-Hans":
+        return `通过`;
+      case "zh-Hant":
+        return `通過`;
+      case "en-XA":
+        return `[þáššéð ~~]`;
+      case "ar-XB":
+        return `‮passed‬`;
+    }
+    return `passed`;
+  }
+  function settleGameCheckRowCouldNotTell(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${what}: تعذّر الحكم.`;
+      case "cs":
+        return `${what}: nelze určit.`;
+      case "de":
+        return `${what}: unklar.`;
+      case "es":
+        return `${what}: sin resultado claro.`;
+      case "fr":
+        return `${what} : résultat incertain.`;
+      case "ja":
+        return `${what}：判定できず。`;
+      case "ko":
+        return `${what}: 판단할 수 없음.`;
+      case "pl":
+        return `${what}: wynik niejasny.`;
+      case "pt-BR":
+        return `${what}: resultado incerto.`;
+      case "ru":
+        return `${what}: не удалось понять.`;
+      case "vi":
+        return `${what}: không kết luận được.`;
+      case "zh-Hans":
+        return `${what}：无法判断。`;
+      case "zh-Hant":
+        return `${what}：無法判斷。`;
+      case "en-XA":
+        return `[${what}: çöûļð ñöţ ţéļļ. ~~~~~~]`;
+      case "ar-XB":
+        return `${what}‮: could not tell.‬`;
+    }
+    return `${what}: could not tell.`;
+  }
+  function settleGameCheckRowFailed(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${what}: فشل.`;
+      case "cs":
+        return `${what}: selhalo.`;
+      case "de":
+        return `${what}: fehlgeschlagen.`;
+      case "es":
+        return `${what}: fallida.`;
+      case "fr":
+        return `${what} : échoué.`;
+      case "ja":
+        return `${what}：不合格。`;
+      case "ko":
+        return `${what}: 실패.`;
+      case "pl":
+        return `${what}: niezaliczone.`;
+      case "pt-BR":
+        return `${what}: falhou.`;
+      case "ru":
+        return `${what}: не пройдено.`;
+      case "vi":
+        return `${what}: không đạt.`;
+      case "zh-Hans":
+        return `${what}：未通过。`;
+      case "zh-Hant":
+        return `${what}：未通過。`;
+      case "en-XA":
+        return `[${what}: ƒáîļéð. ~~~]`;
+      case "ar-XB":
+        return `${what}‮: failed.‬`;
+    }
+    return `${what}: failed.`;
+  }
+  function settleGameCheckRowNotTested(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${what}: لم يُختبر.`;
+      case "cs":
+        return `${what}: nevyzkoušeno.`;
+      case "de":
+        return `${what}: nicht getestet.`;
+      case "es":
+        return `${what}: sin probar.`;
+      case "fr":
+        return `${what} : non testé.`;
+      case "ja":
+        return `${what}：未テスト。`;
+      case "ko":
+        return `${what}: 테스트 안 됨.`;
+      case "pl":
+        return `${what}: nieprzetestowane.`;
+      case "pt-BR":
+        return `${what}: não testado.`;
+      case "ru":
+        return `${what}: не проверено.`;
+      case "vi":
+        return `${what}: chưa kiểm tra.`;
+      case "zh-Hans":
+        return `${what}：未测试。`;
+      case "zh-Hant":
+        return `${what}：未測試。`;
+      case "en-XA":
+        return `[${what}: ñöţ ţéšţéð. ~~~~~]`;
+      case "ar-XB":
+        return `${what}‮: not tested.‬`;
+    }
+    return `${what}: not tested.`;
+  }
+  function settleGameCheckRowPassed(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${what}: نجح.`;
+      case "cs":
+        return `${what}: v pořádku.`;
+      case "de":
+        return `${what}: bestanden.`;
+      case "es":
+        return `${what}: superada.`;
+      case "fr":
+        return `${what} : réussi.`;
+      case "ja":
+        return `${what}：合格。`;
+      case "ko":
+        return `${what}: 통과.`;
+      case "pl":
+        return `${what}: zaliczone.`;
+      case "pt-BR":
+        return `${what}: passou.`;
+      case "ru":
+        return `${what}: пройдено.`;
+      case "vi":
+        return `${what}: đạt.`;
+      case "zh-Hans":
+        return `${what}：通过。`;
+      case "zh-Hant":
+        return `${what}：通過。`;
+      case "en-XA":
+        return `[${what}: þáššéð. ~~~]`;
+      case "ar-XB":
+        return `${what}‮: passed.‬`;
+    }
+    return `${what}: passed.`;
+  }
   function settleHoldAllowance() {
     switch (currentLanguage()) {
       case "ar":
@@ -324178,6 +324637,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮the open decisions‬`;
     }
     return `the open decisions`;
+  }
+  function taskHoldGameCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحص اللعبة`;
+      case "cs":
+        return `kontrolu hry`;
+      case "de":
+        return `den Spieltest`;
+      case "es":
+        return `la prueba del juego`;
+      case "fr":
+        return `le test du jeu`;
+      case "ja":
+        return `ゲームのチェック`;
+      case "ko":
+        return `게임 확인`;
+      case "pl":
+        return `test gry`;
+      case "pt-BR":
+        return `o teste do jogo`;
+      case "ru":
+        return `проверку игры`;
+      case "vi":
+        return `việc kiểm tra trò chơi`;
+      case "zh-Hans":
+        return `游戏检查`;
+      case "zh-Hant":
+        return `遊戲檢查`;
+      case "en-XA":
+        return `[ţĥé ĝáɱé çĥéçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮the game check‬`;
+    }
+    return `the game check`;
   }
   function taskHoldLoadLine() {
     switch (currentLanguage()) {
@@ -353553,6 +354047,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookFormalVerificationName,
     settingsRunbookGameCraftDescription,
     settingsRunbookGameCraftName,
+    settingsRunbookGameFunDescription,
+    settingsRunbookGameFunName,
     settingsRunbookHeartbeatDescription,
     settingsRunbookHeartbeatName,
     settingsRunbookLessonsDescription,
@@ -354429,6 +354925,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleFollowupDeferred,
     settleFollowupDeferredSentence,
     settleFollowupFilingVerdict,
+    settleGameCheckCouldNotTell,
+    settleGameCheckEarlier,
+    settleGameCheckFailed,
+    settleGameCheckLabel,
+    settleGameCheckNotPlayed,
+    settleGameCheckPartlyTested,
+    settleGameCheckPassed,
+    settleGameCheckRowCouldNotTell,
+    settleGameCheckRowFailed,
+    settleGameCheckRowNotTested,
+    settleGameCheckRowPassed,
     settleHoldAllowance,
     settleHoldAlreadyMerged,
     settleHoldAnswerTask,
@@ -354896,6 +355403,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskHoldChecks,
     taskHoldCostLimit,
     taskHoldDecisions,
+    taskHoldGameCheck,
     taskHoldLoadLine,
     taskHoldParts,
     taskHoldProof,
@@ -362379,6 +362887,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookFormalVerificationName": [],
     "settingsRunbookGameCraftDescription": [],
     "settingsRunbookGameCraftName": [],
+    "settingsRunbookGameFunDescription": [],
+    "settingsRunbookGameFunName": [],
     "settingsRunbookHeartbeatDescription": [],
     "settingsRunbookHeartbeatName": [],
     "settingsRunbookLessonsDescription": [],
@@ -363255,6 +363765,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleFollowupDeferred": [],
     "settleFollowupDeferredSentence": [],
     "settleFollowupFilingVerdict": ["verdict"],
+    "settleGameCheckCouldNotTell": [],
+    "settleGameCheckEarlier": [],
+    "settleGameCheckFailed": [],
+    "settleGameCheckLabel": [],
+    "settleGameCheckNotPlayed": [],
+    "settleGameCheckPartlyTested": [],
+    "settleGameCheckPassed": [],
+    "settleGameCheckRowCouldNotTell": ["what"],
+    "settleGameCheckRowFailed": ["what"],
+    "settleGameCheckRowNotTested": ["what"],
+    "settleGameCheckRowPassed": ["what"],
     "settleHoldAllowance": [],
     "settleHoldAlreadyMerged": [],
     "settleHoldAnswerTask": [],
@@ -363722,6 +364243,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskHoldChecks": [],
     "taskHoldCostLimit": [],
     "taskHoldDecisions": [],
+    "taskHoldGameCheck": [],
     "taskHoldLoadLine": [],
     "taskHoldParts": [],
     "taskHoldProof": [],
@@ -387301,6 +387823,13 @@ ${startersHtml()}`;
       restsOn: "record",
       name: "the delivery proof"
     },
+    "game-check": {
+      appliesWhen: ["merge"],
+      endedBy: ["crewmate"],
+      level: "soft",
+      restsOn: "record",
+      name: "the game check"
+    },
     story: {
       appliesWhen: ["publish", "merge"],
       endedBy: ["crewmate"],
@@ -392480,7 +393009,7 @@ ${startersHtml()}`;
         "start-again": captainOwns,
         "stop-task": captainOwns,
         "continue-task": captainOwns,
-        "drop-task": no("Ask your first mate to cancel this action with a reason."),
+        "drop-task": no("Ask your GM to cancel this action with a reason."),
         "queue-task": captainOwns,
         "unqueue-task": captainOwns,
         "show-card": task.requiredAction.state === "blocked" ? no("Its prerequisites have not finished.") : OK

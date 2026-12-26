@@ -164,6 +164,7 @@
   "taskHoldChecks": "kontrole",
   "taskHoldCostLimit": "limit kosztów",
   "taskHoldDecisions": "otwarte decyzje",
+  "taskHoldGameCheck": "test gry",
   "taskHoldLoadLine": "kolejka ciężkich uruchomień",
   "taskHoldParts": "otwarte części",
   "taskHoldProof": "potwierdzenie dostarczenia",

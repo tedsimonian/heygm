@@ -555,9 +555,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     await t.agent.converse("second");
     await tick();
     const moved = t.events.flatMap((event) =>
-      event.type === "firstmate_note" && event.text.startsWith("Your GM moved")
-        ? [event]
-        : [],
+      event.type === "firstmate_note" && event.text.startsWith("Your GM moved") ? [event] : [],
     );
     expect(moved.map((event) => event.text)).toEqual([
       "Your GM moved to Copilot (claude-sonnet-4.5); it keeps its conversation.",
@@ -565,7 +563,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     const fact = moved[0]?.said;
     if (!fact) throw new Error("The move line carries no fact.");
     expect(inLanguage("ja", () => wordSaid(fact))).toBe(
-      "一等航海士が Copilot (claude-sonnet-4.5) に移りました。会話はそのまま続きます。",
+      "GMが Copilot (claude-sonnet-4.5) に移りました。会話はそのまま続きます。",
     );
   });
 
@@ -687,7 +685,7 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
     expect(specs).toEqual([]);
     expect(turns).toEqual([{ trigger: "captain", failed: true, reason: "no_session" }]);
     const card = cards().find((entry) => entry.title === "Your GM hit a problem");
-    expect(card?.body).toContain("Claude cannot run your first mate.");
+    expect(card?.body).toContain("Claude cannot run your GM.");
   });
 
   it("derives only a model the seat can serve: a refused Claude login's is passed over (W1 S12)", async () => {

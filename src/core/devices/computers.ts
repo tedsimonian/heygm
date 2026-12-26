@@ -458,7 +458,7 @@ export class Computers {
     const device = this.options.pairing.list().find((entry) => entry.id === deviceId);
     if (!device) throw new Error("No device with that id is on the list.");
     if (!deviceRunsWork(device.kind))
-      throw new Error(`${device.name} controls your first mate, and runs no work to update.`);
+      throw new Error(`${device.name} controls your GM, and runs no work to update.`);
     if (this.removing.has(deviceId)) throw new Error(`${deviceLabel(device)} is being removed.`);
     // A Windows PC whose work keeps no copy of its own is updated by a newer
     // HeyGM installed there.

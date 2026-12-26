@@ -13,12 +13,14 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
-- **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Game craft.** Added a runbook with 19 game skills from gamedev-craft and our own job recipes and design lessons, and a second one for "this is not fun".
+- **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
+- **The GM.** The agent the person talks to is called the GM in every language.
 
 ## Not changed yet
 
 - The app icon and logo, and the pictures in `docs-site/` and `resources/readme/`, are still the original ones. They must be replaced before any public download.
-- The words "first mate", "crewmate" and "captain".
+- The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "crew" and "you".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
 ## Tests that still fail

@@ -151,8 +151,7 @@ export const HOME_MOVE_WORDS = {
   lookRoom: (name: string) => m.devicesMoveLookRoom({ computer: name }),
   lookOff: () => m.devicesMoveLookOff(),
   /** `refusal` is the task's own reason it cannot move, which names it. */
-  taskStays: (refusal: string) =>
-    `${refusal} Let it finish or stop it before moving your GM.`,
+  taskStays: (refusal: string) => `${refusal} Let it finish or stop it before moving your GM.`,
   tasksMoveFirst: (count: number, name: string) =>
     `${count === 1 ? "One started task moves" : `${count} started tasks move`} to ${name} first, keeping ${count === 1 ? "its" : "their"} key, branch, files and record.`,
   /** The first mate there would run from a copy outside Applications, which cannot update itself. */

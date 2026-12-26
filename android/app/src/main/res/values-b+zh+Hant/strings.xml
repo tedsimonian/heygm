@@ -8911,6 +8911,8 @@
     <string name="settingsRunbookFormalVerificationName">形式化驗證</string>
     <string name="settingsRunbookGameCraftDescription">如何規劃、製作、測試和打磨遊戲，每個環節都有對應的技能。</string>
     <string name="settingsRunbookGameCraftName">遊戲製作</string>
+    <string name="settingsRunbookGameFunDescription">找出遊戲不好玩或感覺不對的原因，並展示可供選擇的改法。</string>
+    <string name="settingsRunbookGameFunName">遊戲感覺不對時</string>
     <string name="settingsRunbookHeartbeatDescription">當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的 GM 會查看一遍，推進它，或者問你一次。</string>
     <string name="settingsRunbookHeartbeatName">心跳</string>
     <string name="settingsRunbookLessonsDescription">用於學習和練習的指南與卡片元件。</string>
@@ -9829,6 +9831,17 @@
     <string name="settleFollowupDeferred">合併後，等待你按下開始</string>
     <string name="settleFollowupDeferredSentence">等待這次合併，然後等待你按下開始。它不會拖住這次合併。</string>
     <string name="settleFollowupFilingVerdict">GM 的判斷：%1$s</string>
+    <string name="settleGameCheckCouldNotTell">無法判斷</string>
+    <string name="settleGameCheckEarlier">在較早版本上執行</string>
+    <string name="settleGameCheckFailed">未通過</string>
+    <string name="settleGameCheckLabel">遊戲檢查</string>
+    <string name="settleGameCheckNotPlayed">還沒有人玩過這個版本。</string>
+    <string name="settleGameCheckPartlyTested">部分未測試</string>
+    <string name="settleGameCheckPassed">通過</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s：無法判斷。</string>
+    <string name="settleGameCheckRowFailed">%1$s：未通過。</string>
+    <string name="settleGameCheckRowNotTested">%1$s：未測試。</string>
+    <string name="settleGameCheckRowPassed">%1$s：通過。</string>
     <string name="settleHoldAllowance">它在等你的方案額度恢復，請稍候，或自己合併</string>
     <string name="settleHoldAlreadyMerged">它已經合併</string>
     <string name="settleHoldAnswerTask">它交付的是答覆而不是變更，所以沒有可以合併的內容</string>
@@ -10340,6 +10353,7 @@
     <string name="taskHoldChecks">檢查</string>
     <string name="taskHoldCostLimit">費用上限</string>
     <string name="taskHoldDecisions">未決的決定</string>
+    <string name="taskHoldGameCheck">遊戲檢查</string>
     <string name="taskHoldLoadLine">繁重執行的排隊</string>
     <string name="taskHoldParts">未完成的部分</string>
     <string name="taskHoldProof">交付證明</string>

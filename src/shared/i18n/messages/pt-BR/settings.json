@@ -2481,6 +2481,8 @@
   "settingsRunbookFormalVerificationName": "Verificação formal",
   "settingsRunbookGameCraftDescription": "Como planejar, criar, testar e refinar um jogo, com uma skill para cada parte do trabalho.",
   "settingsRunbookGameCraftName": "Criação de jogos",
+  "settingsRunbookGameFunDescription": "Descobre por que um jogo não diverte ou parece estranho, e mostra correções para escolher.",
+  "settingsRunbookGameFunName": "Quando o jogo não agrada",
   "settingsRunbookHeartbeatDescription": "Quando um trabalho começa a esperar sem nada que o retome, ou depois de 55 minutos sem atividade, seu GM dá uma olhada, faz ele andar ou pergunta a você uma vez.",
   "settingsRunbookHeartbeatName": "Pulsação",
   "settingsRunbookLessonsDescription": "Orientações e partes de cartão para aprender e praticar.",

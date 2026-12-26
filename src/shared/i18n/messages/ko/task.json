@@ -119,6 +119,7 @@
   "taskHoldChecks": "검사",
   "taskHoldCostLimit": "비용 한도",
   "taskHoldDecisions": "열린 결정",
+  "taskHoldGameCheck": "게임 확인",
   "taskHoldLoadLine": "무거운 실행 대기열",
   "taskHoldParts": "열린 부분",
   "taskHoldProof": "전달 증명",

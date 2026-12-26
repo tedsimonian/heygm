@@ -307,7 +307,7 @@ describe("the connection serves the core to paired devices", () => {
     expect(invite.link.startsWith(PAIRING_LINK_PREFIX)).toBe(true);
     await view.invoke("inf:devices:stop", [invite.id]);
     await expect(view.invoke("inf:voice:status", [])).rejects.toThrow(
-      "answered only on the computer where your first mate lives",
+      "answered only on the computer where your GM lives",
     );
     await expect(view.invoke("inf:app:choose-folder", [])).rejects.toThrow(
       "not a request this home answers",
@@ -717,7 +717,7 @@ describe("the connection serves the core to paired devices", () => {
     const { link, grant } = await pairDevice("work", "Mini");
     const recent = await core.dispatch("inf:feed:recent", []);
     expect(
-      recent.some((line) => line.text === "Captain · made a ten-minute link to add a device"),
+      recent.some((line) => line.text === "You · made a ten-minute link to add a device"),
     ).toBe(true);
     expect(
       recent.some(
@@ -792,7 +792,7 @@ describe("the connection serves the core to paired devices", () => {
     expect(await work.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(
       (await core.dispatch("inf:feed:recent", [])).some(
-        (line) => line.text === "Captain · Removed Running as Builder.",
+        (line) => line.text === "You · Removed Running as Builder.",
       ),
     ).toBe(true);
 
@@ -970,10 +970,10 @@ describe("a first mate started by a command, controlled from another computer", 
       "inf:voice:primed",
     ] as const)
       await expect(view.invoke(channel, [])).rejects.toThrow(
-        "answered only on the computer where your first mate lives",
+        "answered only on the computer where your GM lives",
       );
     await expect(view.invoke("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
-      "answered only on the computer where your first mate lives",
+      "answered only on the computer where your GM lives",
     );
   });
 

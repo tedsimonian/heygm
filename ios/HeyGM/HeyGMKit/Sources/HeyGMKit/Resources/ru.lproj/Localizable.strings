@@ -8011,6 +8011,8 @@
 "settingsRunbookFormalVerificationName" = "Формальная верификация";
 "settingsRunbookGameCraftDescription" = "Как спланировать, создать, проверить и отшлифовать игру, с отдельным навыком для каждой части работы.";
 "settingsRunbookGameCraftName" = "Создание игр";
+"settingsRunbookGameFunDescription" = "Выясняет, почему игра не увлекает или кажется странной, и показывает исправления на выбор.";
+"settingsRunbookGameFunName" = "Когда с игрой что-то не так";
 "settingsRunbookHeartbeatDescription" = "Когда работа начинает ждать и ничто о ней не напомнит или после 55 минут затишья, ваш GM просматривает её, продвигает дальше или один раз спрашивает вас.";
 "settingsRunbookHeartbeatName" = "Пульс";
 "settingsRunbookLessonsDescription" = "Рекомендации и части карточек для учёбы и практики.";
@@ -8866,6 +8868,17 @@
 "settleFollowupDeferred" = "после слияния ждёт, пока вы нажмёте «Запустить»";
 "settleFollowupDeferredSentence" = "Она ждёт, пока это изменение будет слито, а затем — пока вы нажмёте «Запустить». Это слияние она не задерживает.";
 "settleFollowupFilingVerdict" = "Вердикт вашего GM: %1$@";
+"settleGameCheckCouldNotTell" = "не удалось понять";
+"settleGameCheckEarlier" = "выполнена на более ранней версии";
+"settleGameCheckFailed" = "не пройдена";
+"settleGameCheckLabel" = "Проверка игры";
+"settleGameCheckNotPlayed" = "В эту версию ещё никто не играл.";
+"settleGameCheckPartlyTested" = "проверено не всё";
+"settleGameCheckPassed" = "пройдена";
+"settleGameCheckRowCouldNotTell" = "%1$@: не удалось понять.";
+"settleGameCheckRowFailed" = "%1$@: не пройдено.";
+"settleGameCheckRowNotTested" = "%1$@: не проверено.";
+"settleGameCheckRowPassed" = "%1$@: пройдено.";
 "settleHoldAllowance" = "она ждёт, когда восстановится лимит вашего тарифа — подождите или выполните слияние сами";
 "settleHoldAlreadyMerged" = "она уже слита";
 "settleHoldAnswerTask" = "её результат — ответ, а не изменение, поэтому сливать нечего";
@@ -9311,6 +9324,7 @@
 "taskHoldChecks" = "проверки";
 "taskHoldCostLimit" = "лимит затрат";
 "taskHoldDecisions" = "открытые решения";
+"taskHoldGameCheck" = "проверку игры";
 "taskHoldLoadLine" = "очередь тяжёлых запусков";
 "taskHoldParts" = "открытые части";
 "taskHoldProof" = "подтверждение доставки";

@@ -237,9 +237,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     const card = t.cards().find((entry) => entry.id === "card-fm-no-headroom") as Card;
     expect(card.title).toBe("Your GM has used up its allowance");
-    expect(card.body).toContain(
-      "No connected account has allowance left for your GM right now",
-    );
+    expect(card.body).toContain("No connected account has allowance left for your GM right now");
     expect(card.body).toContain("Your messages are kept. It will resume when one resets.");
     expect(notes(t.events)).toContain(
       "Your GM paused: Claude has used up its allowance (resets Fri).",
@@ -353,7 +351,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     expect(t.noted).toEqual([{ accountId: CLAUDE_ACCOUNT, cutOff: { class: "refused" } }]);
     const card = t.cards().find((entry) => entry.id === "card-fm-refused") as Card;
-    expect(card.title).toBe("Claude is not answering your first mate right now");
+    expect(card.title).toBe("Claude is not answering your GM right now");
     // Signing in again does not clear a refusal, so the card never says it does.
     expect(card.body).not.toMatch(/sign in/i);
     expect(card.body).toContain("Then choose Try Claude again.");
@@ -362,7 +360,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
       ["open-settings", "Open settings", { kind: "open", target: "settings" }],
     ]);
     expect(notes(t.events)).toContain(
-      "Claude is not answering your first mate right now; your messages are kept.",
+      "Claude is not answering your GM right now; your messages are kept.",
     );
 
     await ticksPass(t.agent, 4);
@@ -392,7 +390,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     // Rung 2: one card that asks, carrying the refusal's own way back too.
     expect(t.cards().map((card) => card.id)).toEqual(["card-fm-flagship-move"]);
     const card = t.cards()[0] as Card;
-    expect(card.title).toBe("Claude is not answering your first mate right now");
+    expect(card.title).toBe("Claude is not answering your GM right now");
     expect(card.body).toContain("Move your GM to Codex in the meantime?");
     expect(card.actions.map((action) => [action.id, action.effect])).toEqual([
       ["move-flagship", { kind: "host", op: "move-flagship", arg: "openai-codex" }],
@@ -518,7 +516,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const seat = t.sessions[0] as FakeSession;
     await cutOffTurn(seat, { class: "refused" });
     const saved = keptMessageWords(
-      "Claude is not answering your first mate right now.",
+      "Claude is not answering your GM right now.",
       "refused",
       "Claude",
     );
@@ -546,7 +544,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(captainRows(t.inbox)).toEqual(["hello", "are you there?", "still nothing?"]);
     expect(notes(t.events).filter((note) => note === saved)).toHaveLength(2);
     expect(saved).toBe(
-      "Your message is saved. Claude is not answering your first mate right now. Your GM answers it once Claude answers again, or choose another model for your GM in Settings, under Intelligence.",
+      "Your message is saved. Claude is not answering your GM right now. Your GM answers it once Claude answers again, or choose another model for your GM in Settings, under Intelligence.",
     );
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
@@ -707,7 +705,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const t = await claudeLoginSeat();
     t.supervisor.cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your GM right now.",
       accountId: CLAUDE_ACCOUNT,
       providerName: "Claude",
     });
@@ -1424,11 +1422,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.specs).toHaveLength(1);
     expect(codex.prompts).toHaveLength(1);
     expect(t.cards().map((card) => [card.id, card.title, card.body])).toEqual([
-      [
-        "card-fm-turn-failure",
-        "Your GM hit a problem",
-        "Claude cannot run your first mate.",
-      ],
+      ["card-fm-turn-failure", "Your GM hit a problem", "Claude cannot run your GM."],
     ]);
     expect(captainRows(t.inbox)).toEqual(["second"]);
   });
@@ -1469,7 +1463,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     // The failure card's words are owned by firstmateAgent.flagship.test.ts
     // ("the seat seam"); this path only has to reach that same failure.
     expect(t.cards().map((card) => card.id)).toEqual(["card-fm-turn-failure"]);
-    expect(t.cards()[0]?.body).toContain("Claude cannot run your first mate.");
+    expect(t.cards()[0]?.body).toContain("Claude cannot run your GM.");
   });
 });
 

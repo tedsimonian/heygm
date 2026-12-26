@@ -9808,6 +9808,8 @@
     <string name="settingsRunbookFormalVerificationName">Формальная верификация</string>
     <string name="settingsRunbookGameCraftDescription">Как спланировать, создать, проверить и отшлифовать игру, с отдельным навыком для каждой части работы.</string>
     <string name="settingsRunbookGameCraftName">Создание игр</string>
+    <string name="settingsRunbookGameFunDescription">Выясняет, почему игра не увлекает или кажется странной, и показывает исправления на выбор.</string>
+    <string name="settingsRunbookGameFunName">Когда с игрой что-то не так</string>
     <string name="settingsRunbookHeartbeatDescription">Когда работа начинает ждать и ничто о ней не напомнит или после 55 минут затишья, ваш GM просматривает её, продвигает дальше или один раз спрашивает вас.</string>
     <string name="settingsRunbookHeartbeatName">Пульс</string>
     <string name="settingsRunbookLessonsDescription">Рекомендации и части карточек для учёбы и практики.</string>
@@ -10789,6 +10791,17 @@
     <string name="settleFollowupDeferred">после слияния ждёт, пока вы нажмёте «Запустить»</string>
     <string name="settleFollowupDeferredSentence">Она ждёт, пока это изменение будет слито, а затем — пока вы нажмёте «Запустить». Это слияние она не задерживает.</string>
     <string name="settleFollowupFilingVerdict">Вердикт вашего GM: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">не удалось понять</string>
+    <string name="settleGameCheckEarlier">выполнена на более ранней версии</string>
+    <string name="settleGameCheckFailed">не пройдена</string>
+    <string name="settleGameCheckLabel">Проверка игры</string>
+    <string name="settleGameCheckNotPlayed">В эту версию ещё никто не играл.</string>
+    <string name="settleGameCheckPartlyTested">проверено не всё</string>
+    <string name="settleGameCheckPassed">пройдена</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s: не удалось понять.</string>
+    <string name="settleGameCheckRowFailed">%1$s: не пройдено.</string>
+    <string name="settleGameCheckRowNotTested">%1$s: не проверено.</string>
+    <string name="settleGameCheckRowPassed">%1$s: пройдено.</string>
     <string name="settleHoldAllowance">она ждёт, когда восстановится лимит вашего тарифа — подождите или выполните слияние сами</string>
     <string name="settleHoldAlreadyMerged">она уже слита</string>
     <string name="settleHoldAnswerTask">её результат — ответ, а не изменение, поэтому сливать нечего</string>
@@ -11366,6 +11379,7 @@
     <string name="taskHoldChecks">проверки</string>
     <string name="taskHoldCostLimit">лимит затрат</string>
     <string name="taskHoldDecisions">открытые решения</string>
+    <string name="taskHoldGameCheck">проверку игры</string>
     <string name="taskHoldLoadLine">очередь тяжёлых запусков</string>
     <string name="taskHoldParts">открытые части</string>
     <string name="taskHoldProof">подтверждение доставки</string>

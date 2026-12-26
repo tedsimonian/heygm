@@ -15,9 +15,7 @@ describe("ReducedMotionPanel", () => {
     .replace(/\s+/g, " ");
 
   it("says the Mac causes it and that Firstmate holds still", () => {
-    expect(text).toContain(
-      "Your computer is set to reduce motion, so your GM holds still.",
-    );
+    expect(text).toContain("Your computer is set to reduce motion, so your GM holds still.");
   });
 
   it("covers the Firstmate, the crew, the voice waveform and the interface", () => {

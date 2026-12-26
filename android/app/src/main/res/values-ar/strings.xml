@@ -10406,6 +10406,8 @@
     <string name="settingsRunbookFormalVerificationName">التحقق الرسمي</string>
     <string name="settingsRunbookGameCraftDescription">كيفية تخطيط لعبة وبنائها واختبارها وصقلها، مع مهارة لكل جزء من العمل.</string>
     <string name="settingsRunbookGameCraftName">صناعة الألعاب</string>
+    <string name="settingsRunbookGameFunDescription">يكتشف لماذا لا تكون اللعبة ممتعة أو تبدو غريبة، ويعرض إصلاحات للاختيار.</string>
+    <string name="settingsRunbookGameFunName">عندما لا تبدو اللعبة ممتعة</string>
     <string name="settingsRunbookHeartbeatDescription">حين يبدأ العمل بالانتظار دون ما يعيده إلى الواجهة، أو بعد 55 دقيقة هادئة، يراجعه GM، أو يدفعه إلى الأمام، أو يسألك مرة واحدة.</string>
     <string name="settingsRunbookHeartbeatName">نبض القلب</string>
     <string name="settingsRunbookLessonsDescription">إرشادات وأجزاء بطاقات للتعلم والتمرين.</string>
@@ -11429,6 +11431,17 @@
     <string name="settleFollowupDeferred">بعد دمج هذا، تنتظر أن تضغط على بدء</string>
     <string name="settleFollowupDeferredSentence">تنتظر دمج هذا، ثم تنتظر أن تضغط على بدء. لا تؤخر هذا الدمج.</string>
     <string name="settleFollowupFilingVerdict">حكم GM: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">تعذّر الحكم</string>
+    <string name="settleGameCheckEarlier">أُجري على إصدار سابق</string>
+    <string name="settleGameCheckFailed">فشل</string>
+    <string name="settleGameCheckLabel">فحص اللعبة</string>
+    <string name="settleGameCheckNotPlayed">لم يلعب أحد هذا الإصدار بعد.</string>
+    <string name="settleGameCheckPartlyTested">لم يُختبر جزء منها</string>
+    <string name="settleGameCheckPassed">نجح</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s: تعذّر الحكم.</string>
+    <string name="settleGameCheckRowFailed">%1$s: فشل.</string>
+    <string name="settleGameCheckRowNotTested">%1$s: لم يُختبر.</string>
+    <string name="settleGameCheckRowPassed">%1$s: نجح.</string>
     <string name="settleHoldAllowance">تنتظر عودة رصيد باقتك - انتظر، أو ادمجها بنفسك</string>
     <string name="settleHoldAlreadyMerged">سبق دمجها</string>
     <string name="settleHoldAnswerTask">نتيجتها إجابة وليست تغييرًا، فلا يوجد ما يُدمج</string>
@@ -12050,6 +12063,7 @@
     <string name="taskHoldChecks">الفحوصات</string>
     <string name="taskHoldCostLimit">حد التكلفة</string>
     <string name="taskHoldDecisions">القرارات المفتوحة</string>
+    <string name="taskHoldGameCheck">فحص اللعبة</string>
     <string name="taskHoldLoadLine">طابور التشغيلات الثقيلة</string>
     <string name="taskHoldParts">الأجزاء المفتوحة</string>
     <string name="taskHoldProof">إثبات التسليم</string>

@@ -93,7 +93,7 @@ describe("the task's own pull request", () => {
       captainWords: WORDS,
     });
     expect(closed).toMatchObject({ ok: true });
-    expect(closed.text).toContain("as finished on the user's word");
+    expect(closed.text).toContain("as finished on the captain's word");
     expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "finished" });
     // A window in another language words the close; agents read its English.
     expect(lastLine(activityWords(world.tasks, TASK, "status", "fr"))).toEqual({
@@ -682,7 +682,7 @@ describe("why the work is done", () => {
     for (const text of english) expect(closed.text).toContain(text);
     expect(inLanguage("de", () => facts.map(wordedLine))).toEqual([
       "2 Commits nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert",
-      "Vom ersten Offizier genannte Veröffentlichung: Version 1.2.3",
+      "Vom GM genannte Veröffentlichung: Version 1.2.3",
     ]);
   });
 

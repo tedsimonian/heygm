@@ -8911,6 +8911,8 @@
     <string name="settingsRunbookFormalVerificationName">Kiểm chứng hình thức</string>
     <string name="settingsRunbookGameCraftDescription">Cách lên kế hoạch, xây dựng, kiểm thử và trau chuốt một trò chơi, với một skill cho từng phần việc.</string>
     <string name="settingsRunbookGameCraftName">Làm game</string>
+    <string name="settingsRunbookGameFunDescription">Tìm hiểu vì sao trò chơi không vui hoặc có gì đó không ổn, rồi đưa ra các cách sửa để chọn.</string>
+    <string name="settingsRunbookGameFunName">Khi trò chơi thấy chưa ổn</string>
     <string name="settingsRunbookHeartbeatDescription">Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, GM sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.</string>
     <string name="settingsRunbookHeartbeatName">Nhịp kiểm tra</string>
     <string name="settingsRunbookLessonsDescription">Hướng dẫn và các phần thẻ dành cho việc học và thực hành.</string>
@@ -9829,6 +9831,17 @@
     <string name="settleFollowupDeferred">sau khi gộp, chờ bạn nhấn Bắt đầu</string>
     <string name="settleFollowupDeferredSentence">Đang chờ thay đổi này được gộp, rồi chờ bạn nhấn Bắt đầu. Không giữ lần gộp này lại.</string>
     <string name="settleFollowupFilingVerdict">Nhận định của GM: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">không kết luận được</string>
+    <string name="settleGameCheckEarlier">đã chạy trên phiên bản cũ hơn</string>
+    <string name="settleGameCheckFailed">không đạt</string>
+    <string name="settleGameCheckLabel">Kiểm tra trò chơi</string>
+    <string name="settleGameCheckNotPlayed">Chưa có ai chơi phiên bản này.</string>
+    <string name="settleGameCheckPartlyTested">một phần chưa kiểm tra</string>
+    <string name="settleGameCheckPassed">đạt</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s: không kết luận được.</string>
+    <string name="settleGameCheckRowFailed">%1$s: không đạt.</string>
+    <string name="settleGameCheckRowNotTested">%1$s: chưa kiểm tra.</string>
+    <string name="settleGameCheckRowPassed">%1$s: đạt.</string>
     <string name="settleHoldAllowance">tác vụ đang chờ hạn mức gói của bạn có lại - hãy chờ, hoặc tự gộp</string>
     <string name="settleHoldAlreadyMerged">đã được gộp rồi</string>
     <string name="settleHoldAnswerTask">tác vụ này đưa ra câu trả lời chứ không phải thay đổi, nên không có gì để gộp</string>
@@ -10340,6 +10353,7 @@
     <string name="taskHoldChecks">các kiểm tra</string>
     <string name="taskHoldCostLimit">giới hạn chi phí</string>
     <string name="taskHoldDecisions">các quyết định đang mở</string>
+    <string name="taskHoldGameCheck">việc kiểm tra trò chơi</string>
     <string name="taskHoldLoadLine">hàng chờ tác vụ nặng</string>
     <string name="taskHoldParts">các phần đang mở</string>
     <string name="taskHoldProof">bằng chứng bàn giao</string>

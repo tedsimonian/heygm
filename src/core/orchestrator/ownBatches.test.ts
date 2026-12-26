@@ -1326,10 +1326,7 @@ describe("an approval that ends while its change waits, wired to the task record
     const at = home();
     at.approve(PARSER);
     await at.pass();
-    at.approve(
-      EXPORT,
-      approvalOf(EXPORT, { status: "revoked", reason: "the user withdrew it" }),
-    );
+    at.approve(EXPORT, approvalOf(EXPORT, { status: "revoked", reason: "the user withdrew it" }));
     at.approve(LEGEND, approvalOf(LEGEND, { status: "superseded", reason: "a new card" }));
     await at.pass();
     expect(at.record().line).toEqual([]);

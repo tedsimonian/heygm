@@ -119,6 +119,7 @@
   "taskHoldChecks": "チェック",
   "taskHoldCostLimit": "コスト上限",
   "taskHoldDecisions": "未決の判断",
+  "taskHoldGameCheck": "ゲームのチェック",
   "taskHoldLoadLine": "重い実行の順番待ち",
   "taskHoldParts": "未完了のパート",
   "taskHoldProof": "完了の証明",

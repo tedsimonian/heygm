@@ -164,6 +164,7 @@
   "taskHoldChecks": "проверки",
   "taskHoldCostLimit": "лимит затрат",
   "taskHoldDecisions": "открытые решения",
+  "taskHoldGameCheck": "проверку игры",
   "taskHoldLoadLine": "очередь тяжёлых запусков",
   "taskHoldParts": "открытые части",
   "taskHoldProof": "подтверждение доставки",

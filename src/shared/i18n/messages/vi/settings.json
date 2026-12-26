@@ -2369,6 +2369,8 @@
   "settingsRunbookFormalVerificationName": "Kiểm chứng hình thức",
   "settingsRunbookGameCraftDescription": "Cách lên kế hoạch, xây dựng, kiểm thử và trau chuốt một trò chơi, với một skill cho từng phần việc.",
   "settingsRunbookGameCraftName": "Làm game",
+  "settingsRunbookGameFunDescription": "Tìm hiểu vì sao trò chơi không vui hoặc có gì đó không ổn, rồi đưa ra các cách sửa để chọn.",
+  "settingsRunbookGameFunName": "Khi trò chơi thấy chưa ổn",
   "settingsRunbookHeartbeatDescription": "Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, GM sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.",
   "settingsRunbookHeartbeatName": "Nhịp kiểm tra",
   "settingsRunbookLessonsDescription": "Hướng dẫn và các phần thẻ dành cho việc học và thực hành.",

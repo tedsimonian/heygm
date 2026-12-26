@@ -658,9 +658,7 @@ describe("a change of effort asked mid-turn", () => {
     expect(h.open).toHaveBeenCalledTimes(2);
     expect(servedNow(h)).toBe("low");
     expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
-    expect(effortLines(h).at(-1)).toBe(
-      "your GM changed its reasoning from Extra high to Low",
-    );
+    expect(effortLines(h).at(-1)).toBe("your GM changed its reasoning from Extra high to Low");
     await after.disposeAll();
   });
 

@@ -549,12 +549,8 @@ describe("FirstmateAgent", () => {
     const card = cards().find((entry) => entry.title === PROVIDER_SIGN_IN_TITLE) as Card;
     expect(card).toBeDefined();
     // Product words naming the provider, never Pi's own sign-in help.
-    expect(card.body).toBe(
-      "Your GM could not reach Grok, which needs you to sign in again.",
-    );
-    expect(
-      cards().find((entry) => entry.title === "Your GM hit a problem"),
-    ).toBeUndefined();
+    expect(card.body).toBe("Your GM could not reach Grok, which needs you to sign in again.");
+    expect(cards().find((entry) => entry.title === "Your GM hit a problem")).toBeUndefined();
   });
 
   it("surfaces a provider-failed turn: the error card plus a turn_failed feed event (REPRO A)", async () => {

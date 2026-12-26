@@ -1558,6 +1558,7 @@ async function buildServices(
     ticker,
     step,
     jobs,
+    stopGameChecks: () => changeDelivery.games.dispose(),
     shellGroups,
     providerViews,
     computerPort,

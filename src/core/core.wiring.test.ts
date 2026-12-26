@@ -282,7 +282,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       (await core.dispatch("inf:forges:projects", ["github.com"])).map((row) => row.fullName),
     ).toEqual(["acme/newest"]);
     await expect(core.dispatch("inf:forges:projects", ["git.example.org"])).rejects.toThrow(
-      "This app does not know that project host yet. Ask your first mate to add it.",
+      "This app does not know that project host yet. Ask your GM to add it.",
     );
   });
 

@@ -9808,6 +9808,8 @@
     <string name="settingsRunbookFormalVerificationName">Formální verifikace</string>
     <string name="settingsRunbookGameCraftDescription">Jak hru naplánovat, vytvořit, otestovat a vyladit, se skillem pro každou část práce.</string>
     <string name="settingsRunbookGameCraftName">Tvorba her</string>
+    <string name="settingsRunbookGameFunDescription">Zjistí, proč hra nebaví nebo působí divně, a ukáže opravy na výběr.</string>
+    <string name="settingsRunbookGameFunName">Když hra nesedí</string>
     <string name="settingsRunbookHeartbeatDescription">Když práce začne čekat a nic ji znovu nepřipomene, nebo po 55 minutách klidu ji váš GM projde, posune dál, nebo se vás jednou zeptá.</string>
     <string name="settingsRunbookHeartbeatName">Tep</string>
     <string name="settingsRunbookLessonsDescription">Návody a části karet pro učení a procvičování.</string>
@@ -10789,6 +10791,17 @@
     <string name="settleFollowupDeferred">po tomto sloučení čeká na vaše „Spustit“</string>
     <string name="settleFollowupDeferredSentence">Čeká, až se tato změna sloučí, a pak na vaše „Spustit“. Toto sloučení nezdržuje.</string>
     <string name="settleFollowupFilingVerdict">Verdikt vašeho GM: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">nelze určit</string>
+    <string name="settleGameCheckEarlier">proběhla na starší verzi</string>
+    <string name="settleGameCheckFailed">neprošla</string>
+    <string name="settleGameCheckLabel">Kontrola hry</string>
+    <string name="settleGameCheckNotPlayed">Tuto verzi ještě nikdo nehrál.</string>
+    <string name="settleGameCheckPartlyTested">část nevyzkoušena</string>
+    <string name="settleGameCheckPassed">prošla</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s: nelze určit.</string>
+    <string name="settleGameCheckRowFailed">%1$s: selhalo.</string>
+    <string name="settleGameCheckRowNotTested">%1$s: nevyzkoušeno.</string>
+    <string name="settleGameCheckRowPassed">%1$s: v pořádku.</string>
     <string name="settleHoldAllowance">čeká, až se obnoví limit vašeho tarifu – počkejte, nebo ji slučte sami</string>
     <string name="settleHoldAlreadyMerged">už je sloučená</string>
     <string name="settleHoldAnswerTask">jejím výsledkem je odpověď, ne změna, takže není co sloučit</string>
@@ -11366,6 +11379,7 @@
     <string name="taskHoldChecks">kontroly</string>
     <string name="taskHoldCostLimit">limit nákladů</string>
     <string name="taskHoldDecisions">otevřená rozhodnutí</string>
+    <string name="taskHoldGameCheck">kontrolu hry</string>
     <string name="taskHoldLoadLine">fronta náročných běhů</string>
     <string name="taskHoldParts">otevřené části</string>
     <string name="taskHoldProof">důkaz doručení</string>

@@ -69,7 +69,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
       ? { id: step.id, state: "now" as const, share: step.share, fill: 0 }
       : { id: step.id, state: "done" as const, share: step.share, fill: 1 },
   );
-  const starting = `Starting your first mate on ${label}.`;
+  const starting = `Starting your GM on ${label}.`;
   bridge.push(
     "inf:home-move:progress",
     push(label, { stage: "arriving", text: starting, move: { steps: resumed } }),

@@ -68,11 +68,7 @@ export function integrationApprovalCard(
       (choice !== "always" || (ask.always !== "none" && !ask.once)) &&
       (choice !== "task" || (scope && !ask.once)),
   );
-  const words = task
-    ? "the crewmate's words"
-    : panel
-      ? "the panel's manifest"
-      : "your GM's words";
+  const words = task ? "the crewmate's words" : panel ? "the panel's manifest" : "your GM's words";
   const place = placeOf(scope);
   // A kept github_write that offered words to make standing (docs/forge.md,
   // "A write that asks"): the same send, and the words the first mate keeps.

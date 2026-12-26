@@ -119,6 +119,7 @@
   "taskHoldChecks": "检查",
   "taskHoldCostLimit": "费用上限",
   "taskHoldDecisions": "未决的决定",
+  "taskHoldGameCheck": "游戏检查",
   "taskHoldLoadLine": "繁重运行的排队",
   "taskHoldParts": "未完成的部分",
   "taskHoldProof": "交付证明",

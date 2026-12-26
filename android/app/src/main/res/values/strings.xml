@@ -9210,6 +9210,8 @@
     <string name="settingsRunbookFormalVerificationName">Formal verification</string>
     <string name="settingsRunbookGameCraftDescription">How to plan, build, test and polish a game, with a skill for each part of the work.</string>
     <string name="settingsRunbookGameCraftName">Game craft</string>
+    <string name="settingsRunbookGameFunDescription">Finds out why a game is not fun or feels wrong, and shows fixes to choose from.</string>
+    <string name="settingsRunbookGameFunName">When the game feels off</string>
     <string name="settingsRunbookHeartbeatDescription">When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your GM looks it over, moves it on or asks you once.</string>
     <string name="settingsRunbookHeartbeatName">Heartbeat</string>
     <string name="settingsRunbookLessonsDescription">Guidance and card parts for learning and practising.</string>
@@ -10149,6 +10151,17 @@
     <string name="settleFollowupDeferred">after this merges, waits for your Start</string>
     <string name="settleFollowupDeferredSentence">It waits for this to merge, then for your Start. It does not hold this merge up.</string>
     <string name="settleFollowupFilingVerdict">Your GM’s verdict: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">could not tell</string>
+    <string name="settleGameCheckEarlier">ran on an earlier version</string>
+    <string name="settleGameCheckFailed">failed</string>
+    <string name="settleGameCheckLabel">Game check</string>
+    <string name="settleGameCheckNotPlayed">Nobody has played this version yet.</string>
+    <string name="settleGameCheckPartlyTested">partly not tested</string>
+    <string name="settleGameCheckPassed">passed</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s: could not tell.</string>
+    <string name="settleGameCheckRowFailed">%1$s: failed.</string>
+    <string name="settleGameCheckRowNotTested">%1$s: not tested.</string>
+    <string name="settleGameCheckRowPassed">%1$s: passed.</string>
     <string name="settleHoldAllowance">it is waiting for your plan\'s allowance to come back - wait for it, or press Merge yourself</string>
     <string name="settleHoldAlreadyMerged">it is already merged</string>
     <string name="settleHoldAnswerTask">it delivers an answer, not a change, so there is nothing to merge</string>
@@ -10682,6 +10695,7 @@
     <string name="taskHoldChecks">the checks</string>
     <string name="taskHoldCostLimit">the cost limit</string>
     <string name="taskHoldDecisions">the open decisions</string>
+    <string name="taskHoldGameCheck">the game check</string>
     <string name="taskHoldLoadLine">the heavy-run line</string>
     <string name="taskHoldParts">the open parts</string>
     <string name="taskHoldProof">the delivery proof</string>

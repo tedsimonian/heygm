@@ -25,10 +25,19 @@ export type BoundedOutcome =
  * killing cmd.exe alone leaves the program it started running - and the run
  * ends then, even while a program that left the group still holds the
  * output open. It never rejects.
+ *
+ * `cwd` runs it from another folder, and `tail` keeps what it printed last,
+ * standard error included, in place of stopping it at the output limit.
  */
 export function runBoundedCommand(
   command: string,
-  limits: { timeLimitMs: number; outputLimit: number; signal?: AbortSignal },
+  limits: {
+    timeLimitMs: number;
+    outputLimit: number;
+    signal?: AbortSignal;
+    cwd?: string;
+    tail?: true;
+  },
 ): Promise<BoundedOutcome> {
   return new Promise((settle) => {
     let settled = false;
@@ -48,12 +57,12 @@ export function runBoundedCommand(
     try {
       child = spawn(command, [], {
         shell: true,
-        cwd: homedir(),
+        cwd: limits.cwd ?? homedir(),
         env: hostEnv(),
         detached: !windows,
         // A program run every few minutes must not flash a console window.
         windowsHide: true,
-        stdio: ["ignore", "pipe", "ignore"],
+        stdio: ["ignore", "pipe", limits.tail ? "pipe" : "ignore"],
       });
     } catch {
       done({ kind: "failed" });
@@ -65,21 +74,31 @@ export function runBoundedCommand(
       chunks.length = 0;
       killGroup({ child, windows }, "SIGKILL");
       child.stdout?.destroy();
+      child.stderr?.destroy();
       done(outcome);
     };
     aborted = () => stop({ kind: "aborted" });
     timer = setTimeout(() => stop({ kind: "timeout" }), limits.timeLimitMs);
     limits.signal?.addEventListener("abort", aborted, { once: true });
     if (limits.signal?.aborted) aborted();
-    child.stdout?.on("data", (chunk: Buffer) => {
+    const read = (chunk: Buffer) => {
       if (settled) return;
       bytes += chunk.length;
-      if (bytes > limits.outputLimit) stop({ kind: "too-much" });
+      if (limits.tail) {
+        chunks.push(chunk);
+        while (bytes - (chunks[0]?.length ?? 0) >= limits.outputLimit)
+          bytes -= chunks.shift()?.length ?? 0;
+      } else if (bytes > limits.outputLimit) stop({ kind: "too-much" });
       else chunks.push(chunk);
-    });
+    };
+    child.stdout?.on("data", read);
+    child.stderr?.on("data", read);
     child.once("error", () => done({ kind: "failed" }));
     child.once("close", (code) => {
-      const output = Buffer.concat(chunks).toString("utf8");
+      const printed = Buffer.concat(chunks);
+      const output = (limits.tail ? printed.subarray(-limits.outputLimit) : printed).toString(
+        "utf8",
+      );
       chunks.length = 0;
       done({ kind: "exited", code, output });
     });

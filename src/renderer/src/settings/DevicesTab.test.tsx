@@ -273,9 +273,7 @@ describe("Settings -> Devices", () => {
       controlling: true,
       seenAt: NOW,
     };
-    expect(deviceSummary(imac, undefined)).toBe(
-      "Controlling your GM now · Runs website and api",
-    );
+    expect(deviceSummary(imac, undefined)).toBe("Controlling your GM now · Runs website and api");
     expect(deviceSummary({ ...imac, controlling: false, runs: [] }, undefined)).toBe(
       "Runs no project yet",
     );

@@ -8011,6 +8011,8 @@
 "settingsRunbookFormalVerificationName" = "Kiểm chứng hình thức";
 "settingsRunbookGameCraftDescription" = "Cách lên kế hoạch, xây dựng, kiểm thử và trau chuốt một trò chơi, với một skill cho từng phần việc.";
 "settingsRunbookGameCraftName" = "Làm game";
+"settingsRunbookGameFunDescription" = "Tìm hiểu vì sao trò chơi không vui hoặc có gì đó không ổn, rồi đưa ra các cách sửa để chọn.";
+"settingsRunbookGameFunName" = "Khi trò chơi thấy chưa ổn";
 "settingsRunbookHeartbeatDescription" = "Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, GM sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.";
 "settingsRunbookHeartbeatName" = "Nhịp kiểm tra";
 "settingsRunbookLessonsDescription" = "Hướng dẫn và các phần thẻ dành cho việc học và thực hành.";
@@ -8866,6 +8868,17 @@
 "settleFollowupDeferred" = "sau khi gộp, chờ bạn nhấn Bắt đầu";
 "settleFollowupDeferredSentence" = "Đang chờ thay đổi này được gộp, rồi chờ bạn nhấn Bắt đầu. Không giữ lần gộp này lại.";
 "settleFollowupFilingVerdict" = "Nhận định của GM: %1$@";
+"settleGameCheckCouldNotTell" = "không kết luận được";
+"settleGameCheckEarlier" = "đã chạy trên phiên bản cũ hơn";
+"settleGameCheckFailed" = "không đạt";
+"settleGameCheckLabel" = "Kiểm tra trò chơi";
+"settleGameCheckNotPlayed" = "Chưa có ai chơi phiên bản này.";
+"settleGameCheckPartlyTested" = "một phần chưa kiểm tra";
+"settleGameCheckPassed" = "đạt";
+"settleGameCheckRowCouldNotTell" = "%1$@: không kết luận được.";
+"settleGameCheckRowFailed" = "%1$@: không đạt.";
+"settleGameCheckRowNotTested" = "%1$@: chưa kiểm tra.";
+"settleGameCheckRowPassed" = "%1$@: đạt.";
 "settleHoldAllowance" = "tác vụ đang chờ hạn mức gói của bạn có lại - hãy chờ, hoặc tự gộp";
 "settleHoldAlreadyMerged" = "đã được gộp rồi";
 "settleHoldAnswerTask" = "tác vụ này đưa ra câu trả lời chứ không phải thay đổi, nên không có gì để gộp";
@@ -9311,6 +9324,7 @@
 "taskHoldChecks" = "các kiểm tra";
 "taskHoldCostLimit" = "giới hạn chi phí";
 "taskHoldDecisions" = "các quyết định đang mở";
+"taskHoldGameCheck" = "việc kiểm tra trò chơi";
 "taskHoldLoadLine" = "hàng chờ tác vụ nặng";
 "taskHoldParts" = "các phần đang mở";
 "taskHoldProof" = "bằng chứng bàn giao";

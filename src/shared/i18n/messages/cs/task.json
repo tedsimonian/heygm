@@ -164,6 +164,7 @@
   "taskHoldChecks": "kontroly",
   "taskHoldCostLimit": "limit nákladů",
   "taskHoldDecisions": "otevřená rozhodnutí",
+  "taskHoldGameCheck": "kontrolu hry",
   "taskHoldLoadLine": "fronta náročných běhů",
   "taskHoldParts": "otevřené části",
   "taskHoldProof": "důkaz doručení",

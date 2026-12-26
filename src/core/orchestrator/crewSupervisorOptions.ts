@@ -758,6 +758,8 @@ export type CrewSupervisorOptions = {
   mergeReview?: (taskId: string, reviewId: string, guard?: MergeGuard) => Promise<PrOutcome>;
   /** Whether a stored review may be offered now. Absent in tests that publish unchecked. */
   reviewGate?: (taskId: string, reviewId: string) => Promise<string | undefined>;
+  /** HeyGM's own checks of a game with a map (docs/game-map.md), which a merge card waits for. */
+  gameChecks?: Pick<import("../factory/gameChecks").GameChecks, "applies">;
   /**
    * The captain's click on a `request_write` card (FI3-1571 piece 4): send
    * the kept write once, through the gateway. Absent where nothing can be

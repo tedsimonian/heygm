@@ -603,7 +603,7 @@ describe("independent correction offers", () => {
         {
           directionId: `d:${firstmateOnly.direction.id}`,
           revision: 1,
-          reach: "GM only",
+          reach: "First mate only",
           text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
         },
       ]),

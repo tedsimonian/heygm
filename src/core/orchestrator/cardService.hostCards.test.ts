@@ -274,7 +274,7 @@ describe("host cards", () => {
     // action marks it as that task's card, which a saved stack keeps (#2089).
     expect(face(cards.get("card-forge-first"))).toMatchObject({
       title: forgeSignInTitle("GitLab", false),
-      body: `<p>A task for a project on GitLab is waiting for your sign-in. 2 pull requests are waiting on it.</p><p>Once you sign in, your first mate will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
+      body: `<p>A task for a project on GitLab is waiting for your sign-in. 2 pull requests are waiting on it.</p><p>Once you sign in, your GM will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
       actions: signIn("Sign in to GitLab", "gitlab.com", "sign-in-waiting"),
     });
     cards.hostCards.addForgeSignInCard("card-forge-0", "github.com", "GitHub", 5);
@@ -489,7 +489,7 @@ describe("host cards", () => {
     cards.hostCards.addFirstmateFailureCard("<p>The turn failed.</p>");
     cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your GM right now.",
       accountId: "claude",
       providerName: "Claude",
     });
@@ -527,7 +527,7 @@ describe("host cards", () => {
     const cards = make();
     cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your GM right now.",
       accountId: "claude",
       providerName: "Claude",
     });
@@ -570,7 +570,7 @@ describe("host cards", () => {
     const cards = make();
     const pause = {
       pause: "refused" as const,
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your GM right now.",
       accountId: "claude",
       providerName: "Claude",
     };

@@ -89,7 +89,7 @@ describe("card thread messages", () => {
             who: "firstmate",
             text: "For the record.",
             at: 3,
-            contributor: { actor: "firstmate", label: "your first mate" },
+            contributor: { actor: "firstmate", label: "your GM" },
             clarification: true,
           },
         ]}
@@ -101,7 +101,7 @@ describe("card thread messages", () => {
     expect(said).toEqual([
       "Revised by the crewmate on DOP-208",
       "Written by the crewmate on DOP-208",
-      "Written by your first mate, after the card closed",
+      "Written by your GM, after the card closed",
     ]);
   });
 

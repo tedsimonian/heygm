@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "id": "game-check",
+      "kind": "feature",
+      "area": "cards",
+      "title": "HeyGM checks your game before it asks you",
+      "body": "Give a game a map of its own checks, and HeyGM builds, tests and plays every finished version itself. A version that fails never reaches you. The card says plainly what passed and what nobody tested.",
+      "noPicture": "The result is one short line on the merge card.",
+      "noDocsSite": "The docs site's playtesting page belongs to the website's own work.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "game-feels-off",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Say \"this isn't fun\" and get fixes to pick from",
+      "body": "Tell your GM a part of your game feels wrong, even if you can't say why. It looks for the likely cause and shows you two or three small fixes as sketches. You pick one, or leave it as it is.",
+      "noPicture": "It changes what the GM says, not a view.",
+      "noDocsSite": "The docs site's GM page belongs to the website's own work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

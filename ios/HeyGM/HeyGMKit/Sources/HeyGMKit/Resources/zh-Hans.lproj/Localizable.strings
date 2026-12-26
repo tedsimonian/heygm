@@ -8011,6 +8011,8 @@
 "settingsRunbookFormalVerificationName" = "形式化验证";
 "settingsRunbookGameCraftDescription" = "如何规划、制作、测试和打磨游戏，每个环节都有对应的技能。";
 "settingsRunbookGameCraftName" = "游戏制作";
+"settingsRunbookGameFunDescription" = "找出游戏不好玩或感觉不对的原因，并展示可供选择的改法。";
+"settingsRunbookGameFunName" = "游戏感觉不对时";
 "settingsRunbookHeartbeatDescription" = "当工作开始等待却没有东西让它重新被注意到，或者安静了 55 分钟后，你的 GM 会查看一遍，推进它，或者问你一次。";
 "settingsRunbookHeartbeatName" = "心跳";
 "settingsRunbookLessonsDescription" = "用于学习和练习的指南与卡片部件。";
@@ -8866,6 +8868,17 @@
 "settleFollowupDeferred" = "合并后，等待你按下开始";
 "settleFollowupDeferredSentence" = "等待这次合并，然后等待你按下开始。它不会拖住这次合并。";
 "settleFollowupFilingVerdict" = "GM 的判断：%1$@";
+"settleGameCheckCouldNotTell" = "无法判断";
+"settleGameCheckEarlier" = "在较早版本上运行";
+"settleGameCheckFailed" = "未通过";
+"settleGameCheckLabel" = "游戏检查";
+"settleGameCheckNotPlayed" = "还没有人玩过这个版本。";
+"settleGameCheckPartlyTested" = "部分未测试";
+"settleGameCheckPassed" = "通过";
+"settleGameCheckRowCouldNotTell" = "%1$@：无法判断。";
+"settleGameCheckRowFailed" = "%1$@：未通过。";
+"settleGameCheckRowNotTested" = "%1$@：未测试。";
+"settleGameCheckRowPassed" = "%1$@：通过。";
 "settleHoldAllowance" = "它在等你的套餐额度恢复——等一等，或者自己合并";
 "settleHoldAlreadyMerged" = "它已经合并";
 "settleHoldAnswerTask" = "它交付的是答复而不是改动，所以没有可合并的内容";
@@ -9311,6 +9324,7 @@
 "taskHoldChecks" = "检查";
 "taskHoldCostLimit" = "费用上限";
 "taskHoldDecisions" = "未决的决定";
+"taskHoldGameCheck" = "游戏检查";
 "taskHoldLoadLine" = "繁重运行的排队";
 "taskHoldParts" = "未完成的部分";
 "taskHoldProof" = "交付证明";

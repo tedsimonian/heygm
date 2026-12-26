@@ -506,6 +506,7 @@ export function startHomeCrew({
     jobEnds,
     hasRunningJobs: (taskId) =>
       jobs.hasRunningJobs(taskId) ||
+      changeDelivery.games.running(taskId) ||
       computerLoads.hasTask(taskId, tasks.get(taskId)?.deviceId ?? null),
     lineRun: (taskId) => computerLoads.waitingRun(taskId, tasks.get(taskId)?.deviceId ?? null),
     moveChangedLine: (computerId) =>
@@ -583,7 +584,11 @@ export function startHomeCrew({
     stackDisposition: batches.stackDisposition.bind(batches),
     batchStanding: batches.standing.bind(batches),
     readRunBatch: (taskId, run) => runBatchFacts({ tasks, repos, batches, forgeFor }, taskId, run),
-    killJobs: (taskId, also) => jobs.killForOwner(taskId, also),
+    killJobs: (taskId, also) => {
+      changeDelivery.games.stop(taskId);
+      jobs.killForOwner(taskId, also);
+    },
+    gameChecks: changeDelivery.games,
     purgedFolders,
     leftovers: leftoverPrograms,
     step,

@@ -8911,6 +8911,8 @@
     <string name="settingsRunbookFormalVerificationName">形式検証</string>
     <string name="settingsRunbookGameCraftDescription">ゲームの計画、制作、テスト、仕上げの進め方。作業ごとにスキルがあります。</string>
     <string name="settingsRunbookGameCraftName">ゲーム制作</string>
+    <string name="settingsRunbookGameFunDescription">ゲームが楽しくない、しっくりこない理由を探し、選べる改善案を見せます。</string>
+    <string name="settingsRunbookGameFunName">ゲームに違和感があるとき</string>
     <string name="settingsRunbookHeartbeatDescription">作業が待ち状態になり、それを再び取り上げるものがないとき、または静かな状態が55分続いたとき、GMが様子を見て、先に進めるか、あなたに一度尋ねます。</string>
     <string name="settingsRunbookHeartbeatName">ハートビート</string>
     <string name="settingsRunbookLessonsDescription">学習と練習のための指針とカードの部品。</string>
@@ -9829,6 +9831,17 @@
     <string name="settleFollowupDeferred">このマージ後、あなたが開始を押すのを待ちます</string>
     <string name="settleFollowupDeferredSentence">このマージを待ち、その後あなたが開始を押すのを待ちます。このマージを止めません。</string>
     <string name="settleFollowupFilingVerdict">GMの判断: %1$s</string>
+    <string name="settleGameCheckCouldNotTell">判定できず</string>
+    <string name="settleGameCheckEarlier">以前のバージョンで実行</string>
+    <string name="settleGameCheckFailed">不合格</string>
+    <string name="settleGameCheckLabel">ゲームのチェック</string>
+    <string name="settleGameCheckNotPlayed">このバージョンはまだ誰もプレイしていません。</string>
+    <string name="settleGameCheckPartlyTested">一部未テスト</string>
+    <string name="settleGameCheckPassed">合格</string>
+    <string name="settleGameCheckRowCouldNotTell">%1$s：判定できず。</string>
+    <string name="settleGameCheckRowFailed">%1$s：不合格。</string>
+    <string name="settleGameCheckRowNotTested">%1$s：未テスト。</string>
+    <string name="settleGameCheckRowPassed">%1$s：合格。</string>
     <string name="settleHoldAllowance">プランの利用枠が戻るのを待っています - そのまま待つか、自分でマージしてください</string>
     <string name="settleHoldAlreadyMerged">すでにマージされています</string>
     <string name="settleHoldAnswerTask">成果は変更ではなく回答なので、マージするものがありません</string>
@@ -10340,6 +10353,7 @@
     <string name="taskHoldChecks">チェック</string>
     <string name="taskHoldCostLimit">コスト上限</string>
     <string name="taskHoldDecisions">未決の判断</string>
+    <string name="taskHoldGameCheck">ゲームのチェック</string>
     <string name="taskHoldLoadLine">重い実行の順番待ち</string>
     <string name="taskHoldParts">未完了のパート</string>
     <string name="taskHoldProof">完了の証明</string>

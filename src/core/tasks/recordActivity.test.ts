@@ -101,10 +101,7 @@ describe("the record's condensed activity", () => {
       ]),
     ).toEqual([
       ["crewmate 3 started.", []],
-      [
-        "The user approved merging #977 at 9f8e7d6.",
-        ["a fresh working copy of main at 1a2b3c4"],
-      ],
+      ["The user approved merging #977 at 9f8e7d6.", ["a fresh working copy of main at 1a2b3c4"]],
       ["Cannot merge #977: it has a conflict.", []],
       // What no row followed yet folds under the newest one.
       ["done", ["working copy removed"]],
@@ -696,7 +693,7 @@ describe("the record's own event lines in the window's language", () => {
         "Passage de Claude Opus 5.5 à Claude Sonnet 5.5.",
         `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster?`,
         `L’équipier a répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: The flush is faster by a minute on the Mac.`,
-        `Le second a répondu sous une carte${NBSP}: Merge the flush first.`,
+        `Le GM a répondu sous une carte${NBSP}: Merge the flush first.`,
         "Demande de tirage #612 ouverte.",
         "Demande de tirage #612 fusionnée.",
       ]);

@@ -322,7 +322,7 @@ export function startHomeForges(options: {
       : undefined;
     if (!forge)
       throw new Error(
-        "This app does not know that project host yet. Ask your first mate to add it.",
+        "This app does not know that project host yet. Ask your GM to add it.",
       );
     return forge.listProjectsPaged
       ? forge.listProjectsPaged()

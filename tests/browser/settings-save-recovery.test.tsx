@@ -259,9 +259,8 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
   {
     await openSettings("Intelligence");
     const picker = () =>
-      row("firstmate-model")?.querySelector<HTMLSelectElement>(
-        'select[aria-label="GM model"]',
-      ) ?? null;
+      row("firstmate-model")?.querySelector<HTMLSelectElement>('select[aria-label="GM model"]') ??
+      null;
     await expect.poll(() => picker()?.disabled).toBe(false);
     await expect.poll(() => picker()?.options.length ?? 0).toBeGreaterThan(1);
     const pick = [...(picker()?.options ?? [])].find(

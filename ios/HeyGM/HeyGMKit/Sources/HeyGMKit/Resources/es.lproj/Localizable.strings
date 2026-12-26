@@ -8011,6 +8011,8 @@
 "settingsRunbookFormalVerificationName" = "Verificación formal";
 "settingsRunbookGameCraftDescription" = "Cómo planear, crear, probar y pulir un juego, con una skill para cada parte del trabajo.";
 "settingsRunbookGameCraftName" = "Creación de juegos";
+"settingsRunbookGameFunDescription" = "Averigua por qué un juego no divierte o se siente raro, y muestra arreglos para elegir.";
+"settingsRunbookGameFunName" = "Cuando el juego no convence";
 "settingsRunbookHeartbeatDescription" = "Cuando un trabajo empieza a esperar sin nada que lo retome, o tras 55 minutos sin actividad, tu GM lo revisa, lo hace avanzar o te pregunta una vez.";
 "settingsRunbookHeartbeatName" = "Latido";
 "settingsRunbookLessonsDescription" = "Guía y piezas de tarjeta para aprender y practicar.";
@@ -8866,6 +8868,17 @@
 "settleFollowupDeferred" = "tras esta fusión, espera a que pulses Iniciar";
 "settleFollowupDeferredSentence" = "Espera a que esto se fusione y luego a que pulses Iniciar. No retrasa esta fusión.";
 "settleFollowupFilingVerdict" = "Veredicto de tu GM: %1$@";
+"settleGameCheckCouldNotTell" = "sin resultado claro";
+"settleGameCheckEarlier" = "hecha en una versión anterior";
+"settleGameCheckFailed" = "fallida";
+"settleGameCheckLabel" = "Prueba del juego";
+"settleGameCheckNotPlayed" = "Nadie ha jugado aún a esta versión.";
+"settleGameCheckPartlyTested" = "sin probar en parte";
+"settleGameCheckPassed" = "superada";
+"settleGameCheckRowCouldNotTell" = "%1$@: sin resultado claro.";
+"settleGameCheckRowFailed" = "%1$@: fallida.";
+"settleGameCheckRowNotTested" = "%1$@: sin probar.";
+"settleGameCheckRowPassed" = "%1$@: superada.";
 "settleHoldAllowance" = "espera a que vuelva la asignación de tu plan: espérala o fusiónala tú";
 "settleHoldAlreadyMerged" = "ya está fusionada";
 "settleHoldAnswerTask" = "entrega una respuesta, no un cambio, así que no hay nada que fusionar";
@@ -9311,6 +9324,7 @@
 "taskHoldChecks" = "las comprobaciones";
 "taskHoldCostLimit" = "el límite de costo";
 "taskHoldDecisions" = "las decisiones abiertas";
+"taskHoldGameCheck" = "la prueba del juego";
 "taskHoldLoadLine" = "la cola de ejecuciones pesadas";
 "taskHoldParts" = "las partes abiertas";
 "taskHoldProof" = "la prueba de entrega";

@@ -282,7 +282,7 @@ describe("the core, driven with no Electron in the process", () => {
           { repoId, control: "pause" },
         ]),
       ).toEqual({ ok: true });
-      const english = "Captain, in the Batches panel · paused new batches of batched-words";
+      const english = "You, in the Batches panel · paused new batches of batched-words";
       const line = (await core.dispatch("inf:feed:recent", [])).find(
         (each) => each.text === english,
       );
@@ -458,7 +458,7 @@ describe("the core, driven with no Electron in the process", () => {
     ]);
     const recent = await core.dispatch("inf:feed:recent", []);
     expect(
-      recent.some((line) => line.text === `Captain · notifications ${initial ? "off" : "on"}`),
+      recent.some((line) => line.text === `You · notifications ${initial ? "off" : "on"}`),
     ).toBe(true);
     expect(
       recent.some((line) => line.text === `GM · notifications ${initial ? "on" : "off"}`),
@@ -643,8 +643,7 @@ describe("the core, driven with no Electron in the process", () => {
     );
     expect(
       (await core.dispatch("inf:feed:recent", [])).filter(
-        (line) =>
-          line.text === `GM · saved the standing direction "${rule}" (not heard from you)`,
+        (line) => line.text === `GM · saved the standing direction "${rule}" (not heard from you)`,
       ),
     ).toHaveLength(1);
     expect(await core.dispatch("inf:knowledge:direction", [{ id: "fix-merge" }])).toMatchObject({
@@ -697,7 +696,7 @@ describe("the core, driven with no Electron in the process", () => {
       (await core.dispatch("inf:feed:recent", [])).filter(
         (line) =>
           line.text ===
-          `Captain · revised the standing direction "${ruleConfirmed}" (now heard from you)`,
+          `You · revised the standing direction "${ruleConfirmed}" (now heard from you)`,
       ),
     ).toHaveLength(1);
     const ruleDropped = `${rule} Reworded without citing.`;

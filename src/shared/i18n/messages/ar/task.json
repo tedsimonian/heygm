@@ -194,6 +194,7 @@
   "taskHoldChecks": "الفحوصات",
   "taskHoldCostLimit": "حد التكلفة",
   "taskHoldDecisions": "القرارات المفتوحة",
+  "taskHoldGameCheck": "فحص اللعبة",
   "taskHoldLoadLine": "طابور التشغيلات الثقيلة",
   "taskHoldParts": "الأجزاء المفتوحة",
   "taskHoldProof": "إثبات التسليم",

@@ -79,7 +79,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     h.supervisor.cardActions.replyToCard(h.card.id, "start a planning crewmate for this");
     h.spec.onReply?.({
       cardId: h.card.id,
-      text: "That is your first mate's job; I passed your words on.",
+      text: "That is your GM's job; I passed your words on.",
     });
 
     const answer = await h.spec.onCloseCard?.({ cardId: h.card.id, reason: REASON });
@@ -240,7 +240,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     again.disposeAll();
   });
 
-  it("stays when the first mate ends its own card you saw, naming your first mate", async () => {
+  it("stays when the first mate ends its own card you saw, naming your GM", async () => {
     const { tools, supervisor } = await firstmateSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);

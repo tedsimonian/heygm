@@ -100,7 +100,7 @@ describe("toolCallbacks", () => {
     } as unknown as Parameters<NonNullable<ReturnType<typeof toolCallbacks>["onPrepareChange"]>>[0];
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["merge-card-files"] });
     expect(await older.onPrepareChange?.(story)).toBe(
-      "Refused: the computer where your first mate lives runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
+      "Refused: the computer where your GM lives runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
     );
     expect(asked).toEqual([]);
 
@@ -210,7 +210,7 @@ describe("toolCallbacks", () => {
       NonNullable<ReturnType<typeof toolCallbacks>["onShowMergeCard"]>
     >[0];
     const refusal =
-      "Refused: the computer where your first mate lives runs an older HeyGM that cannot keep a story's code library or binary file. Nothing was sent; write the part's own code in its markup until it is updated.";
+      "Refused: the computer where your GM lives runs an older HeyGM that cannot keep a story's code library or binary file. Nothing was sent; write the part's own code in its markup until it is updated.";
     expect(await older.onPrepareChange?.(story)).toBe(refusal);
     expect(await older.onShowMergeCard?.(shown)).toBe(refusal);
     expect(asked).toEqual([]);
@@ -295,7 +295,7 @@ describe("toolCallbacks", () => {
     const input = { path: "/repos/octo/meter/issues/11", fields: ["state", "user.login"] };
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["card-sound-clips"] });
     expect(await older.onGithubRead?.(input)).toBe(
-      "Refused: the computer where your first mate lives runs an older HeyGM that would send the whole answer, not only fields. Nothing was read.",
+      "Refused: the computer where your GM lives runs an older HeyGM that would send the whole answer, not only fields. Nothing was read.",
     );
     expect(await older.onGithubRead?.({ path: input.path })).toBe("read");
     expect(asked.map(({ fields }) => fields.input)).toEqual([{ path: input.path }]);
@@ -345,7 +345,7 @@ describe("toolCallbacks", () => {
     expect(await older.onSql?.(input)).toEqual({
       refused: "sql_invalid",
       message:
-        "Refused: the computer where your first mate lives runs an older HeyGM that cannot run queries yet. Nothing was read.",
+        "Refused: the computer where your GM lives runs an older HeyGM that cannot run queries yet. Nothing was read.",
     });
     expect(asked).toEqual([]);
 
