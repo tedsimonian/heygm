@@ -59,6 +59,28 @@ const picture = pagePicture(page || id);
 		max-height: 17rem;
 		object-fit: cover;
 	}
+	/* The picture clicks into its place, like a cartridge. */
+	@media (prefers-reduced-motion: no-preference) {
+		.page-title > :last-child {
+			animation: click 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+		}
+		.page-title > div:first-child {
+			animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+	}
+	@keyframes click {
+		from {
+			opacity: 0;
+			translate: 0 -2.5rem;
+			rotate: -6deg;
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 0.9rem;
+		}
+	}
 	@media (max-width: 40rem) {
 		.page-title:not(.wide) {
 			grid-template-columns: 1fr 5.5rem;

@@ -9,6 +9,8 @@
   "menu.make": "Making the game",
   "menu.release": "Releasing the game",
   "menu.about": "About",
+  "motion.pause": "Pause motion",
+  "motion.play": "Play motion",
   "home.title": "You’re the director. I’m the whole studio.",
   "home.text": "I’m your GM, short for Game Master. Tell me what you want to play. My helpers write the code, make the art and test it. You play every version and tell me what to change.",
   "home.start": "See how it works",
