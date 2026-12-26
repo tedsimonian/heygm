@@ -62,6 +62,7 @@ export type PlaytestsOptions = {
   start?: Partial<Record<PlaytestTarget, StartGame>>;
   look?: typeof findEngines;
   answerWaitMs?: number;
+  platform?: NodeJS.Platform;
 };
 
 type Game = { id: string; name: string };
@@ -81,7 +82,10 @@ export class Playtests {
   private firstLook: Promise<unknown> | undefined;
   private line: Promise<unknown> = Promise.resolve();
 
+  private readonly platform: NodeJS.Platform;
+
   constructor(private readonly options: PlaytestsOptions) {
+    this.platform = options.platform ?? hostPlatform();
     this.kept = this.read();
   }
 
@@ -90,7 +94,7 @@ export class Playtests {
       mayLook: this.kept.mayLook,
       engines: this.engines,
       linuxScreen:
-        hostPlatform() === "linux" && this.kept.mayLook
+        this.platform === "linux" && this.kept.mayLook
           ? linuxScreenProgram()
             ? "found"
             : "missing"
@@ -233,8 +237,8 @@ export class Playtests {
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       throw new NotTested("This copy of the app has no page to play a web game in.");
     }
-    if (target === "linux" && hostPlatform() === "linux") return startLinuxGame;
-    if (target === "windows" && hostPlatform() === "win32")
+    if (target === "linux" && this.platform === "linux") return startLinuxGame;
+    if (target === "windows" && this.platform === "win32")
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       throw new NotTested("Testing Windows programs is not built yet. A web build can be tested.");
     throw new NotTested(

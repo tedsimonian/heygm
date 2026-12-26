@@ -1,15 +1,9 @@
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ENGINE_IDS } from "@shared/engines";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { enginesNotChecked, findEngine, findEngines, versionInPath } from "./findEngines";
-
-const platform = vi.hoisted(() => ({ is: "linux" }));
-vi.mock("../platform", () => ({ hostPlatform: () => platform.is }));
-afterEach(() => {
-  platform.is = "linux";
-});
 
 function program(file: string): string {
   mkdirSync(dirname(file), { recursive: true });
@@ -36,23 +30,31 @@ describe("finding engines", () => {
     program(join(home, "Unity/Hub/Editor/6000.1.9f1/Editor/Unity"));
     const newest = program(join(home, "Unity/Hub/Editor/6000.1.12f1/Editor/Unity"));
     const version = vi.fn(noVersion);
-    const found = await findEngine("unity", { env: { PATH: "" }, home, version });
+    const found = await findEngine("unity", {
+      platform: "linux",
+      env: { PATH: "" },
+      home,
+      version,
+    });
     expect(found).toMatchObject({ state: "found", path: newest, version: "6000.1.12f1" });
     expect(version).not.toHaveBeenCalled();
   });
 
   it("reads the usual Windows places from the environment", async () => {
-    platform.is = "win32";
     const files = scratchDir("engines-");
     const editor = program(join(files, "Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor.exe"));
-    const found = await findEngine("unreal", { env: { ProgramFiles: files }, home: files });
+    const found = await findEngine("unreal", {
+      platform: "win32",
+      env: { ProgramFiles: files },
+      home: files,
+    });
     expect(found).toMatchObject({ state: "found", path: editor, version: "5.6" });
   });
 
   it("uses the folder the person pointed to, and looks elsewhere when it has gone", async () => {
     const home = scratchDir("engines-");
     const own = program(join(home, "my tools/Defold/Defold"));
-    const look = { env: { PATH: "" }, home, version: noVersion };
+    const look = { platform: "linux" as const, env: { PATH: "" }, home, version: noVersion };
     const pointed = { defold: join(home, "my tools") };
     expect(await findEngine("defold", { ...look, pointed })).toMatchObject({
       state: "found",

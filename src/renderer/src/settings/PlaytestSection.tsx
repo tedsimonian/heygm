@@ -101,7 +101,7 @@ export function PlaytestSection() {
         {found.map((engine) => (
           <SettingRow
             key={engine.id}
-            id={`playtest-engine-${engine.id}`}
+            id="playtest-engine"
             title={engine.name}
             description={engine.path}
             control={
@@ -132,7 +132,7 @@ export function PlaytestSection() {
               {missing.map((engine) => (
                 <SettingRow
                   key={engine.id}
-                  id={`playtest-engine-${engine.id}`}
+                  id="playtest-engine"
                   title={engine.name}
                   description={null}
                   control={engineButtons(engine)}

@@ -69,7 +69,6 @@ export async function play(
       else if (/did not answer/.test(String(error))) unanswered = true;
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       else
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
         doubt = `The test could not go on: ${error instanceof Error ? error.message : String(error)}.`;
     }
   }

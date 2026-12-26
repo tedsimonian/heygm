@@ -778,6 +778,12 @@ describe("ipc contract", () => {
       "inf:models:speed:set",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "inf:pictures:sent",
+      // Game tests are asked about and set up from any window the person controls (docs/playtest.md).
+      "inf:playtest:answer",
+      "inf:playtest:forget",
+      "inf:playtest:get",
+      "inf:playtest:look",
+      "inf:playtest:place",
       // INF-6295: a phone draws the app's own panels the computer shows.
       "inf:plugins:allow",
       "inf:plugins:app-panel-files",

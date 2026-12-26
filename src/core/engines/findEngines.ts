@@ -161,8 +161,12 @@ function filled(pattern: string, env: NodeJS.ProcessEnv, home: string): string |
   return missing ? null : text.replaceAll("\\", "/");
 }
 
-export function onSearchPath(names: readonly string[], env: NodeJS.ProcessEnv): string | null {
-  const windows = hostPlatform() === "win32";
+export function onSearchPath(
+  names: readonly string[],
+  env: NodeJS.ProcessEnv,
+  platform: NodeJS.Platform = hostPlatform(),
+): string | null {
+  const windows = platform === "win32";
   const path = Object.entries(env).find(([name]) => name.toUpperCase() === "PATH")?.[1] ?? "";
   for (const folder of path.split(delimiter)) {
     if (!folder) continue;
@@ -215,6 +219,7 @@ function askVersion(program: string, args: readonly string[]): Promise<string | 
 }
 
 export type EngineLook = {
+  platform?: NodeJS.Platform;
   env?: NodeJS.ProcessEnv;
   home?: string;
   /** Folders the person pointed to. */
@@ -227,13 +232,14 @@ export async function findEngine(id: EngineId, look: EngineLook = {}): Promise<E
   const row = { id, name, page, path: null, version: null, pointed: false };
   if (needs === "browser") return { ...row, state: "browser" };
   const env = look.env ?? hostEnv();
+  const platform = look.platform ?? hostPlatform();
   const place = PLACES[id];
   const folder = look.pointed?.[id];
   const own = folder ? programIn(id, folder) : null;
-  const usual = (hostPlatform() === "win32" ? place.windows : place.linux) ?? [];
+  const usual = (platform === "win32" ? place.windows : place.linux) ?? [];
   const path =
     own ??
-    (place.names ? onSearchPath(place.names, env) : null) ??
+    (place.names ? onSearchPath(place.names, env, platform) : null) ??
     usual
       .map((pattern) => filled(pattern, env, look.home ?? homedir()))
       .flatMap((pattern) => (pattern ? placesMatching(pattern) : []))[0] ??

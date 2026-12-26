@@ -7,8 +7,6 @@ import { enginesNotChecked } from "../engines/findEngines";
 import { NotTested, type StartGame } from "./game";
 import { type PlaytestRequest, Playtests, type PlaytestsOptions } from "./playtests";
 
-vi.mock("../platform", () => ({ hostPlatform: () => "linux" }));
-
 const plan = {
   name: "Start",
   target: "web",
@@ -31,6 +29,7 @@ function setUp(more: Partial<PlaytestsOptions> = {}) {
     changed: (view) => views.push(view),
     start: { web: start },
     look: async () => enginesNotChecked(),
+    platform: "linux",
     ...more,
   };
   const playtests = new Playtests(options);
