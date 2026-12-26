@@ -14,6 +14,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft and our own job recipes and design lessons, and a second one for "this is not fun".
+- **Game code.** Added our own skill, `game-code`, on simple code structure and choosing a coding language.
 - **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
 - **The GM.** The agent the person talks to is called the GM in every language.
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.

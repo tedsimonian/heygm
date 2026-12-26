@@ -318,6 +318,7 @@ Its guide also holds the seven job recipes,
 the pillar each job serves and when to ask for a careful review;
 its crew and review sections and its `game-map` skill hold what a crewmate and a reviewer do with a game's own checks (`docs/game-map.md`),
 and six more skills hold the project's own design lessons.
+Its `game-code` skill holds when a game's code earns more structure and how to pick its coding language.
 When the game feels off holds the guide the first mate reads when a person says a game is not fun or feels wrong:
 the likely cause as a guess,
 two or three small fixes shown as sketches,

@@ -35,6 +35,7 @@ These skills say what makes a game good. Open them the same way, still never mor
 - One look across art, light and sound: game-direction.
 - Voices and recording: game-voice.
 - Memory, long pauses, crashes on small computers: game-memory-and-stutter.
+- Starting a game's code, its coding language, code that keeps breaking, other developers joining: game-code.
 - A build that feels wrong and nobody knows why: read the game-fun guide yourself first.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
@@ -52,7 +53,7 @@ Ask once which languages the game should speak, before the look and the engine a
 | Prepare a release | Start from a clean copy. Build, install, play from the start, save and load | Every check passed on the build the person will send out |
 
 ## Brief the helper
-The first rule is: do not overengineer. Ask for the plainest build that does the job, and think about more structure only when a feature needs it or a real problem shows up.
+The first rule is: do not overengineer. Ask for the plainest build that does the job, and think about more structure only when a feature needs it or a real problem shows up. The code's structure and coding language are picked in the background: do not make the person choose. Say the language once, with its reason, and change it if they or their studio prefer another.
 
 1. Say the recipe, what the player should notice, what must not change, the files it may touch and which checks prove it.
 2. Name the pillar the job serves. If it serves none, ask once whether to change it, keep it for later or do it anyway. If it fights one, say so once, before work starts. Then do what the person picks and do not raise it again. Pause, saving, settings, accessibility and bug fixes need no pillar.

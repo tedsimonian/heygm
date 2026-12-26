@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "game-code",
+      "kind": "feature",
+      "title": "Simple game code that other developers can pick up",
+      "body": "HeyGM now picks your game's coding language and code structure for you, keeps both as simple as the game allows, and says why in one sentence. You or your studio can always choose differently.",
+      "area": "crewmates",
+      "noPicture": "It changes how the crew writes a game's code, not a view.",
+      "noDocsSite": "The docs site's pages belong to the website's own work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
