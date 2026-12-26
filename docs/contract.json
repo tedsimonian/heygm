@@ -173162,6 +173162,2385 @@
         ]
       }
     },
+    "inf:game:list": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "repoId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "step": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "demo",
+                    "plan",
+                    "build",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engine": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "problem": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "unreadable",
+                    "newer"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "repoId",
+            "name",
+            "step",
+            "engine",
+            "problem"
+          ]
+        }
+      }
+    },
+    "inf:game:open": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "demo",
+                  "plan",
+                  "build",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "demo",
+                    "plan",
+                    "build",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:start": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "way": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "help",
+                  "picture",
+                  "existing"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "way"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "demo",
+                  "plan",
+                  "build",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "demo",
+                    "plan",
+                    "build",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:change": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "object",
+            "properties": {
+              "set": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "clear": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "way",
+                    "levels",
+                    "purpose",
+                    "hours",
+                    "platforms",
+                    "gameLanguages",
+                    "pitch",
+                    "genre",
+                    "feelings",
+                    "features",
+                    "retry",
+                    "size",
+                    "look",
+                    "style",
+                    "palette",
+                    "artist",
+                    "work",
+                    "language",
+                    "engine",
+                    "engineReady",
+                    "roughGame",
+                    "demoGame"
+                  ]
+                }
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "step": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "prototype",
+                      "demo",
+                      "plan",
+                      "build",
+                      "polish",
+                      "release",
+                      "live"
+                    ]
+                  },
+                  "to": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "passed",
+                      "skipped"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              "leave": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "demo",
+                  "plan",
+                  "build",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "demo",
+                    "plan",
+                    "build",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:add-picture": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "demo",
+                  "plan",
+                  "build",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "demo",
+                    "plan",
+                    "build",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:engine-here": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "listed"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "other"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "found",
+              "browser",
+              "missing",
+              "unknown"
+            ]
+          },
+          "where": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      }
+    },
     "inf:work:card": {
       "effect": "change",
       "reach": "work",

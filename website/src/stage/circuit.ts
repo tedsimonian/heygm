@@ -9,6 +9,7 @@ type Point = [x: number, y: number];
 
 const TRAIL = 7; // squares in one signal
 const SPARKS = 10; // squares that jump out of a connector
+const LOOP = 4; // From this step, counted from 0, a green light runs back to the step before it, and round again.
 const BARS = 200;
 const FOOT = 0.98; // how far the foot of a cartridge is below its middle
 const EDGE = 0.72; // how far the side of a connector is from its middle
@@ -73,11 +74,14 @@ export function makeCircuit(count: number) {
 	const signals = new THREE.InstancedMesh(square, flat('#ffbe2e'), count * TRAIL);
 	const sparks = new THREE.InstancedMesh(square, flat('#ffbe2e'), count * SPARKS);
 	const connectors = Array.from({ length: count }, makeConnector);
-	for (const m of [wire, signals, sparks]) m.frustumCulled = false;
-	group.add(wire, signals, sparks, ...connectors.map((c) => c.group));
+	const echo = new THREE.InstancedMesh(square, flat('#2fbf8f'), TRAIL * 2);
+	for (const m of [wire, signals, sparks, echo]) m.frustumCulled = false;
+	group.add(wire, signals, sparks, echo, ...connectors.map((c) => c.group));
 
 	const sent = new Array<number>(count + 1).fill(0); // how far each signal is, from 0 to 1. The first one is the way in.
 	const since = new Array<number>(count).fill(9); // seconds since each cartridge plugged in
+	let round = 0; // seconds since the loop began
+	let again = false; // the light of the loop is at the step before
 	const at = new THREE.Matrix4();
 	const spot = new THREE.Vector3();
 	const size = new THREE.Vector3();
@@ -89,8 +93,10 @@ export function makeCircuit(count: number) {
 		paint(dark: boolean) {
 			wire.material.color.set(dark ? '#ffbe2e' : '#d9962a');
 			signals.material.color.set(dark ? '#fff0c4' : '#f08a00');
+			echo.material.color.set(dark ? '#5ff0b4' : '#1fa87a');
 		},
-		/** `plugged` is how many cartridges are in. With `dt` 0 the scene is paused, and everything is at its end. */
+		/** `plugged` is how many cartridges are in. With `dt` 0 the scene is paused, and everything is at its end.
+		 *  Says which step the light of the loop is at, or -1. */
 		update(spots: Spot[], plugged: number, dt: number) {
 			const oneColumn = spots.length > 1 && same(spots[0].x, spots[1].x);
 			const ways = [wayIn(spots[0], oneColumn), ...spots.map((s, i) => (spots[i + 1] ? wayTo(s, spots[i + 1]) : wayOut(s, oneColumn)))];
@@ -149,7 +155,23 @@ export function makeCircuit(count: number) {
 					place(sparks, i * SPARKS + k, [x, y], 0.5, plug && life < 1 ? 0.1 * (1 - life) + 0.02 : 0);
 				}
 			});
-			signals.instanceMatrix.needsUpdate = sparks.instanceMatrix.needsUpdate = true;
+			// The loop: from the demo back to building the next piece, and to the demo again
+			const back = ways[LOOP];
+			const looping = plugged === LOOP + 1 && sent[LOOP] === 1;
+			round = looping ? round + dt : 0;
+			const trip = lengthOf(back);
+			const time = 0.5 + trip * 0.11; // seconds for one way
+			const lap = Math.max(0, round - 0.9) % (time * 2 + 1.6);
+			const returning = lap > time + 0.8;
+			const gone = Math.min(trip + TRAIL * 2 * GAP, ((returning ? lap - time - 0.8 : lap) / time) * trip);
+			for (let k = 0; k < TRAIL * 2; k++) {
+				const d = gone - k * GAP;
+				const shown = looping && round > 0.9 && d > 0 && d < trip;
+				place(echo, k, pointAt(back, returning ? d : trip - d), 0.05, shown ? 0.2 - k * 0.01 : 0);
+			}
+			again = looping && round > 0.9 && lap > time && lap < time + 1.4;
+			echo.instanceMatrix.needsUpdate = signals.instanceMatrix.needsUpdate = sparks.instanceMatrix.needsUpdate = true;
+			return again ? LOOP - 1 : -1;
 		},
 	};
 }

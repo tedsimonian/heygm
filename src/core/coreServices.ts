@@ -55,6 +55,7 @@ import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
+import type { GamePaths } from "./game/gamePaths";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
@@ -288,6 +289,8 @@ export type CoreServices = {
   /** This run's note in the data folder (src/core/runNote.ts); a quit ends it. */
   runNote: RunNote;
   repos: RepoRegistry;
+  /** Each game's path from an idea to a release (docs/game-path.md). */
+  gamePaths: GamePaths;
   /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;

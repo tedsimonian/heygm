@@ -67,6 +67,7 @@ export const LEDGER: Ledger = {
   "inf:spent-starts": tool,
   "inf:spent-starts:answer": tool,
   "inf:repos:offer-folder": windowOnly,
+  "inf:game:add-picture": windowOnly,
   "inf:tasks:show": tool,
   "inf:update:status": windowOnly,
   "inf:update:check": windowOnly,

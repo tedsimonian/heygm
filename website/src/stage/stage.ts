@@ -272,7 +272,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		if (mapOn) {
 			const rList = box(list);
 			const pinned = rMap.height > h * 1.4;
-			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.9 : (h * 0.82 - rList.top) / (rList.height + h * 0.1);
+			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.76 : (h * 0.92 - rList.top) / (rList.height + h * 0.1);
 			const steps = done * cells.length;
 			plugged = clamp(Math.floor(steps + 1 - PLUG), 0, cells.length);
 			told = plugged;
@@ -294,9 +294,9 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 				const high = 0.75 * p.s * (1 - click(clamp((go - 0.84) / 0.16)));
 				travel(o, { x: p.x, y: p.y + high, z: 0.1, s: p.s * (1 + up * 0.05), rx: -0.1, ry: up * Math.sin(t * 5) * 0.12, rz: 0 }, pose, (1 - clamp(go / 0.8)) * 0.72);
 				li.classList.toggle('in', i < plugged);
-				li.classList.toggle('now', i === told - 1);
 			});
-			circuit.update(spots, plugged, dt);
+			const again = circuit.update(spots, plugged, dt);
+			cells.forEach((c, i) => c.closest('li')!.classList.toggle('now', i === told - 1 || i === again));
 			tell.forEach((el, i) => el.classList.toggle('on', i === told));
 			if (plugged > 0) slot = `step${plugged}`;
 		}

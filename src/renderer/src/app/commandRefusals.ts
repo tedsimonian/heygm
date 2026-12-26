@@ -386,6 +386,7 @@ const REFUSALS: Readonly<
     facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.go-to": (s) => (s.cards.some(searchableCard) ? null : m.refuseNoCardsAreOpen()),
   "settings.find": () => null,
+  "game.open": () => null,
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,
   "cards.next-new": (s) => {

@@ -7,6 +7,7 @@ import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
+import { GamePath } from "../game/GamePath";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -216,7 +217,7 @@ export function App() {
           store.showList();
         } else if (store.recording) {
           store.abandonRecording();
-        } else if (store.view === "settings") {
+        } else if (store.view === "settings" || (store.view === "game" && untaken)) {
           store.setView("home");
         } else if (!event.defaultPrevented && !event.isComposing && !store.recordingKeys) {
           leaveMessageField();
@@ -263,7 +264,7 @@ export function App() {
   // Settings folds the rails away rather than ending them, so every panel's
   // page runs on behind it and comes back as it was (outside request #2080).
   // Before paint, so Settings never draws a frame with the rails beside it.
-  const away = view === "settings";
+  const away = view !== "home";
   useLayoutEffect(() => {
     foldRails("settings", away);
     return () => foldRails("settings", false);
@@ -326,6 +327,7 @@ export function App() {
         >
           {board && <HomeScreen />}
           {view === "settings" && <SettingsScreen />}
+          {view === "game" && !controlOff && <GamePath />}
         </div>
         {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
       </div>

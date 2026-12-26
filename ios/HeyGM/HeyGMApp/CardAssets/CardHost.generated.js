@@ -101683,6 +101683,9205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I couldn’t confirm the restart. Check the latest reading before trying again.`;
   }
+  function gameAndroidNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاختبار لعبة على Android تحتاج إلى محاكي Android، أي هاتف افتراضي على حاسوبك. يمكنني أن أريك طريقة إعداده لاحقًا.`;
+      case "cs":
+        return `K otestování hry pro Android potřebujete emulátor Androidu, tedy napodobený telefon v počítači. Později vám ukážu, jak ho nastavit.`;
+      case "de":
+        return `Um ein Android-Spiel zu testen, brauchst du einen Android-Emulator, also ein nachgebildetes Handy auf deinem Computer. Ich kann dir später zeigen, wie du ihn einrichtest.`;
+      case "es":
+        return `Para probar un juego de Android necesitas un emulador de Android, un teléfono simulado en tu ordenador. Más adelante puedo enseñarte a configurarlo.`;
+      case "fr":
+        return `Pour tester un jeu Android, il vous faut un émulateur Android, un téléphone simulé sur votre ordinateur. Je pourrai vous montrer comment l’installer plus tard.`;
+      case "ja":
+        return `Android ゲームを試すには、Android エミュレーター（コンピューター上の仮のスマートフォン）が必要です。設定方法はあとでご案内します。`;
+      case "ko":
+        return `Android 게임을 시험하려면 컴퓨터 안의 가상 휴대폰인 Android 에뮬레이터가 필요해요. 설정 방법은 나중에 알려 드릴게요.`;
+      case "pl":
+        return `Aby przetestować grę na Androida, potrzebujesz emulatora Androida, czyli udawanego telefonu na komputerze. Później mogę pokazać, jak go skonfigurować.`;
+      case "pt-BR":
+        return `Para testar um jogo de Android, você precisa de um emulador de Android, um celular simulado no seu computador. Posso mostrar como configurar mais tarde.`;
+      case "ru":
+        return `Чтобы проверить игру для Android, нужен эмулятор Android, то есть имитация телефона на компьютере. Позже я покажу, как его настроить.`;
+      case "vi":
+        return `Để thử trò chơi Android, bạn cần trình giả lập Android, tức một chiếc điện thoại mô phỏng trên máy tính. Tôi có thể chỉ bạn cách cài đặt sau.`;
+      case "zh-Hans":
+        return `要测试 Android 游戏，你需要一个 Android 模拟器，也就是电脑上的虚拟手机。我稍后可以教你怎么设置。`;
+      case "zh-Hant":
+        return `要測試 Android 遊戲，你需要一個 Android 模擬器，也就是電腦上的虛擬手機。我稍後可以教你怎麼設定。`;
+      case "en-XA":
+        return `[Ţö ţéšţ áñ Åñðŕöîð ĝáɱé ýöû ñééð áñ Åñðŕöîð éɱûļáţöŕ, á þŕéţéñð þĥöñé öñ ýöûŕ çöɱþûţéŕ. Î çáñ šĥöŵ ýöû ĥöŵ ţö šéţ îţ ûþ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To test an Android game you need an Android emulator, a pretend phone on your computer. I can show you how to set it up later.‬`;
+    }
+    return `To test an Android game you need an Android emulator, a pretend phone on your computer. I can show you how to set it up later.`;
+  }
+  function gameArtistFree() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حزم رسوم مجانية`;
+      case "cs":
+        return `Bezplatné balíčky grafiky`;
+      case "de":
+        return `Kostenlose Grafikpakete`;
+      case "es":
+        return `Paquetes de arte gratuitos`;
+      case "fr":
+        return `Packs graphiques gratuits`;
+      case "ja":
+        return `無料のアート素材`;
+      case "ko":
+        return `무료 아트 팩`;
+      case "pl":
+        return `Darmowe paczki grafik`;
+      case "pt-BR":
+        return `Pacotes de arte gratuitos`;
+      case "ru":
+        return `Бесплатные наборы графики`;
+      case "vi":
+        return `Gói đồ họa miễn phí`;
+      case "zh-Hans":
+        return `免费美术素材包`;
+      case "zh-Hant":
+        return `免費美術素材包`;
+      case "en-XA":
+        return `[Ƒŕéé áŕţ þáçķš ~~~~~]`;
+      case "ar-XB":
+        return `‮Free art packs‬`;
+    }
+    return `Free art packs`;
+  }
+  function gameArtistHelpers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يصنعها GM`;
+      case "cs":
+        return `Udělá ji GM`;
+      case "de":
+        return `Der GM macht sie`;
+      case "es":
+        return `Lo hace el GM`;
+      case "fr":
+        return `Le GM les fait`;
+      case "ja":
+        return `GM が作る`;
+      case "ko":
+        return `GM이 만들어요`;
+      case "pl":
+        return `Robi ją GM`;
+      case "pt-BR":
+        return `O GM faz`;
+      case "ru":
+        return `Её сделает GM`;
+      case "vi":
+        return `GM làm`;
+      case "zh-Hans":
+        return `由 GM 制作`;
+      case "zh-Hant":
+        return `由 GM 製作`;
+      case "en-XA":
+        return `[Ţĥé ĜṀ ɱáķéš îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮The GM makes it‬`;
+    }
+    return `The GM makes it`;
+  }
+  function gameArtistMe() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصنعها بنفسي`;
+      case "cs":
+        return `Dělám ji já`;
+      case "de":
+        return `Ich mache sie`;
+      case "es":
+        return `Lo hago yo`;
+      case "fr":
+        return `Je les fais`;
+      case "ja":
+        return `自分で作る`;
+      case "ko":
+        return `제가 만들어요`;
+      case "pl":
+        return `Robię ją ja`;
+      case "pt-BR":
+        return `Eu faço`;
+      case "ru":
+        return `Её делаю я`;
+      case "vi":
+        return `Tôi tự làm`;
+      case "zh-Hans":
+        return `我自己制作`;
+      case "zh-Hant":
+        return `我自己製作`;
+      case "en-XA":
+        return `[Î ɱáķé îţ ~~~]`;
+      case "ar-XB":
+        return `‮I make it‬`;
+    }
+    return `I make it`;
+  }
+  function gameArtistTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من يصنع الرسوم النهائية؟`;
+      case "cs":
+        return `Kdo dělá konečnou grafiku?`;
+      case "de":
+        return `Wer macht die endgültigen Grafiken?`;
+      case "es":
+        return `¿Quién hace el arte final?`;
+      case "fr":
+        return `Qui fait les graphismes finaux ?`;
+      case "ja":
+        return `仕上げのアートは誰が作りますか？`;
+      case "ko":
+        return `최종 아트는 누가 만드나요?`;
+      case "pl":
+        return `Kto robi końcową grafikę?`;
+      case "pt-BR":
+        return `Quem faz a arte final?`;
+      case "ru":
+        return `Кто делает финальную графику?`;
+      case "vi":
+        return `Ai làm đồ họa hoàn chỉnh?`;
+      case "zh-Hans":
+        return `最终的美术由谁来做？`;
+      case "zh-Hant":
+        return `最終的美術由誰來做？`;
+      case "en-XA":
+        return `[Ŵĥö ɱáķéš ţĥé ƒîñáļ áŕţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Who makes the final art?‬`;
+    }
+    return `Who makes the final art?`;
+  }
+  function gameArtistWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسألك أولًا قبل أي مهمة مكلفة، مثل صنع نموذج ثلاثي الأبعاد.`;
+      case "cs":
+        return `Před každou drahou prací, třeba 3D modelem, se vás nejdřív zeptám.`;
+      case "de":
+        return `Vor jeder teuren Aufgabe, etwa einem 3D-Modell, frage ich dich zuerst.`;
+      case "es":
+        return `Te pregunto antes de cualquier trabajo costoso, como crear un modelo 3D.`;
+      case "fr":
+        return `Je vous demande toujours avant une tâche coûteuse, comme créer un modèle 3D.`;
+      case "ja":
+        return `3D モデルの作成など費用のかかる作業の前には、必ず確認します。`;
+      case "ko":
+        return `3D 모델 제작처럼 비용이 드는 작업은 항상 먼저 물어봐요.`;
+      case "pl":
+        return `Przed każdym kosztownym zadaniem, na przykład modelem 3D, najpierw cię zapytam.`;
+      case "pt-BR":
+        return `Pergunto antes de qualquer tarefa cara, como criar um modelo 3D.`;
+      case "ru":
+        return `Перед любой дорогой задачей, например 3D-моделью, я сначала спрошу вас.`;
+      case "vi":
+        return `Tôi luôn hỏi bạn trước mọi việc tốn kém, chẳng hạn làm mô hình 3D.`;
+      case "zh-Hans":
+        return `在做任何花费较大的工作（例如制作 3D 模型）之前，我都会先问你。`;
+      case "zh-Hant":
+        return `在做任何花費較大的工作（例如製作 3D 模型）之前，我都會先問你。`;
+      case "en-XA":
+        return `[Î ášķ ýöû ƒîŕšţ ƀéƒöŕé áñý çöšţļý ĵöƀ, šûçĥ áš ɱáķîñĝ á 3Ð ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I ask you first before any costly job, such as making a 3D model.‬`;
+    }
+    return `I ask you first before any costly job, such as making a 3D model.`;
+  }
+  function gameAskHelp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعدني على الاختيار`;
+      case "cs":
+        return `Pomoct mi vybrat`;
+      case "de":
+        return `Hilf mir wählen`;
+      case "es":
+        return `Ayúdame a elegir`;
+      case "fr":
+        return `M’aider à choisir`;
+      case "ja":
+        return `選ぶのを手伝ってもらう`;
+      case "ko":
+        return `고르는 것 도와주세요`;
+      case "pl":
+        return `Pomóż mi wybrać`;
+      case "pt-BR":
+        return `Me ajude a escolher`;
+      case "ru":
+        return `Помочь мне выбрать`;
+      case "vi":
+        return `Giúp tôi chọn`;
+      case "zh-Hans":
+        return `帮我选择`;
+      case "zh-Hant":
+        return `幫我選擇`;
+      case "en-XA":
+        return `[Ĥéļþ ɱé çĥööšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Help me choose‬`;
+    }
+    return `Help me choose`;
+  }
+  function gameBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجوع`;
+      case "cs":
+        return `Zpět`;
+      case "de":
+        return `Zurück`;
+      case "es":
+        return `Atrás`;
+      case "fr":
+        return `Retour`;
+      case "ja":
+        return `戻る`;
+      case "ko":
+        return `뒤로`;
+      case "pl":
+        return `Wstecz`;
+      case "pt-BR":
+        return `Voltar`;
+      case "ru":
+        return `Назад`;
+      case "vi":
+        return `Quay lại`;
+      case "zh-Hans":
+        return `返回`;
+      case "zh-Hant":
+        return `返回`;
+      case "en-XA":
+        return `[Ɓáçķ ~~]`;
+      case "ar-XB":
+        return `‮Back‬`;
+    }
+    return `Back`;
+  }
+  function gameChangeAnswers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير إجابة`;
+      case "cs":
+        return `Změnit odpověď`;
+      case "de":
+        return `Antwort ändern`;
+      case "es":
+        return `Cambiar una respuesta`;
+      case "fr":
+        return `Modifier une réponse`;
+      case "ja":
+        return `答えを変える`;
+      case "ko":
+        return `답 바꾸기`;
+      case "pl":
+        return `Zmień odpowiedź`;
+      case "pt-BR":
+        return `Mudar uma resposta`;
+      case "ru":
+        return `Изменить ответ`;
+      case "vi":
+        return `Đổi câu trả lời`;
+      case "zh-Hans":
+        return `修改答案`;
+      case "zh-Hant":
+        return `修改答案`;
+      case "en-XA":
+        return `[Çĥáñĝé áñ áñšŵéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Change an answer‬`;
+    }
+    return `Change an answer`;
+  }
+  function gameCheckDemo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللاعبون الجدد يستمتعون بالعرض التجريبي`;
+      case "cs":
+        return `Demo baví nové lidi`;
+      case "de":
+        return `Neue Leute haben Spaß an der Demo`;
+      case "es":
+        return `La gente nueva disfruta de la demo`;
+      case "fr":
+        return `Les nouveaux joueurs aiment la démo`;
+      case "ja":
+        return `初めての人がデモを楽しんでいます`;
+      case "ko":
+        return `처음 하는 사람도 데모를 즐겨요`;
+      case "pl":
+        return `Nowym osobom podoba się demo`;
+      case "pt-BR":
+        return `Pessoas novas gostam da demo`;
+      case "ru":
+        return `Демо нравится новым людям`;
+      case "vi":
+        return `Người chơi mới thích bản demo`;
+      case "zh-Hans":
+        return `新玩家喜欢演示版`;
+      case "zh-Hant":
+        return `新玩家喜歡試玩版`;
+      case "en-XA":
+        return `[Ñéŵ þéöþļé éñĵöý ţĥé ðéɱö ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮New people enjoy the demo‬`;
+    }
+    return `New people enjoy the demo`;
+  }
+  function gameCheckEngineChosen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم اختيار طريقة البناء`;
+      case "cs":
+        return `Je vybráno, v čem hra vznikne`;
+      case "de":
+        return `Du hast gewählt, womit du es baust`;
+      case "es":
+        return `Has elegido cómo construirlo`;
+      case "fr":
+        return `Vous avez choisi comment le construire`;
+      case "ja":
+        return `作り方を選びました`;
+      case "ko":
+        return `만드는 방법을 골랐어요`;
+      case "pl":
+        return `Wiadomo, na czym powstanie gra`;
+      case "pt-BR":
+        return `Você escolheu como construir`;
+      case "ru":
+        return `Вы выбрали, на чём делать игру`;
+      case "vi":
+        return `Bạn đã chọn cách xây dựng`;
+      case "zh-Hans":
+        return `你已选好用什么来做`;
+      case "zh-Hant":
+        return `你已選好用什麼來做`;
+      case "en-XA":
+        return `[Ýöû þîçķéð ĥöŵ ţö ƀûîļð îţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You picked how to build it‬`;
+    }
+    return `You picked how to build it`;
+  }
+  function gameCheckEngineReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحرك موجود على حاسوبك`;
+      case "cs":
+        return `Engine je ve vašem počítači`;
+      case "de":
+        return `Die Engine ist auf deinem Computer`;
+      case "es":
+        return `El motor está en tu ordenador`;
+      case "fr":
+        return `Le moteur est sur votre ordinateur`;
+      case "ja":
+        return `エンジンがコンピューターにあります`;
+      case "ko":
+        return `엔진이 컴퓨터에 있어요`;
+      case "pl":
+        return `Silnik jest na twoim komputerze`;
+      case "pt-BR":
+        return `O motor está no seu computador`;
+      case "ru":
+        return `Движок есть на вашем компьютере`;
+      case "vi":
+        return `Engine có trên máy tính của bạn`;
+      case "zh-Hans":
+        return `引擎已在你的电脑上`;
+      case "zh-Hant":
+        return `引擎已在你的電腦上`;
+      case "en-XA":
+        return `[Ţĥé éñĝîñé îš öñ ýöûŕ çöɱþûţéŕ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The engine is on your computer‬`;
+    }
+    return `The engine is on your computer`;
+  }
+  function gameCheckEngineRuns() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشروع تجريبي يعمل`;
+      case "cs":
+        return `Zkušební projekt se spustí`;
+      case "de":
+        return `Ein Testprojekt startet`;
+      case "es":
+        return `Un proyecto de prueba arranca`;
+      case "fr":
+        return `Un projet de test démarre`;
+      case "ja":
+        return `テスト用プロジェクトが起動します`;
+      case "ko":
+        return `테스트 프로젝트가 실행돼요`;
+      case "pl":
+        return `Projekt testowy się uruchamia`;
+      case "pt-BR":
+        return `Um projeto de teste abre`;
+      case "ru":
+        return `Пробный проект запускается`;
+      case "vi":
+        return `Một dự án thử khởi động được`;
+      case "zh-Hans":
+        return `测试项目可以启动`;
+      case "zh-Hant":
+        return `測試專案可以啟動`;
+      case "en-XA":
+        return `[Å ţéšţ þŕöĵéçţ šţáŕţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A test project starts‬`;
+    }
+    return `A test project starts`;
+  }
+  function gameCheckExplained() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شخص جديد يفهم الفكرة`;
+      case "cs":
+        return `Někdo nový nápadu rozumí`;
+      case "de":
+        return `Jemand Neues versteht die Idee`;
+      case "es":
+        return `Alguien nuevo entiende la idea`;
+      case "fr":
+        return `Une personne qui le découvre comprend l’idée`;
+      case "ja":
+        return `初めての人にもアイデアが伝わります`;
+      case "ko":
+        return `처음 듣는 사람도 아이디어를 이해해요`;
+      case "pl":
+        return `Ktoś nowy rozumie pomysł`;
+      case "pt-BR":
+        return `Alguém novo entende a ideia`;
+      case "ru":
+        return `Новый человек понимает идею`;
+      case "vi":
+        return `Người mới nghe cũng hiểu ý tưởng`;
+      case "zh-Hans":
+        return `第一次听的人也能明白这个想法`;
+      case "zh-Hant":
+        return `第一次聽的人也能明白這個點子`;
+      case "en-XA":
+        return `[Šöɱéöñé ñéŵ ûñðéŕšţáñðš ţĥé îðéá ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Someone new understands the idea‬`;
+    }
+    return `Someone new understands the idea`;
+  }
+  function gameCheckHelpLevel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعرف مقدار الشرح المطلوب`;
+      case "cs":
+        return `Vím, jak moc vysvětlovat`;
+      case "de":
+        return `Ich weiß, wie viel ich erklären soll`;
+      case "es":
+        return `Sé cuánto debo explicar`;
+      case "fr":
+        return `Je sais à quel point expliquer`;
+      case "ja":
+        return `どこまで説明すればよいか分かっています`;
+      case "ko":
+        return `얼마나 설명해야 하는지 알아요`;
+      case "pl":
+        return `Wiem, jak dużo wyjaśniać`;
+      case "pt-BR":
+        return `Sei quanto explicar`;
+      case "ru":
+        return `Я знаю, насколько подробно объяснять`;
+      case "vi":
+        return `Tôi biết cần giải thích bao nhiêu`;
+      case "zh-Hans":
+        return `我知道该解释多少`;
+      case "zh-Hant":
+        return `我知道該解釋多少`;
+      case "en-XA":
+        return `[Î ķñöŵ ĥöŵ ɱûçĥ ţö éẋþļáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I know how much to explain‬`;
+    }
+    return `I know how much to explain`;
+  }
+  function gameCheckKind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعرف نوع اللعبة`;
+      case "cs":
+        return `Víme, jaká hra to je`;
+      case "de":
+        return `Wir wissen, was für ein Spiel es ist`;
+      case "es":
+        return `Sabemos qué tipo de juego es`;
+      case "fr":
+        return `Nous savons quel genre de jeu c’est`;
+      case "ja":
+        return `どんな種類のゲームか決まっています`;
+      case "ko":
+        return `어떤 종류의 게임인지 알아요`;
+      case "pl":
+        return `Wiemy, jaka to gra`;
+      case "pt-BR":
+        return `Sabemos que tipo de jogo é`;
+      case "ru":
+        return `Мы знаем, что это за игра`;
+      case "vi":
+        return `Chúng ta biết đây là loại trò chơi nào`;
+      case "zh-Hans":
+        return `我们知道这是哪一类游戏`;
+      case "zh-Hant":
+        return `我們知道這是哪一類遊戲`;
+      case "en-XA":
+        return `[Ŵé ķñöŵ ŵĥáţ ķîñð öƒ ĝáɱé îţ îš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮We know what kind of game it is‬`;
+    }
+    return `We know what kind of game it is`;
+  }
+  function gameCheckPictureOwners() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لكل صورة مالك مسجَّل`;
+      case "cs":
+        return `U každého obrázku je zapsaný vlastník`;
+      case "de":
+        return `Zu jedem Bild steht, wem es gehört`;
+      case "es":
+        return `Cada imagen tiene anotado de quién es`;
+      case "fr":
+        return `Chaque image a un propriétaire noté`;
+      case "ja":
+        return `どの画像にも持ち主が記録されています`;
+      case "ko":
+        return `모든 그림에 주인이 적혀 있어요`;
+      case "pl":
+        return `Każdy obrazek ma zapisanego właściciela`;
+      case "pt-BR":
+        return `Cada imagem tem o dono anotado`;
+      case "ru":
+        return `Для каждой картинки записан её владелец`;
+      case "vi":
+        return `Mỗi hình ảnh đều ghi rõ chủ sở hữu`;
+      case "zh-Hans":
+        return `每张图片都写明了归谁所有`;
+      case "zh-Hant":
+        return `每張圖片都寫明了屬於誰`;
+      case "en-XA":
+        return `[Éṽéŕý þîçţûŕé ĥáš áñ öŵñéŕ ŵŕîţţéñ ðöŵñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every picture has an owner written down‬`;
+    }
+    return `Every picture has an owner written down`;
+  }
+  function gameCheckPitch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفكرة تتسع في جملة واحدة`;
+      case "cs":
+        return `Nápad se vejde do jedné věty`;
+      case "de":
+        return `Die Idee passt in einen Satz`;
+      case "es":
+        return `La idea cabe en una frase`;
+      case "fr":
+        return `L’idée tient en une phrase`;
+      case "ja":
+        return `アイデアが一文に収まっています`;
+      case "ko":
+        return `아이디어가 한 문장에 담겨요`;
+      case "pl":
+        return `Pomysł mieści się w jednym zdaniu`;
+      case "pt-BR":
+        return `A ideia cabe em uma frase`;
+      case "ru":
+        return `Идея помещается в одно предложение`;
+      case "vi":
+        return `Ý tưởng gói gọn trong một câu`;
+      case "zh-Hans":
+        return `想法能用一句话说清`;
+      case "zh-Hant":
+        return `點子能用一句話說清楚`;
+      case "en-XA":
+        return `[Ţĥé îðéá ƒîţš îñ öñé šéñţéñçé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The idea fits in one sentence‬`;
+    }
+    return `The idea fits in one sentence`;
+  }
+  function gameCheckPlatforms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعرف أين سيلعب الناس`;
+      case "cs":
+        return `Víme, kde se bude hrát`;
+      case "de":
+        return `Wir wissen, wo man es spielen wird`;
+      case "es":
+        return `Sabemos dónde se jugará`;
+      case "fr":
+        return `Nous savons où l’on y jouera`;
+      case "ja":
+        return `どこで遊んでもらうか決まっています`;
+      case "ko":
+        return `사람들이 어디서 플레이할지 알아요`;
+      case "pl":
+        return `Wiemy, gdzie ludzie będą grać`;
+      case "pt-BR":
+        return `Sabemos onde as pessoas vão jogar`;
+      case "ru":
+        return `Мы знаем, где в неё будут играть`;
+      case "vi":
+        return `Chúng ta biết mọi người sẽ chơi ở đâu`;
+      case "zh-Hans":
+        return `我们知道大家会在哪里玩`;
+      case "zh-Hant":
+        return `我們知道大家會在哪裡玩`;
+      case "en-XA":
+        return `[Ŵé ķñöŵ ŵĥéŕé þéöþļé ŵîļļ þļáý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮We know where people will play‬`;
+    }
+    return `We know where people will play`;
+  }
+  function gameCheckRough() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هناك من يريد أن يلعب اللعبة الأولية مرة أخرى`;
+      case "cs":
+        return `Někdo si chce hrubou hru zahrát znovu`;
+      case "de":
+        return `Jemand will das rohe Spiel noch einmal spielen`;
+      case "es":
+        return `Alguien quiere volver a jugar al juego en bruto`;
+      case "fr":
+        return `Quelqu’un veut rejouer au jeu brut`;
+      case "ja":
+        return `ラフ版をもう一度遊びたい人がいます`;
+      case "ko":
+        return `누군가 초벌 게임을 다시 하고 싶어 해요`;
+      case "pl":
+        return `Ktoś chce znowu zagrać w surową grę`;
+      case "pt-BR":
+        return `Alguém quer jogar o jogo bruto de novo`;
+      case "ru":
+        return `Кто-то хочет сыграть в черновую игру ещё раз`;
+      case "vi":
+        return `Có người muốn chơi lại bản thô`;
+      case "zh-Hans":
+        return `有人想再玩一次粗略版`;
+      case "zh-Hant":
+        return `有人想再玩一次粗略版`;
+      case "en-XA":
+        return `[Šöɱéöñé ŵáñţš ţö þļáý ţĥé ŕöûĝĥ ĝáɱé áĝáîñ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Someone wants to play the rough game again‬`;
+    }
+    return `Someone wants to play the rough game again`;
+  }
+  function gameCheckStyle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم اختيار الأسلوب`;
+      case "cs":
+        return `Styl je vybraný`;
+      case "de":
+        return `Du hast einen Stil gewählt`;
+      case "es":
+        return `Has elegido un estilo`;
+      case "fr":
+        return `Vous avez choisi un style`;
+      case "ja":
+        return `スタイルを選びました`;
+      case "ko":
+        return `스타일을 골랐어요`;
+      case "pl":
+        return `Styl jest wybrany`;
+      case "pt-BR":
+        return `Você escolheu um estilo`;
+      case "ru":
+        return `Вы выбрали стиль`;
+      case "vi":
+        return `Bạn đã chọn phong cách`;
+      case "zh-Hans":
+        return `你已选好风格`;
+      case "zh-Hant":
+        return `你已選好風格`;
+      case "en-XA":
+        return `[Ýöû þîçķéð á šţýļé ~~~~~~]`;
+      case "ar-XB":
+        return `‮You picked a style‬`;
+    }
+    return `You picked a style`;
+  }
+  function gameConsoleNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.`;
+      case "cs":
+        return `Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.`;
+      case "de":
+        return `Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.`;
+      case "es":
+        return `Un fabricante de consolas, como Nintendo, Sony o Microsoft, tiene que aceptarte primero. Haz antes la versión de ordenador, así puedes jugar y probar mientras esperas.`;
+      case "fr":
+        return `Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.`;
+      case "ja":
+        return `任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。`;
+      case "ko":
+        return `Nintendo, Sony, Microsoft 같은 콘솔 제조사의 승인을 먼저 받아야 해요. 컴퓨터 버전을 먼저 만들면 기다리는 동안 해 보고 시험할 수 있어요.`;
+      case "pl":
+        return `Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.`;
+      case "pt-BR":
+        return `Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.`;
+      case "ru":
+        return `Производитель консоли, например Nintendo, Sony или Microsoft, должен сначала вас принять. Сделайте сначала версию для компьютера, чтобы играть и проверять, пока ждёте.`;
+      case "vi":
+        return `Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.`;
+      case "zh-Hans":
+        return `任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。`;
+      case "zh-Hant":
+        return `任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。`;
+      case "en-XA":
+        return `[Å çöñšöļé ɱáķéŕ, šûçĥ áš Ñîñţéñðö, Šöñý öŕ Ṁîçŕöšöƒţ, ɱûšţ áççéþţ ýöû ƒîŕšţ. Ṁáķé ţĥé çöɱþûţéŕ ṽéŕšîöñ ƒîŕšţ, šö ýöû çáñ þļáý áñð ţéšţ ŵĥîļé ýöû ŵáîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.‬`;
+    }
+    return `A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.`;
+  }
+  function gameContinue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متابعة`;
+      case "cs":
+        return `Pokračovat`;
+      case "de":
+        return `Weiter`;
+      case "es":
+        return `Continuar`;
+      case "fr":
+        return `Continuer`;
+      case "ja":
+        return `続ける`;
+      case "ko":
+        return `계속`;
+      case "pl":
+        return `Dalej`;
+      case "pt-BR":
+        return `Continuar`;
+      case "ru":
+        return `Продолжить`;
+      case "vi":
+        return `Tiếp tục`;
+      case "zh-Hans":
+        return `继续`;
+      case "zh-Hant":
+        return `繼續`;
+      case "en-XA":
+        return `[Çöñţîñûé ~~~]`;
+      case "ar-XB":
+        return `‮Continue‬`;
+    }
+    return `Continue`;
+  }
+  function gameCreate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء`;
+      case "cs":
+        return `Začít`;
+      case "de":
+        return `Starten`;
+      case "es":
+        return `Empezar`;
+      case "fr":
+        return `Commencer`;
+      case "ja":
+        return `始める`;
+      case "ko":
+        return `시작`;
+      case "pl":
+        return `Zacznij`;
+      case "pt-BR":
+        return `Começar`;
+      case "ru":
+        return `Начать`;
+      case "vi":
+        return `Bắt đầu`;
+      case "zh-Hans":
+        return `开始`;
+      case "zh-Hant":
+        return `開始`;
+      case "en-XA":
+        return `[Šţáŕţ ~~]`;
+      case "ar-XB":
+        return `‮Start‬`;
+    }
+    return `Start`;
+  }
+  function gameDemoTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل يستمتع اللاعبون الجدد بالعرض التجريبي؟`;
+      case "cs":
+        return `Baví vaše demo nové lidi?`;
+      case "de":
+        return `Haben neue Leute Spaß an deiner Demo?`;
+      case "es":
+        return `¿Disfruta la gente nueva de tu demo?`;
+      case "fr":
+        return `Les nouveaux joueurs aiment-ils votre démo ?`;
+      case "ja":
+        return `初めての人はデモを楽しんでいますか？`;
+      case "ko":
+        return `처음 하는 사람도 데모를 즐기나요?`;
+      case "pl":
+        return `Czy nowym osobom podoba się twoje demo?`;
+      case "pt-BR":
+        return `Pessoas novas gostam da sua demo?`;
+      case "ru":
+        return `Нравится ли демо новым людям?`;
+      case "vi":
+        return `Người chơi mới có thích bản demo không?`;
+      case "zh-Hans":
+        return `新玩家喜欢你的演示版吗？`;
+      case "zh-Hant":
+        return `新玩家喜歡你的試玩版嗎？`;
+      case "en-XA":
+        return `[Ðö ñéŵ þéöþļé éñĵöý ýöûŕ ðéɱö? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Do new people enjoy your demo?‬`;
+    }
+    return `Do new people enjoy your demo?`;
+  }
+  function gameDemoWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العرض التجريبي جزء صغير من لعبتك يبدو مكتملًا في شكله وفي لعبه.`;
+      case "cs":
+        return `Demo je malá část hry, která vypadá a hraje se jako hotová.`;
+      case "de":
+        return `Eine Demo ist ein kleiner Teil deines Spiels, der fertig aussieht und sich fertig anfühlt.`;
+      case "es":
+        return `Una demo es una parte pequeña de tu juego que se ve y se siente terminada.`;
+      case "fr":
+        return `Une démo est une petite partie de votre jeu, déjà aussi soignée que le jeu fini.`;
+      case "ja":
+        return `デモは、見た目も遊び心地も完成しているゲームの小さな一部分です。`;
+      case "ko":
+        return `데모는 보기에도 하기에도 완성된 느낌이 나는 게임의 작은 한 부분이에요.`;
+      case "pl":
+        return `Demo to mała część gry, która wygląda i działa jak gotowa.`;
+      case "pt-BR":
+        return `Uma demo é uma pequena parte do seu jogo que já parece pronta.`;
+      case "ru":
+        return `Демо — это маленькая часть игры, которая выглядит и ощущается готовой.`;
+      case "vi":
+        return `Demo là một phần nhỏ của trò chơi, trông và chơi như đã hoàn thiện.`;
+      case "zh-Hans":
+        return `演示版是游戏的一小部分，看起来和玩起来都像成品。`;
+      case "zh-Hant":
+        return `試玩版是遊戲的一小部分，看起來和玩起來都像成品。`;
+      case "en-XA":
+        return `[Å ðéɱö îš öñé šɱáļļ þáŕţ öƒ ýöûŕ ĝáɱé ţĥáţ ļööķš áñð ƒééļš ƒîñîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A demo is one small part of your game that looks and feels finished.‬`;
+    }
+    return `A demo is one small part of your game that looks and feels finished.`;
+  }
+  function gameDoneMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس بعد`;
+      case "cs":
+        return `Ještě ne`;
+      case "de":
+        return `Noch nicht`;
+      case "es":
+        return `Todavía no`;
+      case "fr":
+        return `Pas encore`;
+      case "ja":
+        return `まだです`;
+      case "ko":
+        return `아직이에요`;
+      case "pl":
+        return `Jeszcze nie`;
+      case "pt-BR":
+        return `Ainda não`;
+      case "ru":
+        return `Ещё нет`;
+      case "vi":
+        return `Chưa có`;
+      case "zh-Hans":
+        return `还没有`;
+      case "zh-Hant":
+        return `還沒有`;
+      case "en-XA":
+        return `[Ñöţ ýéţ ~~~]`;
+      case "ar-XB":
+        return `‮Not yet‬`;
+    }
+    return `Not yet`;
+  }
+  function gameDoneOk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "cs":
+        return `Hotovo`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Hecho`;
+      case "fr":
+        return `Fait`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `Gotowe`;
+      case "pt-BR":
+        return `Pronto`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `完成`;
+      case "zh-Hant":
+        return `完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
+  }
+  function gameDoneTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هنا وصلنا`;
+      case "cs":
+        return `Tady teď jsme`;
+      case "de":
+        return `Hier stehen wir`;
+      case "es":
+        return `Aquí estamos`;
+      case "fr":
+        return `Voici où nous en sommes`;
+      case "ja":
+        return `今はここまで来ました`;
+      case "ko":
+        return `지금 여기까지 왔어요`;
+      case "pl":
+        return `Oto gdzie jesteśmy`;
+      case "pt-BR":
+        return `Estamos aqui`;
+      case "ru":
+        return `Вот где мы сейчас`;
+      case "vi":
+        return `Chúng ta đang ở đây`;
+      case "zh-Hans":
+        return `我们目前在这里`;
+      case "zh-Hant":
+        return `我們目前在這裡`;
+      case "en-XA":
+        return `[Ĥéŕé îš ŵĥéŕé ŵé áŕé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Here is where we are‬`;
+    }
+    return `Here is where we are`;
+  }
+  function gameDoneUntested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُختبر`;
+      case "cs":
+        return `Nevyzkoušeno`;
+      case "de":
+        return `Nicht getestet`;
+      case "es":
+        return `Sin probar`;
+      case "fr":
+        return `Non testé`;
+      case "ja":
+        return `未確認`;
+      case "ko":
+        return `시험 안 함`;
+      case "pl":
+        return `Niesprawdzone`;
+      case "pt-BR":
+        return `Não testado`;
+      case "ru":
+        return `Не проверено`;
+      case "vi":
+        return `Chưa thử`;
+      case "zh-Hans":
+        return `未测试`;
+      case "zh-Hant":
+        return `未測試`;
+      case "en-XA":
+        return `[Ñöţ ţéšţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Not tested‬`;
+    }
+    return `Not tested`;
+  }
+  function gameDraftDemo(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطّط لأول عرض تجريبي قابل للعب من لعبتي ${name}. اقرأ أولًا الصفحات في ${folder}، ثم أرني الخطة قبل البناء.`;
+      case "cs":
+        return `Naplánuj první hratelné demo mojí hry ${name}. Nejdřív si přečti stránky v ${folder} a pak mi ukaž plán, než začneš stavět.`;
+      case "de":
+        return `Plane die erste spielbare Demo meines Spiels ${name}. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
+      case "es":
+        return `Planifica la primera demo jugable de mi juego ${name}. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
+      case "fr":
+        return `Planifie la première démo jouable de mon jeu ${name}. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
+      case "ja":
+        return `私のゲーム「${name}」の最初の遊べるデモを計画してください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
+      case "ko":
+        return `제 게임 ${name}의 첫 플레이 가능한 데모를 계획해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
+      case "pl":
+        return `Zaplanuj pierwsze grywalne demo mojej gry ${name}. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
+      case "pt-BR":
+        return `Planeje a primeira demo jogável do meu jogo ${name}. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
+      case "ru":
+        return `Спланируй первую играбельную демоверсию моей игры ${name}. Сначала прочитай страницы в ${folder}, затем покажи мне план и только потом строй.`;
+      case "vi":
+        return `Lập kế hoạch bản demo chơi được đầu tiên cho trò chơi ${name} của tôi. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi xây dựng.`;
+      case "zh-Hans":
+        return `为我的游戏 ${name} 规划第一个可以玩的演示版。请先阅读 ${folder} 里的页面，动手制作之前先把计划给我看。`;
+      case "zh-Hant":
+        return `為我的遊戲 ${name} 規劃第一個可以玩的試玩版。請先閱讀 ${folder} 裡的頁面，動手製作之前先把計畫給我看。`;
+      case "en-XA":
+        return `[Þļáñ ţĥé ƒîŕšţ þļáýáƀļé ðéɱö öƒ ɱý ĝáɱé ${name}. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Plan the first playable demo of my game ‬${name}‮. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
+    }
+    return `Plan the first playable demo of my game ${name}. Read the pages in ${folder} first, then show me the plan before you build.`;
+  }
+  function gameDraftHelp(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    const question = input2.question;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعدني على الاختيار للعبتي ${name}. السؤال هو: ${question} إجاباتي حتى الآن في ${folder}.`;
+      case "cs":
+        return `Pomoz mi vybrat pro moji hru ${name}. Otázka zní: ${question} Moje dosavadní odpovědi jsou v ${folder}.`;
+      case "de":
+        return `Hilf mir bei einer Wahl für mein Spiel ${name}. Die Frage lautet: ${question} Meine bisherigen Antworten stehen in ${folder}.`;
+      case "es":
+        return `Ayúdame a elegir para mi juego ${name}. La pregunta es: ${question} Mis respuestas hasta ahora están en ${folder}.`;
+      case "fr":
+        return `Aide-moi à choisir pour mon jeu ${name}. La question est : ${question} Mes réponses jusqu’ici sont dans ${folder}.`;
+      case "ja":
+        return `私のゲーム「${name}」のことで選ぶのを手伝ってください。質問：${question} これまでの答えは ${folder} にあります。`;
+      case "ko":
+        return `제 게임 ${name}에 대해 고르는 걸 도와주세요. 질문: ${question} 지금까지의 답은 ${folder}에 있어요.`;
+      case "pl":
+        return `Pomóż mi wybrać dla mojej gry ${name}. Pytanie brzmi: ${question} Moje dotychczasowe odpowiedzi są w ${folder}.`;
+      case "pt-BR":
+        return `Me ajude a escolher para o meu jogo ${name}. A pergunta é: ${question} Minhas respostas até agora estão em ${folder}.`;
+      case "ru":
+        return `Помоги мне выбрать для моей игры ${name}. Вопрос такой: ${question} Мои ответы лежат в ${folder}.`;
+      case "vi":
+        return `Giúp tôi chọn cho trò chơi ${name} của tôi. Câu hỏi là: ${question} Các câu trả lời đến giờ của tôi nằm trong ${folder}.`;
+      case "zh-Hans":
+        return `帮我为我的游戏 ${name} 做选择。问题是：${question} 我目前的答案在 ${folder} 里。`;
+      case "zh-Hant":
+        return `幫我為我的遊戲 ${name} 做選擇。問題是：${question} 我目前的答案在 ${folder} 裡。`;
+      case "en-XA":
+        return `[Ĥéļþ ɱé çĥööšé ƒöŕ ɱý ĝáɱé ${name}. Ţĥé ǫûéšţîöñ îš: ${question} Ṁý áñšŵéŕš šö ƒáŕ áŕé îñ ${folder}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Help me choose for my game ‬${name}‮. The question is: ‬${question}‮ My answers so far are in ‬${folder}‮.‬`;
+    }
+    return `Help me choose for my game ${name}. The question is: ${question} My answers so far are in ${folder}.`;
+  }
+  function gameDraftInstall(input2) {
+    const engine = input2.engine;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرني خطوة بخطوة كيف أثبّت ${engine} من أجل لعبتي ${name}، وكيف أتأكد من أنه يعمل.`;
+      case "cs":
+        return `Ukaž mi krok za krokem, jak nainstalovat ${engine} pro moji hru ${name} a jak ověřit, že funguje.`;
+      case "de":
+        return `Zeig mir Schritt für Schritt, wie ich ${engine} für mein Spiel ${name} installiere und wie ich prüfe, ob es läuft.`;
+      case "es":
+        return `Enséñame paso a paso cómo instalar ${engine} para mi juego ${name} y cómo comprobar que funciona.`;
+      case "fr":
+        return `Montre-moi étape par étape comment installer ${engine} pour mon jeu ${name}, et comment vérifier que tout fonctionne.`;
+      case "ja":
+        return `私のゲーム「${name}」のために ${engine} をインストールする方法と、動作の確かめ方を一歩ずつ教えてください。`;
+      case "ko":
+        return `제 게임 ${name}에 쓸 ${engine} 설치 방법과 잘 작동하는지 확인하는 방법을 단계별로 알려 주세요.`;
+      case "pl":
+        return `Pokaż mi krok po kroku, jak zainstalować ${engine} do mojej gry ${name} i jak sprawdzić, czy działa.`;
+      case "pt-BR":
+        return `Me mostre passo a passo como instalar ${engine} para o meu jogo ${name} e como conferir se funciona.`;
+      case "ru":
+        return `Покажи мне шаг за шагом, как установить ${engine} для моей игры ${name} и как проверить, что всё работает.`;
+      case "vi":
+        return `Chỉ tôi từng bước cách cài ${engine} cho trò chơi ${name} của tôi và cách kiểm tra xem nó có chạy không.`;
+      case "zh-Hans":
+        return `一步一步教我怎样为我的游戏 ${name} 安装 ${engine}，以及怎样检查它能否正常运行。`;
+      case "zh-Hant":
+        return `一步一步教我怎樣為我的遊戲 ${name} 安裝 ${engine}，以及怎樣檢查它能否正常執行。`;
+      case "en-XA":
+        return `[Šĥöŵ ɱé šţéþ ƀý šţéþ ĥöŵ ţö îñšţáļļ ${engine} ƒöŕ ɱý ĝáɱé ${name}, áñð ĥöŵ ţö çĥéçķ ţĥáţ îţ ŵöŕķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show me step by step how to install ‬${engine}‮ for my game ‬${name}‮, and how to check that it works.‬`;
+    }
+    return `Show me step by step how to install ${engine} for my game ${name}, and how to check that it works.`;
+  }
+  function gameDraftPlan(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطط للعبتي ${name} كاملة: قائمة قصيرة بالمراحل والشخصيات والميزات، وما الذي نحذفه أولًا. اقرأ الصفحات في ${folder} أولًا، ثم أرني الخطة قبل أن تبني.`;
+      case "cs":
+        return `Naplánuj celou moji hru ${name}: krátký seznam úrovní, postav a funkcí a co vyškrtnout jako první. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž plán, než začneš stavět.`;
+      case "de":
+        return `Plane mein ganzes Spiel ${name}: eine kurze Liste mit Levels, Figuren und Funktionen und was zuerst wegfallen soll. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
+      case "es":
+        return `Planifica todo mi juego ${name}: una lista corta de niveles, personajes y funciones, y qué quitar primero. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
+      case "fr":
+        return `Planifie tout mon jeu ${name} : une courte liste des niveaux, des personnages et des fonctions, et ce qu’il faut enlever en premier. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
+      case "ja":
+        return `私のゲーム「${name}」の全体を計画してください。レベル、キャラクター、機能の短い一覧と、最初に削るものを挙げてください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
+      case "ko":
+        return `제 게임 ${name} 전체를 계획해 주세요. 레벨, 캐릭터, 기능의 짧은 목록과 먼저 뺄 것을 정리해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
+      case "pl":
+        return `Zaplanuj całą moją grę ${name}: krótka lista poziomów, postaci i funkcji oraz co wyciąć najpierw. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
+      case "pt-BR":
+        return `Planeje todo o meu jogo ${name}: uma lista curta de fases, personagens e recursos, e o que cortar primeiro. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
+      case "ru":
+        return `Спланируй всю мою игру ${name}: короткий список уровней, персонажей и функций и что убрать первым. Сначала прочитай страницы в ${folder}, а потом покажи мне план, прежде чем делать.`;
+      case "vi":
+        return `Hãy lên kế hoạch cho cả trò chơi ${name} của tôi: danh sách ngắn các màn, nhân vật, tính năng và thứ nên bỏ trước. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi làm.`;
+      case "zh-Hans":
+        return `请规划我的整个游戏“${name}”：简短列出关卡、角色和功能，以及先去掉什么。先读 ${folder} 里的页面，动手之前先给我看计划。`;
+      case "zh-Hant":
+        return `請計畫我的整個遊戲「${name}」：簡短列出關卡、角色和功能，以及先拿掉什麼。先讀 ${folder} 裡的頁面，動手之前先給我看計畫。`;
+      case "en-XA":
+        return `[Þļáñ ţĥé ŵĥöļé öƒ ɱý ĝáɱé ${name}: á šĥöŕţ ļîšţ öƒ ļéṽéļš, çĥáŕáçţéŕš áñð ƒéáţûŕéš, áñð ŵĥáţ ţö çûţ ƒîŕšţ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Plan the whole of my game ‬${name}‮: a short list of levels, characters and features, and what to cut first. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
+    }
+    return `Plan the whole of my game ${name}: a short list of levels, characters and features, and what to cut first. Read the pages in ${folder} first, then show me the plan before you build.`;
+  }
+  function gameDraftRough(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابنِ نسخة أولية من لعبتي ${name} بأشكال بسيطة لنعرف هل هي ممتعة. اقرأ الصفحات في ${folder} أولًا، ثم أرني الخطة قبل أن تبني.`;
+      case "cs":
+        return `Postav hrubou verzi mé hry ${name} z jednoduchých tvarů, ať zjistíme, jestli baví. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž plán, než začneš stavět.`;
+      case "de":
+        return `Baue eine rohe Version meines Spiels ${name} mit einfachen Formen, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
+      case "es":
+        return `Haz una versión en bruto de mi juego ${name} con formas simples, para saber si es divertido. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
+      case "fr":
+        return `Construis une version brute de mon jeu ${name} avec des formes simples, pour savoir s’il est amusant. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
+      case "ja":
+        return `私のゲーム「${name}」のラフ版を単純な図形で作り、楽しいかどうか確かめられるようにしてください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
+      case "ko":
+        return `제 게임 ${name}의 초벌 버전을 단순한 도형으로 만들어 재미있는지 알아보게 해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
+      case "pl":
+        return `Zbuduj surową wersję mojej gry ${name} z prostych kształtów, żebyśmy sprawdzili, czy bawi. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
+      case "pt-BR":
+        return `Faça uma versão bruta do meu jogo ${name} com formas simples, para sabermos se é divertido. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
+      case "ru":
+        return `Сделай черновую версию моей игры ${name} из простых фигур, чтобы понять, весело ли в неё играть. Сначала прочитай страницы в ${folder}, а потом покажи мне план, прежде чем делать.`;
+      case "vi":
+        return `Hãy làm một bản thô cho trò chơi ${name} của tôi bằng các hình đơn giản để xem nó có vui không. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi làm.`;
+      case "zh-Hans":
+        return `请用简单的形状为我的游戏“${name}”做一个粗略版，看看它好不好玩。先读 ${folder} 里的页面，动手之前先给我看计划。`;
+      case "zh-Hant":
+        return `請用簡單的形狀為我的遊戲「${name}」做一個粗略版，看看它好不好玩。先讀 ${folder} 裡的頁面，動手之前先給我看計畫。`;
+      case "en-XA":
+        return `[Ɓûîļð á ŕöûĝĥ ṽéŕšîöñ öƒ ɱý ĝáɱé ${name} ŵîţĥ þļáîñ šĥáþéš, šö ŵé çáñ ƒîñð öûţ îƒ îţ îš ƒûñ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build a rough version of my game ‬${name}‮ with plain shapes, so we can find out if it is fun. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
+    }
+    return `Build a rough version of my game ${name} with plain shapes, so we can find out if it is fun. Read the pages in ${folder} first, then show me the plan before you build.`;
+  }
+  function gameEngineAlso() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مناسب جدًا أيضًا:`;
+      case "cs":
+        return `Také se velmi hodí:`;
+      case "de":
+        return `Passt auch sehr gut:`;
+      case "es":
+        return `También encaja muy bien:`;
+      case "fr":
+        return `Convient aussi très bien :`;
+      case "ja":
+        return `こちらもよく合います：`;
+      case "ko":
+        return `이것도 잘 맞아요:`;
+      case "pl":
+        return `Też bardzo pasuje:`;
+      case "pt-BR":
+        return `Também combina muito bem:`;
+      case "ru":
+        return `Тоже хорошо подходит:`;
+      case "vi":
+        return `Cũng rất phù hợp:`;
+      case "zh-Hans":
+        return `同样很合适：`;
+      case "zh-Hant":
+        return `同樣很適合：`;
+      case "en-XA":
+        return `[Åļšö á šţŕöñĝ ɱáţçĥ: ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Also a strong match:‬`;
+    }
+    return `Also a strong match:`;
+  }
+  function gameEngineChosen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيارك`;
+      case "cs":
+        return `Vaše volba`;
+      case "de":
+        return `Deine Wahl`;
+      case "es":
+        return `Tu elección`;
+      case "fr":
+        return `Votre choix`;
+      case "ja":
+        return `選んだもの`;
+      case "ko":
+        return `내 선택`;
+      case "pl":
+        return `Twój wybór`;
+      case "pt-BR":
+        return `Sua escolha`;
+      case "ru":
+        return `Ваш выбор`;
+      case "vi":
+        return `Lựa chọn của bạn`;
+      case "zh-Hans":
+        return `你的选择`;
+      case "zh-Hant":
+        return `你的選擇`;
+      case "en-XA":
+        return `[Ýöûŕ çĥöîçé ~~~~]`;
+      case "ar-XB":
+        return `‮Your choice‬`;
+    }
+    return `Your choice`;
+  }
+  function gameEngineClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذان يناسبان لعبتك بالقدر نفسه تقريبًا.`;
+      case "cs":
+        return `Tyto dva se k vaší hře hodí skoro stejně.`;
+      case "de":
+        return `Diese beiden passen fast gleich gut zu deinem Spiel.`;
+      case "es":
+        return `Estos dos encajan casi igual de bien con tu juego.`;
+      case "fr":
+        return `Ces deux moteurs conviennent presque aussi bien à votre jeu.`;
+      case "ja":
+        return `この 2 つは、ほぼ同じくらいゲームに合っています。`;
+      case "ko":
+        return `이 둘은 게임에 거의 똑같이 잘 맞아요.`;
+      case "pl":
+        return `Te dwa pasują do twojej gry prawie tak samo.`;
+      case "pt-BR":
+        return `Estes dois combinam quase igualmente com o seu jogo.`;
+      case "ru":
+        return `Эти два подходят вашей игре почти одинаково.`;
+      case "vi":
+        return `Hai engine này hợp với trò chơi của bạn gần như nhau.`;
+      case "zh-Hans":
+        return `这两个对你的游戏来说几乎同样合适。`;
+      case "zh-Hant":
+        return `這兩個對你的遊戲來說幾乎同樣適合。`;
+      case "en-XA":
+        return `[Ţĥéšé ţŵö ƒîţ ýöûŕ ĝáɱé áļɱöšţ éǫûáļļý ŵéļļ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These two fit your game almost equally well.‬`;
+    }
+    return `These two fit your game almost equally well.`;
+  }
+  function gameEngineNoFit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد في قائمتي محرك يناسب كل إجاباتك. اختر الأقرب أو استخدم محركًا آخر.`;
+      case "cs":
+        return `Žádný engine z mého seznamu nesedí na všechny odpovědi. Vyberte nejbližší, nebo použijte jiný engine.`;
+      case "de":
+        return `Keine Engine auf meiner Liste passt zu allen Antworten. Wähl die ähnlichste oder nimm eine andere Engine.`;
+      case "es":
+        return `Ningún motor de mi lista encaja con todas tus respuestas. Elige el más cercano o usa otro motor.`;
+      case "fr":
+        return `Aucun moteur de ma liste ne correspond à toutes vos réponses. Choisissez le plus proche ou utilisez un autre moteur.`;
+      case "ja":
+        return `一覧には、すべての答えに合うエンジンがありません。いちばん近いものを選ぶか、別のエンジンを使ってください。`;
+      case "ko":
+        return `목록에 모든 답에 맞는 엔진이 없어요. 가장 가까운 것을 고르거나 다른 엔진을 사용하세요.`;
+      case "pl":
+        return `Żaden silnik z mojej listy nie pasuje do wszystkich odpowiedzi. Wybierz najbliższy albo użyj innego silnika.`;
+      case "pt-BR":
+        return `Nenhum motor da minha lista atende a todas as suas respostas. Escolha o mais próximo ou use outro motor.`;
+      case "ru":
+        return `Ни один движок из моего списка не подходит ко всем ответам. Выберите самый близкий или возьмите другой движок.`;
+      case "vi":
+        return `Không engine nào trong danh sách của tôi hợp với mọi câu trả lời. Hãy chọn cái gần nhất hoặc dùng engine khác.`;
+      case "zh-Hans":
+        return `我的列表里没有引擎符合你的所有答案。请选最接近的一个，或使用其他引擎。`;
+      case "zh-Hant":
+        return `我的清單裡沒有引擎符合你的所有答案。請選最接近的一個，或使用其他引擎。`;
+      case "en-XA":
+        return `[Ñö éñĝîñé öñ ɱý ļîšţ ƒîţš áļļ ýöûŕ áñšŵéŕš. Þîçķ ţĥé çļöšéšţ öñé, öŕ ûšé áñöţĥéŕ éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No engine on my list fits all your answers. Pick the closest one, or use another engine.‬`;
+    }
+    return `No engine on my list fits all your answers. Pick the closest one, or use another engine.`;
+  }
+  function gameEngineNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم استخدام محرك`;
+      case "cs":
+        return `Nepoužít žádný engine`;
+      case "de":
+        return `Keine Engine nutzen`;
+      case "es":
+        return `No usar motor`;
+      case "fr":
+        return `N’utiliser aucun moteur`;
+      case "ja":
+        return `エンジンを使わない`;
+      case "ko":
+        return `엔진 없이 만들기`;
+      case "pl":
+        return `Bez silnika`;
+      case "pt-BR":
+        return `Não usar motor`;
+      case "ru":
+        return `Без движка`;
+      case "vi":
+        return `Không dùng engine`;
+      case "zh-Hans":
+        return `不用引擎`;
+      case "zh-Hant":
+        return `不用引擎`;
+      case "en-XA":
+        return `[Ûšé ñö éñĝîñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Use no engine‬`;
+    }
+    return `Use no engine`;
+  }
+  function gameEngineNoneFits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك صغيرة بما يكفي لتكون صفحة ويب بسيطة. قد لا تحتاج إلى محرك.`;
+      case "cs":
+        return `Vaše hra je tak malá, že může být obyčejná webová stránka. Možná engine nepotřebuje.`;
+      case "de":
+        return `Dein Spiel ist klein genug für eine einfache Webseite. Vielleicht braucht es keine Engine.`;
+      case "es":
+        return `Tu juego es tan pequeño que puede ser una página web sencilla. Quizá no necesite un motor.`;
+      case "fr":
+        return `Votre jeu est assez petit pour être une simple page web. Il n’a peut-être pas besoin d’un moteur.`;
+      case "ja":
+        return `このゲームは普通のウェブページで作れるほど小さいので、エンジンは不要かもしれません。`;
+      case "ko":
+        return `이 게임은 간단한 웹페이지로 만들 수 있을 만큼 작아요. 엔진이 필요 없을 수도 있어요.`;
+      case "pl":
+        return `Twoja gra jest na tyle mała, że może być zwykłą stroną internetową. Może nie potrzebować silnika.`;
+      case "pt-BR":
+        return `Seu jogo é pequeno o bastante para ser uma página web simples. Talvez não precise de um motor.`;
+      case "ru":
+        return `Ваша игра так мала, что может быть простой веб-страницей. Возможно, движок ей не нужен.`;
+      case "vi":
+        return `Trò chơi của bạn đủ nhỏ để là một trang web đơn giản. Có thể nó không cần engine.`;
+      case "zh-Hans":
+        return `你的游戏很小，做成一个普通网页就行，可能不需要引擎。`;
+      case "zh-Hant":
+        return `你的遊戲很小，做成一個普通網頁就行，可能不需要引擎。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé îš šɱáļļ éñöûĝĥ ţö ƀé á þļáîñ ŵéƀ þáĝé. Îţ ɱáý ñöţ ñééð áñ éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game is small enough to be a plain web page. It may not need an engine.‬`;
+    }
+    return `Your game is small enough to be a plain web page. It may not need an engine.`;
+  }
+  function gameEngineNoneSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بناؤها بالبرمجة وحدها`;
+      case "cs":
+        return `Postavit ji jen z kódu`;
+      case "de":
+        return `Mit reinem Code bauen`;
+      case "es":
+        return `Construirlo solo con código`;
+      case "fr":
+        return `Le construire avec du code seul`;
+      case "ja":
+        return `コードだけで作る`;
+      case "ko":
+        return `코드만으로 만들어요`;
+      case "pl":
+        return `Zbuduj ją samym kodem`;
+      case "pt-BR":
+        return `Construir só com código`;
+      case "ru":
+        return `Сделать на чистом коде`;
+      case "vi":
+        return `Chỉ xây dựng bằng mã`;
+      case "zh-Hans":
+        return `只用代码来做`;
+      case "zh-Hant":
+        return `只用程式碼來做`;
+      case "en-XA":
+        return `[Ɓûîļð îţ ŵîţĥ þļáîñ çöðé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build it with plain code‬`;
+    }
+    return `Build it with plain code`;
+  }
+  function gameEngineOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام محرك آخر`;
+      case "cs":
+        return `Použít jiný engine`;
+      case "de":
+        return `Eine andere Engine nutzen`;
+      case "es":
+        return `Usar otro motor`;
+      case "fr":
+        return `Utiliser un autre moteur`;
+      case "ja":
+        return `別のエンジンを使う`;
+      case "ko":
+        return `다른 엔진 사용`;
+      case "pl":
+        return `Użyj innego silnika`;
+      case "pt-BR":
+        return `Usar outro motor`;
+      case "ru":
+        return `Другой движок`;
+      case "vi":
+        return `Dùng engine khác`;
+      case "zh-Hans":
+        return `使用其他引擎`;
+      case "zh-Hant":
+        return `使用其他引擎`;
+      case "en-XA":
+        return `[Ûšé áñöţĥéŕ éñĝîñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Use another engine‬`;
+    }
+    return `Use another engine`;
+  }
+  function gameEngineOtherLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم المحرك`;
+      case "cs":
+        return `Název enginu`;
+      case "de":
+        return `Name der Engine`;
+      case "es":
+        return `Nombre del motor`;
+      case "fr":
+        return `Nom du moteur`;
+      case "ja":
+        return `エンジンの名前`;
+      case "ko":
+        return `엔진 이름`;
+      case "pl":
+        return `Nazwa silnika`;
+      case "pt-BR":
+        return `Nome do motor`;
+      case "ru":
+        return `Название движка`;
+      case "vi":
+        return `Tên engine`;
+      case "zh-Hans":
+        return `引擎名称`;
+      case "zh-Hant":
+        return `引擎名稱`;
+      case "en-XA":
+        return `[Ñáɱé öƒ ţĥé éñĝîñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Name of the engine‬`;
+    }
+    return `Name of the engine`;
+  }
+  function gameEngineOtherSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس في القائمة؟ أخبرني باسمه`;
+      case "cs":
+        return `Není v seznamu? Napište jeho název`;
+      case "de":
+        return `Nicht auf der Liste? Nenn mir den Namen`;
+      case "es":
+        return `¿No está en la lista? Dime su nombre`;
+      case "fr":
+        return `Pas dans la liste ? Donnez-moi son nom`;
+      case "ja":
+        return `一覧にない場合は名前を教えてください`;
+      case "ko":
+        return `목록에 없나요? 이름을 알려 주세요`;
+      case "pl":
+        return `Nie ma go na liście? Podaj nazwę`;
+      case "pt-BR":
+        return `Não está na lista? Me diga o nome`;
+      case "ru":
+        return `Нет в списке? Напишите название`;
+      case "vi":
+        return `Không có trong danh sách? Cho tôi biết tên`;
+      case "zh-Hans":
+        return `不在列表里？告诉我名称`;
+      case "zh-Hant":
+        return `不在清單裡？告訴我名稱`;
+      case "en-XA":
+        return `[Ñöţ öñ ţĥé ļîšţ? Ţéļļ ɱé îţš ñáɱé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not on the list? Tell me its name‬`;
+    }
+    return `Not on the list? Tell me its name`;
+  }
+  function gameEngineOwnWay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أو اتبع طريقتك الخاصة`;
+      case "cs":
+        return `Nebo jděte vlastní cestou`;
+      case "de":
+        return `Oder geh deinen eigenen Weg`;
+      case "es":
+        return `O sigue tu propio camino`;
+      case "fr":
+        return `Ou suivez votre propre voie`;
+      case "ja":
+        return `または自分のやり方で進む`;
+      case "ko":
+        return `또는 원하는 방식으로 하세요`;
+      case "pl":
+        return `Albo idź własną drogą`;
+      case "pt-BR":
+        return `Ou siga o seu próprio caminho`;
+      case "ru":
+        return `Или идите своим путём`;
+      case "vi":
+        return `Hoặc đi theo cách của bạn`;
+      case "zh-Hans":
+        return `或者按你自己的方式来`;
+      case "zh-Hant":
+        return `或者照你自己的方式來`;
+      case "en-XA":
+        return `[Öŕ ĝö ýöûŕ öŵñ ŵáý ~~~~~~]`;
+      case "ar-XB":
+        return `‮Or go your own way‬`;
+    }
+    return `Or go your own way`;
+  }
+  function gameEnginePick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار محرك`;
+      case "cs":
+        return `Vybrat engine`;
+      case "de":
+        return `Eine Engine wählen`;
+      case "es":
+        return `Elegir un motor`;
+      case "fr":
+        return `Choisir un moteur`;
+      case "ja":
+        return `エンジンを選ぶ`;
+      case "ko":
+        return `엔진 고르기`;
+      case "pl":
+        return `Wybierz silnik`;
+      case "pt-BR":
+        return `Escolher um motor`;
+      case "ru":
+        return `Выбрать движок`;
+      case "vi":
+        return `Chọn một engine`;
+      case "zh-Hans":
+        return `选择引擎`;
+      case "zh-Hant":
+        return `選擇引擎`;
+      case "en-XA":
+        return `[Þîçķ áñ éñĝîñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Pick an engine‬`;
+    }
+    return `Pick an engine`;
+  }
+  function gameEnginePickSub(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض كل المحركات التي أعرفها: ${count}`;
+      case "cs":
+        return `Zobrazit všechny, které znám: ${count}`;
+      case "de":
+        return `Alle ${count} zeigen, die ich kenne`;
+      case "es":
+        return `Ver los ${count} que conozco`;
+      case "fr":
+        return `Voir les ${count} que je connais`;
+      case "ja":
+        return `知っている ${count} 個をすべて見る`;
+      case "ko":
+        return `제가 아는 ${count}개 모두 보기`;
+      case "pl":
+        return `Pokaż wszystkie, które znam: ${count}`;
+      case "pt-BR":
+        return `Ver todos os ${count} que conheço`;
+      case "ru":
+        return `Показать все известные мне: ${count}`;
+      case "vi":
+        return `Xem tất cả ${count} engine tôi biết`;
+      case "zh-Hans":
+        return `查看我知道的全部 ${count} 个`;
+      case "zh-Hant":
+        return `查看我知道的全部 ${count} 個`;
+      case "en-XA":
+        return `[Šéé áļļ ${count} ţĥáţ Î ķñöŵ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮See all ‬${count}‮ that I know‬`;
+    }
+    return `See all ${count} that I know`;
+  }
+  function gameEngineTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي محرك سيشغّل لعبتك؟`;
+      case "cs":
+        return `Který engine má vaši hru pohánět?`;
+      case "de":
+        return `Welche Engine soll dein Spiel antreiben?`;
+      case "es":
+        return `¿Qué motor debe mover tu juego?`;
+      case "fr":
+        return `Quel moteur doit faire tourner votre jeu ?`;
+      case "ja":
+        return `どのエンジンでゲームを動かしますか？`;
+      case "ko":
+        return `어떤 엔진으로 게임을 돌릴까요?`;
+      case "pl":
+        return `Jaki silnik ma napędzać twoją grę?`;
+      case "pt-BR":
+        return `Qual motor deve rodar o seu jogo?`;
+      case "ru":
+        return `На каком движке будет работать ваша игра?`;
+      case "vi":
+        return `Engine nào nên chạy trò chơi của bạn?`;
+      case "zh-Hans":
+        return `用哪个引擎来运行你的游戏？`;
+      case "zh-Hant":
+        return `用哪個引擎來執行你的遊戲？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ éñĝîñé šĥöûļð ŕûñ ýöûŕ ĝáɱé? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which engine should run your game?‬`;
+    }
+    return `Which engine should run your game?`;
+  }
+  function gameEngineUse(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام ${engine}`;
+      case "cs":
+        return `Použít ${engine}`;
+      case "de":
+        return `${engine} nutzen`;
+      case "es":
+        return `Usar ${engine}`;
+      case "fr":
+        return `Utiliser ${engine}`;
+      case "ja":
+        return `${engine} を使う`;
+      case "ko":
+        return `${engine} 사용`;
+      case "pl":
+        return `Użyj ${engine}`;
+      case "pt-BR":
+        return `Usar ${engine}`;
+      case "ru":
+        return `Взять ${engine}`;
+      case "vi":
+        return `Dùng ${engine}`;
+      case "zh-Hans":
+        return `使用 ${engine}`;
+      case "zh-Hant":
+        return `使用 ${engine}`;
+      case "en-XA":
+        return `[Ûšé ${engine} ~~]`;
+      case "ar-XB":
+        return `‮Use ‬${engine}`;
+    }
+    return `Use ${engine}`;
+  }
+  function gameEngineWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحرك هو البرنامج الذي يبني لعبتك ويشغّلها. أقترح حسب ما تحتاجه لعبتك، وليس حسب السعر أبدًا.`;
+      case "cs":
+        return `Engine je program, který hru staví a spouští. Radím podle toho, co hra potřebuje, nikdy podle ceny.`;
+      case "de":
+        return `Eine Engine ist das Programm, das dein Spiel baut und laufen lässt. Ich schlage vor, was dein Spiel braucht, nie nach dem Preis.`;
+      case "es":
+        return `Un motor es el programa que construye y ejecuta tu juego. Sugiero según lo que tu juego necesita, nunca por el precio.`;
+      case "fr":
+        return `Un moteur est le programme qui construit et fait tourner votre jeu. Je suggère selon les besoins de votre jeu, jamais selon le prix.`;
+      case "ja":
+        return `エンジンは、ゲームを組み立てて動かすプログラムです。価格ではなく、ゲームに必要なものをもとに提案します。`;
+      case "ko":
+        return `엔진은 게임을 만들고 실행하는 프로그램이에요. 가격이 아니라 게임에 필요한 것을 보고 추천해요.`;
+      case "pl":
+        return `Silnik to program, który buduje i uruchamia grę. Podpowiadam według potrzeb gry, nigdy według ceny.`;
+      case "pt-BR":
+        return `Um motor é o programa que constrói e roda o seu jogo. Sugiro pelo que o jogo precisa, nunca pelo preço.`;
+      case "ru":
+        return `Движок — это программа, которая собирает и запускает игру. Я советую по тому, что нужно игре, и никогда по цене.`;
+      case "vi":
+        return `Engine là chương trình dựng và chạy trò chơi của bạn. Tôi gợi ý theo những gì trò chơi cần, không bao giờ theo giá.`;
+      case "zh-Hans":
+        return `引擎是用来制作和运行游戏的程序。我只按游戏的需要推荐，从不看价格。`;
+      case "zh-Hant":
+        return `引擎是用來製作和執行遊戲的程式。我只依遊戲的需要推薦，從不看價格。`;
+      case "en-XA":
+        return `[Åñ éñĝîñé îš ţĥé þŕöĝŕáɱ ţĥáţ ƀûîļðš áñð ŕûñš ýöûŕ ĝáɱé. Î šûĝĝéšţ ƀý ŵĥáţ ýöûŕ ĝáɱé ñééðš, ñéṽéŕ ƀý þŕîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An engine is the program that builds and runs your game. I suggest by what your game needs, never by price.‬`;
+    }
+    return `An engine is the program that builds and runs your game. I suggest by what your game needs, never by price.`;
+  }
+  function gameFeatureBigWorld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عالم كبير مفتوح`;
+      case "cs":
+        return `Velký otevřený svět`;
+      case "de":
+        return `Eine große offene Welt`;
+      case "es":
+        return `Un gran mundo abierto`;
+      case "fr":
+        return `Un grand monde ouvert`;
+      case "ja":
+        return `広いオープンワールド`;
+      case "ko":
+        return `넓은 오픈 월드`;
+      case "pl":
+        return `Duży otwarty świat`;
+      case "pt-BR":
+        return `Um grande mundo aberto`;
+      case "ru":
+        return `Большой открытый мир`;
+      case "vi":
+        return `Thế giới mở rộng lớn`;
+      case "zh-Hans":
+        return `广阔的开放世界`;
+      case "zh-Hant":
+        return `廣闊的開放世界`;
+      case "en-XA":
+        return `[Å ƀîĝ öþéñ ŵöŕļð ~~~~~~]`;
+      case "ar-XB":
+        return `‮A big open world‬`;
+    }
+    return `A big open world`;
+  }
+  function gameFeatureManyUnits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شخصيات كثيرة في وقت واحد`;
+      case "cs":
+        return `Spousta postav najednou`;
+      case "de":
+        return `Viele Figuren auf einmal`;
+      case "es":
+        return `Muchos personajes a la vez`;
+      case "fr":
+        return `Beaucoup de personnages à la fois`;
+      case "ja":
+        return `たくさんのキャラクターを同時に`;
+      case "ko":
+        return `한꺼번에 많은 캐릭터`;
+      case "pl":
+        return `Wiele postaci naraz`;
+      case "pt-BR":
+        return `Muitos personagens ao mesmo tempo`;
+      case "ru":
+        return `Много персонажей сразу`;
+      case "vi":
+        return `Nhiều nhân vật cùng lúc`;
+      case "zh-Hans":
+        return `同时出现很多角色`;
+      case "zh-Hant":
+        return `同時出現很多角色`;
+      case "en-XA":
+        return `[Ļöţš öƒ çĥáŕáçţéŕš áţ öñçé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Lots of characters at once‬`;
+    }
+    return `Lots of characters at once`;
+  }
+  function gameFeatureMultiplayer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللعب مع الآخرين`;
+      case "cs":
+        return `Hraní s ostatními`;
+      case "de":
+        return `Mit anderen spielen`;
+      case "es":
+        return `Jugar con otras personas`;
+      case "fr":
+        return `Jouer avec d’autres`;
+      case "ja":
+        return `ほかの人と遊ぶ`;
+      case "ko":
+        return `다른 사람과 함께 플레이`;
+      case "pl":
+        return `Granie z innymi`;
+      case "pt-BR":
+        return `Jogar com outras pessoas`;
+      case "ru":
+        return `Игра с другими людьми`;
+      case "vi":
+        return `Chơi cùng người khác`;
+      case "zh-Hans":
+        return `和别人一起玩`;
+      case "zh-Hant":
+        return `和別人一起玩`;
+      case "en-XA":
+        return `[Þļáýîñĝ ŵîţĥ öţĥéŕš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Playing with others‬`;
+    }
+    return `Playing with others`;
+  }
+  function gameFeaturePhysics() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أشياء تسقط وترتد`;
+      case "cs":
+        return `Věci, které padají a odrážejí se`;
+      case "de":
+        return `Dinge, die fallen und abprallen`;
+      case "es":
+        return `Cosas que caen y rebotan`;
+      case "fr":
+        return `Des objets qui tombent et rebondissent`;
+      case "ja":
+        return `落ちたり跳ねたりする物`;
+      case "ko":
+        return `떨어지고 튀는 물체`;
+      case "pl":
+        return `Rzeczy, które spadają i się odbijają`;
+      case "pt-BR":
+        return `Coisas que caem e quicam`;
+      case "ru":
+        return `Предметы падают и отскакивают`;
+      case "vi":
+        return `Đồ vật rơi và nảy`;
+      case "zh-Hans":
+        return `会掉落和弹跳的东西`;
+      case "zh-Hant":
+        return `會掉落和彈跳的東西`;
+      case "en-XA":
+        return `[Ţĥîñĝš ţĥáţ ƒáļļ áñð ƀöûñçé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Things that fall and bounce‬`;
+    }
+    return `Things that fall and bounce`;
+  }
+  function gameFeatureStoryChoices() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيارات في القصة`;
+      case "cs":
+        return `Volby v příběhu`;
+      case "de":
+        return `Entscheidungen in der Geschichte`;
+      case "es":
+        return `Decisiones en la historia`;
+      case "fr":
+        return `Des choix dans l’histoire`;
+      case "ja":
+        return `物語の選択肢`;
+      case "ko":
+        return `이야기 속 선택`;
+      case "pl":
+        return `Wybory w fabule`;
+      case "pt-BR":
+        return `Escolhas na história`;
+      case "ru":
+        return `Выбор в сюжете`;
+      case "vi":
+        return `Lựa chọn trong câu chuyện`;
+      case "zh-Hans":
+        return `剧情选择`;
+      case "zh-Hant":
+        return `劇情選擇`;
+      case "en-XA":
+        return `[Šţöŕý çĥöîçéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Story choices‬`;
+    }
+    return `Story choices`;
+  }
+  function gameFeatureTopGraphics() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسوم واقعية جدًا`;
+      case "cs":
+        return `Velmi realistická grafika`;
+      case "de":
+        return `Sehr realistische Grafik`;
+      case "es":
+        return `Gráficos muy realistas`;
+      case "fr":
+        return `Des graphismes très réalistes`;
+      case "ja":
+        return `とてもリアルな映像`;
+      case "ko":
+        return `아주 사실적인 그래픽`;
+      case "pl":
+        return `Bardzo realistyczna grafika`;
+      case "pt-BR":
+        return `Gráficos muito realistas`;
+      case "ru":
+        return `Очень реалистичная графика`;
+      case "vi":
+        return `Đồ họa rất chân thực`;
+      case "zh-Hans":
+        return `非常逼真的画面`;
+      case "zh-Hant":
+        return `非常逼真的畫面`;
+      case "en-XA":
+        return `[Ṽéŕý ŕéáļîšţîç ĝŕáþĥîçš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Very realistic graphics‬`;
+    }
+    return `Very realistic graphics`;
+  }
+  function gameFeaturesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء من هذا`;
+      case "cs":
+        return `Nic z toho`;
+      case "de":
+        return `Nichts davon`;
+      case "es":
+        return `Nada de esto`;
+      case "fr":
+        return `Rien de tout cela`;
+      case "ja":
+        return `どれも不要`;
+      case "ko":
+        return `해당 없음`;
+      case "pl":
+        return `Nic z tego`;
+      case "pt-BR":
+        return `Nada disso`;
+      case "ru":
+        return `Ничего из этого`;
+      case "vi":
+        return `Không cần gì cả`;
+      case "zh-Hans":
+        return `都不需要`;
+      case "zh-Hant":
+        return `都不需要`;
+      case "en-XA":
+        return `[Ñöñé öƒ ţĥéšé ~~~~~]`;
+      case "ar-XB":
+        return `‮None of these‬`;
+    }
+    return `None of these`;
+  }
+  function gameFeaturesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تحتاج لعبتك إلى أي من هذه؟`;
+      case "cs":
+        return `Potřebuje vaše hra něco z toho?`;
+      case "de":
+        return `Braucht dein Spiel etwas davon?`;
+      case "es":
+        return `¿Tu juego necesita algo de esto?`;
+      case "fr":
+        return `Votre jeu a-t-il besoin de l’un de ces éléments ?`;
+      case "ja":
+        return `ゲームに必要なものはありますか？`;
+      case "ko":
+        return `게임에 이 중 필요한 것이 있나요?`;
+      case "pl":
+        return `Czy twoja gra potrzebuje czegoś z tej listy?`;
+      case "pt-BR":
+        return `Seu jogo precisa de algo assim?`;
+      case "ru":
+        return `Нужно ли игре что-то из этого?`;
+      case "vi":
+        return `Trò chơi của bạn có cần những thứ này không?`;
+      case "zh-Hans":
+        return `你的游戏需要这些吗？`;
+      case "zh-Hant":
+        return `你的遊戲需要這些嗎？`;
+      case "en-XA":
+        return `[Ðöéš ýöûŕ ĝáɱé ñééð áñý öƒ ţĥéšé? ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Does your game need any of these?‬`;
+    }
+    return `Does your game need any of these?`;
+  }
+  function gameFeaturesWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر فقط ما لا تستغني عنه اللعبة. كل واحد منها يزيد العمل.`;
+      case "cs":
+        return `Vyberte jen to, bez čeho se hra neobejde. Každá věc přidá práci.`;
+      case "de":
+        return `Wähl nur, worauf das Spiel nicht verzichten kann. Alles davon macht mehr Arbeit.`;
+      case "es":
+        return `Elige solo lo que el juego no puede dejar fuera. Cada cosa añade trabajo.`;
+      case "fr":
+        return `Choisissez seulement ce dont le jeu ne peut pas se passer. Chaque élément ajoute du travail.`;
+      case "ja":
+        return `ゲームに欠かせないものだけを選んでください。1 つ増えるごとに作業も増えます。`;
+      case "ko":
+        return `게임에 꼭 있어야 하는 것만 고르세요. 하나 늘 때마다 할 일도 늘어요.`;
+      case "pl":
+        return `Wybierz tylko to, bez czego gra się nie obejdzie. Każda rzecz to więcej pracy.`;
+      case "pt-BR":
+        return `Escolha só o que o jogo não pode deixar de ter. Cada item dá mais trabalho.`;
+      case "ru":
+        return `Выберите только то, без чего игра не может обойтись. Каждый пункт добавляет работы.`;
+      case "vi":
+        return `Chỉ chọn những gì trò chơi không thể thiếu. Mỗi thứ đều thêm việc.`;
+      case "zh-Hans":
+        return `只选游戏离不开的。每多一项，工作就更多。`;
+      case "zh-Hant":
+        return `只選遊戲不能沒有的。每多一項，工作就更多。`;
+      case "en-XA":
+        return `[Þîçķ öñļý ŵĥáţ ţĥé ĝáɱé çáññöţ ļîṽé ŵîţĥöûţ. Éáçĥ öñé áððš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick only what the game cannot live without. Each one adds work.‬`;
+    }
+    return `Pick only what the game cannot live without. Each one adds work.`;
+  }
+  function gameFeelingCalm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الهدوء`;
+      case "cs":
+        return `Klid`;
+      case "de":
+        return `Ruhig`;
+      case "es":
+        return `Calma`;
+      case "fr":
+        return `Du calme`;
+      case "ja":
+        return `穏やか`;
+      case "ko":
+        return `평온함`;
+      case "pl":
+        return `Spokój`;
+      case "pt-BR":
+        return `Calma`;
+      case "ru":
+        return `Спокойствие`;
+      case "vi":
+        return `Bình yên`;
+      case "zh-Hans":
+        return `平静`;
+      case "zh-Hant":
+        return `平靜`;
+      case "en-XA":
+        return `[Çáļɱ ~~]`;
+      case "ar-XB":
+        return `‮Calm‬`;
+    }
+    return `Calm`;
+  }
+  function gameFeelingCurious() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفضول`;
+      case "cs":
+        return `Zvědavost`;
+      case "de":
+        return `Neugierig`;
+      case "es":
+        return `Curiosidad`;
+      case "fr":
+        return `De la curiosité`;
+      case "ja":
+        return `わくわく`;
+      case "ko":
+        return `호기심`;
+      case "pl":
+        return `Ciekawość`;
+      case "pt-BR":
+        return `Curiosidade`;
+      case "ru":
+        return `Любопытство`;
+      case "vi":
+        return `Tò mò`;
+      case "zh-Hans":
+        return `好奇`;
+      case "zh-Hant":
+        return `好奇`;
+      case "en-XA":
+        return `[Çûŕîöûš ~~~]`;
+      case "ar-XB":
+        return `‮Curious‬`;
+    }
+    return `Curious`;
+  }
+  function gameFeelingMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التأثر`;
+      case "cs":
+        return `Dojetí`;
+      case "de":
+        return `Berührt`;
+      case "es":
+        return `Emoción`;
+      case "fr":
+        return `De l’émotion`;
+      case "ja":
+        return `感動`;
+      case "ko":
+        return `감동`;
+      case "pl":
+        return `Wzruszenie`;
+      case "pt-BR":
+        return `Emoção`;
+      case "ru":
+        return `Трепет`;
+      case "vi":
+        return `Xúc động`;
+      case "zh-Hans":
+        return `感动`;
+      case "zh-Hant":
+        return `感動`;
+      case "en-XA":
+        return `[Ṁöṽéð ~~]`;
+      case "ar-XB":
+        return `‮Moved‬`;
+    }
+    return `Moved`;
+  }
+  function gameFeelingPowerful() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القوة`;
+      case "cs":
+        return `Síla`;
+      case "de":
+        return `Mächtig`;
+      case "es":
+        return `Poder`;
+      case "fr":
+        return `De la puissance`;
+      case "ja":
+        return `力強い`;
+      case "ko":
+        return `강력함`;
+      case "pl":
+        return `Siła`;
+      case "pt-BR":
+        return `Poder`;
+      case "ru":
+        return `Сила`;
+      case "vi":
+        return `Mạnh mẽ`;
+      case "zh-Hans":
+        return `强大`;
+      case "zh-Hant":
+        return `強大`;
+      case "en-XA":
+        return `[Þöŵéŕƒûļ ~~~]`;
+      case "ar-XB":
+        return `‮Powerful‬`;
+    }
+    return `Powerful`;
+  }
+  function gameFeelingSilly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المرح`;
+      case "cs":
+        return `Rozpustilost`;
+      case "de":
+        return `Albern`;
+      case "es":
+        return `Risa`;
+      case "fr":
+        return `De l’amusement`;
+      case "ja":
+        return `おかしい`;
+      case "ko":
+        return `우스꽝스러움`;
+      case "pl":
+        return `Rozbawienie`;
+      case "pt-BR":
+        return `Graça`;
+      case "ru":
+        return `Веселье`;
+      case "vi":
+        return `Ngộ nghĩnh`;
+      case "zh-Hans":
+        return `搞笑`;
+      case "zh-Hant":
+        return `搞笑`;
+      case "en-XA":
+        return `[Šîļļý ~~]`;
+      case "ar-XB":
+        return `‮Silly‬`;
+    }
+    return `Silly`;
+  }
+  function gameFeelingTense() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التوتر`;
+      case "cs":
+        return `Napětí`;
+      case "de":
+        return `Angespannt`;
+      case "es":
+        return `Tensión`;
+      case "fr":
+        return `De la tension`;
+      case "ja":
+        return `はらはら`;
+      case "ko":
+        return `긴장감`;
+      case "pl":
+        return `Napięcie`;
+      case "pt-BR":
+        return `Tensão`;
+      case "ru":
+        return `Напряжение`;
+      case "vi":
+        return `Căng thẳng`;
+      case "zh-Hans":
+        return `紧张`;
+      case "zh-Hant":
+        return `緊張`;
+      case "en-XA":
+        return `[Ţéñšé ~~]`;
+      case "ar-XB":
+        return `‮Tense‬`;
+    }
+    return `Tense`;
+  }
+  function gameFeelingsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بماذا يجب أن يشعر اللاعب؟`;
+      case "cs":
+        return `Co má hráč cítit?`;
+      case "de":
+        return `Wie soll man sich beim Spielen fühlen?`;
+      case "es":
+        return `¿Qué debe sentir quien juega?`;
+      case "fr":
+        return `Que doit ressentir la personne qui joue ?`;
+      case "ja":
+        return `遊ぶ人にどう感じてほしいですか？`;
+      case "ko":
+        return `플레이어가 어떤 기분을 느끼면 좋을까요?`;
+      case "pl":
+        return `Co ma czuć gracz?`;
+      case "pt-BR":
+        return `O que quem joga deve sentir?`;
+      case "ru":
+        return `Что должен чувствовать игрок?`;
+      case "vi":
+        return `Người chơi nên cảm thấy thế nào?`;
+      case "zh-Hans":
+        return `玩家应该有什么感觉？`;
+      case "zh-Hant":
+        return `玩家應該有什麼感覺？`;
+      case "en-XA":
+        return `[Ĥöŵ šĥöûļð ţĥé þļáýéŕ ƒééļ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How should the player feel?‬`;
+    }
+    return `How should the player feel?`;
+  }
+  function gameFeelingsWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عندما يتساوى خياران، يحسم هذا الشعور القرار.`;
+      case "cs":
+        return `Když dvě možnosti vypadají stejně dobře, rozhodne tento pocit.`;
+      case "de":
+        return `Wenn zwei Möglichkeiten gleich gut wirken, entscheidet dieses Gefühl.`;
+      case "es":
+        return `Cuando dos opciones parecen iguales, decide esta sensación.`;
+      case "fr":
+        return `Quand deux choix se valent, c’est ce ressenti qui décide.`;
+      case "ja":
+        return `2 つの案で迷ったら、この気持ちで決めます。`;
+      case "ko":
+        return `두 가지가 비슷해 보일 때 이 기분으로 정해요.`;
+      case "pl":
+        return `Gdy dwie opcje wyglądają tak samo dobrze, decyduje to uczucie.`;
+      case "pt-BR":
+        return `Quando duas opções parecem iguais, essa sensação decide.`;
+      case "ru":
+        return `Когда два варианта кажутся равными, решает это чувство.`;
+      case "vi":
+        return `Khi hai lựa chọn có vẻ ngang nhau, cảm xúc này quyết định.`;
+      case "zh-Hans":
+        return `当两个选择看起来差不多时，就由这种感觉来决定。`;
+      case "zh-Hant":
+        return `當兩個選擇看起來差不多時，就由這種感覺來決定。`;
+      case "en-XA":
+        return `[Ŵĥéñ ţŵö çĥöîçéš ļööķ éǫûáļ, ţĥîš ƒééļîñĝ ðéçîðéš. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When two choices look equal, this feeling decides.‬`;
+    }
+    return `When two choices look equal, this feeling decides.`;
+  }
+  function gameFilesAt(input2) {
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجاباتك محفوظة في ${folder}`;
+      case "cs":
+        return `Vaše odpovědi jsou uložené v ${folder}`;
+      case "de":
+        return `Deine Antworten sind in ${folder} gespeichert`;
+      case "es":
+        return `Tus respuestas están guardadas en ${folder}`;
+      case "fr":
+        return `Vos réponses sont enregistrées dans ${folder}`;
+      case "ja":
+        return `答えは ${folder} に保存されています`;
+      case "ko":
+        return `답은 ${folder}에 저장돼 있어요`;
+      case "pl":
+        return `Twoje odpowiedzi są zapisane w ${folder}`;
+      case "pt-BR":
+        return `Suas respostas estão salvas em ${folder}`;
+      case "ru":
+        return `Ваши ответы сохранены в ${folder}`;
+      case "vi":
+        return `Câu trả lời của bạn được lưu trong ${folder}`;
+      case "zh-Hans":
+        return `你的答案保存在 ${folder}`;
+      case "zh-Hant":
+        return `你的答案儲存在 ${folder}`;
+      case "en-XA":
+        return `[Ýöûŕ áñšŵéŕš áŕé šáṽéð îñ ${folder} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your answers are saved in ‬${folder}`;
+    }
+    return `Your answers are saved in ${folder}`;
+  }
+  function gameFolderRefused(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكنني الكتابة في ${path} لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Do ${path} nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.`;
+      case "de":
+        return `Ich kann nicht in ${path} schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.`;
+      case "es":
+        return `No puedo escribir en ${path} porque es un enlace o un archivo. Cámbiale el nombre e inténtalo de nuevo.`;
+      case "fr":
+        return `Je ne peux pas écrire dans ${path}, car c’est un lien ou un fichier. Renommez-le, puis réessayez.`;
+      case "ja":
+        return `${path} はリンクまたはファイルのため、書き込めません。名前を変えてから、もう一度お試しください。`;
+      case "ko":
+        return `${path}은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.`;
+      case "pl":
+        return `Nie mogę zapisać w ${path}, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não posso gravar em ${path}, porque é um link ou um arquivo. Renomeie e tente de novo.`;
+      case "ru":
+        return `Не могу записать в ${path}: это ссылка или файл. Переименуйте и попробуйте ещё раз.`;
+      case "vi":
+        return `Tôi không thể ghi vào ${path} vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.`;
+      case "zh-Hans":
+        return `我无法写入 ${path}，因为它是链接或文件。请给它改名，然后重试。`;
+      case "zh-Hant":
+        return `我無法寫入 ${path}，因為它是連結或檔案。請重新命名，然後再試一次。`;
+      case "en-XA":
+        return `[Î çáññöţ ŵŕîţé ţö ${path}, ƀéçáûšé îţ îš á ļîñķ öŕ á ƒîļé. Ŕéñáɱé îţ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I cannot write to ‬${path}‮, because it is a link or a file. Rename it, then try again.‬`;
+    }
+    return `I cannot write to ${path}, because it is a link or a file. Rename it, then try again.`;
+  }
+  function gameGenreAction2d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حركة أو قفز ثنائي الأبعاد`;
+      case "cs":
+        return `2D akce nebo skákačka`;
+      case "de":
+        return `2D-Action oder Springen`;
+      case "es":
+        return `Acción o saltos en 2D`;
+      case "fr":
+        return `Action ou plateforme 2D`;
+      case "ja":
+        return `2D アクション・ジャンプ`;
+      case "ko":
+        return `2D 액션 또는 점프`;
+      case "pl":
+        return `Akcja lub skakanie 2D`;
+      case "pt-BR":
+        return `Ação ou pulos em 2D`;
+      case "ru":
+        return `2D-экшен или платформер`;
+      case "vi":
+        return `Hành động hoặc nhảy 2D`;
+      case "zh-Hans":
+        return `2D 动作或跳跃`;
+      case "zh-Hant":
+        return `2D 動作或跳躍`;
+      case "en-XA":
+        return `[2Ð áçţîöñ öŕ ĵûɱþîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮2D action or jumping‬`;
+    }
+    return `2D action or jumping`;
+  }
+  function gameGenreAction3d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حركة أو مغامرة كبيرة ثلاثية الأبعاد`;
+      case "cs":
+        return `Velká 3D akce nebo dobrodružství`;
+      case "de":
+        return `Große 3D-Action oder Abenteuer`;
+      case "es":
+        return `Gran acción o aventura en 3D`;
+      case "fr":
+        return `Grande action ou aventure 3D`;
+      case "ja":
+        return `大きな 3D アクション・冒険`;
+      case "ko":
+        return `큰 3D 액션 또는 모험`;
+      case "pl":
+        return `Duża akcja lub przygoda 3D`;
+      case "pt-BR":
+        return `Grande ação ou aventura em 3D`;
+      case "ru":
+        return `Большой 3D-экшен или приключение`;
+      case "vi":
+        return `Hành động hoặc phiêu lưu 3D lớn`;
+      case "zh-Hans":
+        return `大型 3D 动作或冒险`;
+      case "zh-Hant":
+        return `大型 3D 動作或冒險`;
+      case "en-XA":
+        return `[Ɓîĝ 3Ð áçţîöñ öŕ áðṽéñţûŕé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Big 3D action or adventure‬`;
+    }
+    return `Big 3D action or adventure`;
+  }
+  function gameGenrePuzzle2d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألغاز أو بطاقات أو استراتيجية ثنائية الأبعاد`;
+      case "cs":
+        return `2D hádanky, karty nebo strategie`;
+      case "de":
+        return `2D-Rätsel, Karten oder Strategie`;
+      case "es":
+        return `Puzles, cartas o estrategia en 2D`;
+      case "fr":
+        return `Réflexion, cartes ou stratégie 2D`;
+      case "ja":
+        return `2D パズル・カード・戦略`;
+      case "ko":
+        return `2D 퍼즐, 카드 또는 전략`;
+      case "pl":
+        return `Łamigłówka, karty lub strategia 2D`;
+      case "pt-BR":
+        return `Quebra-cabeça, cartas ou estratégia em 2D`;
+      case "ru":
+        return `2D-головоломка, карты или стратегия`;
+      case "vi":
+        return `Giải đố, thẻ bài hoặc chiến thuật 2D`;
+      case "zh-Hans":
+        return `2D 解谜、卡牌或策略`;
+      case "zh-Hant":
+        return `2D 解謎、卡牌或策略`;
+      case "en-XA":
+        return `[2Ð þûžžļé, çáŕðš öŕ šţŕáţéĝý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮2D puzzle, cards or strategy‬`;
+    }
+    return `2D puzzle, cards or strategy`;
+  }
+  function gameGenreRoguelike2d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بقاء أو روغلايك ثنائي الأبعاد`;
+      case "cs":
+        return `2D přežití nebo roguelike`;
+      case "de":
+        return `2D-Survival oder Roguelike`;
+      case "es":
+        return `Supervivencia o roguelike en 2D`;
+      case "fr":
+        return `Survie ou roguelike 2D`;
+      case "ja":
+        return `2D サバイバル・ローグライク`;
+      case "ko":
+        return `2D 생존 또는 로그라이크`;
+      case "pl":
+        return `Przetrwanie lub roguelike 2D`;
+      case "pt-BR":
+        return `Sobrevivência ou roguelike em 2D`;
+      case "ru":
+        return `2D-выживание или роглайк`;
+      case "vi":
+        return `Sinh tồn hoặc roguelike 2D`;
+      case "zh-Hans":
+        return `2D 生存或 Roguelike`;
+      case "zh-Hant":
+        return `2D 生存或 Roguelike`;
+      case "en-XA":
+        return `[2Ð šûŕṽîṽáļ öŕ ŕöĝûéļîķé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮2D survival or roguelike‬`;
+    }
+    return `2D survival or roguelike`;
+  }
+  function gameGenreRpg2d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقمّص أدوار ثنائي الأبعاد`;
+      case "cs":
+        return `2D hra na hrdiny`;
+      case "de":
+        return `2D-Rollenspiel`;
+      case "es":
+        return `Rol en 2D`;
+      case "fr":
+        return `Jeu de rôle 2D`;
+      case "ja":
+        return `2D ロールプレイング`;
+      case "ko":
+        return `2D 롤플레잉`;
+      case "pl":
+        return `Gra fabularna 2D`;
+      case "pt-BR":
+        return `RPG em 2D`;
+      case "ru":
+        return `2D-ролевая игра`;
+      case "vi":
+        return `Nhập vai 2D`;
+      case "zh-Hans":
+        return `2D 角色扮演`;
+      case "zh-Hant":
+        return `2D 角色扮演`;
+      case "en-XA":
+        return `[2Ð ŕöļé-þļáýîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮2D role-playing‬`;
+    }
+    return `2D role-playing`;
+  }
+  function gameGenreSmall3d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة صغيرة ثلاثية الأبعاد`;
+      case "cs":
+        return `Malá 3D hra`;
+      case "de":
+        return `Kleines 3D-Spiel`;
+      case "es":
+        return `Juego 3D pequeño`;
+      case "fr":
+        return `Petit jeu 3D`;
+      case "ja":
+        return `小さな 3D ゲーム`;
+      case "ko":
+        return `작은 3D 게임`;
+      case "pl":
+        return `Mała gra 3D`;
+      case "pt-BR":
+        return `Jogo 3D pequeno`;
+      case "ru":
+        return `Небольшая 3D-игра`;
+      case "vi":
+        return `Trò chơi 3D nhỏ`;
+      case "zh-Hans":
+        return `小型 3D 游戏`;
+      case "zh-Hant":
+        return `小型 3D 遊戲`;
+      case "en-XA":
+        return `[Šɱáļļ 3Ð ĝáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Small 3D game‬`;
+    }
+    return `Small 3D game`;
+  }
+  function gameGenreStory() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصة`;
+      case "cs":
+        return `Příběh`;
+      case "de":
+        return `Geschichte`;
+      case "es":
+        return `Historia`;
+      case "fr":
+        return `Histoire`;
+      case "ja":
+        return `物語`;
+      case "ko":
+        return `이야기`;
+      case "pl":
+        return `Historia`;
+      case "pt-BR":
+        return `História`;
+      case "ru":
+        return `История`;
+      case "vi":
+        return `Kể chuyện`;
+      case "zh-Hans":
+        return `剧情`;
+      case "zh-Hant":
+        return `劇情`;
+      case "en-XA":
+        return `[Šţöŕý ~~]`;
+      case "ar-XB":
+        return `‮Story‬`;
+    }
+    return `Story`;
+  }
+  function gameGenreStrategy3d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استراتيجية أو بناء ثلاثي الأبعاد`;
+      case "cs":
+        return `3D strategie nebo stavění`;
+      case "de":
+        return `3D-Strategie oder Aufbau`;
+      case "es":
+        return `Estrategia o construcción en 3D`;
+      case "fr":
+        return `Stratégie ou construction 3D`;
+      case "ja":
+        return `3D 戦略・建設`;
+      case "ko":
+        return `3D 전략 또는 건설`;
+      case "pl":
+        return `Strategia lub budowanie 3D`;
+      case "pt-BR":
+        return `Estratégia ou construção em 3D`;
+      case "ru":
+        return `3D-стратегия или строительство`;
+      case "vi":
+        return `Chiến thuật hoặc xây dựng 3D`;
+      case "zh-Hans":
+        return `3D 策略或建造`;
+      case "zh-Hant":
+        return `3D 策略或建造`;
+      case "en-XA":
+        return `[3Ð šţŕáţéĝý öŕ ƀûîļðîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮3D strategy or building‬`;
+    }
+    return `3D strategy or building`;
+  }
+  function gameGenreTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما نوع اللعبة؟`;
+      case "cs":
+        return `Jaká hra to je?`;
+      case "de":
+        return `Was für ein Spiel ist es?`;
+      case "es":
+        return `¿Qué tipo de juego es?`;
+      case "fr":
+        return `Quel genre de jeu est-ce ?`;
+      case "ja":
+        return `どんな種類のゲームですか？`;
+      case "ko":
+        return `어떤 종류의 게임인가요?`;
+      case "pl":
+        return `Jaka to gra?`;
+      case "pt-BR":
+        return `Que tipo de jogo é?`;
+      case "ru":
+        return `Что это за игра?`;
+      case "vi":
+        return `Đây là loại trò chơi nào?`;
+      case "zh-Hans":
+        return `这是哪一类游戏？`;
+      case "zh-Hant":
+        return `這是哪一類遊戲？`;
+      case "en-XA":
+        return `[Ŵĥáţ ķîñð öƒ ĝáɱé îš îţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What kind of game is it?‬`;
+    }
+    return `What kind of game is it?`;
+  }
+  function gameGenreWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكفي اختيار الأقرب.`;
+      case "cs":
+        return `Stačí ta nejbližší možnost.`;
+      case "de":
+        return `Was am ehesten passt, reicht.`;
+      case "es":
+        return `Basta con el más parecido.`;
+      case "fr":
+        return `Le plus proche suffit.`;
+      case "ja":
+        return `いちばん近いもので大丈夫です。`;
+      case "ko":
+        return `가장 가까운 것이면 돼요.`;
+      case "pl":
+        return `Wystarczy najbliższa odpowiedź.`;
+      case "pt-BR":
+        return `O mais parecido já serve.`;
+      case "ru":
+        return `Достаточно самого похожего варианта.`;
+      case "vi":
+        return `Chọn loại gần nhất là được.`;
+      case "zh-Hans":
+        return `选最接近的就行。`;
+      case "zh-Hant":
+        return `選最接近的就行。`;
+      case "en-XA":
+        return `[Ţĥé çļöšéšţ öñé îš ƒîñé. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The closest one is fine.‬`;
+    }
+    return `The closest one is fine.`;
+  }
+  function gameGoOn(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى: ${step}`;
+      case "cs":
+        return `Přejít na: ${step}`;
+      case "de":
+        return `Weiter zu: ${step}`;
+      case "es":
+        return `Seguir con: ${step}`;
+      case "fr":
+        return `Passer à : ${step}`;
+      case "ja":
+        return `次へ：${step}`;
+      case "ko":
+        return `다음으로: ${step}`;
+      case "pl":
+        return `Przejdź do: ${step}`;
+      case "pt-BR":
+        return `Seguir para: ${step}`;
+      case "ru":
+        return `Дальше: ${step}`;
+      case "vi":
+        return `Sang bước: ${step}`;
+      case "zh-Hans":
+        return `前往：${step}`;
+      case "zh-Hant":
+        return `前往：${step}`;
+      case "en-XA":
+        return `[Ĝö öñ ţö: ${step} ~~~~]`;
+      case "ar-XB":
+        return `‮Go on to: ‬${step}`;
+    }
+    return `Go on to: ${step}`;
+  }
+  function gameGoOnAnyway(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال على أي حال إلى: ${step}`;
+      case "cs":
+        return `Přesto přejít na: ${step}`;
+      case "de":
+        return `Trotzdem weiter: ${step}`;
+      case "es":
+        return `Seguir de todos modos: ${step}`;
+      case "fr":
+        return `Continuer quand même : ${step}`;
+      case "ja":
+        return `このまま次へ：${step}`;
+      case "ko":
+        return `그래도 다음으로: ${step}`;
+      case "pl":
+        return `Przejdź mimo to: ${step}`;
+      case "pt-BR":
+        return `Seguir mesmo assim: ${step}`;
+      case "ru":
+        return `Всё равно дальше: ${step}`;
+      case "vi":
+        return `Vẫn sang bước: ${step}`;
+      case "zh-Hans":
+        return `仍然前往：${step}`;
+      case "zh-Hant":
+        return `仍然前往：${step}`;
+      case "en-XA":
+        return `[Ĝö öñ áñýŵáý: ${step} ~~~~~]`;
+      case "ar-XB":
+        return `‮Go on anyway: ‬${step}`;
+    }
+    return `Go on anyway: ${step}`;
+  }
+  function gameHoursFew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من ساعة إلى 3 ساعات`;
+      case "cs":
+        return `1 až 3 hodiny`;
+      case "de":
+        return `1 bis 3 Stunden`;
+      case "es":
+        return `De 1 a 3 horas`;
+      case "fr":
+        return `1 à 3 heures`;
+      case "ja":
+        return `1～3 時間`;
+      case "ko":
+        return `1~3시간`;
+      case "pl":
+        return `1 do 3 godzin`;
+      case "pt-BR":
+        return `1 a 3 horas`;
+      case "ru":
+        return `От 1 до 3 часов`;
+      case "vi":
+        return `1 đến 3 giờ`;
+      case "zh-Hans":
+        return `1 到 3 小时`;
+      case "zh-Hant":
+        return `1 到 3 小時`;
+      case "en-XA":
+        return `[1 ţö 3 ĥöûŕš ~~~~]`;
+      case "ar-XB":
+        return `‮1 to 3 hours‬`;
+    }
+    return `1 to 3 hours`;
+  }
+  function gameHoursMany() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكثر من 10 ساعات`;
+      case "cs":
+        return `Více než 10 hodin`;
+      case "de":
+        return `Mehr als 10 Stunden`;
+      case "es":
+        return `Más de 10 horas`;
+      case "fr":
+        return `Plus de 10 heures`;
+      case "ja":
+        return `10 時間より多い`;
+      case "ko":
+        return `10시간 넘게`;
+      case "pl":
+        return `Ponad 10 godzin`;
+      case "pt-BR":
+        return `Mais de 10 horas`;
+      case "ru":
+        return `Больше 10 часов`;
+      case "vi":
+        return `Hơn 10 giờ`;
+      case "zh-Hans":
+        return `超过 10 小时`;
+      case "zh-Hant":
+        return `超過 10 小時`;
+      case "en-XA":
+        return `[Ṁöŕé ţĥáñ 10 ĥöûŕš ~~~~~~]`;
+      case "ar-XB":
+        return `‮More than 10 hours‬`;
+    }
+    return `More than 10 hours`;
+  }
+  function gameHoursSome() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من 4 إلى 10 ساعات`;
+      case "cs":
+        return `4 až 10 hodin`;
+      case "de":
+        return `4 bis 10 Stunden`;
+      case "es":
+        return `De 4 a 10 horas`;
+      case "fr":
+        return `4 à 10 heures`;
+      case "ja":
+        return `4～10 時間`;
+      case "ko":
+        return `4~10시간`;
+      case "pl":
+        return `4 do 10 godzin`;
+      case "pt-BR":
+        return `4 a 10 horas`;
+      case "ru":
+        return `От 4 до 10 часов`;
+      case "vi":
+        return `4 đến 10 giờ`;
+      case "zh-Hans":
+        return `4 到 10 小时`;
+      case "zh-Hant":
+        return `4 到 10 小時`;
+      case "en-XA":
+        return `[4 ţö 10 ĥöûŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮4 to 10 hours‬`;
+    }
+    return `4 to 10 hours`;
+  }
+  function gameHoursTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كم ساعة لديك في الأسبوع؟`;
+      case "cs":
+        return `Kolik hodin týdně máte?`;
+      case "de":
+        return `Wie viele Stunden hast du pro Woche?`;
+      case "es":
+        return `¿Cuántas horas tienes a la semana?`;
+      case "fr":
+        return `Combien d’heures avez-vous par semaine ?`;
+      case "ja":
+        return `週に何時間使えますか？`;
+      case "ko":
+        return `일주일에 몇 시간을 쓸 수 있나요?`;
+      case "pl":
+        return `Ile masz godzin w tygodniu?`;
+      case "pt-BR":
+        return `Quantas horas por semana você tem?`;
+      case "ru":
+        return `Сколько часов в неделю у вас есть?`;
+      case "vi":
+        return `Mỗi tuần bạn có bao nhiêu giờ?`;
+      case "zh-Hans":
+        return `你每周有多少小时？`;
+      case "zh-Hant":
+        return `你每週有多少小時？`;
+      case "en-XA":
+        return `[Ĥöŵ ɱáñý ĥöûŕš á ŵééķ ðö ýöû ĥáṽé? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How many hours a week do you have?‬`;
+    }
+    return `How many hours a week do you have?`;
+  }
+  function gameHoursWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يساعدني هذا على اقتراح حجم لعبة يمكنك إنهاؤها.`;
+      case "cs":
+        return `Podle toho navrhnu velikost hry, kterou dokončíte.`;
+      case "de":
+        return `So kann ich dir eine Größe vorschlagen, die du fertig bekommst.`;
+      case "es":
+        return `Así puedo sugerirte un tamaño de juego que puedas terminar.`;
+      case "fr":
+        return `Cela m’aide à suggérer une taille de jeu que vous pourrez finir.`;
+      case "ja":
+        return `完成できる大きさのゲームを提案するために使います。`;
+      case "ko":
+        return `끝까지 만들 수 있는 게임 크기를 추천하는 데 도움이 돼요.`;
+      case "pl":
+        return `Dzięki temu podpowiem rozmiar gry, którą da się skończyć.`;
+      case "pt-BR":
+        return `Isso me ajuda a sugerir um tamanho de jogo que você consiga terminar.`;
+      case "ru":
+        return `Так я смогу посоветовать размер игры, которую вы закончите.`;
+      case "vi":
+        return `Nhờ vậy tôi gợi ý được cỡ trò chơi bạn có thể hoàn thành.`;
+      case "zh-Hans":
+        return `这样我就能推荐一个你能完成的游戏规模。`;
+      case "zh-Hant":
+        return `這樣我就能推薦一個你能完成的遊戲規模。`;
+      case "en-XA":
+        return `[Ţĥîš ĥéļþš ɱé šûĝĝéšţ á ĝáɱé šîžé ýöû çáñ ƒîñîšĥ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This helps me suggest a game size you can finish.‬`;
+    }
+    return `This helps me suggest a game size you can finish.`;
+  }
+  function gameIdea1() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عثّة تحمل الرسائل عبر حديقة مظلمة، لكن كل ضوء يجذبها بعيدًا عن طريقها.`;
+      case "cs":
+        return `Můra nosí dopisy temnou zahradou, ale každé světlo ji stáhne z cesty.`;
+      case "de":
+        return `Eine Motte trägt Briefe durch einen dunklen Garten, aber jedes Licht zieht sie vom Weg ab.`;
+      case "es":
+        return `Una polilla lleva cartas por un jardín oscuro, pero cada luz la desvía del camino.`;
+      case "fr":
+        return `Un papillon de nuit porte des lettres dans un jardin sombre, mais chaque lumière le détourne de sa route.`;
+      case "ja":
+        return `蛾が暗い庭で手紙を届けます。でも、明かりがあるたびに引き寄せられてしまいます。`;
+      case "ko":
+        return `나방이 어두운 정원에서 편지를 나르지만, 불빛마다 길을 벗어나게 끌어당겨요.`;
+      case "pl":
+        return `Ćma nosi listy przez ciemny ogród, ale każde światło ściąga ją z drogi.`;
+      case "pt-BR":
+        return `Uma mariposa leva cartas por um jardim escuro, mas cada luz a tira do caminho.`;
+      case "ru":
+        return `Мотылёк носит письма через тёмный сад, но каждый огонёк сбивает его с пути.`;
+      case "vi":
+        return `Một con bướm đêm đưa thư qua khu vườn tối, nhưng mỗi ánh đèn đều kéo nó lệch đường.`;
+      case "zh-Hans":
+        return `一只飞蛾在黑暗的花园里送信，但每盏灯都会把它引偏。`;
+      case "zh-Hant":
+        return `一隻飛蛾在黑暗的花園裡送信，但每盞燈都會把牠引偏。`;
+      case "en-XA":
+        return `[Å ɱöţĥ çáŕŕîéš ļéţţéŕš ţĥŕöûĝĥ á ðáŕķ ĝáŕðéñ, ƀûţ éṽéŕý ļîĝĥţ þûļļš îţ öƒƒ çöûŕšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A moth carries letters through a dark garden, but every light pulls it off course.‬`;
+    }
+    return `A moth carries letters through a dark garden, but every light pulls it off course.`;
+  }
+  function gameIdea2() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكدّس أثاثًا مائلًا لتصل إلى السطح قبل أن يصل الفيضان.`;
+      case "cs":
+        return `Skládáte na sebe křivý nábytek, abyste byli na střeše dřív než povodeň.`;
+      case "de":
+        return `Du stapelst schiefe Möbel, um vor der Flut auf dem Dach zu sein.`;
+      case "es":
+        return `Apilas muebles torcidos para llegar al tejado antes que la inundación.`;
+      case "fr":
+        return `Vous empilez des meubles bancals pour atteindre le toit avant l’inondation.`;
+      case "ja":
+        return `傾いた家具を積み上げ、洪水より先に屋根へたどり着きます。`;
+      case "ko":
+        return `홍수보다 먼저 지붕에 닿도록 삐뚤어진 가구를 쌓아요.`;
+      case "pl":
+        return `Układasz krzywe meble w stos, żeby dotrzeć na dach przed powodzią.`;
+      case "pt-BR":
+        return `Você empilha móveis tortos para chegar ao telhado antes da enchente.`;
+      case "ru":
+        return `Вы громоздите кривую мебель, чтобы добраться до крыши раньше потопа.`;
+      case "vi":
+        return `Bạn xếp chồng đồ đạc xiêu vẹo để lên mái nhà trước khi nước lũ dâng tới.`;
+      case "zh-Hans":
+        return `你把歪歪扭扭的家具叠起来，要赶在洪水之前爬上屋顶。`;
+      case "zh-Hant":
+        return `你把歪歪扭扭的家具疊起來，要趕在洪水之前爬上屋頂。`;
+      case "en-XA":
+        return `[Ýöû šţáçķ çŕööķéð ƒûŕñîţûŕé ţö ŕéáçĥ ţĥé ŕööƒ ƀéƒöŕé ţĥé ƒļööð ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You stack crooked furniture to reach the roof before the flood does.‬`;
+    }
+    return `You stack crooked furniture to reach the roof before the flood does.`;
+  }
+  function gameIdea3() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحافظ على شمعة واحدة مشتعلة في كهف يتغير كل ليلة.`;
+      case "cs":
+        return `Udržujete jedinou svíčku v jeskyni, která se každou noc mění.`;
+      case "de":
+        return `Du hältst eine einzige Kerze am Brennen, in einer Höhle, die sich jede Nacht verändert.`;
+      case "es":
+        return `Mantienes encendida una sola vela en una cueva que cambia cada noche.`;
+      case "fr":
+        return `Vous gardez une seule bougie allumée dans une grotte qui change chaque nuit.`;
+      case "ja":
+        return `毎晩姿を変える洞窟で、1 本のろうそくの火を守ります。`;
+      case "ko":
+        return `매일 밤 모습이 바뀌는 동굴에서 촛불 하나를 지켜요.`;
+      case "pl":
+        return `Podtrzymujesz płomień jednej świecy w jaskini, która zmienia się każdej nocy.`;
+      case "pt-BR":
+        return `Você mantém uma única vela acesa em uma caverna que muda toda noite.`;
+      case "ru":
+        return `Вы бережёте единственную свечу в пещере, которая меняется каждую ночь.`;
+      case "vi":
+        return `Bạn giữ một ngọn nến cháy trong hang động thay đổi mỗi đêm.`;
+      case "zh-Hans":
+        return `你要在一个每晚都会变化的洞穴里守住一支蜡烛。`;
+      case "zh-Hant":
+        return `你要在一個每晚都會變化的洞穴裡守住一支蠟燭。`;
+      case "en-XA":
+        return `[Ýöû ķééþ öñé çáñðļé áļîṽé îñ á çáṽé ţĥáţ çĥáñĝéš éṽéŕý ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You keep one candle alive in a cave that changes every night.‬`;
+    }
+    return `You keep one candle alive in a cave that changes every night.`;
+  }
+  function gameIdea4() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترد على الهاتف في مكتب للمفقودات، وكل متصل يتذكر الليلة نفسها بشكل مختلف.`;
+      case "cs":
+        return `Zvedáte telefon ve ztrátách a nálezech a každý volající si tutéž noc pamatuje jinak.`;
+      case "de":
+        return `Du sitzt am Telefon eines Fundbüros, und alle, die anrufen, erinnern sich anders an dieselbe Nacht.`;
+      case "es":
+        return `Atiendes el teléfono en una oficina de objetos perdidos, y cada persona que llama recuerda la misma noche de forma distinta.`;
+      case "fr":
+        return `Vous répondez au téléphone d’un bureau des objets trouvés, et chaque appel raconte la même nuit autrement.`;
+      case "ja":
+        return `落とし物センターで電話に出ます。かけてくる人はみな、同じ夜を違うふうに覚えています。`;
+      case "ko":
+        return `분실물 센터에서 전화를 받는데, 전화하는 사람마다 같은 밤을 다르게 기억해요.`;
+      case "pl":
+        return `Odbierasz telefon w biurze rzeczy znalezionych, a każdy dzwoniący pamięta tę samą noc inaczej.`;
+      case "pt-BR":
+        return `Você atende o telefone em um setor de achados e perdidos, e cada pessoa que liga lembra a mesma noite de um jeito.`;
+      case "ru":
+        return `Вы отвечаете на звонки в бюро находок, и каждый звонящий помнит одну и ту же ночь по-своему.`;
+      case "vi":
+        return `Bạn trực điện thoại ở phòng đồ thất lạc, và mỗi người gọi đến nhớ về cùng một đêm theo cách khác nhau.`;
+      case "zh-Hans":
+        return `你在失物招领处接电话，每个来电的人对同一个夜晚的记忆都不一样。`;
+      case "zh-Hant":
+        return `你在失物招領處接電話，每個來電的人對同一個夜晚的記憶都不一樣。`;
+      case "en-XA":
+        return `[Ýöû áñšŵéŕ ţĥé þĥöñé áţ á ļöšţ áñð ƒöûñð öƒƒîçé, áñð éṽéŕý çáļļéŕ ŕéɱéɱƀéŕš ţĥé šáɱé ñîĝĥţ ðîƒƒéŕéñţļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You answer the phone at a lost and found office, and every caller remembers the same night differently.‬`;
+    }
+    return `You answer the phone at a lost and found office, and every caller remembers the same night differently.`;
+  }
+  function gameIdea5() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقود أبطالًا متقاعدين عليهم الفوز بكل معركة قبل أن تعود آلامهم القديمة.`;
+      case "cs":
+        return `Vedete vysloužilé hrdiny, kteří musí vyhrát každý boj, než se vrátí jejich staré bolesti.`;
+      case "de":
+        return `Du führst Helden im Ruhestand, die jeden Kampf gewinnen müssen, bevor ihre alten Schmerzen zurückkommen.`;
+      case "es":
+        return `Diriges a héroes retirados que deben ganar cada combate antes de que vuelvan sus viejos dolores.`;
+      case "fr":
+        return `Vous menez des héros à la retraite qui doivent gagner chaque combat avant le retour de leurs vieilles douleurs.`;
+      case "ja":
+        return `引退した英雄たちを率い、古傷が痛みだす前に戦いに勝ちます。`;
+      case "ko":
+        return `은퇴한 영웅들을 이끌고, 오래된 통증이 돌아오기 전에 모든 싸움을 이겨야 해요.`;
+      case "pl":
+        return `Prowadzisz bohaterów na emeryturze, którzy muszą wygrać każdą walkę, zanim wrócą dawne bóle.`;
+      case "pt-BR":
+        return `Você lidera heróis aposentados que precisam vencer cada luta antes que as velhas dores voltem.`;
+      case "ru":
+        return `Вы ведёте героев на пенсии: им нужно победить в каждом бою, пока не вернулись старые боли.`;
+      case "vi":
+        return `Bạn dẫn dắt những anh hùng về hưu phải thắng mỗi trận trước khi cơn đau cũ quay lại.`;
+      case "zh-Hans":
+        return `你带领一群退休的英雄，他们必须在旧伤复发之前赢下每场战斗。`;
+      case "zh-Hant":
+        return `你帶領一群退休的英雄，他們必須在舊傷復發之前贏下每場戰鬥。`;
+      case "en-XA":
+        return `[Ýöû ļéáð ŕéţîŕéð ĥéŕöéš ŵĥö ɱûšţ ŵîñ éáçĥ ƒîĝĥţ ƀéƒöŕé ţĥéîŕ öļð áçĥéš ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You lead retired heroes who must win each fight before their old aches return.‬`;
+    }
+    return `You lead retired heroes who must win each fight before their old aches return.`;
+  }
+  function gameIdea6() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تدحرج كرة ثلج من أعلى الجبل، لكن كلما كبرت صار توجيهها أصعب.`;
+      case "cs":
+        return `Kutálíte sněhovou kouli z hory, ale čím je větší, tím hůř se s ní zatáčí.`;
+      case "de":
+        return `Du rollst einen Schneeball den Berg hinunter, aber je größer er wird, desto schwerer lässt er sich lenken.`;
+      case "es":
+        return `Haces rodar una bola de nieve montaña abajo, pero cuanto más crece, más cuesta girarla.`;
+      case "fr":
+        return `Vous faites rouler une boule de neige dans la pente, mais plus elle grossit, plus elle est dure à diriger.`;
+      case "ja":
+        return `雪玉を転がして山を下ります。大きくなるほど曲がりにくくなります。`;
+      case "ko":
+        return `눈덩이를 산 아래로 굴리는데, 커질수록 방향을 바꾸기 어려워요.`;
+      case "pl":
+        return `Toczysz śnieżną kulę z góry, ale im jest większa, tym trudniej nią skręcić.`;
+      case "pt-BR":
+        return `Você rola uma bola de neve montanha abaixo, mas quanto maior ela fica, mais difícil é virar.`;
+      case "ru":
+        return `Вы катите снежный ком с горы, но чем он больше, тем труднее его повернуть.`;
+      case "vi":
+        return `Bạn lăn quả cầu tuyết xuống núi, nhưng nó càng to thì càng khó bẻ lái.`;
+      case "zh-Hans":
+        return `你把雪球滚下山，但它越大就越难转弯。`;
+      case "zh-Hant":
+        return `你把雪球滾下山，但它越大就越難轉彎。`;
+      case "en-XA":
+        return `[Ýöû ŕöļļ á šñöŵƀáļļ ðöŵñ á ɱöûñţáîñ, ƀûţ ţĥé ƀîĝĝéŕ îţ ĝéţš, ţĥé ĥáŕðéŕ îţ îš ţö ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You roll a snowball down a mountain, but the bigger it gets, the harder it is to turn.‬`;
+    }
+    return `You roll a snowball down a mountain, but the bigger it gets, the harder it is to turn.`;
+  }
+  function gameIdea7() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخطّط لسوق ليلي يغيّر فيه كل كشك من يمر أمام الكشك التالي.`;
+      case "cs":
+        return `Plánujete noční trh, kde každý stánek mění, kdo projde kolem dalšího.`;
+      case "de":
+        return `Du planst einen Nachtmarkt, auf dem jeder Stand verändert, wer am nächsten vorbeikommt.`;
+      case "es":
+        return `Planeas un mercado nocturno donde cada puesto cambia quién pasa por el siguiente.`;
+      case "fr":
+        return `Vous organisez un marché de nuit où chaque stand change qui passe devant le suivant.`;
+      case "ja":
+        return `夜市を計画します。どの店を置くかで、次の店の前を通る人が変わります。`;
+      case "ko":
+        return `야시장을 꾸미는데, 가게 하나하나가 다음 가게 앞을 지나는 사람을 바꿔요.`;
+      case "pl":
+        return `Planujesz nocny targ, na którym każde stoisko zmienia, kto przejdzie obok następnego.`;
+      case "pt-BR":
+        return `Você planeja uma feira noturna em que cada barraca muda quem passa pela próxima.`;
+      case "ru":
+        return `Вы устраиваете ночной рынок, где каждая лавка меняет, кто пройдёт мимо следующей.`;
+      case "vi":
+        return `Bạn sắp xếp chợ đêm nơi mỗi quầy hàng làm thay đổi ai sẽ đi qua quầy kế tiếp.`;
+      case "zh-Hans":
+        return `你规划一个夜市，每个摊位都会改变谁会路过下一个摊位。`;
+      case "zh-Hant":
+        return `你規劃一個夜市，每個攤位都會改變誰會路過下一個攤位。`;
+      case "en-XA":
+        return `[Ýöû þļáñ á ñîĝĥţ ɱáŕķéţ ŵĥéŕé éṽéŕý šţáļļ çĥáñĝéš ŵĥö ŵáļķš þášţ ţĥé ñéẋţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You plan a night market where every stall changes who walks past the next one.‬`;
+    }
+    return `You plan a night market where every stall changes who walks past the next one.`;
+  }
+  function gameIdea8() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت شبح لا يستطيع تحريك الأشياء إلا عندما لا ينظر أحد.`;
+      case "cs":
+        return `Jste duch, který může hýbat věcmi, jen když se nikdo nedívá.`;
+      case "de":
+        return `Du bist ein Geist und kannst Dinge nur bewegen, wenn niemand hinsieht.`;
+      case "es":
+        return `Eres un fantasma que solo puede mover cosas cuando nadie mira.`;
+      case "fr":
+        return `Vous êtes un fantôme qui ne peut déplacer les objets que lorsque personne ne regarde.`;
+      case "ja":
+        return `あなたは幽霊。誰も見ていないときだけ物を動かせます。`;
+      case "ko":
+        return `아무도 보지 않을 때만 물건을 움직일 수 있는 유령이에요.`;
+      case "pl":
+        return `Jesteś duchem i możesz ruszać rzeczy tylko wtedy, gdy nikt nie patrzy.`;
+      case "pt-BR":
+        return `Você é um fantasma que só consegue mover coisas quando ninguém está olhando.`;
+      case "ru":
+        return `Вы призрак и можете двигать вещи, только пока никто не смотрит.`;
+      case "vi":
+        return `Bạn là một hồn ma chỉ di chuyển được đồ vật khi không ai nhìn.`;
+      case "zh-Hans":
+        return `你是一个幽灵，只有在没人看的时候才能移动东西。`;
+      case "zh-Hant":
+        return `你是一個幽靈，只有在沒人看的時候才能移動東西。`;
+      case "en-XA":
+        return `[Ýöû áŕé á ĝĥöšţ ŵĥö çáñ öñļý ɱöṽé ţĥîñĝš ŵĥîļé ñöƀöðý îš ļööķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You are a ghost who can only move things while nobody is looking.‬`;
+    }
+    return `You are a ghost who can only move things while nobody is looking.`;
+  }
+  function gameIdea9() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعبر الصحراء في بيت عملاق يمشي، وكل جزء تصلحه يبطئ جزءًا آخر.`;
+      case "cs":
+        return `Jdete přes poušť v obřím kráčejícím domě a každá opravená část zpomalí jinou.`;
+      case "de":
+        return `Du durchquerst eine Wüste in einem riesigen laufenden Haus, und jedes Teil, das du reparierst, bremst ein anderes.`;
+      case "es":
+        return `Cruzas un desierto en una casa gigante que camina, y cada pieza que arreglas frena otra.`;
+      case "fr":
+        return `Vous traversez un désert dans une maison géante qui marche, et chaque pièce réparée en ralentit une autre.`;
+      case "ja":
+        return `歩く巨大な家で砂漠を渡ります。どこかを直すたびに、別のどこかが遅くなります。`;
+      case "ko":
+        return `걸어 다니는 거대한 집으로 사막을 건너는데, 한 곳을 고칠 때마다 다른 곳이 느려져요.`;
+      case "pl":
+        return `Przemierzasz pustynię w ogromnym chodzącym domu, a każda naprawiona część spowalnia inną.`;
+      case "pt-BR":
+        return `Você atravessa um deserto em uma casa gigante que anda, e cada peça que conserta atrasa outra.`;
+      case "ru":
+        return `Вы пересекаете пустыню в огромном шагающем доме, и каждая починенная деталь замедляет другую.`;
+      case "vi":
+        return `Bạn băng qua sa mạc trong ngôi nhà khổng lồ biết đi, và mỗi bộ phận sửa xong lại làm chậm bộ phận khác.`;
+      case "zh-Hans":
+        return `你坐着一座会走路的巨大房子穿越沙漠，每修好一个部件，就会拖慢另一个。`;
+      case "zh-Hant":
+        return `你坐著一座會走路的巨大房子穿越沙漠，每修好一個零件，就會拖慢另一個。`;
+      case "en-XA":
+        return `[Ýöû çŕöšš á ðéšéŕţ îñ á ĝîáñţ ŵáļķîñĝ ĥöûšé, áñð éṽéŕý þáŕţ ýöû ƒîẋ šļöŵš áñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You cross a desert in a giant walking house, and every part you fix slows another.‬`;
+    }
+    return `You cross a desert in a giant walking house, and every part you fix slows another.`;
+  }
+  function gameIdeasMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثلاث أفكار أخرى`;
+      case "cs":
+        return `Další tři nápady`;
+      case "de":
+        return `Drei weitere Ideen`;
+      case "es":
+        return `Tres ideas más`;
+      case "fr":
+        return `Trois autres idées`;
+      case "ja":
+        return `ほかのアイデアを 3 つ見る`;
+      case "ko":
+        return `아이디어 세 개 더`;
+      case "pl":
+        return `Trzy kolejne pomysły`;
+      case "pt-BR":
+        return `Mais três ideias`;
+      case "ru":
+        return `Ещё три идеи`;
+      case "vi":
+        return `Ba ý tưởng nữa`;
+      case "zh-Hans":
+        return `再来三个想法`;
+      case "zh-Hant":
+        return `再來三個點子`;
+      case "en-XA":
+        return `[Ţĥŕéé ɱöŕé îðéáš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Three more ideas‬`;
+    }
+    return `Three more ideas`;
+  }
+  function gameIdeasShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أفكار`;
+      case "cs":
+        return `Ukázat nápady`;
+      case "de":
+        return `Zeig mir Ideen`;
+      case "es":
+        return `Enséñame ideas`;
+      case "fr":
+        return `Me montrer des idées`;
+      case "ja":
+        return `アイデアを見る`;
+      case "ko":
+        return `아이디어 보기`;
+      case "pl":
+        return `Pokaż mi pomysły`;
+      case "pt-BR":
+        return `Mostrar ideias`;
+      case "ru":
+        return `Показать идеи`;
+      case "vi":
+        return `Cho tôi xem ý tưởng`;
+      case "zh-Hans":
+        return `给我看些想法`;
+      case "zh-Hant":
+        return `給我看些點子`;
+      case "en-XA":
+        return `[Šĥöŵ ɱé îðéáš ~~~~~]`;
+      case "ar-XB":
+        return `‮Show me ideas‬`;
+    }
+    return `Show me ideas`;
+  }
+  function gameKeepGoing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متابعة لعبة`;
+      case "cs":
+        return `Pokračovat ve hře`;
+      case "de":
+        return `An einem Spiel weitermachen`;
+      case "es":
+        return `Seguir con un juego`;
+      case "fr":
+        return `Continuer un jeu`;
+      case "ja":
+        return `ゲームの続きをする`;
+      case "ko":
+        return `만들던 게임 계속하기`;
+      case "pl":
+        return `Wróć do gry`;
+      case "pt-BR":
+        return `Continuar um jogo`;
+      case "ru":
+        return `Продолжить игру`;
+      case "vi":
+        return `Làm tiếp một trò chơi`;
+      case "zh-Hans":
+        return `继续做一个游戏`;
+      case "zh-Hant":
+        return `繼續做一個遊戲`;
+      case "en-XA":
+        return `[Ķééþ ĝöîñĝ ŵîţĥ á ĝáɱé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep going with a game‬`;
+    }
+    return `Keep going with a game`;
+  }
+  function gameLanguageNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا، أو ليس بعد`;
+      case "cs":
+        return `Ne, nebo zatím ne`;
+      case "de":
+        return `Nein, oder noch nicht`;
+      case "es":
+        return `No, o todavía no`;
+      case "fr":
+        return `Non, ou pas encore`;
+      case "ja":
+        return `いいえ、またはまだ`;
+      case "ko":
+        return `아니요, 아직은요`;
+      case "pl":
+        return `Nie albo jeszcze nie`;
+      case "pt-BR":
+        return `Não, ou ainda não`;
+      case "ru":
+        return `Нет или пока нет`;
+      case "vi":
+        return `Không, hoặc chưa`;
+      case "zh-Hans":
+        return `不会，或暂时不会`;
+      case "zh-Hant":
+        return `不會，或暫時不會`;
+      case "en-XA":
+        return `[Ñö, öŕ ñöţ ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮No, or not yet‬`;
+    }
+    return `No, or not yet`;
+  }
+  function gameLanguageTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تعرف لغة برمجة؟`;
+      case "cs":
+        return `Znáte nějaký programovací jazyk?`;
+      case "de":
+        return `Kennst du eine Programmiersprache?`;
+      case "es":
+        return `¿Conoces algún lenguaje de programación?`;
+      case "fr":
+        return `Connaissez-vous un langage de programmation ?`;
+      case "ja":
+        return `使えるプログラミング言語はありますか？`;
+      case "ko":
+        return `아는 프로그래밍 언어가 있나요?`;
+      case "pl":
+        return `Znasz jakiś język programowania?`;
+      case "pt-BR":
+        return `Você conhece alguma linguagem de programação?`;
+      case "ru":
+        return `Знаете ли вы язык программирования?`;
+      case "vi":
+        return `Bạn có biết ngôn ngữ lập trình nào không?`;
+      case "zh-Hans":
+        return `你会编程语言吗？`;
+      case "zh-Hant":
+        return `你會程式語言嗎？`;
+      case "en-XA":
+        return `[Ðö ýöû ķñöŵ á çöðîñĝ ļáñĝûáĝé? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Do you know a coding language?‬`;
+    }
+    return `Do you know a coding language?`;
+  }
+  function gameLanguageWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يهم هذا إلا إذا تساوى محركان في الملاءمة.`;
+      case "cs":
+        return `Záleží na tom, jen když se dva enginy hodí stejně.`;
+      case "de":
+        return `Das zählt nur, wenn zwei Engines gleich gut passen.`;
+      case "es":
+        return `Solo importa cuando dos motores encajan igual de bien.`;
+      case "fr":
+        return `Cela ne compte que si deux moteurs conviennent autant.`;
+      case "ja":
+        return `2 つのエンジンが同じくらい合うときだけ参考にします。`;
+      case "ko":
+        return `두 엔진이 똑같이 잘 맞을 때만 참고해요.`;
+      case "pl":
+        return `To ważne tylko wtedy, gdy dwa silniki pasują tak samo.`;
+      case "pt-BR":
+        return `Isso só importa quando dois motores combinam igualmente.`;
+      case "ru":
+        return `Это важно, только если два движка подходят одинаково.`;
+      case "vi":
+        return `Điều này chỉ quan trọng khi hai engine hợp như nhau.`;
+      case "zh-Hans":
+        return `只有当两个引擎同样合适时，这才有影响。`;
+      case "zh-Hant":
+        return `只有當兩個引擎同樣適合時，這才有影響。`;
+      case "en-XA":
+        return `[Ţĥîš öñļý ɱáţţéŕš ŵĥéñ ţŵö éñĝîñéš ƒîţ éǫûáļļý ŵéļļ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This only matters when two engines fit equally well.‬`;
+    }
+    return `This only matters when two engines fit equally well.`;
+  }
+  function gameLevelComfortable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متمكّن`;
+      case "cs":
+        return `S jistotou`;
+      case "de":
+        return `Sicher`;
+      case "es":
+        return `Con soltura`;
+      case "fr":
+        return `À l’aise`;
+      case "ja":
+        return `慣れている`;
+      case "ko":
+        return `익숙해요`;
+      case "pl":
+        return `Swobodnie`;
+      case "pt-BR":
+        return `Com facilidade`;
+      case "ru":
+        return `Уверенно`;
+      case "vi":
+        return `Thành thạo`;
+      case "zh-Hans":
+        return `熟练`;
+      case "zh-Hant":
+        return `熟練`;
+      case "en-XA":
+        return `[Çöɱƒöŕţáƀļé ~~~~]`;
+      case "ar-XB":
+        return `‮Comfortable‬`;
+    }
+    return `Comfortable`;
+  }
+  function gameLevelLittle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قليلًا`;
+      case "cs":
+        return `Trochu`;
+      case "de":
+        return `Ein wenig`;
+      case "es":
+        return `Un poco`;
+      case "fr":
+        return `Un peu`;
+      case "ja":
+        return `少し`;
+      case "ko":
+        return `조금`;
+      case "pl":
+        return `Trochę`;
+      case "pt-BR":
+        return `Um pouco`;
+      case "ru":
+        return `Немного`;
+      case "vi":
+        return `Một chút`;
+      case "zh-Hans":
+        return `一点点`;
+      case "zh-Hant":
+        return `一點點`;
+      case "en-XA":
+        return `[Å ļîţţļé ~~~]`;
+      case "ar-XB":
+        return `‮A little‬`;
+    }
+    return `A little`;
+  }
+  function gameLevelNever() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبدًا`;
+      case "cs":
+        return `Nikdy`;
+      case "de":
+        return `Noch nie`;
+      case "es":
+        return `Nunca`;
+      case "fr":
+        return `Jamais`;
+      case "ja":
+        return `未経験`;
+      case "ko":
+        return `처음이에요`;
+      case "pl":
+        return `Nigdy`;
+      case "pt-BR":
+        return `Nunca`;
+      case "ru":
+        return `Никогда`;
+      case "vi":
+        return `Chưa bao giờ`;
+      case "zh-Hans":
+        return `从没做过`;
+      case "zh-Hant":
+        return `從沒做過`;
+      case "en-XA":
+        return `[Ñéṽéŕ ~~]`;
+      case "ar-XB":
+        return `‮Never‬`;
+    }
+    return `Never`;
+  }
+  function gameLevelProfessional() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محترف`;
+      case "cs":
+        return `Profesionálně`;
+      case "de":
+        return `Beruflich`;
+      case "es":
+        return `Profesional`;
+      case "fr":
+        return `Professionnel`;
+      case "ja":
+        return `プロ`;
+      case "ko":
+        return `전문가예요`;
+      case "pl":
+        return `Zawodowo`;
+      case "pt-BR":
+        return `Profissional`;
+      case "ru":
+        return `Профессионально`;
+      case "vi":
+        return `Chuyên nghiệp`;
+      case "zh-Hans":
+        return `专业`;
+      case "zh-Hant":
+        return `專業`;
+      case "en-XA":
+        return `[Þŕöƒéššîöñáļ ~~~~]`;
+      case "ar-XB":
+        return `‮Professional‬`;
+    }
+    return `Professional`;
+  }
+  function gameLevelsAllNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل هذا جديد عليّ`;
+      case "cs":
+        return `Tohle všechno je pro mě nové`;
+      case "de":
+        return `Das ist alles neu für mich`;
+      case "es":
+        return `Todo esto es nuevo para mí`;
+      case "fr":
+        return `Tout cela est nouveau pour moi`;
+      case "ja":
+        return `どれも初めて`;
+      case "ko":
+        return `전부 처음이에요`;
+      case "pl":
+        return `To wszystko jest dla mnie nowe`;
+      case "pt-BR":
+        return `Tudo isso é novo para mim`;
+      case "ru":
+        return `Для меня всё это ново`;
+      case "vi":
+        return `Tất cả đều mới với tôi`;
+      case "zh-Hans":
+        return `这些对我来说都是新的`;
+      case "zh-Hant":
+        return `這些對我來說都是新的`;
+      case "en-XA":
+        return `[Åļļ öƒ ţĥîš îš ñéŵ ţö ɱé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮All of this is new to me‬`;
+    }
+    return `All of this is new to me`;
+  }
+  function gameLevelsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا فعلت من قبل؟`;
+      case "cs":
+        return `S čím už máte zkušenost?`;
+      case "de":
+        return `Was hast du schon gemacht?`;
+      case "es":
+        return `¿Qué has hecho antes?`;
+      case "fr":
+        return `Qu’avez-vous déjà fait ?`;
+      case "ja":
+        return `これまでに何をしたことがありますか？`;
+      case "ko":
+        return `전에 무엇을 해 봤나요?`;
+      case "pl":
+        return `Z czym masz już doświadczenie?`;
+      case "pt-BR":
+        return `O que você já fez?`;
+      case "ru":
+        return `Что вы уже делали?`;
+      case "vi":
+        return `Bạn đã từng làm gì?`;
+      case "zh-Hans":
+        return `你以前做过什么？`;
+      case "zh-Hant":
+        return `你以前做過什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáṽé ýöû ðöñé ƀéƒöŕé? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What have you done before?‬`;
+    }
+    return `What have you done before?`;
+  }
+  function gameLevelsWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحدد هذا مقدار ما أشرحه. تبقى جودة لعبتك كما هي.`;
+      case "cs":
+        return `Podle toho poznám, kolik vysvětlovat. Kvalita hry zůstává stejná.`;
+      case "de":
+        return `Danach richtet sich, wie viel ich erkläre. Die Qualität deines Spiels bleibt gleich.`;
+      case "es":
+        return `Esto decide cuánto explico. La calidad de tu juego no cambia.`;
+      case "fr":
+        return `Cela règle combien j’explique. La qualité de votre jeu reste la même.`;
+      case "ja":
+        return `どこまで説明するかを決めます。ゲームの品質は変わりません。`;
+      case "ko":
+        return `얼마나 설명할지 정해요. 게임의 품질은 똑같아요.`;
+      case "pl":
+        return `Od tego zależy, jak dużo wyjaśniam. Jakość gry się nie zmienia.`;
+      case "pt-BR":
+        return `Isso define quanto eu explico. A qualidade do seu jogo continua a mesma.`;
+      case "ru":
+        return `От этого зависит, насколько подробно я объясняю. Качество игры не меняется.`;
+      case "vi":
+        return `Điều này quyết định tôi giải thích bao nhiêu. Chất lượng trò chơi vẫn như nhau.`;
+      case "zh-Hans":
+        return `这决定我解释多少。游戏的质量不会变。`;
+      case "zh-Hant":
+        return `這決定我解釋多少。遊戲的品質不會變。`;
+      case "en-XA":
+        return `[Ţĥîš šéţš ĥöŵ ɱûçĥ Î éẋþļáîñ. Ţĥé ǫûáļîţý öƒ ýöûŕ ĝáɱé šţáýš ţĥé šáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This sets how much I explain. The quality of your game stays the same.‬`;
+    }
+    return `This sets how much I explain. The quality of your game stays the same.`;
+  }
+  function gameLoadFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر فتح هذه اللعبة. حاول مرة أخرى.`;
+      case "cs":
+        return `Tuto hru se nepodařilo otevřít. Zkuste to znovu.`;
+      case "de":
+        return `Ich konnte dieses Spiel nicht öffnen. Bitte versuch es noch einmal.`;
+      case "es":
+        return `No he podido abrir este juego. Inténtalo de nuevo.`;
+      case "fr":
+        return `Je n’ai pas pu ouvrir ce jeu. Veuillez réessayer.`;
+      case "ja":
+        return `このゲームを開けませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 게임을 열지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się otworzyć tej gry. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não consegui abrir este jogo. Tente de novo.`;
+      case "ru":
+        return `Не удалось открыть эту игру. Попробуйте ещё раз.`;
+      case "vi":
+        return `Tôi không mở được trò chơi này. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `我无法打开这个游戏。请重试。`;
+      case "zh-Hant":
+        return `我無法開啟這個遊戲。請再試一次。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ öþéñ ţĥîš ĝáɱé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not open this game. Please try again.‬`;
+    }
+    return `I could not open this game. Please try again.`;
+  }
+  function gameLook2d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسطحة، ثنائية الأبعاد`;
+      case "cs":
+        return `Plochá, 2D`;
+      case "de":
+        return `Flach, 2D`;
+      case "es":
+        return `Plano, 2D`;
+      case "fr":
+        return `Plat, 2D`;
+      case "ja":
+        return `平面（2D）`;
+      case "ko":
+        return `평면, 2D`;
+      case "pl":
+        return `Płaska, 2D`;
+      case "pt-BR":
+        return `Plano, 2D`;
+      case "ru":
+        return `Плоская, 2D`;
+      case "vi":
+        return `Phẳng, 2D`;
+      case "zh-Hans":
+        return `平面，2D`;
+      case "zh-Hant":
+        return `平面，2D`;
+      case "en-XA":
+        return `[Ƒļáţ, 2Ð ~~~]`;
+      case "ar-XB":
+        return `‮Flat, 2D‬`;
+    }
+    return `Flat, 2D`;
+  }
+  function gameLook3d() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثلاثية الأبعاد بأسلوب بسيط`;
+      case "cs":
+        return `3D v jednoduchém stylu`;
+      case "de":
+        return `3D in einfachem Stil`;
+      case "es":
+        return `3D con un estilo sencillo`;
+      case "fr":
+        return `3D au style simple`;
+      case "ja":
+        return `シンプルなスタイルの 3D`;
+      case "ko":
+        return `단순한 스타일의 3D`;
+      case "pl":
+        return `3D w prostym stylu`;
+      case "pt-BR":
+        return `3D com estilo simples`;
+      case "ru":
+        return `3D в простом стиле`;
+      case "vi":
+        return `3D với phong cách đơn giản`;
+      case "zh-Hans":
+        return `风格简单的 3D`;
+      case "zh-Hant":
+        return `風格簡單的 3D`;
+      case "en-XA":
+        return `[3Ð ŵîţĥ á šîɱþļé šţýļé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮3D with a simple style‬`;
+    }
+    return `3D with a simple style`;
+  }
+  function gameLookRealistic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثلاثية الأبعاد تبدو حقيقية`;
+      case "cs":
+        return `3D jako skutečnost`;
+      case "de":
+        return `3D, das echt aussieht`;
+      case "es":
+        return `3D que parece real`;
+      case "fr":
+        return `3D qui paraît réelle`;
+      case "ja":
+        return `本物のような 3D`;
+      case "ko":
+        return `진짜처럼 보이는 3D`;
+      case "pl":
+        return `3D jak prawdziwe`;
+      case "pt-BR":
+        return `3D que parece real`;
+      case "ru":
+        return `3D как в жизни`;
+      case "vi":
+        return `3D trông như thật`;
+      case "zh-Hans":
+        return `看起来很真实的 3D`;
+      case "zh-Hant":
+        return `看起來很真實的 3D`;
+      case "en-XA":
+        return `[3Ð ţĥáţ ļööķš ŕéáļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮3D that looks real‬`;
+    }
+    return `3D that looks real`;
+  }
+  function gameLookTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل هي مسطحة أم لها عمق؟`;
+      case "cs":
+        return `Je plochá, nebo má hloubku?`;
+      case "de":
+        return `Ist es flach oder hat es Tiefe?`;
+      case "es":
+        return `¿Es plano o tiene profundidad?`;
+      case "fr":
+        return `Est-il plat ou a-t-il de la profondeur ?`;
+      case "ja":
+        return `平面ですか、それとも奥行きがありますか？`;
+      case "ko":
+        return `평면인가요, 깊이가 있나요?`;
+      case "pl":
+        return `Jest płaska czy ma głębię?`;
+      case "pt-BR":
+        return `É plano ou tem profundidade?`;
+      case "ru":
+        return `Она плоская или с глубиной?`;
+      case "vi":
+        return `Trò chơi phẳng hay có chiều sâu?`;
+      case "zh-Hans":
+        return `是平面的，还是有纵深？`;
+      case "zh-Hant":
+        return `是平面的，還是有景深？`;
+      case "en-XA":
+        return `[Îš îţ ƒļáţ öŕ ðöéš îţ ĥáṽé ðéþţĥ? ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Is it flat or does it have depth?‬`;
+    }
+    return `Is it flat or does it have depth?`;
+  }
+  function gameLookWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الألعاب المسطحة أسرع رسمًا. الألعاب ذات العمق تحتاج إلى نماذج.`;
+      case "cs":
+        return `Ploché hry se kreslí rychleji. Hry s hloubkou potřebují modely.`;
+      case "de":
+        return `Flache Spiele sind schneller gezeichnet. Spiele mit Tiefe brauchen Modelle.`;
+      case "es":
+        return `Los juegos planos se dibujan más rápido. Los que tienen profundidad necesitan modelos.`;
+      case "fr":
+        return `Les jeux plats se dessinent plus vite. Les jeux en profondeur demandent des modèles.`;
+      case "ja":
+        return `平面のゲームは早く描けます。奥行きのあるゲームにはモデルが必要です。`;
+      case "ko":
+        return `평면 게임은 더 빨리 그릴 수 있어요. 깊이가 있는 게임은 모델이 필요해요.`;
+      case "pl":
+        return `Płaskie gry rysuje się szybciej. Gry z głębią potrzebują modeli.`;
+      case "pt-BR":
+        return `Jogos planos são mais rápidos de desenhar. Jogos com profundidade precisam de modelos.`;
+      case "ru":
+        return `Плоские игры рисовать быстрее. Играм с глубиной нужны модели.`;
+      case "vi":
+        return `Trò chơi phẳng vẽ nhanh hơn. Trò chơi có chiều sâu cần mô hình.`;
+      case "zh-Hans":
+        return `平面游戏画起来更快。有纵深的游戏需要模型。`;
+      case "zh-Hant":
+        return `平面遊戲畫起來更快。有景深的遊戲需要模型。`;
+      case "en-XA":
+        return `[Ƒļáţ ĝáɱéš áŕé ǫûîçķéŕ ţö ðŕáŵ. Ĝáɱéš ŵîţĥ ðéþţĥ ñééð ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Flat games are quicker to draw. Games with depth need models.‬`;
+    }
+    return `Flat games are quicker to draw. Games with depth need models.`;
+  }
+  function gameMissingNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك المتابعة. يبقى الناقص معلَّمًا لتعود إليه لاحقًا.`;
+      case "cs":
+        return `Můžete pokračovat. Co chybí, zůstane označené, abyste se k tomu mohli vrátit.`;
+      case "de":
+        return `Du kannst weitermachen. Was fehlt, bleibt markiert, damit du darauf zurückkommen kannst.`;
+      case "es":
+        return `Puedes seguir. Lo que falta queda marcado para que puedas volver.`;
+      case "fr":
+        return `Vous pouvez continuer. Ce qui manque reste signalé pour que vous puissiez y revenir.`;
+      case "ja":
+        return `このまま進めます。足りないものには印が残るので、あとで戻れます。`;
+      case "ko":
+        return `계속 진행해도 돼요. 빠진 것은 표시로 남아 있어서 나중에 돌아올 수 있어요.`;
+      case "pl":
+        return `Możesz iść dalej. To, czego brakuje, zostaje oznaczone, żeby dało się do tego wrócić.`;
+      case "pt-BR":
+        return `Você pode seguir. O que falta fica marcado para você voltar depois.`;
+      case "ru":
+        return `Можно идти дальше. То, чего не хватает, останется отмеченным, и к нему можно вернуться.`;
+      case "vi":
+        return `Bạn có thể đi tiếp. Phần còn thiếu vẫn được đánh dấu để bạn quay lại sau.`;
+      case "zh-Hans":
+        return `你可以继续。缺少的部分会保留标记，方便你以后回来。`;
+      case "zh-Hant":
+        return `你可以繼續。缺少的部分會保留標記，方便你以後回來。`;
+      case "en-XA":
+        return `[Ýöû çáñ ĝö öñ. Ŵĥáţ îš ɱîššîñĝ šţáýš ɱáŕķéð, šö ýöû çáñ çöɱé ƀáçķ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can go on. What is missing stays marked, so you can come back to it.‬`;
+    }
+    return `You can go on. What is missing stays marked, so you can come back to it.`;
+  }
+  function gameMultiplayerNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.`;
+      case "cs":
+        return `Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.`;
+      case "de":
+        return `Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.`;
+      case "es":
+        return `Jugar en línea con otras personas es mucho más difícil de construir. Para un primer juego, empieza en solitario o en una sola pantalla.`;
+      case "fr":
+        return `Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.`;
+      case "ja":
+        return `オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。`;
+      case "ko":
+        return `온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.`;
+      case "pl":
+        return `Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.`;
+      case "pt-BR":
+        return `Jogar online com outras pessoas é muito mais difícil de construir. No primeiro jogo, comece com uma pessoa só ou em uma única tela.`;
+      case "ru":
+        return `Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.`;
+      case "vi":
+        return `Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.`;
+      case "zh-Hans":
+        return `和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。`;
+      case "zh-Hant":
+        return `和別人線上玩的遊戲要難做得多。第一個遊戲，請先從單人或同一個畫面開始。`;
+      case "en-XA":
+        return `[Þļáýîñĝ ŵîţĥ öţĥéŕš öñļîñé îš ɱûçĥ ĥáŕðéŕ ţö ƀûîļð. Ƒöŕ á ƒîŕšţ ĝáɱé, šţáŕţ áļöñé öŕ öñ öñé šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Playing with others online is much harder to build. For a first game, start alone or on one screen.‬`;
+    }
+    return `Playing with others online is much harder to build. For a first game, start alone or on one screen.`;
+  }
+  function gameMyPick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اقتراحي`;
+      case "cs":
+        return `Můj tip`;
+      case "de":
+        return `Mein Tipp`;
+      case "es":
+        return `Mi elección`;
+      case "fr":
+        return `Mon choix`;
+      case "ja":
+        return `おすすめ`;
+      case "ko":
+        return `추천`;
+      case "pl":
+        return `Moja propozycja`;
+      case "pt-BR":
+        return `Minha escolha`;
+      case "ru":
+        return `Мой совет`;
+      case "vi":
+        return `Gợi ý của tôi`;
+      case "zh-Hans":
+        return `我的推荐`;
+      case "zh-Hant":
+        return `我的推薦`;
+      case "en-XA":
+        return `[Ṁý þîçķ ~~~]`;
+      case "ar-XB":
+        return `‮My pick‬`;
+    }
+    return `My pick`;
+  }
+  function gameNameDefault() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتي`;
+      case "cs":
+        return `Moje hra`;
+      case "de":
+        return `Mein Spiel`;
+      case "es":
+        return `Mi juego`;
+      case "fr":
+        return `Mon jeu`;
+      case "ja":
+        return `マイゲーム`;
+      case "ko":
+        return `제 게임`;
+      case "pl":
+        return `Moja gra`;
+      case "pt-BR":
+        return `Meu jogo`;
+      case "ru":
+        return `Моя игра`;
+      case "vi":
+        return `Trò chơi của tôi`;
+      case "zh-Hans":
+        return `我的游戏`;
+      case "zh-Hant":
+        return `我的遊戲`;
+      case "en-XA":
+        return `[Ṁý ĝáɱé ~~~]`;
+      case "ar-XB":
+        return `‮My game‬`;
+    }
+    return `My game`;
+  }
+  function gameNameHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك تغييره لاحقًا`;
+      case "cs":
+        return `Později ho můžete změnit`;
+      case "de":
+        return `Du kannst ihn später ändern`;
+      case "es":
+        return `Puedes cambiarlo más tarde`;
+      case "fr":
+        return `Vous pourrez le changer plus tard`;
+      case "ja":
+        return `あとで変えられます`;
+      case "ko":
+        return `나중에 바꿀 수 있어요`;
+      case "pl":
+        return `Możesz ją później zmienić`;
+      case "pt-BR":
+        return `Você pode mudar depois`;
+      case "ru":
+        return `Его можно изменить позже`;
+      case "vi":
+        return `Bạn có thể đổi sau`;
+      case "zh-Hans":
+        return `以后可以改`;
+      case "zh-Hant":
+        return `以後可以改`;
+      case "en-XA":
+        return `[Ýöû çáñ çĥáñĝé îţ ļáţéŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can change it later‬`;
+    }
+    return `You can change it later`;
+  }
+  function gameNameLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم مؤقت`;
+      case "cs":
+        return `Zatímní název`;
+      case "de":
+        return `Vorläufiger Name`;
+      case "es":
+        return `Nombre por ahora`;
+      case "fr":
+        return `Nom provisoire`;
+      case "ja":
+        return `仮の名前`;
+      case "ko":
+        return `임시 이름`;
+      case "pl":
+        return `Nazwa na teraz`;
+      case "pt-BR":
+        return `Nome por enquanto`;
+      case "ru":
+        return `Название на первое время`;
+      case "vi":
+        return `Tên tạm thời`;
+      case "zh-Hans":
+        return `暂定名称`;
+      case "zh-Hant":
+        return `暫定名稱`;
+      case "en-XA":
+        return `[Ñáɱé ƒöŕ ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Name for now‬`;
+    }
+    return `Name for now`;
+  }
+  function gameNewTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي لعبة سنصنع؟`;
+      case "cs":
+        return `Jakou hru uděláme?`;
+      case "de":
+        return `Welches Spiel wollen wir machen?`;
+      case "es":
+        return `¿Qué juego hacemos?`;
+      case "fr":
+        return `Quel jeu allons-nous créer ?`;
+      case "ja":
+        return `どんなゲームを作りましょうか？`;
+      case "ko":
+        return `어떤 게임을 만들까요?`;
+      case "pl":
+        return `Jaką grę zrobimy?`;
+      case "pt-BR":
+        return `Que jogo vamos fazer?`;
+      case "ru":
+        return `Какую игру будем делать?`;
+      case "vi":
+        return `Chúng ta sẽ làm trò chơi gì?`;
+      case "zh-Hans":
+        return `我们来做什么游戏？`;
+      case "zh-Hant":
+        return `我們來做什麼遊戲？`;
+      case "en-XA":
+        return `[Ŵĥáţ ĝáɱé šĥáļļ ŵé ɱáķé? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What game shall we make?‬`;
+    }
+    return `What game shall we make?`;
+  }
+  function gameNewWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نمضي خطوة صغيرة في كل مرة. يمكنك تغيير أي إجابة لاحقًا.`;
+      case "cs":
+        return `Půjdeme po malých krocích. Každou odpověď můžete později změnit.`;
+      case "de":
+        return `Wir gehen einen kleinen Schritt nach dem anderen. Jede Antwort kannst du später ändern.`;
+      case "es":
+        return `Vamos paso a paso. Puedes cambiar cualquier respuesta más tarde.`;
+      case "fr":
+        return `Nous avançons par petites étapes. Vous pourrez changer chaque réponse plus tard.`;
+      case "ja":
+        return `小さな一歩ずつ進みます。どの答えもあとで変えられます。`;
+      case "ko":
+        return `작은 단계를 하나씩 밟아요. 답은 언제든 나중에 바꿀 수 있어요.`;
+      case "pl":
+        return `Idziemy małymi krokami. Każdą odpowiedź możesz później zmienić.`;
+      case "pt-BR":
+        return `Vamos um pequeno passo de cada vez. Você pode mudar qualquer resposta depois.`;
+      case "ru":
+        return `Мы идём маленькими шагами. Любой ответ можно изменить позже.`;
+      case "vi":
+        return `Chúng ta đi từng bước nhỏ. Bạn có thể đổi mọi câu trả lời sau.`;
+      case "zh-Hans":
+        return `我们一小步一小步来。每个答案以后都能改。`;
+      case "zh-Hant":
+        return `我們一小步一小步來。每個答案以後都能改。`;
+      case "en-XA":
+        return `[Ŵé ĝö öñé šɱáļļ šţéþ áţ á ţîɱé. Ýöû çáñ çĥáñĝé áñý áñšŵéŕ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮We go one small step at a time. You can change any answer later.‬`;
+    }
+    return `We go one small step at a time. You can change any answer later.`;
+  }
+  function gameNotKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه الملفات ليست في سجل مشروعك بعد. نفّذ commit لها كي يتمكن المساعدون من قراءتها.`;
+      case "cs":
+        return `Tyto soubory ještě nejsou v historii projektu. Udělejte commit, aby je pomocníci mohli číst.`;
+      case "de":
+        return `Diese Dateien sind noch nicht im Verlauf deines Projekts. Committe sie, damit Helfer sie lesen können.`;
+      case "es":
+        return `Estos archivos aún no están en el historial de tu proyecto. Haz un commit para que los ayudantes puedan leerlos.`;
+      case "fr":
+        return `Ces fichiers ne sont pas encore dans l’historique de votre projet. Faites un commit pour que les assistants puissent les lire.`;
+      case "ja":
+        return `これらのファイルはまだプロジェクトの履歴にありません。ヘルパーが読めるようにコミットしてください。`;
+      case "ko":
+        return `이 파일들은 아직 프로젝트 기록에 없어요. 도우미가 읽을 수 있도록 커밋하세요.`;
+      case "pl":
+        return `Tych plików nie ma jeszcze w historii projektu. Zrób commit, żeby pomocnicy mogli je przeczytać.`;
+      case "pt-BR":
+        return `Estes arquivos ainda não estão no histórico do seu projeto. Faça um commit para que os ajudantes possam ler.`;
+      case "ru":
+        return `Этих файлов ещё нет в истории проекта. Сделайте коммит, чтобы помощники могли их прочитать.`;
+      case "vi":
+        return `Những tệp này chưa có trong lịch sử dự án của bạn. Hãy commit để các trợ lý đọc được.`;
+      case "zh-Hans":
+        return `这些文件还没有进入项目的历史记录。请提交它们，帮手才能读到。`;
+      case "zh-Hant":
+        return `這些檔案還沒有進入專案的歷史記錄。請提交它們，幫手才能讀到。`;
+      case "en-XA":
+        return `[Ţĥéšé ƒîļéš áŕé ñöţ îñ ýöûŕ þŕöĵéçţ'š ĥîšţöŕý ýéţ. Çöɱɱîţ ţĥéɱ šö ĥéļþéŕš çáñ ŕéáð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These files are not in your project's history yet. Commit them so helpers can read them.‬`;
+    }
+    return `These files are not in your project's history yet. Commit them so helpers can read them.`;
+  }
+  function gameNotSure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لست متأكدًا بعد`;
+      case "cs":
+        return `Zatím nevím`;
+      case "de":
+        return `Noch nicht sicher`;
+      case "es":
+        return `Aún no lo sé`;
+      case "fr":
+        return `Je ne sais pas encore`;
+      case "ja":
+        return `まだ分からない`;
+      case "ko":
+        return `아직 모르겠어요`;
+      case "pl":
+        return `Jeszcze nie wiem`;
+      case "pt-BR":
+        return `Ainda não sei`;
+      case "ru":
+        return `Пока не знаю`;
+      case "vi":
+        return `Chưa chắc`;
+      case "zh-Hans":
+        return `还不确定`;
+      case "zh-Hant":
+        return `還不確定`;
+      case "en-XA":
+        return `[Ñöţ šûŕé ýéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Not sure yet‬`;
+    }
+    return `Not sure yet`;
+  }
+  function gameNoteConsole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج نسخة أجهزة الألعاب إلى مساعدة خارجية.`;
+      case "cs":
+        return `Verze pro konzoli potřebuje pomoc zvenčí.`;
+      case "de":
+        return `Für eine Konsolenversion brauchst du Hilfe von außen.`;
+      case "es":
+        return `Una versión para consola necesita ayuda externa.`;
+      case "fr":
+        return `Une version console demande une aide extérieure.`;
+      case "ja":
+        return `家庭用ゲーム機版には外部の助けが必要です。`;
+      case "ko":
+        return `콘솔 버전은 외부의 도움이 필요해요.`;
+      case "pl":
+        return `Wersja na konsolę wymaga pomocy z zewnątrz.`;
+      case "pt-BR":
+        return `Uma versão para console precisa de ajuda externa.`;
+      case "ru":
+        return `Для консольной версии нужна помощь со стороны.`;
+      case "vi":
+        return `Bản cho máy chơi game cần trợ giúp từ bên ngoài.`;
+      case "zh-Hans":
+        return `主机版需要外部的帮助。`;
+      case "zh-Hant":
+        return `主機版需要外部的協助。`;
+      case "en-XA":
+        return `[Å çöñšöļé ṽéŕšîöñ ñééðš ĥéļþ ƒŕöɱ öûţšîðé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A console version needs help from outside.‬`;
+    }
+    return `A console version needs help from outside.`;
+  }
+  function gameNoteExperimental(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختبر هذه النسخة مبكرًا، فدعمها جديد: ${place}`;
+      case "cs":
+        return `Vyzkoušejte tuto verzi brzy, její podpora je nová: ${place}`;
+      case "de":
+        return `Teste diese Version früh, die Unterstützung ist neu: ${place}`;
+      case "es":
+        return `Prueba pronto esta versión, su compatibilidad es nueva: ${place}`;
+      case "fr":
+        return `Testez cette version tôt, sa prise en charge est récente : ${place}`;
+      case "ja":
+        return `対応が新しいので、早めに試してください：${place}`;
+      case "ko":
+        return `지원이 새로 생겼으니 이 버전은 일찍 시험하세요: ${place}`;
+      case "pl":
+        return `Przetestuj tę wersję wcześnie, jej obsługa jest nowa: ${place}`;
+      case "pt-BR":
+        return `Teste esta versão cedo, o suporte é novo: ${place}`;
+      case "ru":
+        return `Проверьте эту версию заранее, её поддержка появилась недавно: ${place}`;
+      case "vi":
+        return `Hãy thử sớm phiên bản này, hỗ trợ còn mới: ${place}`;
+      case "zh-Hans":
+        return `请尽早测试这个版本，对它的支持还很新：${place}`;
+      case "zh-Hant":
+        return `請盡早測試這個版本，對它的支援還很新：${place}`;
+      case "en-XA":
+        return `[Ţéšţ ţĥîš ṽéŕšîöñ éáŕļý, šûþþöŕţ îš ñéŵ: ${place} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Test this version early, support is new: ‬${place}`;
+    }
+    return `Test this version early, support is new: ${place}`;
+  }
+  function gameNoteGenre() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس مصممًا لهذا النوع من الألعاب.`;
+      case "cs":
+        return `Není určený pro takové hry.`;
+      case "de":
+        return `Sie ist nicht für diese Art Spiel gemacht.`;
+      case "es":
+        return `No está pensado para este tipo de juego.`;
+      case "fr":
+        return `Il n’est pas conçu pour ce genre de jeu.`;
+      case "ja":
+        return `この種類のゲーム向けではありません。`;
+      case "ko":
+        return `이런 종류의 게임용이 아니에요.`;
+      case "pl":
+        return `Nie jest stworzony do takich gier.`;
+      case "pt-BR":
+        return `Não foi feito para este tipo de jogo.`;
+      case "ru":
+        return `Он не создан для таких игр.`;
+      case "vi":
+        return `Nó không dành cho loại trò chơi này.`;
+      case "zh-Hans":
+        return `它不是为这类游戏设计的。`;
+      case "zh-Hant":
+        return `它不是為這類遊戲設計的。`;
+      case "en-XA":
+        return `[Îţ îš ñöţ ɱáðé ƒöŕ ţĥîš ķîñð öƒ ĝáɱé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is not made for this kind of game.‬`;
+    }
+    return `It is not made for this kind of game.`;
+  }
+  function gameNoteGodotWeb() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للويب، استخدم لغته الخاصة GDScript وليس C#.`;
+      case "cs":
+        return `Pro web použijte jeho vlastní jazyk GDScript, ne C#.`;
+      case "de":
+        return `Nimm fürs Web ihre eigene Sprache GDScript, nicht C#.`;
+      case "es":
+        return `Para la web, usa su propio lenguaje GDScript, no C#.`;
+      case "fr":
+        return `Pour le web, utilisez son propre langage GDScript, pas C#.`;
+      case "ja":
+        return `ウェブ向けには C# ではなく、独自の言語 GDScript を使ってください。`;
+      case "ko":
+        return `웹용으로는 C# 말고 자체 언어인 GDScript를 사용하세요.`;
+      case "pl":
+        return `W wersji internetowej użyj jego własnego języka GDScript, a nie C#.`;
+      case "pt-BR":
+        return `Para a web, use a linguagem própria dele, GDScript, e não C#.`;
+      case "ru":
+        return `Для веба берите его собственный язык GDScript, а не C#.`;
+      case "vi":
+        return `Với web, hãy dùng ngôn ngữ riêng của nó là GDScript, không phải C#.`;
+      case "zh-Hans":
+        return `做网页版时，请用它自己的语言 GDScript，不要用 C#。`;
+      case "zh-Hant":
+        return `做網頁版時，請用它自己的語言 GDScript，不要用 C#。`;
+      case "en-XA":
+        return `[Ƒöŕ ţĥé ŵéƀ, ûšé îţš öŵñ ļáñĝûáĝé ĜÐŠçŕîþţ, ñöţ Ç#. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮For the web, use its own language GDScript, not C#.‬`;
+    }
+    return `For the web, use its own language GDScript, not C#.`;
+  }
+  function gameNoteHeavy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى حاسوب قوي.`;
+      case "cs":
+        return `Potřebuje výkonný počítač.`;
+      case "de":
+        return `Sie braucht einen starken Computer.`;
+      case "es":
+        return `Necesita un ordenador potente.`;
+      case "fr":
+        return `Il demande un ordinateur puissant.`;
+      case "ja":
+        return `高性能なコンピューターが必要です。`;
+      case "ko":
+        return `성능이 좋은 컴퓨터가 필요해요.`;
+      case "pl":
+        return `Potrzebuje mocnego komputera.`;
+      case "pt-BR":
+        return `Precisa de um computador potente.`;
+      case "ru":
+        return `Ему нужен мощный компьютер.`;
+      case "vi":
+        return `Nó cần máy tính mạnh.`;
+      case "zh-Hans":
+        return `它需要性能强的电脑。`;
+      case "zh-Hant":
+        return `它需要效能強的電腦。`;
+      case "en-XA":
+        return `[Îţ ñééðš á šţŕöñĝ çöɱþûţéŕ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It needs a strong computer.‬`;
+    }
+    return `It needs a strong computer.`;
+  }
+  function gameNoteLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس مصممًا لهذا المظهر.`;
+      case "cs":
+        return `Není určený pro takový vzhled.`;
+      case "de":
+        return `Sie ist nicht für diesen Look gemacht.`;
+      case "es":
+        return `No está pensado para este aspecto.`;
+      case "fr":
+        return `Il n’est pas conçu pour ce rendu.`;
+      case "ja":
+        return `この見た目には向いていません。`;
+      case "ko":
+        return `이런 모습의 게임용이 아니에요.`;
+      case "pl":
+        return `Nie jest stworzony do takiego wyglądu.`;
+      case "pt-BR":
+        return `Não foi feito para este visual.`;
+      case "ru":
+        return `Он не создан для такого вида.`;
+      case "vi":
+        return `Nó không dành cho kiểu hình ảnh này.`;
+      case "zh-Hans":
+        return `它不适合这种外观。`;
+      case "zh-Hant":
+        return `它不適合這種外觀。`;
+      case "en-XA":
+        return `[Îţ îš ñöţ ɱáðé ƒöŕ ţĥîš ļööķ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is not made for this look.‬`;
+    }
+    return `It is not made for this look.`;
+  }
+  function gameNoteNoTarget(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكنه صنع هذه النسخة: ${place}`;
+      case "cs":
+        return `Tuto verzi neumí vytvořit: ${place}`;
+      case "de":
+        return `Diese Version kann sie nicht erstellen: ${place}`;
+      case "es":
+        return `No puede crear esta versión: ${place}`;
+      case "fr":
+        return `Il ne peut pas créer cette version : ${place}`;
+      case "ja":
+        return `この版は作れません：${place}`;
+      case "ko":
+        return `이 버전은 만들 수 없어요: ${place}`;
+      case "pl":
+        return `Nie zrobi tej wersji: ${place}`;
+      case "pt-BR":
+        return `Não consegue criar esta versão: ${place}`;
+      case "ru":
+        return `Он не может сделать эту версию: ${place}`;
+      case "vi":
+        return `Nó không tạo được phiên bản này: ${place}`;
+      case "zh-Hans":
+        return `它做不出这个版本：${place}`;
+      case "zh-Hant":
+        return `它做不出這個版本：${place}`;
+      case "en-XA":
+        return `[Îţ çáññöţ ɱáķé ţĥîš ṽéŕšîöñ: ${place} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It cannot make this version: ‬${place}`;
+    }
+    return `It cannot make this version: ${place}`;
+  }
+  function gameNoteUsed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سبق أن استخدمته في لعبة أخرى.`;
+      case "cs":
+        return `Už ho používáte v jiné hře.`;
+      case "de":
+        return `Du hast sie in einem anderen Spiel genutzt.`;
+      case "es":
+        return `Lo usaste en otro juego.`;
+      case "fr":
+        return `Vous l’avez utilisé dans un autre jeu.`;
+      case "ja":
+        return `別のゲームで使いました。`;
+      case "ko":
+        return `다른 게임에서 사용했어요.`;
+      case "pl":
+        return `Używasz go już w innej grze.`;
+      case "pt-BR":
+        return `Você usou em outro jogo.`;
+      case "ru":
+        return `Вы брали его для другой игры.`;
+      case "vi":
+        return `Bạn đã dùng nó trong trò chơi khác.`;
+      case "zh-Hans":
+        return `你在另一个游戏里用过它。`;
+      case "zh-Hant":
+        return `你在另一個遊戲裡用過它。`;
+      case "en-XA":
+        return `[Ýöû ûšéð îţ îñ áñöţĥéŕ ĝáɱé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You used it in another game.‬`;
+    }
+    return `You used it in another game.`;
+  }
+  function gameNoteWrapper(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج هذه النسخة إلى أداة إضافية: ${place}`;
+      case "cs":
+        return `Tato verze potřebuje další nástroj: ${place}`;
+      case "de":
+        return `Diese Version braucht ein weiteres Werkzeug: ${place}`;
+      case "es":
+        return `Esta versión necesita otra herramienta: ${place}`;
+      case "fr":
+        return `Cette version demande un outil de plus : ${place}`;
+      case "ja":
+        return `この版には追加のツールが必要です：${place}`;
+      case "ko":
+        return `이 버전에는 도구가 하나 더 필요해요: ${place}`;
+      case "pl":
+        return `Ta wersja potrzebuje dodatkowego narzędzia: ${place}`;
+      case "pt-BR":
+        return `Esta versão precisa de mais uma ferramenta: ${place}`;
+      case "ru":
+        return `Для этой версии нужен ещё один инструмент: ${place}`;
+      case "vi":
+        return `Phiên bản này cần thêm một công cụ: ${place}`;
+      case "zh-Hans":
+        return `这个版本需要一个额外的工具：${place}`;
+      case "zh-Hant":
+        return `這個版本需要一個額外的工具：${place}`;
+      case "en-XA":
+        return `[Ţĥîš ṽéŕšîöñ ñééðš áñ éẋţŕá ţööļ: ${place} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This version needs an extra tool: ‬${place}`;
+    }
+    return `This version needs an extra tool: ${place}`;
+  }
+  function gameOpenPath() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صنع لعبة`;
+      case "cs":
+        return `Udělat hru`;
+      case "de":
+        return `Ein Spiel machen`;
+      case "es":
+        return `Hacer un juego`;
+      case "fr":
+        return `Créer un jeu`;
+      case "ja":
+        return `ゲームを作る`;
+      case "ko":
+        return `게임 만들기`;
+      case "pl":
+        return `Zrób grę`;
+      case "pt-BR":
+        return `Fazer um jogo`;
+      case "ru":
+        return `Сделать игру`;
+      case "vi":
+        return `Làm một trò chơi`;
+      case "zh-Hans":
+        return `做一个游戏`;
+      case "zh-Hant":
+        return `做一個遊戲`;
+      case "en-XA":
+        return `[Ṁáķé á ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Make a game‬`;
+    }
+    return `Make a game`;
+  }
+  function gameOpenPathWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة, معالج, فكرة, محرك`;
+      case "cs":
+        return `hra, průvodce, nápad, engine`;
+      case "de":
+        return `spiel, assistent, idee, engine`;
+      case "es":
+        return `juego, asistente, idea, motor`;
+      case "fr":
+        return `jeu, assistant, idée, moteur`;
+      case "ja":
+        return `ゲーム, ウィザード, アイデア, エンジン`;
+      case "ko":
+        return `게임, 마법사, 아이디어, 엔진`;
+      case "pl":
+        return `gra, kreator, pomysł, silnik`;
+      case "pt-BR":
+        return `jogo, assistente, ideia, motor`;
+      case "ru":
+        return `игра, мастер, идея, движок`;
+      case "vi":
+        return `trò chơi, hướng dẫn, ý tưởng, engine`;
+      case "zh-Hans":
+        return `游戏, 向导, 想法, 引擎`;
+      case "zh-Hant":
+        return `遊戲, 精靈, 點子, 引擎`;
+      case "en-XA":
+        return `[ĝáɱé, ŵîžáŕð, îðéá, éñĝîñé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮game, wizard, idea, engine‬`;
+    }
+    return `game, wizard, idea, engine`;
+  }
+  function gameOwnPages(input2) {
+    const pages = input2.pages;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّرت هذه الصفحات بنفسك، لذلك أتركها كما هي: ${pages}`;
+      case "cs":
+        return `Tyto stránky mají vaše vlastní změny, proto je nechávám být: ${pages}`;
+      case "de":
+        return `Diese Seiten hast du selbst geändert, darum lasse ich sie in Ruhe: ${pages}`;
+      case "es":
+        return `Has cambiado estas páginas a mano, así que no las toco: ${pages}`;
+      case "fr":
+        return `Vous avez modifié ces pages vous-même, je n’y touche donc pas : ${pages}`;
+      case "ja":
+        return `次のページはご自身で変更されたため、そのままにしています：${pages}`;
+      case "ko":
+        return `직접 바꾼 페이지라서 그대로 두었어요: ${pages}`;
+      case "pl":
+        return `Te strony mają twoje własne zmiany, więc ich nie ruszam: ${pages}`;
+      case "pt-BR":
+        return `Você mudou estas páginas por conta própria, então não mexo nelas: ${pages}`;
+      case "ru":
+        return `Эти страницы вы изменили сами, поэтому я их не трогаю: ${pages}`;
+      case "vi":
+        return `Bạn đã tự sửa các trang này nên tôi giữ nguyên: ${pages}`;
+      case "zh-Hans":
+        return `这些页面你自己改过，所以我不会动它们：${pages}`;
+      case "zh-Hant":
+        return `這些頁面你自己改過，所以我不會動它們：${pages}`;
+      case "en-XA":
+        return `[Ýöû çĥáñĝéð ţĥéšé þáĝéš ýöûŕšéļƒ, šö Î ļéáṽé ţĥéɱ áļöñé: ${pages} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You changed these pages yourself, so I leave them alone: ‬${pages}`;
+    }
+    return `You changed these pages yourself, so I leave them alone: ${pages}`;
+  }
+  function gamePaletteCandy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حلوى`;
+      case "cs":
+        return `Bonbony`;
+      case "de":
+        return `Bonbon`;
+      case "es":
+        return `Caramelo`;
+      case "fr":
+        return `Bonbon`;
+      case "ja":
+        return `キャンディ`;
+      case "ko":
+        return `사탕`;
+      case "pl":
+        return `Cukierki`;
+      case "pt-BR":
+        return `Doce`;
+      case "ru":
+        return `Конфеты`;
+      case "vi":
+        return `Kẹo ngọt`;
+      case "zh-Hans":
+        return `糖果`;
+      case "zh-Hant":
+        return `糖果`;
+      case "en-XA":
+        return `[Çáñðý ~~]`;
+      case "ar-XB":
+        return `‮Candy‬`;
+    }
+    return `Candy`;
+  }
+  function gamePaletteDusk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غسق`;
+      case "cs":
+        return `Soumrak`;
+      case "de":
+        return `Dämmerung`;
+      case "es":
+        return `Anochecer`;
+      case "fr":
+        return `Crépuscule`;
+      case "ja":
+        return `夕暮れ`;
+      case "ko":
+        return `해 질 녘`;
+      case "pl":
+        return `Zmierzch`;
+      case "pt-BR":
+        return `Anoitecer`;
+      case "ru":
+        return `Сумерки`;
+      case "vi":
+        return `Hoàng hôn`;
+      case "zh-Hans":
+        return `黄昏`;
+      case "zh-Hant":
+        return `黃昏`;
+      case "en-XA":
+        return `[Ðûšķ ~~]`;
+      case "ar-XB":
+        return `‮Dusk‬`;
+    }
+    return `Dusk`;
+  }
+  function gamePaletteForest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غابة`;
+      case "cs":
+        return `Les`;
+      case "de":
+        return `Wald`;
+      case "es":
+        return `Bosque`;
+      case "fr":
+        return `Forêt`;
+      case "ja":
+        return `森`;
+      case "ko":
+        return `숲`;
+      case "pl":
+        return `Las`;
+      case "pt-BR":
+        return `Floresta`;
+      case "ru":
+        return `Лес`;
+      case "vi":
+        return `Rừng`;
+      case "zh-Hans":
+        return `森林`;
+      case "zh-Hant":
+        return `森林`;
+      case "en-XA":
+        return `[Ƒöŕéšţ ~~]`;
+      case "ar-XB":
+        return `‮Forest‬`;
+    }
+    return `Forest`;
+  }
+  function gamePaletteInk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حبر`;
+      case "cs":
+        return `Inkoust`;
+      case "de":
+        return `Tinte`;
+      case "es":
+        return `Tinta`;
+      case "fr":
+        return `Encre`;
+      case "ja":
+        return `インク`;
+      case "ko":
+        return `잉크`;
+      case "pl":
+        return `Atrament`;
+      case "pt-BR":
+        return `Tinta`;
+      case "ru":
+        return `Чернила`;
+      case "vi":
+        return `Mực`;
+      case "zh-Hans":
+        return `水墨`;
+      case "zh-Hant":
+        return `水墨`;
+      case "en-XA":
+        return `[Îñķ ~]`;
+      case "ar-XB":
+        return `‮Ink‬`;
+    }
+    return `Ink`;
+  }
+  function gamePaletteTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي ألوان تناسب لعبتك؟`;
+      case "cs":
+        return `Které barvy se k vaší hře hodí?`;
+      case "de":
+        return `Welche Farben passen zu deinem Spiel?`;
+      case "es":
+        return `¿Qué colores van con tu juego?`;
+      case "fr":
+        return `Quelles couleurs vont à votre jeu ?`;
+      case "ja":
+        return `ゲームに合う色はどれですか？`;
+      case "ko":
+        return `게임에 어울리는 색은 무엇인가요?`;
+      case "pl":
+        return `Jakie kolory pasują do twojej gry?`;
+      case "pt-BR":
+        return `Que cores combinam com o seu jogo?`;
+      case "ru":
+        return `Какие цвета подходят вашей игре?`;
+      case "vi":
+        return `Màu nào hợp với trò chơi của bạn?`;
+      case "zh-Hans":
+        return `哪些颜色适合你的游戏？`;
+      case "zh-Hant":
+        return `哪些顏色適合你的遊戲？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ çöļöŕš ƒîţ ýöûŕ ĝáɱé? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which colors fit your game?‬`;
+    }
+    return `Which colors fit your game?`;
+  }
+  function gamePaletteWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألوان قليلة متناسقة تجعل اللعبة تبدو عالمًا واحدًا.`;
+      case "cs":
+        return `Pár barev, které k sobě patří, udělá z hry jeden svět.`;
+      case "de":
+        return `Ein paar Farben, die zusammengehören, lassen ein Spiel wie eine Welt wirken.`;
+      case "es":
+        return `Unos pocos colores que combinan hacen que el juego parezca un solo mundo.`;
+      case "fr":
+        return `Quelques couleurs qui vont ensemble donnent au jeu l’air d’un seul monde.`;
+      case "ja":
+        return `相性のよい数色に絞ると、ゲームが 1 つの世界に見えます。`;
+      case "ko":
+        return `서로 어울리는 몇 가지 색이 게임을 하나의 세계처럼 보이게 해요.`;
+      case "pl":
+        return `Kilka pasujących do siebie kolorów sprawia, że gra wygląda jak jeden świat.`;
+      case "pt-BR":
+        return `Poucas cores que combinam fazem o jogo parecer um só mundo.`;
+      case "ru":
+        return `Несколько цветов, которые сочетаются, делают игру единым миром.`;
+      case "vi":
+        return `Vài màu hợp nhau làm trò chơi trông như một thế giới chung.`;
+      case "zh-Hans":
+        return `几种互相搭配的颜色，会让游戏看起来像同一个世界。`;
+      case "zh-Hant":
+        return `幾種互相搭配的顏色，會讓遊戲看起來像同一個世界。`;
+      case "en-XA":
+        return `[Å ƒéŵ çöļöŕš ţĥáţ ƀéļöñĝ ţöĝéţĥéŕ ɱáķé á ĝáɱé ļööķ ļîķé öñé ŵöŕļð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A few colors that belong together make a game look like one world.‬`;
+    }
+    return `A few colors that belong together make a game look like one world.`;
+  }
+  function gamePartEngine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحرك`;
+      case "cs":
+        return `Engine`;
+      case "de":
+        return `Engine`;
+      case "es":
+        return `Motor`;
+      case "fr":
+        return `Moteur`;
+      case "ja":
+        return `エンジン`;
+      case "ko":
+        return `엔진`;
+      case "pl":
+        return `Silnik`;
+      case "pt-BR":
+        return `Motor`;
+      case "ru":
+        return `Движок`;
+      case "vi":
+        return `Engine`;
+      case "zh-Hans":
+        return `引擎`;
+      case "zh-Hant":
+        return `引擎`;
+      case "en-XA":
+        return `[Éñĝîñé ~~]`;
+      case "ar-XB":
+        return `‮Engine‬`;
+    }
+    return `Engine`;
+  }
+  function gamePartLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المظهر`;
+      case "cs":
+        return `Vzhled`;
+      case "de":
+        return `Look`;
+      case "es":
+        return `Aspecto`;
+      case "fr":
+        return `Style visuel`;
+      case "ja":
+        return `見た目`;
+      case "ko":
+        return `모습`;
+      case "pl":
+        return `Wygląd`;
+      case "pt-BR":
+        return `Visual`;
+      case "ru":
+        return `Вид`;
+      case "vi":
+        return `Hình ảnh`;
+      case "zh-Hans":
+        return `外观`;
+      case "zh-Hant":
+        return `外觀`;
+      case "en-XA":
+        return `[Ļööķ ~~]`;
+      case "ar-XB":
+        return `‮Look‬`;
+    }
+    return `Look`;
+  }
+  function gamePartMood() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأجواء`;
+      case "cs":
+        return `Nálada`;
+      case "de":
+        return `Stimmung`;
+      case "es":
+        return `Ambiente`;
+      case "fr":
+        return `Ambiance`;
+      case "ja":
+        return `雰囲気`;
+      case "ko":
+        return `분위기`;
+      case "pl":
+        return `Nastrój`;
+      case "pt-BR":
+        return `Clima`;
+      case "ru":
+        return `Настроение`;
+      case "vi":
+        return `Cảm hứng`;
+      case "zh-Hans":
+        return `氛围`;
+      case "zh-Hant":
+        return `氛圍`;
+      case "en-XA":
+        return `[Ṁööð ~~]`;
+      case "ar-XB":
+        return `‮Mood‬`;
+    }
+    return `Mood`;
+  }
+  function gamePartRough() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللعبة الأولية`;
+      case "cs":
+        return `Hrubá hra`;
+      case "de":
+        return `Rohes Spiel`;
+      case "es":
+        return `Juego en bruto`;
+      case "fr":
+        return `Jeu brut`;
+      case "ja":
+        return `ラフ版`;
+      case "ko":
+        return `초벌 게임`;
+      case "pl":
+        return `Surowa gra`;
+      case "pt-BR":
+        return `Jogo bruto`;
+      case "ru":
+        return `Черновая игра`;
+      case "vi":
+        return `Bản thô`;
+      case "zh-Hans":
+        return `粗略版`;
+      case "zh-Hant":
+        return `粗略版`;
+      case "en-XA":
+        return `[Ŕöûĝĥ ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Rough game‬`;
+    }
+    return `Rough game`;
+  }
+  function gamePartSize() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحجم`;
+      case "cs":
+        return `Velikost`;
+      case "de":
+        return `Größe`;
+      case "es":
+        return `Tamaño`;
+      case "fr":
+        return `Taille`;
+      case "ja":
+        return `大きさ`;
+      case "ko":
+        return `크기`;
+      case "pl":
+        return `Rozmiar`;
+      case "pt-BR":
+        return `Tamanho`;
+      case "ru":
+        return `Размер`;
+      case "vi":
+        return `Quy mô`;
+      case "zh-Hans":
+        return `规模`;
+      case "zh-Hant":
+        return `規模`;
+      case "en-XA":
+        return `[Šîžé ~~]`;
+      case "ar-XB":
+        return `‮Size‬`;
+    }
+    return `Size`;
+  }
+  function gamePartYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنك`;
+      case "cs":
+        return `O vás`;
+      case "de":
+        return `Über dich`;
+      case "es":
+        return `Sobre ti`;
+      case "fr":
+        return `À propos de vous`;
+      case "ja":
+        return `あなたについて`;
+      case "ko":
+        return `나에 대해`;
+      case "pl":
+        return `O tobie`;
+      case "pt-BR":
+        return `Sobre você`;
+      case "ru":
+        return `О вас`;
+      case "vi":
+        return `Về bạn`;
+      case "zh-Hans":
+        return `关于你`;
+      case "zh-Hant":
+        return `關於你`;
+      case "en-XA":
+        return `[Åƀöûţ ýöû ~~~]`;
+      case "ar-XB":
+        return `‮About you‬`;
+    }
+    return `About you`;
+  }
+  function gamePathMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد خطة لعبة لهذا المشروع بعد.`;
+      case "cs":
+        return `Tento projekt zatím nemá plán hry.`;
+      case "de":
+        return `Dieses Projekt hat noch keinen Spielplan.`;
+      case "es":
+        return `Este proyecto aún no tiene un plan de juego.`;
+      case "fr":
+        return `Ce projet n’a pas encore de plan de jeu.`;
+      case "ja":
+        return `このプロジェクトには、まだゲームの計画がありません。`;
+      case "ko":
+        return `이 프로젝트에는 아직 게임 계획이 없어요.`;
+      case "pl":
+        return `Ten projekt nie ma jeszcze planu gry.`;
+      case "pt-BR":
+        return `Este projeto ainda não tem um plano de jogo.`;
+      case "ru":
+        return `У этого проекта ещё нет плана игры.`;
+      case "vi":
+        return `Dự án này chưa có kế hoạch trò chơi.`;
+      case "zh-Hans":
+        return `这个项目还没有游戏计划。`;
+      case "zh-Hant":
+        return `這個專案還沒有遊戲計畫。`;
+      case "en-XA":
+        return `[Ţĥîš þŕöĵéçţ ĥáš ñö ĝáɱé þļáñ ýéţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This project has no game plan yet.‬`;
+    }
+    return `This project has no game plan yet.`;
+  }
+  function gamePathNewer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت خطة اللعبة هذه بإصدار أحدث من HeyGM. حدّث HeyGM لفتحها.`;
+      case "cs":
+        return `Tento plán hry vznikl v novějším HeyGM. Aktualizujte HeyGM, abyste ho mohli otevřít.`;
+      case "de":
+        return `Dieser Spielplan stammt aus einem neueren HeyGM. Aktualisiere HeyGM, um ihn zu öffnen.`;
+      case "es":
+        return `Este plan de juego lo hizo una versión más nueva de HeyGM. Actualiza HeyGM para abrirlo.`;
+      case "fr":
+        return `Un HeyGM plus récent a créé ce plan de jeu. Mettez HeyGM à jour pour l’ouvrir.`;
+      case "ja":
+        return `このゲームの計画は新しい HeyGM で作られています。開くには HeyGM を更新してください。`;
+      case "ko":
+        return `이 게임 계획은 더 새로운 HeyGM에서 만들었어요. 열려면 HeyGM을 업데이트하세요.`;
+      case "pl":
+        return `Ten plan gry powstał w nowszym HeyGM. Zaktualizuj HeyGM, żeby go otworzyć.`;
+      case "pt-BR":
+        return `Um HeyGM mais novo fez este plano de jogo. Atualize o HeyGM para abrir.`;
+      case "ru":
+        return `Этот план игры создан в более новой версии HeyGM. Обновите HeyGM, чтобы открыть его.`;
+      case "vi":
+        return `Kế hoạch trò chơi này do bản HeyGM mới hơn tạo ra. Hãy cập nhật HeyGM để mở.`;
+      case "zh-Hans":
+        return `这份游戏计划由更新版本的 HeyGM 创建。请更新 HeyGM 后再打开。`;
+      case "zh-Hant":
+        return `這份遊戲計畫由較新版本的 HeyGM 建立。請更新 HeyGM 後再開啟。`;
+      case "en-XA":
+        return `[Å ñéŵéŕ ĤéýĜṀ ɱáðé ţĥîš ĝáɱé þļáñ. Ûþðáţé ĤéýĜṀ ţö öþéñ îţ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A newer HeyGM made this game plan. Update HeyGM to open it.‬`;
+    }
+    return `A newer HeyGM made this game plan. Update HeyGM to open it.`;
+  }
+  function gamePathUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملف game/journey.json تالف، لذلك لم أغيّره. استعد نسخة أقدم ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Soubor game/journey.json je poškozený, proto v něm nic neměním. Obnovte starší kopii a zkuste to znovu.`;
+      case "de":
+        return `Die Datei game/journey.json ist beschädigt, darum habe ich sie nicht geändert. Stell eine ältere Kopie wieder her und versuch es noch einmal.`;
+      case "es":
+        return `El archivo game/journey.json está dañado, así que no lo he cambiado. Restaura una copia anterior e inténtalo de nuevo.`;
+      case "fr":
+        return `Le fichier game/journey.json est endommagé, je ne l’ai donc pas modifié. Restaurez une copie plus ancienne, puis réessayez.`;
+      case "ja":
+        return `ファイル game/journey.json が壊れているため、変更していません。以前のコピーを復元してから、もう一度お試しください。`;
+      case "ko":
+        return `game/journey.json 파일이 손상돼서 바꾸지 않았어요. 이전 사본을 복원한 뒤 다시 시도하세요.`;
+      case "pl":
+        return `Plik game/journey.json jest uszkodzony, więc nic w nim nie zmieniam. Przywróć starszą kopię i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O arquivo game/journey.json está danificado, então não mudei nada nele. Restaure uma cópia antiga e tente de novo.`;
+      case "ru":
+        return `Файл game/journey.json повреждён, поэтому изменений в нём нет. Восстановите старую копию и попробуйте ещё раз.`;
+      case "vi":
+        return `Tệp game/journey.json bị hỏng nên tôi không thay đổi nó. Hãy khôi phục bản cũ hơn rồi thử lại.`;
+      case "zh-Hans":
+        return `文件 game/journey.json 已损坏，所以我没有改动它。请恢复较早的副本，然后重试。`;
+      case "zh-Hant":
+        return `檔案 game/journey.json 已損毀，所以我沒有更動它。請還原較早的副本，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ƒîļé ĝáɱé/ĵöûŕñéý.ĵšöñ îš ðáɱáĝéð, šö Î ðîð ñöţ çĥáñĝé îţ. Ŕéšţöŕé áñ öļðéŕ çöþý, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The file game/journey.json is damaged, so I did not change it. Restore an older copy, then try again.‬`;
+    }
+    return `The file game/journey.json is damaged, so I did not change it. Restore an older copy, then try again.`;
+  }
+  function gamePickMany() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر ما تشاء من الخيارات.`;
+      case "cs":
+        return `Vyberte jich, kolik chcete.`;
+      case "de":
+        return `Wähl so viele, wie du willst.`;
+      case "es":
+        return `Elige todos los que quieras.`;
+      case "fr":
+        return `Choisissez-en autant que vous voulez.`;
+      case "ja":
+        return `いくつでも選べます。`;
+      case "ko":
+        return `원하는 만큼 고르세요.`;
+      case "pl":
+        return `Wybierz, ile chcesz.`;
+      case "pt-BR":
+        return `Escolha quantos quiser.`;
+      case "ru":
+        return `Выберите сколько угодно.`;
+      case "vi":
+        return `Chọn bao nhiêu tùy bạn.`;
+      case "zh-Hans":
+        return `想选多少就选多少。`;
+      case "zh-Hant":
+        return `想選多少就選多少。`;
+      case "en-XA":
+        return `[Þîçķ áš ɱáñý áš ýöû ļîķé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick as many as you like.‬`;
+    }
+    return `Pick as many as you like.`;
+  }
+  function gamePictureFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إضافة هذه الصورة. حاول مرة أخرى.`;
+      case "cs":
+        return `Tento obrázek se nepodařilo přidat. Zkuste to znovu.`;
+      case "de":
+        return `Ich konnte dieses Bild nicht hinzufügen. Bitte versuch es noch einmal.`;
+      case "es":
+        return `No he podido añadir esta imagen. Inténtalo de nuevo.`;
+      case "fr":
+        return `Je n’ai pas pu ajouter cette image. Veuillez réessayer.`;
+      case "ja":
+        return `この画像を追加できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 그림을 추가하지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się dodać tego obrazka. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não consegui adicionar esta imagem. Tente de novo.`;
+      case "ru":
+        return `Не удалось добавить эту картинку. Попробуйте ещё раз.`;
+      case "vi":
+        return `Tôi không thêm được hình này. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `我无法添加这张图片。请重试。`;
+      case "zh-Hant":
+        return `我無法加入這張圖片。請再試一次。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ áðð ţĥîš þîçţûŕé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not add this picture. Please try again.‬`;
+    }
+    return `I could not add this picture. Please try again.`;
+  }
+  function gamePictureGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه الصورة موجودة.`;
+      case "cs":
+        return `Tento obrázek už tam není.`;
+      case "de":
+        return `Dieses Bild ist nicht mehr da.`;
+      case "es":
+        return `Esta imagen ya no está ahí.`;
+      case "fr":
+        return `Cette image n’est plus là.`;
+      case "ja":
+        return `この画像はもうありません。`;
+      case "ko":
+        return `이 그림은 이제 없어요.`;
+      case "pl":
+        return `Tego obrazka już nie ma.`;
+      case "pt-BR":
+        return `Esta imagem não está mais lá.`;
+      case "ru":
+        return `Этой картинки больше нет.`;
+      case "vi":
+        return `Hình này không còn ở đó nữa.`;
+      case "zh-Hans":
+        return `这张图片已经不在了。`;
+      case "zh-Hant":
+        return `這張圖片已經不在了。`;
+      case "en-XA":
+        return `[Ţĥîš þîçţûŕé îš ñö ļöñĝéŕ ţĥéŕé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This picture is no longer there.‬`;
+    }
+    return `This picture is no longer there.`;
+  }
+  function gamePictureKindRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكنني استخدام هذه الصورة. اختر ملف PNG أو JPG أو WebP أو GIF.`;
+      case "cs":
+        return `Tento obrázek nejde použít. Vyberte soubor PNG, JPG, WebP nebo GIF.`;
+      case "de":
+        return `Dieses Bild kann ich nicht verwenden. Wähl eine PNG-, JPG-, WebP- oder GIF-Datei.`;
+      case "es":
+        return `No puedo usar esta imagen. Elige un archivo PNG, JPG, WebP o GIF.`;
+      case "fr":
+        return `Je ne peux pas utiliser cette image. Choisissez un fichier PNG, JPG, WebP ou GIF.`;
+      case "ja":
+        return `この画像は使えません。PNG、JPG、WebP、GIF のいずれかを選んでください。`;
+      case "ko":
+        return `사용할 수 없는 그림이에요. PNG, JPG, WebP 또는 GIF 파일을 고르세요.`;
+      case "pl":
+        return `Nie mogę użyć tego obrazka. Wybierz plik PNG, JPG, WebP lub GIF.`;
+      case "pt-BR":
+        return `Não consigo usar esta imagem. Escolha um arquivo PNG, JPG, WebP ou GIF.`;
+      case "ru":
+        return `Эту картинку использовать нельзя. Выберите файл PNG, JPG, WebP или GIF.`;
+      case "vi":
+        return `Tôi không dùng được hình này. Hãy chọn tệp PNG, JPG, WebP hoặc GIF.`;
+      case "zh-Hans":
+        return `我无法使用这张图片。请选择 PNG、JPG、WebP 或 GIF 文件。`;
+      case "zh-Hant":
+        return `我無法使用這張圖片。請選擇 PNG、JPG、WebP 或 GIF 檔案。`;
+      case "en-XA":
+        return `[Ţĥîš îš ñöţ á þîçţûŕé Î çáñ ûšé. Çĥööšé á ÞÑĜ, ĴÞĜ, ŴéƀÞ öŕ ĜÎƑ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is not a picture I can use. Choose a PNG, JPG, WebP or GIF file.‬`;
+    }
+    return `This is not a picture I can use. Choose a PNG, JPG, WebP or GIF file.`;
+  }
+  function gamePictureMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لك`;
+      case "cs":
+        return `Váš`;
+      case "de":
+        return `Deins`;
+      case "es":
+        return `Tuya`;
+      case "fr":
+        return `À vous`;
+      case "ja":
+        return `自分の画像`;
+      case "ko":
+        return `내 그림`;
+      case "pl":
+        return `Twój`;
+      case "pt-BR":
+        return `Sua`;
+      case "ru":
+        return `Ваша`;
+      case "vi":
+        return `Của bạn`;
+      case "zh-Hans":
+        return `你的`;
+      case "zh-Hant":
+        return `你的`;
+      case "en-XA":
+        return `[Ýöûŕš ~~]`;
+      case "ar-XB":
+        return `‮Yours‬`;
+    }
+    return `Yours`;
+  }
+  function gamePictureOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للأجواء فقط`;
+      case "cs":
+        return `Jen pro náladu`;
+      case "de":
+        return `Nur für die Stimmung`;
+      case "es":
+        return `Solo ambiente`;
+      case "fr":
+        return `Ambiance seulement`;
+      case "ja":
+        return `雰囲気の参考のみ`;
+      case "ko":
+        return `분위기 참고용`;
+      case "pl":
+        return `Tylko nastrój`;
+      case "pt-BR":
+        return `Só pelo clima`;
+      case "ru":
+        return `Только настроение`;
+      case "vi":
+        return `Chỉ để lấy cảm hứng`;
+      case "zh-Hans":
+        return `仅作氛围参考`;
+      case "zh-Hant":
+        return `僅作氛圍參考`;
+      case "en-XA":
+        return `[Ṁööð öñļý ~~~]`;
+      case "ar-XB":
+        return `‮Mood only‬`;
+    }
+    return `Mood only`;
+  }
+  function gamePictureTooLarge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حجم هذه الصورة أكبر من 50 ميغابايت. اختر صورة أصغر.`;
+      case "cs":
+        return `Tento obrázek má víc než 50 MB. Vyberte menší.`;
+      case "de":
+        return `Dieses Bild ist größer als 50 MB. Wähl ein kleineres.`;
+      case "es":
+        return `Esta imagen ocupa más de 50 MB. Elige una más pequeña.`;
+      case "fr":
+        return `Cette image dépasse 50 Mo. Choisissez-en une plus petite.`;
+      case "ja":
+        return `この画像は 50 MB を超えています。もっと小さいものを選んでください。`;
+      case "ko":
+        return `이 그림은 50MB보다 커요. 더 작은 것을 고르세요.`;
+      case "pl":
+        return `Ten obrazek ma ponad 50 MB. Wybierz mniejszy.`;
+      case "pt-BR":
+        return `Esta imagem tem mais de 50 MB. Escolha uma menor.`;
+      case "ru":
+        return `Эта картинка больше 50 МБ. Выберите поменьше.`;
+      case "vi":
+        return `Hình này lớn hơn 50 MB. Hãy chọn hình nhỏ hơn.`;
+      case "zh-Hans":
+        return `这张图片超过 50 MB。请选一张更小的。`;
+      case "zh-Hant":
+        return `這張圖片超過 50 MB。請選一張更小的。`;
+      case "en-XA":
+        return `[Ţĥîš þîçţûŕé îš ļáŕĝéŕ ţĥáñ 50 ṀƁ. Çĥööšé á šɱáļļéŕ öñé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This picture is larger than 50 MB. Choose a smaller one.‬`;
+    }
+    return `This picture is larger than 50 MB. Choose a smaller one.`;
+  }
+  function gamePicturesAddMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة صورة لي`;
+      case "cs":
+        return `Přidat vlastní obrázek`;
+      case "de":
+        return `Eigenes Bild hinzufügen`;
+      case "es":
+        return `Añadir una imagen mía`;
+      case "fr":
+        return `Ajouter une image à moi`;
+      case "ja":
+        return `自分の画像を追加`;
+      case "ko":
+        return `내 그림 추가`;
+      case "pl":
+        return `Dodaj własny obrazek`;
+      case "pt-BR":
+        return `Adicionar uma imagem minha`;
+      case "ru":
+        return `Добавить свою картинку`;
+      case "vi":
+        return `Thêm hình của tôi`;
+      case "zh-Hans":
+        return `添加我自己的图片`;
+      case "zh-Hant":
+        return `加入我自己的圖片`;
+      case "en-XA":
+        return `[Åðð ɱý öŵñ þîçţûŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Add my own picture‬`;
+    }
+    return `Add my own picture`;
+  }
+  function gamePicturesAddOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة صورة لشخص آخر`;
+      case "cs":
+        return `Přidat obrázek od někoho jiného`;
+      case "de":
+        return `Bild von jemand anderem hinzufügen`;
+      case "es":
+        return `Añadir una imagen de otra persona`;
+      case "fr":
+        return `Ajouter l’image de quelqu’un d’autre`;
+      case "ja":
+        return `ほかの人の画像を追加`;
+      case "ko":
+        return `다른 사람의 그림 추가`;
+      case "pl":
+        return `Dodaj obrazek innej osoby`;
+      case "pt-BR":
+        return `Adicionar uma imagem de outra pessoa`;
+      case "ru":
+        return `Добавить чужую картинку`;
+      case "vi":
+        return `Thêm hình của người khác`;
+      case "zh-Hans":
+        return `添加别人的图片`;
+      case "zh-Hant":
+        return `加入別人的圖片`;
+      case "en-XA":
+        return `[Åðð á þîçţûŕé ƀý šöɱéöñé éļšé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a picture by someone else‬`;
+    }
+    return `Add a picture by someone else`;
+  }
+  function gamePicturesElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف الصور على الحاسوب الذي يعمل عليه HeyGM.`;
+      case "cs":
+        return `Obrázky přidejte na počítači, kde běží HeyGM.`;
+      case "de":
+        return `Füg Bilder auf dem Computer hinzu, auf dem HeyGM läuft.`;
+      case "es":
+        return `Añade imágenes en el ordenador donde funciona HeyGM.`;
+      case "fr":
+        return `Ajoutez les images sur l’ordinateur où HeyGM fonctionne.`;
+      case "ja":
+        return `画像は HeyGM が動いているコンピューターで追加してください。`;
+      case "ko":
+        return `HeyGM이 실행되는 컴퓨터에서 그림을 추가하세요.`;
+      case "pl":
+        return `Dodaj obrazki na komputerze, na którym działa HeyGM.`;
+      case "pt-BR":
+        return `Adicione imagens no computador em que o HeyGM funciona.`;
+      case "ru":
+        return `Добавляйте картинки на компьютере, где работает HeyGM.`;
+      case "vi":
+        return `Hãy thêm hình trên máy tính đang chạy HeyGM.`;
+      case "zh-Hans":
+        return `请在运行 HeyGM 的电脑上添加图片。`;
+      case "zh-Hant":
+        return `請在執行 HeyGM 的電腦上加入圖片。`;
+      case "en-XA":
+        return `[Åðð þîçţûŕéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ĤéýĜṀ ŕûñš. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add pictures on the computer where HeyGM runs.‬`;
+    }
+    return `Add pictures on the computer where HeyGM runs.`;
+  }
+  function gamePicturesFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في هذه اللعبة 40 صورة بالفعل.`;
+      case "cs":
+        return `Tato hra už má 40 obrázků.`;
+      case "de":
+        return `Dieses Spiel hat schon 40 Bilder.`;
+      case "es":
+        return `Este juego ya tiene 40 imágenes.`;
+      case "fr":
+        return `Ce jeu a déjà 40 images.`;
+      case "ja":
+        return `このゲームにはすでに画像が 40 枚あります。`;
+      case "ko":
+        return `이 게임에는 이미 그림이 40장 있어요.`;
+      case "pl":
+        return `Ta gra ma już 40 obrazków.`;
+      case "pt-BR":
+        return `Este jogo já tem 40 imagens.`;
+      case "ru":
+        return `В этой игре уже 40 картинок.`;
+      case "vi":
+        return `Trò chơi này đã có 40 hình.`;
+      case "zh-Hans":
+        return `这个游戏已经有 40 张图片。`;
+      case "zh-Hant":
+        return `這個遊戲已經有 40 張圖片。`;
+      case "en-XA":
+        return `[Ţĥîš ĝáɱé áļŕéáðý ĥáš 40 þîçţûŕéš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This game already has 40 pictures.‬`;
+    }
+    return `This game already has 40 pictures.`;
+  }
+  function gamePicturesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل لديك صور تعجبك؟`;
+      case "cs":
+        return `Máte obrázky, které se vám líbí?`;
+      case "de":
+        return `Hast du Bilder, die dir gefallen?`;
+      case "es":
+        return `¿Tienes imágenes que te gusten?`;
+      case "fr":
+        return `Avez-vous des images que vous aimez ?`;
+      case "ja":
+        return `気に入っている画像はありますか？`;
+      case "ko":
+        return `마음에 드는 그림이 있나요?`;
+      case "pl":
+        return `Masz obrazki, które ci się podobają?`;
+      case "pt-BR":
+        return `Você tem imagens de que gosta?`;
+      case "ru":
+        return `Есть ли картинки, которые вам нравятся?`;
+      case "vi":
+        return `Bạn có hình ảnh nào mình thích không?`;
+      case "zh-Hans":
+        return `你有喜欢的图片吗？`;
+      case "zh-Hant":
+        return `你有喜歡的圖片嗎？`;
+      case "en-XA":
+        return `[Ðö ýöû ĥáṽé þîçţûŕéš ýöû ļîķé? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Do you have pictures you like?‬`;
+    }
+    return `Do you have pictures you like?`;
+  }
+  function gamePicturesWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسومات أو صور أو لقطات شاشة. صور الآخرين تُظهر الأجواء فقط. لا أنسخها إلى لعبتك أبدًا.`;
+      case "cs":
+        return `Kresby, fotky nebo snímky obrazovky. Cizí obrázky ukazují jen náladu. Nikdy je do hry nekopíruji.`;
+      case "de":
+        return `Zeichnungen, Fotos oder Screenshots. Bilder von anderen zeigen nur die Stimmung. Ich kopiere sie nie in dein Spiel.`;
+      case "es":
+        return `Dibujos, fotos o capturas. Las imágenes de otras personas solo muestran el ambiente. Nunca las copio en tu juego.`;
+      case "fr":
+        return `Dessins, photos ou captures d’écran. Les images des autres ne montrent que l’ambiance. Je ne les copie jamais dans votre jeu.`;
+      case "ja":
+        return `絵、写真、スクリーンショットなどです。ほかの人の画像は雰囲気の参考にするだけで、ゲームにコピーすることはありません。`;
+      case "ko":
+        return `그림, 사진, 스크린샷 모두 좋아요. 다른 사람의 그림은 분위기만 참고하고, 게임에 절대 복사하지 않아요.`;
+      case "pl":
+        return `Rysunki, zdjęcia lub zrzuty ekranu. Obrazki innych osób pokazują tylko nastrój. Nigdy nie kopiuję ich do twojej gry.`;
+      case "pt-BR":
+        return `Desenhos, fotos ou capturas de tela. Imagens de outras pessoas só mostram o clima. Nunca copio nenhuma para o seu jogo.`;
+      case "ru":
+        return `Рисунки, фото или снимки экрана. Чужие картинки показывают только настроение. Я никогда не копирую их в вашу игру.`;
+      case "vi":
+        return `Tranh vẽ, ảnh chụp hoặc ảnh màn hình. Hình của người khác chỉ cho thấy không khí. Tôi không bao giờ chép chúng vào trò chơi của bạn.`;
+      case "zh-Hans":
+        return `绘画、照片或截图都可以。别人的图片只用来表现氛围，我绝不会把它们复制到你的游戏里。`;
+      case "zh-Hant":
+        return `繪畫、照片或截圖都可以。別人的圖片只用來表現氛圍，我絕不會把它們複製到你的遊戲裡。`;
+      case "en-XA":
+        return `[Ðŕáŵîñĝš, þĥöţöš öŕ šçŕééñšĥöţš. Þîçţûŕéš ƀý öţĥéŕš öñļý šĥöŵ ţĥé ɱööð. Î ñéṽéŕ çöþý ţĥéɱ îñţö ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drawings, photos or screenshots. Pictures by others only show the mood. I never copy them into your game.‬`;
+    }
+    return `Drawings, photos or screenshots. Pictures by others only show the mood. I never copy them into your game.`;
+  }
+  function gamePitchHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عثّة تحمل الرسائل عبر حديقة مظلمة، لكن كل ضوء يجذبها بعيدًا عن طريقها.`;
+      case "cs":
+        return `Můra nosí dopisy temnou zahradou, ale každé světlo ji stáhne z cesty.`;
+      case "de":
+        return `Eine Motte trägt Briefe durch einen dunklen Garten, aber jedes Licht zieht sie vom Weg ab.`;
+      case "es":
+        return `Una polilla lleva cartas por un jardín oscuro, pero cada luz la desvía del camino.`;
+      case "fr":
+        return `Un papillon de nuit porte des lettres dans un jardin sombre, mais chaque lumière le détourne de sa route.`;
+      case "ja":
+        return `蛾が暗い庭で手紙を届けます。でも、明かりがあるたびに引き寄せられてしまいます。`;
+      case "ko":
+        return `나방이 어두운 정원에서 편지를 나르지만, 불빛마다 길을 벗어나게 끌어당겨요.`;
+      case "pl":
+        return `Ćma nosi listy przez ciemny ogród, ale każde światło ściąga ją z drogi.`;
+      case "pt-BR":
+        return `Uma mariposa leva cartas por um jardim escuro, mas cada luz a tira do caminho.`;
+      case "ru":
+        return `Мотылёк носит письма через тёмный сад, но каждый огонёк сбивает его с пути.`;
+      case "vi":
+        return `Một con bướm đêm đưa thư qua khu vườn tối, nhưng mỗi ánh đèn đều kéo nó lệch đường.`;
+      case "zh-Hans":
+        return `一只飞蛾在黑暗的花园里送信，但每盏灯都会把它引偏。`;
+      case "zh-Hant":
+        return `一隻飛蛾在黑暗的花園裡送信，但每盞燈都會把牠引偏。`;
+      case "en-XA":
+        return `[Å ɱöţĥ çáŕŕîéš ļéţţéŕš ţĥŕöûĝĥ á ðáŕķ ĝáŕðéñ, ƀûţ éṽéŕý ļîĝĥţ þûļļš îţ öƒƒ çöûŕšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A moth carries letters through a dark garden, but every light pulls it off course.‬`;
+    }
+    return `A moth carries letters through a dark garden, but every light pulls it off course.`;
+  }
+  function gamePitchTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما فكرتك؟`;
+      case "cs":
+        return `Jaký máte nápad?`;
+      case "de":
+        return `Was ist deine Idee?`;
+      case "es":
+        return `¿Cuál es tu idea?`;
+      case "fr":
+        return `Quelle est votre idée ?`;
+      case "ja":
+        return `どんなアイデアですか？`;
+      case "ko":
+        return `어떤 아이디어인가요?`;
+      case "pl":
+        return `Jaki masz pomysł?`;
+      case "pt-BR":
+        return `Qual é a sua ideia?`;
+      case "ru":
+        return `Какая у вас идея?`;
+      case "vi":
+        return `Ý tưởng của bạn là gì?`;
+      case "zh-Hans":
+        return `你的想法是什么？`;
+      case "zh-Hant":
+        return `你的點子是什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ îš ýöûŕ îðéá? ~~~~~~]`;
+      case "ar-XB":
+        return `‮What is your idea?‬`;
+    }
+    return `What is your idea?`;
+  }
+  function gamePitchWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكفي جملة واحدة: ماذا يفعل اللاعب، وما الذي يصعّب ذلك؟`;
+      case "cs":
+        return `Stačí jedna věta: co hráč dělá a co mu to ztěžuje?`;
+      case "de":
+        return `Ein Satz reicht: Was tut man im Spiel, und was macht es schwer?`;
+      case "es":
+        return `Basta una frase: ¿qué se hace en el juego y qué lo hace difícil?`;
+      case "fr":
+        return `Une phrase suffit : que fait-on dans le jeu, et qu’est-ce qui le rend difficile ?`;
+      case "ja":
+        return `一文で十分です。遊ぶ人は何をして、何がそれを難しくしますか？`;
+      case "ko":
+        return `한 문장이면 돼요. 플레이어는 무엇을 하고, 무엇이 그걸 어렵게 하나요?`;
+      case "pl":
+        return `Wystarczy jedno zdanie: co robi gracz i co to utrudnia?`;
+      case "pt-BR":
+        return `Uma frase basta: o que se faz no jogo e o que o torna difícil?`;
+      case "ru":
+        return `Хватит одного предложения: что делает игрок и что ему мешает?`;
+      case "vi":
+        return `Một câu là đủ: người chơi làm gì, và điều gì khiến việc đó khó?`;
+      case "zh-Hans":
+        return `一句话就够：玩家做什么，难在哪里？`;
+      case "zh-Hant":
+        return `一句話就夠：玩家做什麼，難在哪裡？`;
+      case "en-XA":
+        return `[Öñé šéñţéñçé îš éñöûĝĥ: ŵĥáţ ðöéš ţĥé þļáýéŕ ðö, áñð ŵĥáţ ɱáķéš îţ ĥáŕð? ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One sentence is enough: what does the player do, and what makes it hard?‬`;
+    }
+    return `One sentence is enough: what does the player do, and what makes it hard?`;
+  }
+  function gamePlanDemo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التخطيط للعرض التجريبي مع GM`;
+      case "cs":
+        return `Naplánovat demo s GM`;
+      case "de":
+        return `Die Demo mit dem GM planen`;
+      case "es":
+        return `Planificar la demo con el GM`;
+      case "fr":
+        return `Planifier la démo avec le GM`;
+      case "ja":
+        return `GM とデモを計画する`;
+      case "ko":
+        return `GM과 데모 계획하기`;
+      case "pl":
+        return `Zaplanuj demo z GM`;
+      case "pt-BR":
+        return `Planejar a demo com o GM`;
+      case "ru":
+        return `Спланировать демо с GM`;
+      case "vi":
+        return `Lập kế hoạch demo cùng GM`;
+      case "zh-Hans":
+        return `和 GM 一起规划演示版`;
+      case "zh-Hant":
+        return `和 GM 一起規劃試玩版`;
+      case "en-XA":
+        return `[Þļáñ ţĥé ðéɱö ŵîţĥ ţĥé ĜṀ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Plan the demo with the GM‬`;
+    }
+    return `Plan the demo with the GM`;
+  }
+  function gamePlanTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي: اللعبة كاملة`;
+      case "cs":
+        return `Teď celá hra`;
+      case "de":
+        return `Als Nächstes das ganze Spiel`;
+      case "es":
+        return `Ahora, el juego completo`;
+      case "fr":
+        return `Ensuite, le jeu entier`;
+      case "ja":
+        return `次はゲーム全体です`;
+      case "ko":
+        return `다음은 게임 전체예요`;
+      case "pl":
+        return `Teraz cała gra`;
+      case "pt-BR":
+        return `Agora, o jogo inteiro`;
+      case "ru":
+        return `Дальше — вся игра`;
+      case "vi":
+        return `Tiếp theo là cả trò chơi`;
+      case "zh-Hans":
+        return `接下来是整个游戏`;
+      case "zh-Hant":
+        return `接下來是整個遊戲`;
+      case "en-XA":
+        return `[Ñéẋţ, ţĥé ŵĥöļé ĝáɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next, the whole game‬`;
+    }
+    return `Next, the whole game`;
+  }
+  function gamePlanWhole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التخطيط للعبة كاملة مع GM`;
+      case "cs":
+        return `Naplánovat celou hru s GM`;
+      case "de":
+        return `Das ganze Spiel mit dem GM planen`;
+      case "es":
+        return `Planificar el juego completo con el GM`;
+      case "fr":
+        return `Planifier le jeu entier avec le GM`;
+      case "ja":
+        return `GM とゲーム全体を計画する`;
+      case "ko":
+        return `GM과 게임 전체 계획하기`;
+      case "pl":
+        return `Zaplanuj całą grę z GM`;
+      case "pt-BR":
+        return `Planejar o jogo inteiro com o GM`;
+      case "ru":
+        return `Спланировать всю игру с GM`;
+      case "vi":
+        return `Lên kế hoạch cả trò chơi cùng GM`;
+      case "zh-Hans":
+        return `和 GM 一起规划整个游戏`;
+      case "zh-Hant":
+        return `和 GM 一起計畫整個遊戲`;
+      case "en-XA":
+        return `[Þļáñ ţĥé ŵĥöļé ĝáɱé ŵîţĥ ţĥé ĜṀ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Plan the whole game with the GM‬`;
+    }
+    return `Plan the whole game with the GM`;
+  }
+  function gamePlanWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الآن تقرر حجم اللعبة كاملة، وما الذي نحذفه إن ضاق الوقت.`;
+      case "cs":
+        return `Teď rozhodnete, jak velká bude celá hra a co vynechat, když dojde čas.`;
+      case "de":
+        return `Jetzt entscheidest du, wie groß das ganze Spiel wird und was wegfällt, wenn die Zeit knapp wird.`;
+      case "es":
+        return `Ahora decides el tamaño del juego completo y qué quitar si falta tiempo.`;
+      case "fr":
+        return `Vous décidez maintenant de la taille du jeu entier et de ce qu’on enlève si le temps manque.`;
+      case "ja":
+        return `ゲーム全体の大きさと、時間が足りないときに削るものを決めます。`;
+      case "ko":
+        return `이제 게임 전체의 크기와 시간이 모자랄 때 뺄 것을 정해요.`;
+      case "pl":
+        return `Teraz decydujesz, jak duża będzie cała gra i co odpadnie, gdy zabraknie czasu.`;
+      case "pt-BR":
+        return `Agora você decide o tamanho do jogo inteiro e o que cortar se faltar tempo.`;
+      case "ru":
+        return `Теперь вы решаете, какой большой будет вся игра и что убрать, если не хватит времени.`;
+      case "vi":
+        return `Giờ bạn quyết định cả trò chơi lớn đến đâu và bỏ gì nếu hết thời gian.`;
+      case "zh-Hans":
+        return `现在由你决定整个游戏有多大，时间不够时先去掉什么。`;
+      case "zh-Hant":
+        return `現在由你決定整個遊戲有多大，時間不夠時先拿掉什麼。`;
+      case "en-XA":
+        return `[Ñöŵ ýöû ðéçîðé ĥöŵ ƀîĝ ţĥé ŵĥöļé ĝáɱé îš, áñð ŵĥáţ ţö ļéáṽé öûţ îƒ ţîɱé ŕûñš öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Now you decide how big the whole game is, and what to leave out if time runs out.‬`;
+    }
+    return `Now you decide how big the whole game is, and what to leave out if time runs out.`;
+  }
+  function gamePlatformAndroid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هاتف Android`;
+      case "cs":
+        return `Telefon s Androidem`;
+      case "de":
+        return `Android-Handy`;
+      case "es":
+        return `Teléfono Android`;
+      case "fr":
+        return `Téléphone Android`;
+      case "ja":
+        return `Android スマートフォン`;
+      case "ko":
+        return `Android 휴대폰`;
+      case "pl":
+        return `Telefon z Androidem`;
+      case "pt-BR":
+        return `Celular Android`;
+      case "ru":
+        return `Телефон Android`;
+      case "vi":
+        return `Điện thoại Android`;
+      case "zh-Hans":
+        return `Android 手机`;
+      case "zh-Hant":
+        return `Android 手機`;
+      case "en-XA":
+        return `[Åñðŕöîð þĥöñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Android phone‬`;
+    }
+    return `Android phone`;
+  }
+  function gamePlatformConsole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جهاز ألعاب منزلي`;
+      case "cs":
+        return `Konzole`;
+      case "de":
+        return `Konsole`;
+      case "es":
+        return `Consola`;
+      case "fr":
+        return `Console`;
+      case "ja":
+        return `家庭用ゲーム機`;
+      case "ko":
+        return `콘솔 게임기`;
+      case "pl":
+        return `Konsola`;
+      case "pt-BR":
+        return `Console`;
+      case "ru":
+        return `Консоль`;
+      case "vi":
+        return `Máy chơi game`;
+      case "zh-Hans":
+        return `游戏主机`;
+      case "zh-Hant":
+        return `遊戲主機`;
+      case "en-XA":
+        return `[Çöñšöļé ~~~]`;
+      case "ar-XB":
+        return `‮Console‬`;
+    }
+    return `Console`;
+  }
+  function gamePlatformWeb() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رابط ويب`;
+      case "cs":
+        return `Webový odkaz`;
+      case "de":
+        return `Weblink`;
+      case "es":
+        return `Enlace web`;
+      case "fr":
+        return `Lien web`;
+      case "ja":
+        return `ウェブリンク`;
+      case "ko":
+        return `웹 링크`;
+      case "pl":
+        return `Link internetowy`;
+      case "pt-BR":
+        return `Link web`;
+      case "ru":
+        return `Веб-ссылка`;
+      case "vi":
+        return `Liên kết web`;
+      case "zh-Hans":
+        return `网页链接`;
+      case "zh-Hant":
+        return `網頁連結`;
+      case "en-XA":
+        return `[Ŵéƀ ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮Web link‬`;
+    }
+    return `Web link`;
+  }
+  function gamePlatformsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين يجب أن يلعبها الناس؟`;
+      case "cs":
+        return `Kde se má hrát?`;
+      case "de":
+        return `Wo soll man es spielen können?`;
+      case "es":
+        return `¿Dónde se debería poder jugar?`;
+      case "fr":
+        return `Où doit-on pouvoir y jouer ?`;
+      case "ja":
+        return `どこで遊んでもらいますか？`;
+      case "ko":
+        return `어디에서 플레이하면 좋을까요?`;
+      case "pl":
+        return `Gdzie ludzie mają w nią grać?`;
+      case "pt-BR":
+        return `Onde as pessoas devem jogar?`;
+      case "ru":
+        return `Где в неё можно будет играть?`;
+      case "vi":
+        return `Mọi người nên chơi ở đâu?`;
+      case "zh-Hans":
+        return `大家应该在哪里玩？`;
+      case "zh-Hant":
+        return `大家應該在哪裡玩？`;
+      case "en-XA":
+        return `[Ŵĥéŕé šĥöûļð þéöþļé þļáý îţ? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where should people play it?‬`;
+    }
+    return `Where should people play it?`;
+  }
+  function gamePlatformsWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تختر شيئًا إن لم تكن متأكدًا بعد. رابط الويب هو الأسهل في المشاركة.`;
+      case "cs":
+        return `Pokud ještě nevíte, nevybírejte nic. Webový odkaz se sdílí nejsnáz.`;
+      case "de":
+        return `Wähl nichts, wenn du noch nicht sicher bist. Ein Weblink lässt sich am leichtesten teilen.`;
+      case "es":
+        return `No elijas nada si aún no lo sabes. Un enlace web es lo más fácil de compartir.`;
+      case "fr":
+        return `Ne choisissez rien si vous ne savez pas encore. Un lien web est le plus facile à partager.`;
+      case "ja":
+        return `まだ分からなければ、何も選ばなくて大丈夫です。いちばん共有しやすいのはウェブリンクです。`;
+      case "ko":
+        return `아직 모르겠으면 아무것도 고르지 마세요. 웹 링크가 가장 공유하기 쉬워요.`;
+      case "pl":
+        return `Nie wybieraj nic, jeśli jeszcze nie wiesz. Link internetowy najłatwiej udostępnić.`;
+      case "pt-BR":
+        return `Não escolha nada se ainda não souber. Um link web é o mais fácil de compartilhar.`;
+      case "ru":
+        return `Не выбирайте ничего, если пока не знаете. Веб-ссылкой делиться проще всего.`;
+      case "vi":
+        return `Đừng chọn gì nếu bạn chưa chắc. Liên kết web dễ chia sẻ nhất.`;
+      case "zh-Hans":
+        return `还不确定就什么都不选。网页链接最容易分享。`;
+      case "zh-Hant":
+        return `還不確定就什麼都不選。網頁連結最容易分享。`;
+      case "en-XA":
+        return `[Þîçķ ñöñé îƒ ýöû áŕé ñöţ šûŕé ýéţ. Å ŵéƀ ļîñķ îš ţĥé éášîéšţ ţö šĥáŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick none if you are not sure yet. A web link is the easiest to share.‬`;
+    }
+    return `Pick none if you are not sure yet. A web link is the easiest to share.`;
+  }
+  function gamePlayedChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس بعد، أريد تغيير شيء`;
+      case "cs":
+        return `Ještě ne, chci něco změnit`;
+      case "de":
+        return `Noch nicht, ich will etwas ändern`;
+      case "es":
+        return `Todavía no, quiero cambiar algo`;
+      case "fr":
+        return `Pas encore, je veux changer quelque chose`;
+      case "ja":
+        return `まだです。変えたいところがあります`;
+      case "ko":
+        return `아직이요. 바꾸고 싶은 게 있어요`;
+      case "pl":
+        return `Jeszcze nie, chcę coś zmienić`;
+      case "pt-BR":
+        return `Ainda não, quero mudar algo`;
+      case "ru":
+        return `Пока нет, хочу кое-что изменить`;
+      case "vi":
+        return `Chưa, tôi muốn sửa vài thứ`;
+      case "zh-Hans":
+        return `还没有，我想改点东西`;
+      case "zh-Hant":
+        return `還沒有，我想改點東西`;
+      case "en-XA":
+        return `[Ñöţ ýéţ, Î ŵáñţ ţö çĥáñĝé šöɱéţĥîñĝ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not yet, I want to change something‬`;
+    }
+    return `Not yet, I want to change something`;
+  }
+  function gamePlayedNot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يلعبها أحد بعد`;
+      case "cs":
+        return `Zatím ji nikdo nehrál`;
+      case "de":
+        return `Noch niemand hat es gespielt`;
+      case "es":
+        return `Nadie lo ha jugado todavía`;
+      case "fr":
+        return `Personne n’y a encore joué`;
+      case "ja":
+        return `まだ誰も遊んでいません`;
+      case "ko":
+        return `아직 아무도 해 보지 않았어요`;
+      case "pl":
+        return `Nikt jeszcze nie grał`;
+      case "pt-BR":
+        return `Ninguém jogou ainda`;
+      case "ru":
+        return `Пока никто не играл`;
+      case "vi":
+        return `Chưa ai chơi thử`;
+      case "zh-Hans":
+        return `还没有人玩过`;
+      case "zh-Hant":
+        return `還沒有人玩過`;
+      case "en-XA":
+        return `[Ñöƀöðý ĥáš þļáýéð îţ ýéţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody has played it yet‬`;
+    }
+    return `Nobody has played it yet`;
+  }
+  function gamePlayedYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم`;
+      case "cs":
+        return `Ano`;
+      case "de":
+        return `Ja`;
+      case "es":
+        return `Sí`;
+      case "fr":
+        return `Oui`;
+      case "ja":
+        return `はい`;
+      case "ko":
+        return `네`;
+      case "pl":
+        return `Tak`;
+      case "pt-BR":
+        return `Sim`;
+      case "ru":
+        return `Да`;
+      case "vi":
+        return `Có`;
+      case "zh-Hans":
+        return `是的`;
+      case "zh-Hant":
+        return `是的`;
+      case "en-XA":
+        return `[Ýéš ~]`;
+      case "ar-XB":
+        return `‮Yes‬`;
+    }
+    return `Yes`;
+  }
+  function gameProblemNewer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج إلى إصدار أحدث من HeyGM`;
+      case "cs":
+        return `Potřebuje novější HeyGM`;
+      case "de":
+        return `Braucht ein neueres HeyGM`;
+      case "es":
+        return `Necesita un HeyGM más nuevo`;
+      case "fr":
+        return `Il lui faut un HeyGM plus récent`;
+      case "ja":
+        return `新しい HeyGM が必要です`;
+      case "ko":
+        return `더 새로운 HeyGM이 필요해요`;
+      case "pl":
+        return `Potrzebuje nowszego HeyGM`;
+      case "pt-BR":
+        return `Precisa de um HeyGM mais novo`;
+      case "ru":
+        return `Нужен более новый HeyGM`;
+      case "vi":
+        return `Cần bản HeyGM mới hơn`;
+      case "zh-Hans":
+        return `需要更新版本的 HeyGM`;
+      case "zh-Hant":
+        return `需要較新版本的 HeyGM`;
+      case "en-XA":
+        return `[Îţ ñééðš á ñéŵéŕ ĤéýĜṀ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It needs a newer HeyGM‬`;
+    }
+    return `It needs a newer HeyGM`;
+  }
+  function gameProblemUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف خطتها تالف`;
+      case "cs":
+        return `Soubor s plánem je poškozený`;
+      case "de":
+        return `Die Plandatei ist beschädigt`;
+      case "es":
+        return `Su archivo de plan está dañado`;
+      case "fr":
+        return `Son fichier de plan est endommagé`;
+      case "ja":
+        return `計画のファイルが壊れています`;
+      case "ko":
+        return `계획 파일이 손상됐어요`;
+      case "pl":
+        return `Plik planu jest uszkodzony`;
+      case "pt-BR":
+        return `O arquivo do plano está danificado`;
+      case "ru":
+        return `Файл плана повреждён`;
+      case "vi":
+        return `Tệp kế hoạch bị hỏng`;
+      case "zh-Hans":
+        return `计划文件已损坏`;
+      case "zh-Hant":
+        return `計畫檔案已損毀`;
+      case "en-XA":
+        return `[Îţš þļáñ ƒîļé îš ðáɱáĝéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its plan file is damaged‬`;
+    }
+    return `Its plan file is damaged`;
+  }
+  function gameProjectGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد مشروع هذه اللعبة في القائمة.`;
+      case "cs":
+        return `Projekt této hry už není v seznamu.`;
+      case "de":
+        return `Das Projekt dieses Spiels steht nicht mehr auf der Liste.`;
+      case "es":
+        return `El proyecto de este juego ya no está en la lista.`;
+      case "fr":
+        return `Le projet de ce jeu n’est plus dans la liste.`;
+      case "ja":
+        return `このゲームのプロジェクトは、もう一覧にありません。`;
+      case "ko":
+        return `이 게임의 프로젝트가 더 이상 목록에 없어요.`;
+      case "pl":
+        return `Projektu tej gry nie ma już na liście.`;
+      case "pt-BR":
+        return `O projeto deste jogo não está mais na lista.`;
+      case "ru":
+        return `Проекта этой игры больше нет в списке.`;
+      case "vi":
+        return `Dự án của trò chơi này không còn trong danh sách.`;
+      case "zh-Hans":
+        return `这个游戏的项目已不在列表中。`;
+      case "zh-Hant":
+        return `這個遊戲的專案已不在清單中。`;
+      case "en-XA":
+        return `[Ţĥîš ĝáɱé'š þŕöĵéçţ îš ñö ļöñĝéŕ öñ ţĥé ļîšţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This game's project is no longer on the list.‬`;
+    }
+    return `This game's project is no longer on the list.`;
+  }
+  function gamePurposeFun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للمتعة`;
+      case "cs":
+        return `Pro zábavu`;
+      case "de":
+        return `Zum Spaß`;
+      case "es":
+        return `Por diversión`;
+      case "fr":
+        return `Pour le plaisir`;
+      case "ja":
+        return `楽しむため`;
+      case "ko":
+        return `재미로`;
+      case "pl":
+        return `Dla zabawy`;
+      case "pt-BR":
+        return `Por diversão`;
+      case "ru":
+        return `Для удовольствия`;
+      case "vi":
+        return `Để vui`;
+      case "zh-Hans":
+        return `为了好玩`;
+      case "zh-Hant":
+        return `為了好玩`;
+      case "en-XA":
+        return `[Ƒöŕ ƒûñ ~~~]`;
+      case "ar-XB":
+        return `‮For fun‬`;
+    }
+    return `For fun`;
+  }
+  function gamePurposeLearn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للتعلم`;
+      case "cs":
+        return `Pro učení`;
+      case "de":
+        return `Zum Lernen`;
+      case "es":
+        return `Para aprender`;
+      case "fr":
+        return `Pour apprendre`;
+      case "ja":
+        return `学ぶため`;
+      case "ko":
+        return `배우려고`;
+      case "pl":
+        return `Żeby się uczyć`;
+      case "pt-BR":
+        return `Para aprender`;
+      case "ru":
+        return `Чтобы научиться`;
+      case "vi":
+        return `Để học`;
+      case "zh-Hans":
+        return `为了学习`;
+      case "zh-Hant":
+        return `為了學習`;
+      case "en-XA":
+        return `[Ţö ļéáŕñ ~~~]`;
+      case "ar-XB":
+        return `‮To learn‬`;
+    }
+    return `To learn`;
+  }
+  function gamePurposeSell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للبيع`;
+      case "cs":
+        return `Na prodej`;
+      case "de":
+        return `Zum Verkaufen`;
+      case "es":
+        return `Para vender`;
+      case "fr":
+        return `Pour le vendre`;
+      case "ja":
+        return `売るため`;
+      case "ko":
+        return `판매하려고`;
+      case "pl":
+        return `Na sprzedaż`;
+      case "pt-BR":
+        return `Para vender`;
+      case "ru":
+        return `Чтобы продавать`;
+      case "vi":
+        return `Để bán`;
+      case "zh-Hans":
+        return `为了出售`;
+      case "zh-Hant":
+        return `為了販售`;
+      case "en-XA":
+        return `[Ţö šéļļ ~~~]`;
+      case "ar-XB":
+        return `‮To sell‬`;
+    }
+    return `To sell`;
+  }
+  function gamePurposeShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعرضها على الناس`;
+      case "cs":
+        return `Na ukázku lidem`;
+      case "de":
+        return `Um es anderen zu zeigen`;
+      case "es":
+        return `Para enseñárselo a la gente`;
+      case "fr":
+        return `Pour le montrer`;
+      case "ja":
+        return `人に見せるため`;
+      case "ko":
+        return `사람들에게 보여 주려고`;
+      case "pl":
+        return `Żeby pokazać ludziom`;
+      case "pt-BR":
+        return `Para mostrar às pessoas`;
+      case "ru":
+        return `Чтобы показать людям`;
+      case "vi":
+        return `Để cho mọi người xem`;
+      case "zh-Hans":
+        return `为了展示给大家`;
+      case "zh-Hant":
+        return `為了展示給大家`;
+      case "en-XA":
+        return `[Ţö šĥöŵ þéöþļé ~~~~~]`;
+      case "ar-XB":
+        return `‮To show people‬`;
+    }
+    return `To show people`;
+  }
+  function gamePurposeTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الغرض من هذه اللعبة؟`;
+      case "cs":
+        return `K čemu tato hra je?`;
+      case "de":
+        return `Wofür ist dieses Spiel?`;
+      case "es":
+        return `¿Para qué es este juego?`;
+      case "fr":
+        return `À quoi sert ce jeu ?`;
+      case "ja":
+        return `何のためのゲームですか？`;
+      case "ko":
+        return `무엇을 위한 게임인가요?`;
+      case "pl":
+        return `Po co jest ta gra?`;
+      case "pt-BR":
+        return `Para que serve este jogo?`;
+      case "ru":
+        return `Для чего эта игра?`;
+      case "vi":
+        return `Trò chơi này để làm gì?`;
+      case "zh-Hans":
+        return `这个游戏是用来做什么的？`;
+      case "zh-Hant":
+        return `這個遊戲是用來做什麼的？`;
+      case "en-XA":
+        return `[Ŵĥáţ îš ţĥîš ĝáɱé ƒöŕ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What is this game for?‬`;
+    }
+    return `What is this game for?`;
+  }
+  function gamePurposeWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة للأصدقاء تحتاج إلى عمل أقل من لعبة للبيع.`;
+      case "cs":
+        return `Hra pro přátele dá méně práce než hra na prodej.`;
+      case "de":
+        return `Ein Spiel für Freunde macht weniger Arbeit als eines, das du verkaufst.`;
+      case "es":
+        return `Un juego para tus amistades necesita menos trabajo que uno que vendes.`;
+      case "fr":
+        return `Un jeu pour des amis demande moins de travail qu’un jeu à vendre.`;
+      case "ja":
+        return `友達向けのゲームは、売るゲームより作業が少なくて済みます。`;
+      case "ko":
+        return `친구들을 위한 게임은 판매할 게임보다 할 일이 적어요.`;
+      case "pl":
+        return `Gra dla znajomych wymaga mniej pracy niż gra na sprzedaż.`;
+      case "pt-BR":
+        return `Um jogo para amigos dá menos trabalho do que um jogo para vender.`;
+      case "ru":
+        return `Игра для друзей требует меньше работы, чем игра на продажу.`;
+      case "vi":
+        return `Trò chơi cho bạn bè cần ít công sức hơn trò chơi để bán.`;
+      case "zh-Hans":
+        return `给朋友玩的游戏，比拿来卖的游戏工作量小。`;
+      case "zh-Hant":
+        return `給朋友玩的遊戲，比拿來賣的遊戲工作量小。`;
+      case "en-XA":
+        return `[Å ĝáɱé ƒöŕ ƒŕîéñðš ñééðš ļéšš ŵöŕķ ţĥáñ á ĝáɱé ýöû šéļļ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A game for friends needs less work than a game you sell.‬`;
+    }
+    return `A game for friends needs less work than a game you sell.`;
+  }
+  function gameQuestionOf(input2) {
+    const number2 = input2.number;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال ${number2} من ${total}`;
+      case "cs":
+        return `Otázka ${number2} z ${total}`;
+      case "de":
+        return `Frage ${number2} von ${total}`;
+      case "es":
+        return `Pregunta ${number2} de ${total}`;
+      case "fr":
+        return `Question ${number2} sur ${total}`;
+      case "ja":
+        return `質問 ${number2}/${total}`;
+      case "ko":
+        return `질문 ${number2}/${total}`;
+      case "pl":
+        return `Pytanie ${number2} z ${total}`;
+      case "pt-BR":
+        return `Pergunta ${number2} de ${total}`;
+      case "ru":
+        return `Вопрос ${number2} из ${total}`;
+      case "vi":
+        return `Câu hỏi ${number2}/${total}`;
+      case "zh-Hans":
+        return `第 ${number2} 个问题，共 ${total} 个`;
+      case "zh-Hant":
+        return `第 ${number2} 個問題，共 ${total} 個`;
+      case "en-XA":
+        return `[Ǫûéšţîöñ ${number2} öƒ ${total} ~~~~~]`;
+      case "ar-XB":
+        return `‮Question ‬${number2}‮ of ‬${total}`;
+    }
+    return `Question ${number2} of ${total}`;
+  }
+  function gameReadyAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث مرة أخرى`;
+      case "cs":
+        return `Hledat znovu`;
+      case "de":
+        return `Noch einmal suchen`;
+      case "es":
+        return `Buscar otra vez`;
+      case "fr":
+        return `Chercher à nouveau`;
+      case "ja":
+        return `もう一度探す`;
+      case "ko":
+        return `다시 찾기`;
+      case "pl":
+        return `Szukaj ponownie`;
+      case "pt-BR":
+        return `Procurar de novo`;
+      case "ru":
+        return `Искать ещё раз`;
+      case "vi":
+        return `Tìm lại`;
+      case "zh-Hans":
+        return `再找一次`;
+      case "zh-Hant":
+        return `再找一次`;
+      case "en-XA":
+        return `[Ļööķ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Look again‬`;
+    }
+    return `Look again`;
+  }
+  function gameReadyBrowser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء لتثبيته. يعمل في متصفحك أو يأتي مع المشروع.`;
+      case "cs":
+        return `Není co instalovat. Běží v prohlížeči, nebo je součástí projektu.`;
+      case "de":
+        return `Nichts zu installieren. Sie läuft in deinem Browser oder kommt mit dem Projekt.`;
+      case "es":
+        return `No hay que instalar nada. Funciona en tu navegador o viene con el proyecto.`;
+      case "fr":
+        return `Rien à installer. Il fonctionne dans votre navigateur ou vient avec le projet.`;
+      case "ja":
+        return `インストールは不要です。ブラウザーで動くか、プロジェクトに含まれています。`;
+      case "ko":
+        return `설치할 것이 없어요. 브라우저에서 실행되거나 프로젝트에 들어 있어요.`;
+      case "pl":
+        return `Nie trzeba nic instalować. Działa w przeglądarce albo jest częścią projektu.`;
+      case "pt-BR":
+        return `Nada para instalar. Ele roda no seu navegador ou vem com o projeto.`;
+      case "ru":
+        return `Ничего не нужно устанавливать. Он работает в браузере или идёт вместе с проектом.`;
+      case "vi":
+        return `Không cần cài gì. Nó chạy trong trình duyệt hoặc đi kèm dự án.`;
+      case "zh-Hans":
+        return `不用安装。它在浏览器里运行，或随项目一起提供。`;
+      case "zh-Hant":
+        return `不用安裝。它在瀏覽器裡執行，或隨專案一起提供。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö îñšţáļļ. Îţ ŕûñš îñ ýöûŕ ƀŕöŵšéŕ öŕ çöɱéš ŵîţĥ ţĥé þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to install. It runs in your browser or comes with the project.‬`;
+    }
+    return `Nothing to install. It runs in your browser or comes with the project.`;
+  }
+  function gameReadyFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وجدته على هذا الحاسوب.`;
+      case "cs":
+        return `Je v tomto počítači.`;
+      case "de":
+        return `Ich habe sie auf diesem Computer gefunden.`;
+      case "es":
+        return `Lo he encontrado en este ordenador.`;
+      case "fr":
+        return `Je l’ai trouvé sur cet ordinateur.`;
+      case "ja":
+        return `このコンピューターで見つかりました。`;
+      case "ko":
+        return `이 컴퓨터에서 찾았어요.`;
+      case "pl":
+        return `Jest na tym komputerze.`;
+      case "pt-BR":
+        return `Encontrei neste computador.`;
+      case "ru":
+        return `Он нашёлся на этом компьютере.`;
+      case "vi":
+        return `Tôi đã tìm thấy nó trên máy tính này.`;
+      case "zh-Hans":
+        return `我在这台电脑上找到了它。`;
+      case "zh-Hant":
+        return `我在這台電腦上找到了它。`;
+      case "en-XA":
+        return `[Î ƒöûñð îţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I found it on this computer.‬`;
+    }
+    return `I found it on this computer.`;
+  }
+  function gameReadyGet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحصول عليه من صانعيه`;
+      case "cs":
+        return `Získat od tvůrců`;
+      case "de":
+        return `Beim Hersteller holen`;
+      case "es":
+        return `Obtenerlo de sus creadores`;
+      case "fr":
+        return `L’obtenir chez ses créateurs`;
+      case "ja":
+        return `開発元から入手`;
+      case "ko":
+        return `만든 곳에서 받기`;
+      case "pl":
+        return `Pobierz od twórców`;
+      case "pt-BR":
+        return `Obter com quem o criou`;
+      case "ru":
+        return `Получить у создателей`;
+      case "vi":
+        return `Lấy từ nhà phát triển`;
+      case "zh-Hans":
+        return `从官方获取`;
+      case "zh-Hant":
+        return `從官方取得`;
+      case "en-XA":
+        return `[Ĝéţ îţ ƒŕöɱ îţš ɱáķéŕš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Get it from its makers‬`;
+    }
+    return `Get it from its makers`;
+  }
+  function gameReadyHave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `موجود لدي`;
+      case "cs":
+        return `Mám ho`;
+      case "de":
+        return `Ich habe sie`;
+      case "es":
+        return `Lo tengo`;
+      case "fr":
+        return `Je l’ai`;
+      case "ja":
+        return `持っています`;
+      case "ko":
+        return `있어요`;
+      case "pl":
+        return `Mam go`;
+      case "pt-BR":
+        return `Eu tenho`;
+      case "ru":
+        return `Он у меня есть`;
+      case "vi":
+        return `Tôi có rồi`;
+      case "zh-Hans":
+        return `我有`;
+      case "zh-Hant":
+        return `我有`;
+      case "en-XA":
+        return `[Î ĥáṽé îţ ~~~]`;
+      case "ar-XB":
+        return `‮I have it‬`;
+    }
+    return `I have it`;
+  }
+  function gameReadyLooking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ البحث عنه...`;
+      case "cs":
+        return `Hledám ho...`;
+      case "de":
+        return `Ich suche danach …`;
+      case "es":
+        return `Buscándolo...`;
+      case "fr":
+        return `Je le cherche…`;
+      case "ja":
+        return `探しています...`;
+      case "ko":
+        return `찾는 중...`;
+      case "pl":
+        return `Szukam go...`;
+      case "pt-BR":
+        return `Procurando...`;
+      case "ru":
+        return `Ищу его...`;
+      case "vi":
+        return `Đang tìm...`;
+      case "zh-Hans":
+        return `正在查找...`;
+      case "zh-Hant":
+        return `正在尋找...`;
+      case "en-XA":
+        return `[Ļööķîñĝ ƒöŕ îţ... ~~~~~~]`;
+      case "ar-XB":
+        return `‮Looking for it...‬`;
+    }
+    return `Looking for it...`;
+  }
+  function gameReadyMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أجده في الأماكن المعتادة. قد يكون في مكان آخر.`;
+      case "cs":
+        return `Na obvyklých místech není. Může být jinde.`;
+      case "de":
+        return `An den üblichen Orten habe ich sie nicht gefunden. Vielleicht liegt sie woanders.`;
+      case "es":
+        return `No lo he encontrado en los lugares habituales. Puede que esté en otro sitio.`;
+      case "fr":
+        return `Je ne l’ai pas trouvé aux endroits habituels. Il est peut-être ailleurs.`;
+      case "ja":
+        return `いつもの場所には見つかりませんでした。別の場所にあるかもしれません。`;
+      case "ko":
+        return `보통 있는 곳에서 찾지 못했어요. 다른 곳에 있을 수도 있어요.`;
+      case "pl":
+        return `Nie ma go w zwykłych miejscach. Może być gdzie indziej.`;
+      case "pt-BR":
+        return `Não encontrei nos lugares de sempre. Pode estar em outro lugar.`;
+      case "ru":
+        return `В обычных местах его нет. Возможно, он лежит где-то ещё.`;
+      case "vi":
+        return `Tôi không thấy nó ở những nơi thường gặp. Có thể nó ở chỗ khác.`;
+      case "zh-Hans":
+        return `我在常见的位置没有找到它。它可能在别的地方。`;
+      case "zh-Hant":
+        return `我在常見的位置沒有找到它。它可能在別的地方。`;
+      case "en-XA":
+        return `[Î ðîð ñöţ ƒîñð îţ îñ ţĥé ûšûáļ þļáçéš. Îţ ɱáý ƀé šöɱéŵĥéŕé éļšé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I did not find it in the usual places. It may be somewhere else.‬`;
+    }
+    return `I did not find it in the usual places. It may be somewhere else.`;
+  }
+  function gameReadyOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس لدي دليل لهذا المحرك بعد. سأقرأ دليله وأجري اختبارًا صغيرًا أولًا. خطط القصة والرسوم والصوت تصلح مع أي محرك.`;
+      case "cs":
+        return `Pro tento engine zatím nemám návod. Nejdřív si přečtu jeho příručku a udělám maličký test. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.`;
+      case "de":
+        return `Für diese Engine habe ich noch keine Anleitung. Ich lese zuerst ihr Handbuch und mache einen winzigen Test. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.`;
+      case "es":
+        return `Aún no tengo una guía para este motor. Primero leeré su manual y haré una prueba pequeña. Tus planes de historia, arte y sonido sirven con cualquier motor.`;
+      case "fr":
+        return `Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.`;
+      case "ja":
+        return `このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。`;
+      case "ko":
+        return `이 엔진의 안내서는 아직 없어요. 먼저 설명서를 읽고 아주 작은 테스트를 해 볼게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.`;
+      case "pl":
+        return `Nie mam jeszcze poradnika do tego silnika. Najpierw przeczytam jego instrukcję i zrobię malutki test. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.`;
+      case "pt-BR":
+        return `Ainda não tenho um guia para este motor. Primeiro vou ler o manual dele e fazer um teste bem pequeno. Seus planos de história, arte e som funcionam com qualquer motor.`;
+      case "ru":
+        return `Для этого движка у меня пока нет руководства. Сначала я прочитаю его документацию и сделаю крошечную пробу. Ваши планы сюжета, графики и звука подходят к любому движку.`;
+      case "vi":
+        return `Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.`;
+      case "zh-Hans":
+        return `我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。`;
+      case "zh-Hant":
+        return `我還沒有這個引擎的指南。我會先讀它的手冊，再做一個很小的測試。你的劇情、美術和聲音計畫適用於任何引擎。`;
+      case "en-XA":
+        return `[Î ĥáṽé ñö ĝûîðé ƒöŕ ţĥîš éñĝîñé ýéţ. Î ŵîļļ ŕéáð îţš ɱáñûáļ áñð ţŕý á ţîñý ţéšţ ƒîŕšţ. Ýöûŕ šţöŕý, áŕţ áñð šöûñð þļáñš ŵöŕķ ŵîţĥ áñý éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.‬`;
+    }
+    return `I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.`;
+  }
+  function gameReadyTeach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض طريقة تثبيته`;
+      case "cs":
+        return `Ukázat, jak ho nainstalovat`;
+      case "de":
+        return `Zeig mir, wie ich sie installiere`;
+      case "es":
+        return `Enséñame a instalarlo`;
+      case "fr":
+        return `Me montrer comment l’installer`;
+      case "ja":
+        return `インストール方法を見る`;
+      case "ko":
+        return `설치 방법 보기`;
+      case "pl":
+        return `Pokaż, jak go zainstalować`;
+      case "pt-BR":
+        return `Mostrar como instalar`;
+      case "ru":
+        return `Показать, как установить`;
+      case "vi":
+        return `Chỉ tôi cách cài`;
+      case "zh-Hans":
+        return `教我怎么安装`;
+      case "zh-Hant":
+        return `教我怎麼安裝`;
+      case "en-XA":
+        return `[Šĥöŵ ɱé ĥöŵ ţö îñšţáļļ îţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show me how to install it‬`;
+    }
+    return `Show me how to install it`;
+  }
+  function gameReadyTitle(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل ${engine} على حاسوبك؟`;
+      case "cs":
+        return `Je ${engine} ve vašem počítači?`;
+      case "de":
+        return `Ist ${engine} auf deinem Computer?`;
+      case "es":
+        return `¿Está ${engine} en tu ordenador?`;
+      case "fr":
+        return `${engine} est-il sur votre ordinateur ?`;
+      case "ja":
+        return `${engine} はコンピューターにありますか？`;
+      case "ko":
+        return `${engine}이(가) 컴퓨터에 있나요?`;
+      case "pl":
+        return `Czy ${engine} jest na twoim komputerze?`;
+      case "pt-BR":
+        return `${engine} está no seu computador?`;
+      case "ru":
+        return `Есть ли ${engine} на вашем компьютере?`;
+      case "vi":
+        return `${engine} có trên máy tính của bạn không?`;
+      case "zh-Hans":
+        return `你的电脑上有 ${engine} 吗？`;
+      case "zh-Hant":
+        return `你的電腦上有 ${engine} 嗎？`;
+      case "en-XA":
+        return `[Îš ${engine} öñ ýöûŕ çöɱþûţéŕ? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Is ‬${engine}‮ on your computer?‬`;
+    }
+    return `Is ${engine} on your computer?`;
+  }
+  function gameReadyUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أعرف أين يوجد هذا المحرك عادةً.`;
+      case "cs":
+        return `Nevím, kde tento engine obvykle bývá.`;
+      case "de":
+        return `Ich weiß nicht, wo diese Engine normalerweise liegt.`;
+      case "es":
+        return `No sé dónde suele estar este motor.`;
+      case "fr":
+        return `Je ne sais pas où ce moteur se trouve d’habitude.`;
+      case "ja":
+        return `このエンジンが普段どこに置かれるか分かりません。`;
+      case "ko":
+        return `이 엔진이 보통 어디에 있는지 몰라요.`;
+      case "pl":
+        return `Nie wiem, gdzie ten silnik zwykle się znajduje.`;
+      case "pt-BR":
+        return `Não sei onde este motor costuma ficar.`;
+      case "ru":
+        return `Я не знаю, где этот движок обычно лежит.`;
+      case "vi":
+        return `Tôi không biết engine này thường nằm ở đâu.`;
+      case "zh-Hans":
+        return `我不知道这个引擎通常放在哪里。`;
+      case "zh-Hant":
+        return `我不知道這個引擎通常放在哪裡。`;
+      case "en-XA":
+        return `[Î ðö ñöţ ķñöŵ ŵĥéŕé ţĥîš éñĝîñé îš ûšûáļļý ķéþţ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I do not know where this engine is usually kept.‬`;
+    }
+    return `I do not know where this engine is usually kept.`;
+  }
+  function gameReasonEasy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سهل للبدء`;
+      case "cs":
+        return `Snadno se s ním začíná`;
+      case "de":
+        return `Leichter Einstieg`;
+      case "es":
+        return `Fácil para empezar`;
+      case "fr":
+        return `Facile pour débuter`;
+      case "ja":
+        return `始めやすい`;
+      case "ko":
+        return `시작하기 쉬워요`;
+      case "pl":
+        return `Łatwo z nim zacząć`;
+      case "pt-BR":
+        return `Fácil para começar`;
+      case "ru":
+        return `С ним легко начать`;
+      case "vi":
+        return `Dễ bắt đầu`;
+      case "zh-Hans":
+        return `容易上手`;
+      case "zh-Hant":
+        return `容易上手`;
+      case "en-XA":
+        return `[Éášý ţö šţáŕţ ŵîţĥ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Easy to start with‬`;
+    }
+    return `Easy to start with`;
+  }
+  function gameReasonGenre(input2) {
+    const thing = input2.thing;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جيد في: ${thing}`;
+      case "cs":
+        return `Dobrý pro: ${thing}`;
+      case "de":
+        return `Gut für: ${thing}`;
+      case "es":
+        return `Bueno para: ${thing}`;
+      case "fr":
+        return `Bon pour : ${thing}`;
+      case "ja":
+        return `得意なこと：${thing}`;
+      case "ko":
+        return `잘하는 것: ${thing}`;
+      case "pl":
+        return `Dobry do: ${thing}`;
+      case "pt-BR":
+        return `Bom para: ${thing}`;
+      case "ru":
+        return `Хорош для: ${thing}`;
+      case "vi":
+        return `Hợp với: ${thing}`;
+      case "zh-Hans":
+        return `擅长：${thing}`;
+      case "zh-Hant":
+        return `擅長：${thing}`;
+      case "en-XA":
+        return `[Ĝööð áţ: ${thing} ~~~]`;
+      case "ar-XB":
+        return `‮Good at: ‬${thing}`;
+    }
+    return `Good at: ${thing}`;
+  }
+  function gameReasonLevels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدوات قوية لبناء المراحل`;
+      case "cs":
+        return `Silné nástroje na stavbu úrovní`;
+      case "de":
+        return `Starke Werkzeuge zum Bauen von Levels`;
+      case "es":
+        return `Buenas herramientas para crear niveles`;
+      case "fr":
+        return `De bons outils pour créer des niveaux`;
+      case "ja":
+        return `ステージ作りのツールが充実`;
+      case "ko":
+        return `레벨을 만드는 도구가 좋아요`;
+      case "pl":
+        return `Mocne narzędzia do budowania poziomów`;
+      case "pt-BR":
+        return `Boas ferramentas para criar fases`;
+      case "ru":
+        return `Сильные инструменты для создания уровней`;
+      case "vi":
+        return `Công cụ dựng màn chơi mạnh`;
+      case "zh-Hans":
+        return `关卡制作工具强大`;
+      case "zh-Hant":
+        return `關卡製作工具強大`;
+      case "en-XA":
+        return `[Šţŕöñĝ ţööļš ƒöŕ ƀûîļðîñĝ ļéṽéļš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Strong tools for building levels‬`;
+    }
+    return `Strong tools for building levels`;
+  }
+  function gameReasonSlow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستغرق تعلمه وقتًا أطول`;
+      case "cs":
+        return `Učí se déle`;
+      case "de":
+        return `Braucht mehr Zeit zum Lernen`;
+      case "es":
+        return `Se tarda más en aprender`;
+      case "fr":
+        return `Plus long à apprendre`;
+      case "ja":
+        return `覚えるのに時間がかかる`;
+      case "ko":
+        return `배우는 데 더 오래 걸려요`;
+      case "pl":
+        return `Nauka trwa dłużej`;
+      case "pt-BR":
+        return `Leva mais tempo para aprender`;
+      case "ru":
+        return `Учиться ему дольше`;
+      case "vi":
+        return `Mất nhiều thời gian học hơn`;
+      case "zh-Hans":
+        return `需要更多时间学习`;
+      case "zh-Hant":
+        return `需要更多時間學習`;
+      case "en-XA":
+        return `[Ţáķéš ļöñĝéŕ ţö ļéáŕñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Takes longer to learn‬`;
+    }
+    return `Takes longer to learn`;
+  }
+  function gameReasonTargets(input2) {
+    const places = input2.places;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل على: ${places}`;
+      case "cs":
+        return `Běží na: ${places}`;
+      case "de":
+        return `Läuft auf: ${places}`;
+      case "es":
+        return `Funciona en: ${places}`;
+      case "fr":
+        return `Fonctionne sur : ${places}`;
+      case "ja":
+        return `動く場所：${places}`;
+      case "ko":
+        return `실행되는 곳: ${places}`;
+      case "pl":
+        return `Działa na: ${places}`;
+      case "pt-BR":
+        return `Funciona em: ${places}`;
+      case "ru":
+        return `Работает на: ${places}`;
+      case "vi":
+        return `Chạy trên: ${places}`;
+      case "zh-Hans":
+        return `可运行于：${places}`;
+      case "zh-Hant":
+        return `可執行於：${places}`;
+      case "en-XA":
+        return `[Ŕûñš öñ: ${places} ~~~]`;
+      case "ar-XB":
+        return `‮Runs on: ‬${places}`;
+    }
+    return `Runs on: ${places}`;
+  }
+  function gameRetryHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.`;
+      case "cs":
+        return `Dopis odletí, ale v zahradě je teď o jedno světlo méně.`;
+      case "de":
+        return `Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.`;
+      case "es":
+        return `La carta se va volando, pero ahora el jardín tiene una luz menos.`;
+      case "fr":
+        return `La lettre s’envole, mais le jardin a maintenant une lumière de moins.`;
+      case "ja":
+        return `手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。`;
+      case "ko":
+        return `편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.`;
+      case "pl":
+        return `List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.`;
+      case "pt-BR":
+        return `A carta sai voando, mas agora o jardim tem uma luz a menos.`;
+      case "ru":
+        return `Письмо уносит ветром, но в саду теперь на один огонёк меньше.`;
+      case "vi":
+        return `Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.`;
+      case "zh-Hans":
+        return `信被吹走了，但花园里的灯也少了一盏。`;
+      case "zh-Hant":
+        return `信被吹走了，但花園裡的燈也少了一盞。`;
+      case "en-XA":
+        return `[Ţĥé ļéţţéŕ ƀļöŵš áŵáý, ƀûţ ţĥé ĝáŕðéñ ñöŵ ĥáš öñé ļîĝĥţ ƒéŵéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The letter blows away, but the garden now has one light fewer.‬`;
+    }
+    return `The letter blows away, but the garden now has one light fewer.`;
+  }
+  function gameRetryTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يحدث عندما يفشل اللاعب؟`;
+      case "cs":
+        return `Co se stane, když hráč neuspěje?`;
+      case "de":
+        return `Was passiert, wenn man scheitert?`;
+      case "es":
+        return `¿Qué pasa cuando se falla?`;
+      case "fr":
+        return `Que se passe-t-il quand on échoue ?`;
+      case "ja":
+        return `失敗すると何が起きますか？`;
+      case "ko":
+        return `실패하면 어떤 일이 생기나요?`;
+      case "pl":
+        return `Co się dzieje, gdy graczowi się nie uda?`;
+      case "pt-BR":
+        return `O que acontece quando alguém falha?`;
+      case "ru":
+        return `Что происходит, когда игрок проигрывает?`;
+      case "vi":
+        return `Chuyện gì xảy ra khi người chơi thất bại?`;
+      case "zh-Hans":
+        return `玩家失败时会发生什么？`;
+      case "zh-Hant":
+        return `玩家失敗時會發生什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš ŵĥéñ ţĥé þļáýéŕ ƒáîļš? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What happens when the player fails?‬`;
+    }
+    return `What happens when the player fails?`;
+  }
+  function gameRetryWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ولماذا سيرغب في المحاولة مرة أخرى؟`;
+      case "cs":
+        return `A proč to bude chtít zkusit znovu?`;
+      case "de":
+        return `Und warum will man es noch einmal versuchen?`;
+      case "es":
+        return `¿Y por qué apetece volver a intentarlo?`;
+      case "fr":
+        return `Et pourquoi voudrait-on réessayer ?`;
+      case "ja":
+        return `そして、なぜもう一度やりたくなるのでしょうか？`;
+      case "ko":
+        return `그리고 왜 다시 해 보고 싶을까요?`;
+      case "pl":
+        return `I dlaczego zechce spróbować jeszcze raz?`;
+      case "pt-BR":
+        return `E por que vai querer tentar de novo?`;
+      case "ru":
+        return `И почему ему захочется попробовать ещё раз?`;
+      case "vi":
+        return `Và vì sao họ muốn thử lại?`;
+      case "zh-Hans":
+        return `他们为什么会想再试一次？`;
+      case "zh-Hant":
+        return `他們為什麼會想再試一次？`;
+      case "en-XA":
+        return `[Åñð ŵĥý ŵöûļð ţĥéý ŵáñţ ţö ţŕý áĝáîñ? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮And why would they want to try again?‬`;
+    }
+    return `And why would they want to try again?`;
+  }
+  function gameRoughBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بناء اللعبة الأولية مع GM`;
+      case "cs":
+        return `Postavit hrubou hru s GM`;
+      case "de":
+        return `Das rohe Spiel mit dem GM bauen`;
+      case "es":
+        return `Hacer el juego en bruto con el GM`;
+      case "fr":
+        return `Construire le jeu brut avec le GM`;
+      case "ja":
+        return `GM とラフ版を作る`;
+      case "ko":
+        return `GM과 초벌 게임 만들기`;
+      case "pl":
+        return `Zbuduj surową grę z GM`;
+      case "pt-BR":
+        return `Fazer o jogo bruto com o GM`;
+      case "ru":
+        return `Сделать черновую игру с GM`;
+      case "vi":
+        return `Làm bản thô cùng GM`;
+      case "zh-Hans":
+        return `和 GM 一起做粗略版`;
+      case "zh-Hant":
+        return `和 GM 一起做粗略版`;
+      case "en-XA":
+        return `[Ɓûîļð ţĥé ŕöûĝĥ ĝáɱé ŵîţĥ ţĥé ĜṀ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build the rough game with the GM‬`;
+    }
+    return `Build the rough game with the GM`;
+  }
+  function gameRoughTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل يريد أحد أن يلعب اللعبة الأولية مرة أخرى؟`;
+      case "cs":
+        return `Chce si někdo hrubou hru zahrát znovu?`;
+      case "de":
+        return `Will jemand das rohe Spiel noch einmal spielen?`;
+      case "es":
+        return `¿Alguien quiere volver a jugar al juego en bruto?`;
+      case "fr":
+        return `Quelqu’un veut-il rejouer au jeu brut ?`;
+      case "ja":
+        return `ラフ版をもう一度遊びたい人はいますか？`;
+      case "ko":
+        return `초벌 게임을 다시 하고 싶어 하는 사람이 있나요?`;
+      case "pl":
+        return `Czy ktoś chce znowu zagrać w surową grę?`;
+      case "pt-BR":
+        return `Alguém quer jogar o jogo bruto de novo?`;
+      case "ru":
+        return `Хочет ли кто-то сыграть в черновую игру ещё раз?`;
+      case "vi":
+        return `Có ai muốn chơi lại bản thô không?`;
+      case "zh-Hans":
+        return `有人想再玩一次粗略版吗？`;
+      case "zh-Hant":
+        return `有人想再玩一次粗略版嗎？`;
+      case "en-XA":
+        return `[Ðöéš šöɱéöñé ŵáñţ ţö þļáý ţĥé ŕöûĝĥ ĝáɱé áĝáîñ? ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Does someone want to play the rough game again?‬`;
+    }
+    return `Does someone want to play the rough game again?`;
+  }
+  function gameRoughWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نبنيها أولًا بأشكال بسيطة. إن كانت ممتعة هكذا، فهي تستحق أن نجعلها جميلة.`;
+      case "cs":
+        return `Nejdřív ji postavíme z jednoduchých tvarů. Když baví už takhle, vyplatí se ji udělat hezkou.`;
+      case "de":
+        return `Zuerst bauen wir es mit einfachen Formen. Macht es so schon Spaß, lohnt es sich, es schön zu machen.`;
+      case "es":
+        return `Primero lo hacemos con formas simples. Si así ya es divertido, vale la pena ponerlo bonito.`;
+      case "fr":
+        return `On le construit d’abord avec des formes simples. S’il est déjà amusant ainsi, cela vaut la peine de le rendre beau.`;
+      case "ja":
+        return `まず単純な図形で作ります。それでも楽しければ、きれいに仕上げる価値があります。`;
+      case "ko":
+        return `먼저 단순한 도형으로 만들어요. 그래도 재미있다면 예쁘게 만들 가치가 있어요.`;
+      case "pl":
+        return `Najpierw budujemy ją z prostych kształtów. Jeśli już tak bawi, warto zrobić ją ładną.`;
+      case "pt-BR":
+        return `Primeiro fazemos com formas simples. Se já for divertido assim, vale a pena deixar bonito.`;
+      case "ru":
+        return `Сначала собираем её из простых фигур. Если уже так весело, её стоит сделать красивой.`;
+      case "vi":
+        return `Trước tiên ta làm bằng các hình đơn giản. Nếu như vậy đã vui thì mới đáng làm cho đẹp.`;
+      case "zh-Hans":
+        return `我们先用简单的形状来做。如果这样就很好玩，才值得把它做漂亮。`;
+      case "zh-Hant":
+        return `我們先用簡單的形狀來做。如果這樣就很好玩，才值得把它做漂亮。`;
+      case "en-XA":
+        return `[Ƒîŕšţ ŵé ƀûîļð îţ ŵîţĥ þļáîñ šĥáþéš. Îƒ îţ îš ƒûñ ļîķé ţĥáţ, îţ îš ŵöŕţĥ ɱáķîñĝ îţ þŕéţţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First we build it with plain shapes. If it is fun like that, it is worth making it pretty.‬`;
+    }
+    return `First we build it with plain shapes. If it is fun like that, it is worth making it pretty.`;
+  }
+  function gameSaveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ هذه الإجابة. حاول مرة أخرى.`;
+      case "cs":
+        return `Tuto odpověď se nepodařilo uložit. Zkuste to znovu.`;
+      case "de":
+        return `Ich konnte diese Antwort nicht speichern. Bitte versuch es noch einmal.`;
+      case "es":
+        return `No he podido guardar esta respuesta. Inténtalo de nuevo.`;
+      case "fr":
+        return `Je n’ai pas pu enregistrer cette réponse. Veuillez réessayer.`;
+      case "ja":
+        return `この答えを保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 답을 저장하지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się zapisać tej odpowiedzi. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não consegui salvar esta resposta. Tente de novo.`;
+      case "ru":
+        return `Не удалось сохранить этот ответ. Попробуйте ещё раз.`;
+      case "vi":
+        return `Tôi không lưu được câu trả lời này. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `我无法保存这个答案。请重试。`;
+      case "zh-Hant":
+        return `我無法儲存這個答案。請再試一次。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ šáṽé ţĥîš áñšŵéŕ. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not save this answer. Please try again.‬`;
+    }
+    return `I could not save this answer. Please try again.`;
+  }
+  function gameSizeLarge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعات كثيرة`;
+      case "cs":
+        return `Mnoho hodin`;
+      case "de":
+        return `Viele Stunden`;
+      case "es":
+        return `Muchas horas`;
+      case "fr":
+        return `De nombreuses heures`;
+      case "ja":
+        return `何十時間も`;
+      case "ko":
+        return `아주 여러 시간`;
+      case "pl":
+        return `Wiele godzin`;
+      case "pt-BR":
+        return `Muitas horas`;
+      case "ru":
+        return `Много часов`;
+      case "vi":
+        return `Nhiều giờ`;
+      case "zh-Hans":
+        return `很多小时`;
+      case "zh-Hant":
+        return `很多小時`;
+      case "en-XA":
+        return `[Ṁáñý ĥöûŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Many hours‬`;
+    }
+    return `Many hours`;
+  }
+  function gameSizeMedium() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بضع ساعات`;
+      case "cs":
+        return `Několik hodin`;
+      case "de":
+        return `Ein paar Stunden`;
+      case "es":
+        return `Unas horas`;
+      case "fr":
+        return `Quelques heures`;
+      case "ja":
+        return `数時間`;
+      case "ko":
+        return `몇 시간`;
+      case "pl":
+        return `Kilka godzin`;
+      case "pt-BR":
+        return `Algumas horas`;
+      case "ru":
+        return `Несколько часов`;
+      case "vi":
+        return `Vài giờ`;
+      case "zh-Hans":
+        return `几个小时`;
+      case "zh-Hant":
+        return `幾個小時`;
+      case "en-XA":
+        return `[Å ƒéŵ ĥöûŕš ~~~~]`;
+      case "ar-XB":
+        return `‮A few hours‬`;
+    }
+    return `A few hours`;
+  }
+  function gameSizeSmall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقل من ساعة`;
+      case "cs":
+        return `Méně než hodina`;
+      case "de":
+        return `Unter einer Stunde`;
+      case "es":
+        return `Menos de una hora`;
+      case "fr":
+        return `Moins d’une heure`;
+      case "ja":
+        return `1 時間未満`;
+      case "ko":
+        return `한 시간 미만`;
+      case "pl":
+        return `Poniżej godziny`;
+      case "pt-BR":
+        return `Menos de uma hora`;
+      case "ru":
+        return `Меньше часа`;
+      case "vi":
+        return `Dưới một giờ`;
+      case "zh-Hans":
+        return `不到一小时`;
+      case "zh-Hant":
+        return `不到一小時`;
+      case "en-XA":
+        return `[Ûñðéŕ áñ ĥöûŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Under an hour‬`;
+    }
+    return `Under an hour`;
+  }
+  function gameSizeTiny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بضع دقائق`;
+      case "cs":
+        return `Několik minut`;
+      case "de":
+        return `Ein paar Minuten`;
+      case "es":
+        return `Unos minutos`;
+      case "fr":
+        return `Quelques minutes`;
+      case "ja":
+        return `数分`;
+      case "ko":
+        return `몇 분`;
+      case "pl":
+        return `Kilka minut`;
+      case "pt-BR":
+        return `Alguns minutos`;
+      case "ru":
+        return `Несколько минут`;
+      case "vi":
+        return `Vài phút`;
+      case "zh-Hans":
+        return `几分钟`;
+      case "zh-Hant":
+        return `幾分鐘`;
+      case "en-XA":
+        return `[Å ƒéŵ ɱîñûţéš ~~~~~]`;
+      case "ar-XB":
+        return `‮A few minutes‬`;
+    }
+    return `A few minutes`;
+  }
+  function gameSizeTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما حجم اللعبة؟`;
+      case "cs":
+        return `Jak velká hra je?`;
+      case "de":
+        return `Wie groß ist das Spiel?`;
+      case "es":
+        return `¿Cómo de grande es el juego?`;
+      case "fr":
+        return `Quelle est la taille du jeu ?`;
+      case "ja":
+        return `どのくらいの大きさのゲームですか？`;
+      case "ko":
+        return `게임이 얼마나 큰가요?`;
+      case "pl":
+        return `Jak duża jest gra?`;
+      case "pt-BR":
+        return `Qual é o tamanho do jogo?`;
+      case "ru":
+        return `Насколько большая игра?`;
+      case "vi":
+        return `Trò chơi lớn cỡ nào?`;
+      case "zh-Hans":
+        return `这个游戏有多大？`;
+      case "zh-Hant":
+        return `這個遊戲有多大？`;
+      case "en-XA":
+        return `[Ĥöŵ ƀîĝ îš ţĥé ĝáɱé? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮How big is the game?‬`;
+    }
+    return `How big is the game?`;
+  }
+  function gameSizeWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة صغيرة مكتملة تعلّمك أكثر من لعبة كبيرة غير مكتملة.`;
+      case "cs":
+        return `Malá dokončená hra naučí víc než velká nedokončená.`;
+      case "de":
+        return `Ein kleines fertiges Spiel lehrt dich mehr als ein großes unfertiges.`;
+      case "es":
+        return `Un juego pequeño terminado enseña más que uno grande sin terminar.`;
+      case "fr":
+        return `Un petit jeu fini apprend plus qu’un grand jeu inachevé.`;
+      case "ja":
+        return `未完成の大きなゲームより、完成した小さなゲームのほうが多くを学べます。`;
+      case "ko":
+        return `끝내지 못한 큰 게임보다 완성한 작은 게임에서 더 많이 배워요.`;
+      case "pl":
+        return `Mała skończona gra uczy więcej niż duża nieskończona.`;
+      case "pt-BR":
+        return `Um jogo pequeno e terminado ensina mais do que um grande sem terminar.`;
+      case "ru":
+        return `Маленькая законченная игра учит большему, чем большая незаконченная.`;
+      case "vi":
+        return `Một trò chơi nhỏ hoàn thành dạy bạn nhiều hơn một trò chơi lớn dang dở.`;
+      case "zh-Hans":
+        return `完成一个小游戏，比做一个没完成的大游戏学到的更多。`;
+      case "zh-Hant":
+        return `完成一個小遊戲，比做一個沒完成的大遊戲學到的更多。`;
+      case "en-XA":
+        return `[Å šɱáļļ ƒîñîšĥéð ĝáɱé ţéáçĥéš ɱöŕé ţĥáñ á ƀîĝ ûñƒîñîšĥéð öñé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A small finished game teaches more than a big unfinished one.‬`;
+    }
+    return `A small finished game teaches more than a big unfinished one.`;
+  }
+  function gameSkillArt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرسوم والصوت`;
+      case "cs":
+        return `Grafika a zvuk`;
+      case "de":
+        return `Grafik und Ton`;
+      case "es":
+        return `Arte y sonido`;
+      case "fr":
+        return `Graphismes et son`;
+      case "ja":
+        return `アートと音`;
+      case "ko":
+        return `아트와 소리`;
+      case "pl":
+        return `Grafika i dźwięk`;
+      case "pt-BR":
+        return `Arte e som`;
+      case "ru":
+        return `Графика и звук`;
+      case "vi":
+        return `Đồ họa và âm thanh`;
+      case "zh-Hans":
+        return `美术和声音`;
+      case "zh-Hant":
+        return `美術和聲音`;
+      case "en-XA":
+        return `[Åŕţ áñð šöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Art and sound‬`;
+    }
+    return `Art and sound`;
+  }
+  function gameSkillCode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البرمجة`;
+      case "cs":
+        return `Kód`;
+      case "de":
+        return `Code`;
+      case "es":
+        return `Código`;
+      case "fr":
+        return `Code`;
+      case "ja":
+        return `コード`;
+      case "ko":
+        return `코드`;
+      case "pl":
+        return `Kod`;
+      case "pt-BR":
+        return `Código`;
+      case "ru":
+        return `Код`;
+      case "vi":
+        return `Mã`;
+      case "zh-Hans":
+        return `代码`;
+      case "zh-Hant":
+        return `程式碼`;
+      case "en-XA":
+        return `[Çöðé ~~]`;
+      case "ar-XB":
+        return `‮Code‬`;
+    }
+    return `Code`;
+  }
+  function gameSkillDesign() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصميم الألعاب`;
+      case "cs":
+        return `Návrh her`;
+      case "de":
+        return `Spieldesign`;
+      case "es":
+        return `Diseño de juegos`;
+      case "fr":
+        return `Conception de jeux`;
+      case "ja":
+        return `ゲームデザイン`;
+      case "ko":
+        return `게임 디자인`;
+      case "pl":
+        return `Projektowanie gier`;
+      case "pt-BR":
+        return `Design de jogos`;
+      case "ru":
+        return `Дизайн игр`;
+      case "vi":
+        return `Thiết kế trò chơi`;
+      case "zh-Hans":
+        return `游戏设计`;
+      case "zh-Hant":
+        return `遊戲設計`;
+      case "en-XA":
+        return `[Ĝáɱé ðéšîĝñ ~~~~]`;
+      case "ar-XB":
+        return `‮Game design‬`;
+    }
+    return `Game design`;
+  }
+  function gameSkillRelease() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصدار لعبة`;
+      case "cs":
+        return `Vydání hry`;
+      case "de":
+        return `Ein Spiel veröffentlichen`;
+      case "es":
+        return `Publicar un juego`;
+      case "fr":
+        return `Publier un jeu`;
+      case "ja":
+        return `ゲームの公開`;
+      case "ko":
+        return `게임 출시`;
+      case "pl":
+        return `Wydawanie gry`;
+      case "pt-BR":
+        return `Lançar um jogo`;
+      case "ru":
+        return `Выпуск игры`;
+      case "vi":
+        return `Phát hành trò chơi`;
+      case "zh-Hans":
+        return `发布游戏`;
+      case "zh-Hant":
+        return `發行遊戲`;
+      case "en-XA":
+        return `[Ŕéļéášîñĝ á ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Releasing a game‬`;
+    }
+    return `Releasing a game`;
+  }
+  function gameSkip() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخطٍّ الآن`;
+      case "cs":
+        return `Zatím přeskočit`;
+      case "de":
+        return `Vorerst überspringen`;
+      case "es":
+        return `Saltar por ahora`;
+      case "fr":
+        return `Passer pour l’instant`;
+      case "ja":
+        return `今はスキップ`;
+      case "ko":
+        return `지금은 건너뛰기`;
+      case "pl":
+        return `Na razie pomiń`;
+      case "pt-BR":
+        return `Pular por enquanto`;
+      case "ru":
+        return `Пока пропустить`;
+      case "vi":
+        return `Bỏ qua lúc này`;
+      case "zh-Hans":
+        return `暂时跳过`;
+      case "zh-Hant":
+        return `暫時略過`;
+      case "en-XA":
+        return `[Šķîþ ƒöŕ ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Skip for now‬`;
+    }
+    return `Skip for now`;
+  }
+  function gameSpeaksFirst(input2) {
+    const language2 = input2.language;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكتب اللعبة أولًا بهذه اللغة: ${language2}`;
+      case "cs":
+        return `Hru nejdřív píšete v tomto jazyce: ${language2}`;
+      case "de":
+        return `Du schreibst das Spiel zuerst in dieser Sprache: ${language2}`;
+      case "es":
+        return `Escribes el juego primero en este idioma: ${language2}`;
+      case "fr":
+        return `Vous écrivez d’abord le jeu dans cette langue : ${language2}`;
+      case "ja":
+        return `ゲームは最初にこの言語で書きます：${language2}`;
+      case "ko":
+        return `게임을 먼저 이 언어로 써요: ${language2}`;
+      case "pl":
+        return `Najpierw piszesz grę w tym języku: ${language2}`;
+      case "pt-BR":
+        return `Você escreve o jogo primeiro neste idioma: ${language2}`;
+      case "ru":
+        return `Сначала вы пишете игру на этом языке: ${language2}`;
+      case "vi":
+        return `Bạn viết trò chơi bằng ngôn ngữ này trước: ${language2}`;
+      case "zh-Hans":
+        return `你先用这种语言写游戏：${language2}`;
+      case "zh-Hant":
+        return `你先用這種語言寫遊戲：${language2}`;
+      case "en-XA":
+        return `[Ýöû ŵŕîţé ţĥé ĝáɱé îñ ţĥîš ļáñĝûáĝé ƒîŕšţ: ${language2} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You write the game in this language first: ‬${language2}`;
+    }
+    return `You write the game in this language first: ${language2}`;
+  }
+  function gameSpeaksMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لغة أخرى`;
+      case "cs":
+        return `Další jazyk`;
+      case "de":
+        return `Weitere Sprache`;
+      case "es":
+        return `Otro idioma`;
+      case "fr":
+        return `Une autre langue`;
+      case "ja":
+        return `ほかの言語`;
+      case "ko":
+        return `다른 언어`;
+      case "pl":
+        return `Inny język`;
+      case "pt-BR":
+        return `Outro idioma`;
+      case "ru":
+        return `Другой язык`;
+      case "vi":
+        return `Ngôn ngữ khác`;
+      case "zh-Hans":
+        return `其他语言`;
+      case "zh-Hant":
+        return `其他語言`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ļáñĝûáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Another language‬`;
+    }
+    return `Another language`;
+  }
+  function gameSpeaksPick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار لغة`;
+      case "cs":
+        return `Vybrat`;
+      case "de":
+        return `Auswählen`;
+      case "es":
+        return `Elige uno`;
+      case "fr":
+        return `En choisir une`;
+      case "ja":
+        return `選択`;
+      case "ko":
+        return `고르기`;
+      case "pl":
+        return `Wybierz`;
+      case "pt-BR":
+        return `Escolha um`;
+      case "ru":
+        return `Выбрать`;
+      case "vi":
+        return `Chọn một`;
+      case "zh-Hans":
+        return `选择一种`;
+      case "zh-Hant":
+        return `選擇一種`;
+      case "en-XA":
+        return `[Þîçķ öñé ~~~]`;
+      case "ar-XB":
+        return `‮Pick one‬`;
+    }
+    return `Pick one`;
+  }
+  function gameSpeaksTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بأي لغات ستكون لعبتك؟`;
+      case "cs":
+        return `Jakými jazyky má vaše hra mluvit?`;
+      case "de":
+        return `Welche Sprachen soll dein Spiel sprechen?`;
+      case "es":
+        return `¿Qué idiomas debe hablar tu juego?`;
+      case "fr":
+        return `Quelles langues votre jeu doit-il parler ?`;
+      case "ja":
+        return `ゲームをどの言語で遊べるようにしますか？`;
+      case "ko":
+        return `게임에서 어떤 언어를 지원할까요?`;
+      case "pl":
+        return `W jakich językach ma być twoja gra?`;
+      case "pt-BR":
+        return `Que idiomas o seu jogo deve falar?`;
+      case "ru":
+        return `На каких языках должна быть игра?`;
+      case "vi":
+        return `Trò chơi của bạn nên có những ngôn ngữ nào?`;
+      case "zh-Hans":
+        return `你的游戏要支持哪些语言？`;
+      case "zh-Hant":
+        return `你的遊戲要支援哪些語言？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ ļáñĝûáĝéš šĥöûļð ýöûŕ ĝáɱé šþéáķ? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which languages should your game speak?‬`;
+    }
+    return `Which languages should your game speak?`;
+  }
+  function gameSpeaksWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك البدء بلغة واحدة. أحفظ كل النصوص في مكان واحد، فتسهل إضافة لغات أخرى لاحقًا.`;
+      case "cs":
+        return `Můžete začít jedním. Všechny texty držím na jednom místě, takže další jazyky se později přidají snadno.`;
+      case "de":
+        return `Du kannst mit einer anfangen. Ich halte alle Texte an einem Ort, so kommen weitere Sprachen später leicht dazu.`;
+      case "es":
+        return `Puedes empezar con uno. Guardo todos los textos en un solo lugar, así es fácil añadir más idiomas después.`;
+      case "fr":
+        return `Vous pouvez commencer par une seule. Je garde tous les textes au même endroit, il est donc facile d’ajouter des langues plus tard.`;
+      case "ja":
+        return `1 つから始められます。文章はすべて 1 か所にまとめるので、あとから言語を簡単に増やせます。`;
+      case "ko":
+        return `하나로 시작해도 돼요. 모든 글을 한곳에 모아 두니 나중에 언어를 쉽게 더할 수 있어요.`;
+      case "pl":
+        return `Możesz zacząć od jednego. Trzymam wszystkie teksty w jednym miejscu, więc kolejne języki łatwo dodać później.`;
+      case "pt-BR":
+        return `Você pode começar com um. Guardo todos os textos em um só lugar, então é fácil adicionar outros idiomas depois.`;
+      case "ru":
+        return `Можно начать с одного. Я храню все тексты в одном месте, поэтому другие языки легко добавить позже.`;
+      case "vi":
+        return `Bạn có thể bắt đầu với một. Tôi giữ mọi câu chữ ở cùng một chỗ nên sau này dễ thêm ngôn ngữ khác.`;
+      case "zh-Hans":
+        return `可以先从一种开始。我会把所有文字放在同一个地方，以后很容易增加语言。`;
+      case "zh-Hant":
+        return `可以先從一種開始。我會把所有文字放在同一個地方，以後很容易增加語言。`;
+      case "en-XA":
+        return `[Ýöû çáñ šţáŕţ ŵîţĥ öñé. Î ķééþ áļļ ŵöŕðš îñ öñé þļáçé, šö ɱöŕé ļáñĝûáĝéš áŕé éášý ţö áðð ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can start with one. I keep all words in one place, so more languages are easy to add later.‬`;
+    }
+    return `You can start with one. I keep all words in one place, so more languages are easy to add later.`;
+  }
+  function gameStartFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر بدء هذه اللعبة. حاول مرة أخرى.`;
+      case "cs":
+        return `Tuto hru se nepodařilo začít. Zkuste to znovu.`;
+      case "de":
+        return `Ich konnte dieses Spiel nicht starten. Bitte versuch es noch einmal.`;
+      case "es":
+        return `No he podido empezar este juego. Inténtalo de nuevo.`;
+      case "fr":
+        return `Je n’ai pas pu commencer ce jeu. Veuillez réessayer.`;
+      case "ja":
+        return `このゲームを始められませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 게임을 시작하지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się zacząć tej gry. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não consegui começar este jogo. Tente de novo.`;
+      case "ru":
+        return `Не удалось начать эту игру. Попробуйте ещё раз.`;
+      case "vi":
+        return `Tôi không bắt đầu được trò chơi này. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `我无法开始这个游戏。请重试。`;
+      case "zh-Hant":
+        return `我無法開始這個遊戲。請再試一次。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ šţáŕţ ţĥîš ĝáɱé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not start this game. Please try again.‬`;
+    }
+    return `I could not start this game. Please try again.`;
+  }
+  function gameStateDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "cs":
+        return `hotovo`;
+      case "de":
+        return `fertig`;
+      case "es":
+        return `hecho`;
+      case "fr":
+        return `fait`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `gotowe`;
+      case "pt-BR":
+        return `pronto`;
+      case "ru":
+        return `готово`;
+      case "vi":
+        return `xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[ðöñé ~~]`;
+      case "ar-XB":
+        return `‮done‬`;
+    }
+    return `done`;
+  }
+  function gameStateLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج إلى مراجعة`;
+      case "cs":
+        return `potřebuje pohled`;
+      case "de":
+        return `braucht einen Blick`;
+      case "es":
+        return `hay que revisarlo`;
+      case "fr":
+        return `à revoir`;
+      case "ja":
+        return `見直しが必要`;
+      case "ko":
+        return `다시 봐야 함`;
+      case "pl":
+        return `do przejrzenia`;
+      case "pt-BR":
+        return `precisa de revisão`;
+      case "ru":
+        return `нужно взглянуть`;
+      case "vi":
+        return `cần xem lại`;
+      case "zh-Hans":
+        return `需要再看看`;
+      case "zh-Hant":
+        return `需要再看看`;
+      case "en-XA":
+        return `[ñééðš á ļööķ ~~~~]`;
+      case "ar-XB":
+        return `‮needs a look‬`;
+    }
+    return `needs a look`;
+  }
+  function gameStateSkipped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تخطيها`;
+      case "cs":
+        return `přeskočeno`;
+      case "de":
+        return `übersprungen`;
+      case "es":
+        return `saltado`;
+      case "fr":
+        return `passé`;
+      case "ja":
+        return `スキップ済み`;
+      case "ko":
+        return `건너뜀`;
+      case "pl":
+        return `pominięte`;
+      case "pt-BR":
+        return `pulado`;
+      case "ru":
+        return `пропущено`;
+      case "vi":
+        return `đã bỏ qua`;
+      case "zh-Hans":
+        return `已跳过`;
+      case "zh-Hant":
+        return `已略過`;
+      case "en-XA":
+        return `[šķîþþéð ~~~]`;
+      case "ar-XB":
+        return `‮skipped‬`;
+    }
+    return `skipped`;
+  }
+  function gameStepBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البناء`;
+      case "cs":
+        return `Stavba`;
+      case "de":
+        return `Bauen`;
+      case "es":
+        return `Construir`;
+      case "fr":
+        return `Construction`;
+      case "ja":
+        return `制作`;
+      case "ko":
+        return `제작`;
+      case "pl":
+        return `Budowa`;
+      case "pt-BR":
+        return `Construção`;
+      case "ru":
+        return `Сборка`;
+      case "vi":
+        return `Xây dựng`;
+      case "zh-Hans":
+        return `制作`;
+      case "zh-Hant":
+        return `製作`;
+      case "en-XA":
+        return `[Ɓûîļð ~~]`;
+      case "ar-XB":
+        return `‮Build‬`;
+    }
+    return `Build`;
+  }
+  function gameStepDemo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العرض التجريبي`;
+      case "cs":
+        return `Demo`;
+      case "de":
+        return `Demo`;
+      case "es":
+        return `Demo`;
+      case "fr":
+        return `Démo`;
+      case "ja":
+        return `デモ`;
+      case "ko":
+        return `데모`;
+      case "pl":
+        return `Demo`;
+      case "pt-BR":
+        return `Demo`;
+      case "ru":
+        return `Демо`;
+      case "vi":
+        return `Demo`;
+      case "zh-Hans":
+        return `演示版`;
+      case "zh-Hant":
+        return `試玩版`;
+      case "en-XA":
+        return `[Ðéɱö ~~]`;
+      case "ar-XB":
+        return `‮Demo‬`;
+    }
+    return `Demo`;
+  }
+  function gameStepIdea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفكرة`;
+      case "cs":
+        return `Nápad`;
+      case "de":
+        return `Idee`;
+      case "es":
+        return `Idea`;
+      case "fr":
+        return `Idée`;
+      case "ja":
+        return `アイデア`;
+      case "ko":
+        return `아이디어`;
+      case "pl":
+        return `Pomysł`;
+      case "pt-BR":
+        return `Ideia`;
+      case "ru":
+        return `Идея`;
+      case "vi":
+        return `Ý tưởng`;
+      case "zh-Hans":
+        return `想法`;
+      case "zh-Hant":
+        return `點子`;
+      case "en-XA":
+        return `[Îðéá ~~]`;
+      case "ar-XB":
+        return `‮Idea‬`;
+    }
+    return `Idea`;
+  }
+  function gameStepLive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد الإصدار`;
+      case "cs":
+        return `Po vydání`;
+      case "de":
+        return `Nach der Veröffentlichung`;
+      case "es":
+        return `Después del lanzamiento`;
+      case "fr":
+        return `Après la sortie`;
+      case "ja":
+        return `公開後`;
+      case "ko":
+        return `출시 후`;
+      case "pl":
+        return `Po wydaniu`;
+      case "pt-BR":
+        return `Depois do lançamento`;
+      case "ru":
+        return `После выхода`;
+      case "vi":
+        return `Sau khi phát hành`;
+      case "zh-Hans":
+        return `发布之后`;
+      case "zh-Hant":
+        return `發行之後`;
+      case "en-XA":
+        return `[Åƒţéŕ ŕéļéášé ~~~~~]`;
+      case "ar-XB":
+        return `‮After release‬`;
+    }
+    return `After release`;
+  }
+  function gameStepOf(input2) {
+    const step = input2.step;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة ${step} من ${total}`;
+      case "cs":
+        return `Krok ${step} z ${total}`;
+      case "de":
+        return `Schritt ${step} von ${total}`;
+      case "es":
+        return `Paso ${step} de ${total}`;
+      case "fr":
+        return `Étape ${step} sur ${total}`;
+      case "ja":
+        return `ステップ ${step}/${total}`;
+      case "ko":
+        return `${total}단계 중 ${step}단계`;
+      case "pl":
+        return `Krok ${step} z ${total}`;
+      case "pt-BR":
+        return `Etapa ${step} de ${total}`;
+      case "ru":
+        return `Шаг ${step} из ${total}`;
+      case "vi":
+        return `Bước ${step} trên ${total}`;
+      case "zh-Hans":
+        return `第 ${step} 步，共 ${total} 步`;
+      case "zh-Hant":
+        return `第 ${step} 步，共 ${total} 步`;
+      case "en-XA":
+        return `[Šţéþ ${step} öƒ ${total} ~~~]`;
+      case "ar-XB":
+        return `‮Step ‬${step}‮ of ‬${total}`;
+    }
+    return `Step ${step} of ${total}`;
+  }
+  function gameStepPlan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطة`;
+      case "cs":
+        return `Plán`;
+      case "de":
+        return `Plan`;
+      case "es":
+        return `Plan`;
+      case "fr":
+        return `Plan`;
+      case "ja":
+        return `計画`;
+      case "ko":
+        return `계획`;
+      case "pl":
+        return `Plan`;
+      case "pt-BR":
+        return `Plano`;
+      case "ru":
+        return `План`;
+      case "vi":
+        return `Kế hoạch`;
+      case "zh-Hans":
+        return `计划`;
+      case "zh-Hant":
+        return `計畫`;
+      case "en-XA":
+        return `[Þļáñ ~~]`;
+      case "ar-XB":
+        return `‮Plan‬`;
+    }
+    return `Plan`;
+  }
+  function gameStepPolish() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصقل`;
+      case "cs":
+        return `Ladění`;
+      case "de":
+        return `Feinschliff`;
+      case "es":
+        return `Pulir`;
+      case "fr":
+        return `Finitions`;
+      case "ja":
+        return `磨き上げ`;
+      case "ko":
+        return `다듬기`;
+      case "pl":
+        return `Szlify`;
+      case "pt-BR":
+        return `Polimento`;
+      case "ru":
+        return `Доводка`;
+      case "vi":
+        return `Hoàn thiện`;
+      case "zh-Hans":
+        return `打磨`;
+      case "zh-Hant":
+        return `打磨`;
+      case "en-XA":
+        return `[Þöļîšĥ ~~]`;
+      case "ar-XB":
+        return `‮Polish‬`;
+    }
+    return `Polish`;
+  }
+  function gameStepPrototype() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النموذج الأولي`;
+      case "cs":
+        return `Prototyp`;
+      case "de":
+        return `Prototyp`;
+      case "es":
+        return `Prototipo`;
+      case "fr":
+        return `Prototype`;
+      case "ja":
+        return `プロトタイプ`;
+      case "ko":
+        return `프로토타입`;
+      case "pl":
+        return `Prototyp`;
+      case "pt-BR":
+        return `Protótipo`;
+      case "ru":
+        return `Прототип`;
+      case "vi":
+        return `Bản thử`;
+      case "zh-Hans":
+        return `原型`;
+      case "zh-Hant":
+        return `原型`;
+      case "en-XA":
+        return `[Þŕöţöţýþé ~~~]`;
+      case "ar-XB":
+        return `‮Prototype‬`;
+    }
+    return `Prototype`;
+  }
+  function gameStepRelease() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار`;
+      case "cs":
+        return `Vydání`;
+      case "de":
+        return `Veröffentlichung`;
+      case "es":
+        return `Lanzamiento`;
+      case "fr":
+        return `Sortie`;
+      case "ja":
+        return `公開`;
+      case "ko":
+        return `출시`;
+      case "pl":
+        return `Wydanie`;
+      case "pt-BR":
+        return `Lançamento`;
+      case "ru":
+        return `Выпуск`;
+      case "vi":
+        return `Phát hành`;
+      case "zh-Hans":
+        return `发布`;
+      case "zh-Hant":
+        return `發行`;
+      case "en-XA":
+        return `[Ŕéļéášé ~~~]`;
+      case "ar-XB":
+        return `‮Release‬`;
+    }
+    return `Release`;
+  }
+  function gameStyleClay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صلصال أو ألعاب`;
+      case "cs":
+        return `Plastelína nebo hračky`;
+      case "de":
+        return `Knete oder Spielzeug`;
+      case "es":
+        return `Plastilina o juguetes`;
+      case "fr":
+        return `Pâte à modeler ou jouets`;
+      case "ja":
+        return `粘土・おもちゃ`;
+      case "ko":
+        return `찰흙 또는 장난감`;
+      case "pl":
+        return `Plastelina lub zabawki`;
+      case "pt-BR":
+        return `Massinha ou brinquedos`;
+      case "ru":
+        return `Пластилин или игрушки`;
+      case "vi":
+        return `Đất nặn hoặc đồ chơi`;
+      case "zh-Hans":
+        return `黏土或玩具`;
+      case "zh-Hant":
+        return `黏土或玩具`;
+      case "en-XA":
+        return `[Çļáý öŕ ţöýš ~~~~]`;
+      case "ar-XB":
+        return `‮Clay or toys‬`;
+    }
+    return `Clay or toys`;
+  }
+  function gameStyleDrawn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسم يدوي`;
+      case "cs":
+        return `Kreslený rukou`;
+      case "de":
+        return `Handgezeichnet`;
+      case "es":
+        return `Dibujado a mano`;
+      case "fr":
+        return `Dessiné à la main`;
+      case "ja":
+        return `手描き`;
+      case "ko":
+        return `손그림`;
+      case "pl":
+        return `Rysunek odręczny`;
+      case "pt-BR":
+        return `Desenhado à mão`;
+      case "ru":
+        return `Рисунок от руки`;
+      case "vi":
+        return `Vẽ tay`;
+      case "zh-Hans":
+        return `手绘`;
+      case "zh-Hant":
+        return `手繪`;
+      case "en-XA":
+        return `[Ĥáñð-ðŕáŵñ ~~~~]`;
+      case "ar-XB":
+        return `‮Hand-drawn‬`;
+    }
+    return `Hand-drawn`;
+  }
+  function gameStyleLowpoly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مضلعات قليلة`;
+      case "cs":
+        return `Low-poly`;
+      case "de":
+        return `Low-Poly`;
+      case "es":
+        return `Low-poly`;
+      case "fr":
+        return `Low-poly`;
+      case "ja":
+        return `ローポリ`;
+      case "ko":
+        return `로우 폴리`;
+      case "pl":
+        return `Low-poly`;
+      case "pt-BR":
+        return `Low-poly`;
+      case "ru":
+        return `Лоу-поли`;
+      case "vi":
+        return `Low-poly`;
+      case "zh-Hans":
+        return `低多边形`;
+      case "zh-Hant":
+        return `低多邊形`;
+      case "en-XA":
+        return `[Ļöŵ-þöļý ~~~]`;
+      case "ar-XB":
+        return `‮Low-poly‬`;
+    }
+    return `Low-poly`;
+  }
+  function gameStylePaper() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصاصات ورقية`;
+      case "cs":
+        return `Papírové vystřihovánky`;
+      case "de":
+        return `Scherenschnitt aus Papier`;
+      case "es":
+        return `Recortes de papel`;
+      case "fr":
+        return `Papier découpé`;
+      case "ja":
+        return `切り絵`;
+      case "ko":
+        return `종이 오리기`;
+      case "pl":
+        return `Papierowe wycinanki`;
+      case "pt-BR":
+        return `Recortes de papel`;
+      case "ru":
+        return `Бумажная аппликация`;
+      case "vi":
+        return `Cắt giấy`;
+      case "zh-Hans":
+        return `剪纸`;
+      case "zh-Hant":
+        return `剪紙`;
+      case "en-XA":
+        return `[Þáþéŕ çûţ-öûţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Paper cut-outs‬`;
+    }
+    return `Paper cut-outs`;
+  }
+  function gameStylePixel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فن البكسل`;
+      case "cs":
+        return `Pixel art`;
+      case "de":
+        return `Pixelgrafik`;
+      case "es":
+        return `Pixel art`;
+      case "fr":
+        return `Pixel art`;
+      case "ja":
+        return `ドット絵`;
+      case "ko":
+        return `픽셀 아트`;
+      case "pl":
+        return `Pixel art`;
+      case "pt-BR":
+        return `Pixel art`;
+      case "ru":
+        return `Пиксель-арт`;
+      case "vi":
+        return `Pixel art`;
+      case "zh-Hans":
+        return `像素画`;
+      case "zh-Hant":
+        return `像素畫`;
+      case "en-XA":
+        return `[Þîẋéļ áŕţ ~~~]`;
+      case "ar-XB":
+        return `‮Pixel art‬`;
+    }
+    return `Pixel art`;
+  }
+  function gameStyleRealistic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `واقعي`;
+      case "cs":
+        return `Realistický`;
+      case "de":
+        return `Realistisch`;
+      case "es":
+        return `Realista`;
+      case "fr":
+        return `Réaliste`;
+      case "ja":
+        return `リアル`;
+      case "ko":
+        return `사실적`;
+      case "pl":
+        return `Realistyczny`;
+      case "pt-BR":
+        return `Realista`;
+      case "ru":
+        return `Реалистичный`;
+      case "vi":
+        return `Chân thực`;
+      case "zh-Hans":
+        return `写实`;
+      case "zh-Hant":
+        return `寫實`;
+      case "en-XA":
+        return `[Ŕéáļîšţîç ~~~]`;
+      case "ar-XB":
+        return `‮Realistic‬`;
+    }
+    return `Realistic`;
+  }
+  function gameStyleShapes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أشكال بسيطة`;
+      case "cs":
+        return `Jednoduché tvary`;
+      case "de":
+        return `Einfache Formen`;
+      case "es":
+        return `Formas sencillas`;
+      case "fr":
+        return `Formes simples`;
+      case "ja":
+        return `シンプルな形`;
+      case "ko":
+        return `단순한 도형`;
+      case "pl":
+        return `Proste kształty`;
+      case "pt-BR":
+        return `Formas simples`;
+      case "ru":
+        return `Простые формы`;
+      case "vi":
+        return `Hình khối đơn giản`;
+      case "zh-Hans":
+        return `简单图形`;
+      case "zh-Hant":
+        return `簡單圖形`;
+      case "en-XA":
+        return `[Šîɱþļé šĥáþéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Simple shapes‬`;
+    }
+    return `Simple shapes`;
+  }
+  function gameStyleTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي أسلوب هو الأقرب؟`;
+      case "cs":
+        return `Který styl je nejblíž?`;
+      case "de":
+        return `Welcher Stil kommt am nächsten?`;
+      case "es":
+        return `¿Qué estilo se acerca más?`;
+      case "fr":
+        return `Quel style est le plus proche ?`;
+      case "ja":
+        return `いちばん近いスタイルはどれですか？`;
+      case "ko":
+        return `어떤 스타일이 가장 가까운가요?`;
+      case "pl":
+        return `Który styl jest najbliższy?`;
+      case "pt-BR":
+        return `Qual estilo chega mais perto?`;
+      case "ru":
+        return `Какой стиль ближе всего?`;
+      case "vi":
+        return `Phong cách nào gần nhất?`;
+      case "zh-Hans":
+        return `哪种风格最接近？`;
+      case "zh-Hant":
+        return `哪種風格最接近？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ šţýļé îš çļöšéšţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which style is closest?‬`;
+    }
+    return `Which style is closest?`;
+  }
+  function gameStyleToon() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسوم متحركة`;
+      case "cs":
+        return `Kreslený film`;
+      case "de":
+        return `Cartoon`;
+      case "es":
+        return `Dibujos animados`;
+      case "fr":
+        return `Dessin animé`;
+      case "ja":
+        return `アニメ調`;
+      case "ko":
+        return `만화`;
+      case "pl":
+        return `Kreskówka`;
+      case "pt-BR":
+        return `Desenho animado`;
+      case "ru":
+        return `Мультфильм`;
+      case "vi":
+        return `Hoạt hình`;
+      case "zh-Hans":
+        return `卡通`;
+      case "zh-Hant":
+        return `卡通`;
+      case "en-XA":
+        return `[Çáŕţööñ ~~~]`;
+      case "ar-XB":
+        return `‮Cartoon‬`;
+    }
+    return `Cartoon`;
+  }
+  function gameStyleWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا هو الهدف لكل رسوم اللعبة. لا نصنع الرسوم النهائية إلا بعد أن تصبح اللعبة ممتعة.`;
+      case "cs":
+        return `Tohle je cíl pro veškerou grafiku ve hře. Konečnou grafiku děláme, až když hra baví.`;
+      case "de":
+        return `Das ist das Ziel für alle Grafiken im Spiel. Fertige Grafiken machen wir erst, wenn das Spiel Spaß macht.`;
+      case "es":
+        return `Es el objetivo para todo el arte del juego. Hacemos el arte final solo cuando el juego ya es divertido.`;
+      case "fr":
+        return `C’est la cible pour tous les graphismes du jeu. Nous ne faisons les graphismes finaux qu’une fois le jeu amusant.`;
+      case "ja":
+        return `これがゲームのアート全体の目標になります。仕上げのアートは、ゲームが楽しくなってから作ります。`;
+      case "ko":
+        return `게임의 모든 아트가 따라갈 목표예요. 최종 아트는 게임이 재미있어진 다음에만 만들어요.`;
+      case "pl":
+        return `To cel dla całej grafiki w grze. Końcową grafikę robimy dopiero wtedy, gdy gra jest już fajna.`;
+      case "pt-BR":
+        return `Esta é a meta para toda a arte do jogo. Só fazemos a arte final depois que o jogo fica divertido.`;
+      case "ru":
+        return `Это цель для всей графики в игре. Готовую графику мы делаем только после того, как играть станет интересно.`;
+      case "vi":
+        return `Đây là đích đến cho mọi đồ họa trong trò chơi. Chúng ta chỉ làm đồ họa hoàn chỉnh khi trò chơi đã vui.`;
+      case "zh-Hans":
+        return `这是游戏里所有美术的目标。只有游戏好玩之后，我们才制作最终美术。`;
+      case "zh-Hant":
+        return `這是遊戲裡所有美術的目標。只有遊戲好玩之後，我們才製作最終美術。`;
+      case "en-XA":
+        return `[Ţĥîš îš ţĥé ţáŕĝéţ ƒöŕ áļļ áŕţ îñ ţĥé ĝáɱé. Ŵé ɱáķé ƒîñîšĥéð áŕţ öñļý áƒţéŕ ţĥé ĝáɱé îš ƒûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is the target for all art in the game. We make finished art only after the game is fun.‬`;
+    }
+    return `This is the target for all art in the game. We make finished art only after the game is fun.`;
+  }
+  function gameTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك`;
+      case "cs":
+        return `Vaše hra`;
+      case "de":
+        return `Dein Spiel`;
+      case "es":
+        return `Tu juego`;
+      case "fr":
+        return `Votre jeu`;
+      case "ja":
+        return `あなたのゲーム`;
+      case "ko":
+        return `제 게임`;
+      case "pl":
+        return `Twoja gra`;
+      case "pt-BR":
+        return `Seu jogo`;
+      case "ru":
+        return `Ваша игра`;
+      case "vi":
+        return `Trò chơi của bạn`;
+      case "zh-Hans":
+        return `你的游戏`;
+      case "zh-Hant":
+        return `你的遊戲`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ~~~]`;
+      case "ar-XB":
+        return `‮Your game‬`;
+    }
+    return `Your game`;
+  }
+  function gameWayExisting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح لعبة بدأتها`;
+      case "cs":
+        return `Otevřít rozdělanou hru`;
+      case "de":
+        return `Ein begonnenes Spiel öffnen`;
+      case "es":
+        return `Abrir un juego que empecé`;
+      case "fr":
+        return `Ouvrir un jeu que j’ai commencé`;
+      case "ja":
+        return `作りかけのゲームを開く`;
+      case "ko":
+        return `만들던 게임 열기`;
+      case "pl":
+        return `Otwórz zaczętą grę`;
+      case "pt-BR":
+        return `Abrir um jogo que comecei`;
+      case "ru":
+        return `Открыть начатую игру`;
+      case "vi":
+        return `Mở trò chơi tôi đã bắt đầu`;
+      case "zh-Hans":
+        return `打开我已开始的游戏`;
+      case "zh-Hant":
+        return `開啟我已開始的遊戲`;
+      case "en-XA":
+        return `[Öþéñ á ĝáɱé Î šţáŕţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open a game I started‬`;
+    }
+    return `Open a game I started`;
+  }
+  function gameWayHelp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعدني على إيجاد فكرة`;
+      case "cs":
+        return `Pomoct mi najít nápad`;
+      case "de":
+        return `Hilf mir, eine Idee zu finden`;
+      case "es":
+        return `Ayúdame a encontrar una idea`;
+      case "fr":
+        return `M’aider à trouver une idée`;
+      case "ja":
+        return `アイデア探しを手伝ってもらう`;
+      case "ko":
+        return `아이디어 찾기 도와주세요`;
+      case "pl":
+        return `Pomóż mi znaleźć pomysł`;
+      case "pt-BR":
+        return `Me ajude a achar uma ideia`;
+      case "ru":
+        return `Помочь мне найти идею`;
+      case "vi":
+        return `Giúp tôi tìm ý tưởng`;
+      case "zh-Hans":
+        return `帮我找个想法`;
+      case "zh-Hant":
+        return `幫我找個點子`;
+      case "en-XA":
+        return `[Ĥéļþ ɱé ƒîñð áñ îðéá ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Help me find an idea‬`;
+    }
+    return `Help me find an idea`;
+  }
+  function gameWayIdea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدي فكرة`;
+      case "cs":
+        return `Mám nápad`;
+      case "de":
+        return `Ich habe eine Idee`;
+      case "es":
+        return `Tengo una idea`;
+      case "fr":
+        return `J’ai une idée`;
+      case "ja":
+        return `アイデアがある`;
+      case "ko":
+        return `아이디어가 있어요`;
+      case "pl":
+        return `Mam pomysł`;
+      case "pt-BR":
+        return `Tenho uma ideia`;
+      case "ru":
+        return `У меня есть идея`;
+      case "vi":
+        return `Tôi có ý tưởng`;
+      case "zh-Hans":
+        return `我有想法`;
+      case "zh-Hant":
+        return `我有點子`;
+      case "en-XA":
+        return `[Î ĥáṽé áñ îðéá ~~~~~]`;
+      case "ar-XB":
+        return `‮I have an idea‬`;
+    }
+    return `I have an idea`;
+  }
+  function gameWayPicture() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء من صورة`;
+      case "cs":
+        return `Začít obrázkem`;
+      case "de":
+        return `Mit einem Bild anfangen`;
+      case "es":
+        return `Empezar con una imagen`;
+      case "fr":
+        return `Partir d’une image`;
+      case "ja":
+        return `画像から始める`;
+      case "ko":
+        return `그림으로 시작하기`;
+      case "pl":
+        return `Zacznij od obrazka`;
+      case "pt-BR":
+        return `Começar por uma imagem`;
+      case "ru":
+        return `Начать с картинки`;
+      case "vi":
+        return `Bắt đầu từ một hình ảnh`;
+      case "zh-Hans":
+        return `从一张图片开始`;
+      case "zh-Hant":
+        return `從一張圖片開始`;
+      case "en-XA":
+        return `[Šţáŕţ ƒŕöɱ á þîçţûŕé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start from a picture‬`;
+    }
+    return `Start from a picture`;
+  }
+  function gameWorkAgent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `GM يبني، وأنا ألعب وأقرر`;
+      case "cs":
+        return `GM staví, já hraju a rozhoduju`;
+      case "de":
+        return `Der GM baut, ich spiele und entscheide`;
+      case "es":
+        return `El GM construye, yo juego y decido`;
+      case "fr":
+        return `Le GM construit, je joue et je décide`;
+      case "ja":
+        return `GM が作り、自分は遊んで決める`;
+      case "ko":
+        return `GM이 만들고, 저는 플레이하고 결정해요`;
+      case "pl":
+        return `GM buduje, ja gram i decyduję`;
+      case "pt-BR":
+        return `O GM constrói, eu jogo e decido`;
+      case "ru":
+        return `GM строит, я играю и решаю`;
+      case "vi":
+        return `GM xây dựng, tôi chơi và quyết định`;
+      case "zh-Hans":
+        return `GM 来做，我来玩和决定`;
+      case "zh-Hant":
+        return `GM 來做，我來玩和決定`;
+      case "en-XA":
+        return `[Ţĥé ĜṀ ƀûîļðš, Î þļáý áñð ðéçîðé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The GM builds, I play and decide‬`;
+    }
+    return `The GM builds, I play and decide`;
+  }
+  function gameWorkCode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكتب الكود`;
+      case "cs":
+        return `Píšu kód`;
+      case "de":
+        return `Ich schreibe Code`;
+      case "es":
+        return `Escribo código`;
+      case "fr":
+        return `J’écris du code`;
+      case "ja":
+        return `自分でコードを書く`;
+      case "ko":
+        return `제가 코드를 써요`;
+      case "pl":
+        return `Piszę kod`;
+      case "pt-BR":
+        return `Eu escrevo código`;
+      case "ru":
+        return `Я пишу код`;
+      case "vi":
+        return `Tôi viết mã`;
+      case "zh-Hans":
+        return `我写代码`;
+      case "zh-Hant":
+        return `我寫程式碼`;
+      case "en-XA":
+        return `[Î ŵŕîţé çöðé ~~~~]`;
+      case "ar-XB":
+        return `‮I write code‬`;
+    }
+    return `I write code`;
+  }
+  function gameWorkTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف تريد بناءها؟`;
+      case "cs":
+        return `Jak ji chcete stavět?`;
+      case "de":
+        return `Wie möchtest du es bauen?`;
+      case "es":
+        return `¿Cómo quieres construirlo?`;
+      case "fr":
+        return `Comment voulez-vous le construire ?`;
+      case "ja":
+        return `どのように作りたいですか？`;
+      case "ko":
+        return `어떻게 만들고 싶나요?`;
+      case "pl":
+        return `Jak chcesz ją budować?`;
+      case "pt-BR":
+        return `Como você quer construir?`;
+      case "ru":
+        return `Как вы хотите её делать?`;
+      case "vi":
+        return `Bạn muốn xây dựng nó thế nào?`;
+      case "zh-Hans":
+        return `你想怎么做它？`;
+      case "zh-Hant":
+        return `你想怎麼做它？`;
+      case "en-XA":
+        return `[Ĥöŵ ðö ýöû ŵáñţ ţö ƀûîļð îţ? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How do you want to build it?‬`;
+    }
+    return `How do you want to build it?`;
+  }
+  function gameWorkVisual() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أستخدم محررًا مرئيًا`;
+      case "cs":
+        return `Používám vizuální editor`;
+      case "de":
+        return `Ich nutze einen visuellen Editor`;
+      case "es":
+        return `Uso un editor visual`;
+      case "fr":
+        return `J’utilise un éditeur visuel`;
+      case "ja":
+        return `ビジュアルエディターを使う`;
+      case "ko":
+        return `비주얼 편집기를 써요`;
+      case "pl":
+        return `Używam edytora wizualnego`;
+      case "pt-BR":
+        return `Uso um editor visual`;
+      case "ru":
+        return `Я работаю в визуальном редакторе`;
+      case "vi":
+        return `Tôi dùng trình chỉnh sửa trực quan`;
+      case "zh-Hans":
+        return `我用可视化编辑器`;
+      case "zh-Hant":
+        return `我用視覺化編輯器`;
+      case "en-XA":
+        return `[Î ûšé á ṽîšûáļ éðîţöŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮I use a visual editor‬`;
+    }
+    return `I use a visual editor`;
+  }
+  function gameWorkWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك التبديل بينها لاحقًا.`;
+      case "cs":
+        return `Později to ještě můžete změnit.`;
+      case "de":
+        return `Du kannst später noch wechseln.`;
+      case "es":
+        return `Puedes cambiar de una forma a otra más tarde.`;
+      case "fr":
+        return `Vous pourrez encore changer plus tard.`;
+      case "ja":
+        return `あとから切り替えることもできます。`;
+      case "ko":
+        return `나중에 바꿀 수 있어요.`;
+      case "pl":
+        return `Później możesz to jeszcze zmienić.`;
+      case "pt-BR":
+        return `Você ainda pode trocar depois.`;
+      case "ru":
+        return `Позже можно перейти на другой способ.`;
+      case "vi":
+        return `Sau này bạn vẫn có thể đổi cách.`;
+      case "zh-Hans":
+        return `以后还可以换。`;
+      case "zh-Hant":
+        return `以後還可以換。`;
+      case "en-XA":
+        return `[Ýöû çáñ šţîļļ šŵîţçĥ ƀéţŵééñ ţĥéšé ļáţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can still switch between these later.‬`;
+    }
+    return `You can still switch between these later.`;
+  }
   function handoverQuit() {
     switch (currentLanguage()) {
       case "ar":
@@ -350626,6 +359825,268 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fseventsdTurnedOffTitle,
     fseventsdTurningOff,
     fseventsdUnconfirmed,
+    gameAndroidNote,
+    gameArtistFree,
+    gameArtistHelpers,
+    gameArtistMe,
+    gameArtistTitle,
+    gameArtistWhy,
+    gameAskHelp,
+    gameBack,
+    gameChangeAnswers,
+    gameCheckDemo,
+    gameCheckEngineChosen,
+    gameCheckEngineReady,
+    gameCheckEngineRuns,
+    gameCheckExplained,
+    gameCheckHelpLevel,
+    gameCheckKind,
+    gameCheckPictureOwners,
+    gameCheckPitch,
+    gameCheckPlatforms,
+    gameCheckRough,
+    gameCheckStyle,
+    gameConsoleNote,
+    gameContinue,
+    gameCreate,
+    gameDemoTitle,
+    gameDemoWhy,
+    gameDoneMissing,
+    gameDoneOk,
+    gameDoneTitle,
+    gameDoneUntested,
+    gameDraftDemo,
+    gameDraftHelp,
+    gameDraftInstall,
+    gameDraftPlan,
+    gameDraftRough,
+    gameEngineAlso,
+    gameEngineChosen,
+    gameEngineClose,
+    gameEngineNoFit,
+    gameEngineNone,
+    gameEngineNoneFits,
+    gameEngineNoneSub,
+    gameEngineOther,
+    gameEngineOtherLabel,
+    gameEngineOtherSub,
+    gameEngineOwnWay,
+    gameEnginePick,
+    gameEnginePickSub,
+    gameEngineTitle,
+    gameEngineUse,
+    gameEngineWhy,
+    gameFeatureBigWorld,
+    gameFeatureManyUnits,
+    gameFeatureMultiplayer,
+    gameFeaturePhysics,
+    gameFeatureStoryChoices,
+    gameFeatureTopGraphics,
+    gameFeaturesNone,
+    gameFeaturesTitle,
+    gameFeaturesWhy,
+    gameFeelingCalm,
+    gameFeelingCurious,
+    gameFeelingMoved,
+    gameFeelingPowerful,
+    gameFeelingSilly,
+    gameFeelingTense,
+    gameFeelingsTitle,
+    gameFeelingsWhy,
+    gameFilesAt,
+    gameFolderRefused,
+    gameGenreAction2d,
+    gameGenreAction3d,
+    gameGenrePuzzle2d,
+    gameGenreRoguelike2d,
+    gameGenreRpg2d,
+    gameGenreSmall3d,
+    gameGenreStory,
+    gameGenreStrategy3d,
+    gameGenreTitle,
+    gameGenreWhy,
+    gameGoOn,
+    gameGoOnAnyway,
+    gameHoursFew,
+    gameHoursMany,
+    gameHoursSome,
+    gameHoursTitle,
+    gameHoursWhy,
+    gameIdea1,
+    gameIdea2,
+    gameIdea3,
+    gameIdea4,
+    gameIdea5,
+    gameIdea6,
+    gameIdea7,
+    gameIdea8,
+    gameIdea9,
+    gameIdeasMore,
+    gameIdeasShow,
+    gameKeepGoing,
+    gameLanguageNone,
+    gameLanguageTitle,
+    gameLanguageWhy,
+    gameLevelComfortable,
+    gameLevelLittle,
+    gameLevelNever,
+    gameLevelProfessional,
+    gameLevelsAllNew,
+    gameLevelsTitle,
+    gameLevelsWhy,
+    gameLoadFailed,
+    gameLook2d,
+    gameLook3d,
+    gameLookRealistic,
+    gameLookTitle,
+    gameLookWhy,
+    gameMissingNote,
+    gameMultiplayerNote,
+    gameMyPick,
+    gameNameDefault,
+    gameNameHint,
+    gameNameLabel,
+    gameNewTitle,
+    gameNewWhy,
+    gameNotKept,
+    gameNotSure,
+    gameNoteConsole,
+    gameNoteExperimental,
+    gameNoteGenre,
+    gameNoteGodotWeb,
+    gameNoteHeavy,
+    gameNoteLook,
+    gameNoteNoTarget,
+    gameNoteUsed,
+    gameNoteWrapper,
+    gameOpenPath,
+    gameOpenPathWords,
+    gameOwnPages,
+    gamePaletteCandy,
+    gamePaletteDusk,
+    gamePaletteForest,
+    gamePaletteInk,
+    gamePaletteTitle,
+    gamePaletteWhy,
+    gamePartEngine,
+    gamePartLook,
+    gamePartMood,
+    gamePartRough,
+    gamePartSize,
+    gamePartYou,
+    gamePathMissing,
+    gamePathNewer,
+    gamePathUnreadable,
+    gamePickMany,
+    gamePictureFailed,
+    gamePictureGone,
+    gamePictureKindRefused,
+    gamePictureMine,
+    gamePictureOther,
+    gamePictureTooLarge,
+    gamePicturesAddMine,
+    gamePicturesAddOther,
+    gamePicturesElsewhere,
+    gamePicturesFull,
+    gamePicturesTitle,
+    gamePicturesWhy,
+    gamePitchHint,
+    gamePitchTitle,
+    gamePitchWhy,
+    gamePlanDemo,
+    gamePlanTitle,
+    gamePlanWhole,
+    gamePlanWhy,
+    gamePlatformAndroid,
+    gamePlatformConsole,
+    gamePlatformWeb,
+    gamePlatformsTitle,
+    gamePlatformsWhy,
+    gamePlayedChange,
+    gamePlayedNot,
+    gamePlayedYes,
+    gameProblemNewer,
+    gameProblemUnreadable,
+    gameProjectGone,
+    gamePurposeFun,
+    gamePurposeLearn,
+    gamePurposeSell,
+    gamePurposeShow,
+    gamePurposeTitle,
+    gamePurposeWhy,
+    gameQuestionOf,
+    gameReadyAgain,
+    gameReadyBrowser,
+    gameReadyFound,
+    gameReadyGet,
+    gameReadyHave,
+    gameReadyLooking,
+    gameReadyMissing,
+    gameReadyOther,
+    gameReadyTeach,
+    gameReadyTitle,
+    gameReadyUnknown,
+    gameReasonEasy,
+    gameReasonGenre,
+    gameReasonLevels,
+    gameReasonSlow,
+    gameReasonTargets,
+    gameRetryHint,
+    gameRetryTitle,
+    gameRetryWhy,
+    gameRoughBuild,
+    gameRoughTitle,
+    gameRoughWhy,
+    gameSaveFailed,
+    gameSizeLarge,
+    gameSizeMedium,
+    gameSizeSmall,
+    gameSizeTiny,
+    gameSizeTitle,
+    gameSizeWhy,
+    gameSkillArt,
+    gameSkillCode,
+    gameSkillDesign,
+    gameSkillRelease,
+    gameSkip,
+    gameSpeaksFirst,
+    gameSpeaksMore,
+    gameSpeaksPick,
+    gameSpeaksTitle,
+    gameSpeaksWhy,
+    gameStartFailed,
+    gameStateDone,
+    gameStateLook,
+    gameStateSkipped,
+    gameStepBuild,
+    gameStepDemo,
+    gameStepIdea,
+    gameStepLive,
+    gameStepOf,
+    gameStepPlan,
+    gameStepPolish,
+    gameStepPrototype,
+    gameStepRelease,
+    gameStyleClay,
+    gameStyleDrawn,
+    gameStyleLowpoly,
+    gameStylePaper,
+    gameStylePixel,
+    gameStyleRealistic,
+    gameStyleShapes,
+    gameStyleTitle,
+    gameStyleToon,
+    gameStyleWhy,
+    gameTitle,
+    gameWayExisting,
+    gameWayHelp,
+    gameWayIdea,
+    gameWayPicture,
+    gameWorkAgent,
+    gameWorkCode,
+    gameWorkTitle,
+    gameWorkVisual,
+    gameWorkWhy,
     handoverQuit,
     handoverRunBothFolders,
     handoverRunBusy,
@@ -359495,6 +368956,268 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "fseventsdTurnedOffTitle": ["computer"],
     "fseventsdTurningOff": [],
     "fseventsdUnconfirmed": [],
+    "gameAndroidNote": [],
+    "gameArtistFree": [],
+    "gameArtistHelpers": [],
+    "gameArtistMe": [],
+    "gameArtistTitle": [],
+    "gameArtistWhy": [],
+    "gameAskHelp": [],
+    "gameBack": [],
+    "gameChangeAnswers": [],
+    "gameCheckDemo": [],
+    "gameCheckEngineChosen": [],
+    "gameCheckEngineReady": [],
+    "gameCheckEngineRuns": [],
+    "gameCheckExplained": [],
+    "gameCheckHelpLevel": [],
+    "gameCheckKind": [],
+    "gameCheckPictureOwners": [],
+    "gameCheckPitch": [],
+    "gameCheckPlatforms": [],
+    "gameCheckRough": [],
+    "gameCheckStyle": [],
+    "gameConsoleNote": [],
+    "gameContinue": [],
+    "gameCreate": [],
+    "gameDemoTitle": [],
+    "gameDemoWhy": [],
+    "gameDoneMissing": [],
+    "gameDoneOk": [],
+    "gameDoneTitle": [],
+    "gameDoneUntested": [],
+    "gameDraftDemo": ["folder", "name"],
+    "gameDraftHelp": ["folder", "name", "question"],
+    "gameDraftInstall": ["engine", "name"],
+    "gameDraftPlan": ["folder", "name"],
+    "gameDraftRough": ["folder", "name"],
+    "gameEngineAlso": [],
+    "gameEngineChosen": [],
+    "gameEngineClose": [],
+    "gameEngineNoFit": [],
+    "gameEngineNone": [],
+    "gameEngineNoneFits": [],
+    "gameEngineNoneSub": [],
+    "gameEngineOther": [],
+    "gameEngineOtherLabel": [],
+    "gameEngineOtherSub": [],
+    "gameEngineOwnWay": [],
+    "gameEnginePick": [],
+    "gameEnginePickSub": ["count"],
+    "gameEngineTitle": [],
+    "gameEngineUse": ["engine"],
+    "gameEngineWhy": [],
+    "gameFeatureBigWorld": [],
+    "gameFeatureManyUnits": [],
+    "gameFeatureMultiplayer": [],
+    "gameFeaturePhysics": [],
+    "gameFeatureStoryChoices": [],
+    "gameFeatureTopGraphics": [],
+    "gameFeaturesNone": [],
+    "gameFeaturesTitle": [],
+    "gameFeaturesWhy": [],
+    "gameFeelingCalm": [],
+    "gameFeelingCurious": [],
+    "gameFeelingMoved": [],
+    "gameFeelingPowerful": [],
+    "gameFeelingSilly": [],
+    "gameFeelingTense": [],
+    "gameFeelingsTitle": [],
+    "gameFeelingsWhy": [],
+    "gameFilesAt": ["folder"],
+    "gameFolderRefused": ["path"],
+    "gameGenreAction2d": [],
+    "gameGenreAction3d": [],
+    "gameGenrePuzzle2d": [],
+    "gameGenreRoguelike2d": [],
+    "gameGenreRpg2d": [],
+    "gameGenreSmall3d": [],
+    "gameGenreStory": [],
+    "gameGenreStrategy3d": [],
+    "gameGenreTitle": [],
+    "gameGenreWhy": [],
+    "gameGoOn": ["step"],
+    "gameGoOnAnyway": ["step"],
+    "gameHoursFew": [],
+    "gameHoursMany": [],
+    "gameHoursSome": [],
+    "gameHoursTitle": [],
+    "gameHoursWhy": [],
+    "gameIdea1": [],
+    "gameIdea2": [],
+    "gameIdea3": [],
+    "gameIdea4": [],
+    "gameIdea5": [],
+    "gameIdea6": [],
+    "gameIdea7": [],
+    "gameIdea8": [],
+    "gameIdea9": [],
+    "gameIdeasMore": [],
+    "gameIdeasShow": [],
+    "gameKeepGoing": [],
+    "gameLanguageNone": [],
+    "gameLanguageTitle": [],
+    "gameLanguageWhy": [],
+    "gameLevelComfortable": [],
+    "gameLevelLittle": [],
+    "gameLevelNever": [],
+    "gameLevelProfessional": [],
+    "gameLevelsAllNew": [],
+    "gameLevelsTitle": [],
+    "gameLevelsWhy": [],
+    "gameLoadFailed": [],
+    "gameLook2d": [],
+    "gameLook3d": [],
+    "gameLookRealistic": [],
+    "gameLookTitle": [],
+    "gameLookWhy": [],
+    "gameMissingNote": [],
+    "gameMultiplayerNote": [],
+    "gameMyPick": [],
+    "gameNameDefault": [],
+    "gameNameHint": [],
+    "gameNameLabel": [],
+    "gameNewTitle": [],
+    "gameNewWhy": [],
+    "gameNotKept": [],
+    "gameNotSure": [],
+    "gameNoteConsole": [],
+    "gameNoteExperimental": ["place"],
+    "gameNoteGenre": [],
+    "gameNoteGodotWeb": [],
+    "gameNoteHeavy": [],
+    "gameNoteLook": [],
+    "gameNoteNoTarget": ["place"],
+    "gameNoteUsed": [],
+    "gameNoteWrapper": ["place"],
+    "gameOpenPath": [],
+    "gameOpenPathWords": [],
+    "gameOwnPages": ["pages"],
+    "gamePaletteCandy": [],
+    "gamePaletteDusk": [],
+    "gamePaletteForest": [],
+    "gamePaletteInk": [],
+    "gamePaletteTitle": [],
+    "gamePaletteWhy": [],
+    "gamePartEngine": [],
+    "gamePartLook": [],
+    "gamePartMood": [],
+    "gamePartRough": [],
+    "gamePartSize": [],
+    "gamePartYou": [],
+    "gamePathMissing": [],
+    "gamePathNewer": [],
+    "gamePathUnreadable": [],
+    "gamePickMany": [],
+    "gamePictureFailed": [],
+    "gamePictureGone": [],
+    "gamePictureKindRefused": [],
+    "gamePictureMine": [],
+    "gamePictureOther": [],
+    "gamePictureTooLarge": [],
+    "gamePicturesAddMine": [],
+    "gamePicturesAddOther": [],
+    "gamePicturesElsewhere": [],
+    "gamePicturesFull": [],
+    "gamePicturesTitle": [],
+    "gamePicturesWhy": [],
+    "gamePitchHint": [],
+    "gamePitchTitle": [],
+    "gamePitchWhy": [],
+    "gamePlanDemo": [],
+    "gamePlanTitle": [],
+    "gamePlanWhole": [],
+    "gamePlanWhy": [],
+    "gamePlatformAndroid": [],
+    "gamePlatformConsole": [],
+    "gamePlatformWeb": [],
+    "gamePlatformsTitle": [],
+    "gamePlatformsWhy": [],
+    "gamePlayedChange": [],
+    "gamePlayedNot": [],
+    "gamePlayedYes": [],
+    "gameProblemNewer": [],
+    "gameProblemUnreadable": [],
+    "gameProjectGone": [],
+    "gamePurposeFun": [],
+    "gamePurposeLearn": [],
+    "gamePurposeSell": [],
+    "gamePurposeShow": [],
+    "gamePurposeTitle": [],
+    "gamePurposeWhy": [],
+    "gameQuestionOf": ["number", "total"],
+    "gameReadyAgain": [],
+    "gameReadyBrowser": [],
+    "gameReadyFound": [],
+    "gameReadyGet": [],
+    "gameReadyHave": [],
+    "gameReadyLooking": [],
+    "gameReadyMissing": [],
+    "gameReadyOther": [],
+    "gameReadyTeach": [],
+    "gameReadyTitle": ["engine"],
+    "gameReadyUnknown": [],
+    "gameReasonEasy": [],
+    "gameReasonGenre": ["thing"],
+    "gameReasonLevels": [],
+    "gameReasonSlow": [],
+    "gameReasonTargets": ["places"],
+    "gameRetryHint": [],
+    "gameRetryTitle": [],
+    "gameRetryWhy": [],
+    "gameRoughBuild": [],
+    "gameRoughTitle": [],
+    "gameRoughWhy": [],
+    "gameSaveFailed": [],
+    "gameSizeLarge": [],
+    "gameSizeMedium": [],
+    "gameSizeSmall": [],
+    "gameSizeTiny": [],
+    "gameSizeTitle": [],
+    "gameSizeWhy": [],
+    "gameSkillArt": [],
+    "gameSkillCode": [],
+    "gameSkillDesign": [],
+    "gameSkillRelease": [],
+    "gameSkip": [],
+    "gameSpeaksFirst": ["language"],
+    "gameSpeaksMore": [],
+    "gameSpeaksPick": [],
+    "gameSpeaksTitle": [],
+    "gameSpeaksWhy": [],
+    "gameStartFailed": [],
+    "gameStateDone": [],
+    "gameStateLook": [],
+    "gameStateSkipped": [],
+    "gameStepBuild": [],
+    "gameStepDemo": [],
+    "gameStepIdea": [],
+    "gameStepLive": [],
+    "gameStepOf": ["step", "total"],
+    "gameStepPlan": [],
+    "gameStepPolish": [],
+    "gameStepPrototype": [],
+    "gameStepRelease": [],
+    "gameStyleClay": [],
+    "gameStyleDrawn": [],
+    "gameStyleLowpoly": [],
+    "gameStylePaper": [],
+    "gameStylePixel": [],
+    "gameStyleRealistic": [],
+    "gameStyleShapes": [],
+    "gameStyleTitle": [],
+    "gameStyleToon": [],
+    "gameStyleWhy": [],
+    "gameTitle": [],
+    "gameWayExisting": [],
+    "gameWayHelp": [],
+    "gameWayIdea": [],
+    "gameWayPicture": [],
+    "gameWorkAgent": [],
+    "gameWorkCode": [],
+    "gameWorkTitle": [],
+    "gameWorkVisual": [],
+    "gameWorkWhy": [],
     "handoverQuit": [],
     "handoverRunBothFolders": ["from", "to"],
     "handoverRunBusy": ["to"],
@@ -375359,6 +385082,20 @@ ${FRAME_KEYBOARD_SCRIPT}
       repeat: false,
       risk: "navigate",
       keys: [{ key: ",", meta: true }]
+    },
+    // The path from an idea to a finished game (docs/game-path.md): chosen by name, no default key.
+    "game.open": {
+      get label() {
+        return gameOpenPath();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(gameOpenPathWords());
+      }
     },
     // Chosen by name, and from the app menu's Keyboard Settings…, which no
     // change of keys can take away.
