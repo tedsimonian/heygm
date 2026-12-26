@@ -1,11 +1,11 @@
 # Public CI and release access
 
-`heygm-apps` is the new home for development, pull requests, batches and releases after cutover.
+`heygm` is the new home for development, pull requests, batches and releases after cutover.
 The existing private repository keeps running until that switch.
 
 ## Pull requests and runners
 
-`heygm-apps` is public and open to pull requests from everyone: pull request creation is set to all, and forking is on.
+`heygm` is public and open to pull requests from everyone: pull request creation is set to all, and forking is on.
 Set fork run approval to require approval for all external contributors, and read it back ("Outside contributors").
 Read back effective access, including team and organization grants, rather than using the displayed account role alone.
 The swept batch accepts only pull requests whose head repository is the current repository, from its reserved branch prefix into the default base branch.

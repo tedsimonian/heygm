@@ -1,6 +1,6 @@
 ---
 title: What it is
-description: A plain explanation of the harness, the Director and the journey.
+description: A plain explanation of the harness, the GM and the journey.
 status: planned
 ---
 
@@ -13,8 +13,8 @@ An AI model is like a strong horse. A harness is the gear that lets the horse pu
 ## How it will feel to use
 
 1. You open the app and say what you want to make. "I don't know yet" is a fine answer.
-2. The **Director** asks you simple questions, one at a time.
-3. The Director gives work to other helpers. They stay out of sight. If you are curious, you can click on one and watch it work.
+2. The **GM** asks you simple questions, one at a time.
+3. The GM gives work to other helpers. They stay out of sight. If you are curious, you can click on one and watch it work.
 4. You get something to look at or play.
 5. You say keep it, change it, or skip it.
 

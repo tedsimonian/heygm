@@ -49,7 +49,7 @@ async function find(readings: Reading[]) {
     paginate: async (method: symbol, parameters: Record<string, unknown>) => {
       expect(parameters).toMatchObject({
         owner: "tedsimonian",
-        repo: "heygm-apps",
+        repo: "heygm",
         run_id: 47240127936,
       });
       if (method === listJobsForWorkflowRun) {
@@ -63,7 +63,7 @@ async function find(readings: Reading[]) {
   };
   const result = findSignedZip({
     github,
-    repo: { owner: "tedsimonian", repo: "heygm-apps" },
+    repo: { owner: "tedsimonian", repo: "heygm" },
     runId: 47240127936,
     pause: async (ms) => {
       pauses.push(ms);

@@ -5,7 +5,7 @@
       "head_branch": "inf/take-over-open-the-android-pr-from-the-fork-97ab",
       "conclusion": "action_required",
       "run_attempt": 1,
-      "head_repository": { "full_name": "contributor/heygm-apps" }
+      "head_repository": { "full_name": "contributor/heygm" }
     },
     {
       "id": 47123185073,

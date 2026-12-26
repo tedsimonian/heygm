@@ -56,7 +56,7 @@ const refused = batch91.jobs.find((job) => job.id === UNPLACED_91) as Job;
 const refusedWords = batch91.annotations[String(UNPLACED_91)] ?? [];
 const placed = batch91.jobs.find((job) => (job.runner_id ?? 0) > 0) as Job;
 
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const RUN = 46700000001;
 const SHA = "5".repeat(40);
 const SUITE = 70001;

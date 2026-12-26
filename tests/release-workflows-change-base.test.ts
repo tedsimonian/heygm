@@ -489,7 +489,7 @@ describe("the change's base (ci.yml)", () => {
     // request runs the same workflow; neither is a batch version.
     const api = await standIn({
       runs: [
-        batchRun(fork, { from: "contributor/heygm-apps" }),
+        batchRun(fork, { from: "contributor/heygm" }),
         batchRun(task, { branch: "inf/copy-on-select-setting-10dc" }),
       ],
     });
@@ -881,7 +881,7 @@ describe("the change's base (ci.yml)", () => {
         },
         "passed in a fork": {
           counts: false,
-          run: (sha) => checked(sha, "success", "success", { from: "contributor/heygm-apps" }),
+          run: (sha) => checked(sha, "success", "success", { from: "contributor/heygm" }),
         },
       };
       const names = Object.keys(states);
