@@ -1,0 +1,3 @@
+# The owner reviews every file. With the main branch's rule on, nothing from
+# anyone else merges without the owner's approval (docs/contributions.md).
+* @tedsimonian

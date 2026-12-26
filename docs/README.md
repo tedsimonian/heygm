@@ -159,6 +159,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 
 - `fleet.md`: how projects are set up, configured and removed, and how delivery and autonomy are enforced.
 - `forge.md`: where a project lives, pull requests, saved change stories, batches and verification requests.
+- `contributions.md`: what enforces `CONTRIBUTING.md`, the GitHub settings only the owner can turn on, and where the rules come from.
 - `public-ci.md`: public CI admission and release credential boundaries.
 - `outside-intake.md`:
   the daily intake rounds that answer outside issues and pull requests,
