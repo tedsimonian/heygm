@@ -31,7 +31,7 @@
   "refuseNoUpdateIsAvailable": "Kein Update verfügbar",
   "refuseNoUpdateIsSavingWorkNow": "Gerade sichert kein Update Arbeit",
   "refuseNothingIsBeingFound": "In dieser Karte wird gerade nichts gesucht",
-  "refuseOnlyOneFirstMate": "Hier gibt es nur einen ersten Offizier",
+  "refuseOnlyOneFirstMate": "Hier gibt es nur einen GM",
   "refuseRunbooksFolderOn": "Dein Leitfäden-Ordner ist auf {computer}",
   "refuseSecretsIsNotInThisBuild": "Geheimnisse ist in diesem Build nicht enthalten",
   "refuseSecretsTab": "Geheimnisse",

@@ -95,7 +95,7 @@ test("a panel's status mark opens, closes and presses from the keyboard", async 
   await expect.poll(details).toBeNull();
   expect(document.activeElement).toBe(mark());
 
-  // Section: Space opens them again; Tab to Ask the first mate and Enter sends it once.
+  // Section: Space opens them again; Tab to Ask the GM and Enter sends it once.
   await userEvent.keyboard(" ");
   await expect.poll(details).not.toBeNull();
   await expect.poll(() => document.activeElement?.textContent).toBe(BACKGROUND_RETRY);

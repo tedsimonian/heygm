@@ -420,7 +420,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
         h.supervisor.settling.approvals.endAuthorization(
           h.taskId,
           "revoked",
-          "the captain withdrew it",
+          "the user withdrew it",
         );
       if (approval === "was ended by guidance") {
         await h.supervisor.steer.steerCrewmate(h.taskId, "Add a footer as well", "captain");
@@ -502,11 +502,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.forge.refuse = undefined;
     h.crewmate.finishPrompt();
     await tick();
-    h.supervisor.settling.approvals.endAuthorization(
-      h.taskId,
-      "revoked",
-      "the captain withdrew it",
-    );
+    h.supervisor.settling.approvals.endAuthorization(h.taskId, "revoked", "the user withdrew it");
     const now = Date.now();
     await h.supervisor.settling.kept.reconcileUnsettledSends(now);
     expect(h.tasks.unresolvedMergeSends().map((record) => record.id)).toContain(h.taskId);
@@ -529,11 +525,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.forge.refuse = undefined;
     h.crewmate.finishPrompt();
     await tick();
-    h.supervisor.settling.approvals.endAuthorization(
-      h.taskId,
-      "revoked",
-      "the captain withdrew it",
-    );
+    h.supervisor.settling.approvals.endAuthorization(h.taskId, "revoked", "the user withdrew it");
     expect(h.authorization()?.attempt?.task).toBe(reference);
     const now = Date.now();
     h.forge.failedTasks.set(reference, null);

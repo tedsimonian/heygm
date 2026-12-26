@@ -176,7 +176,7 @@ describe("correcting a required action's words", () => {
       reason: "Late",
       operationId: "op-late",
       sameAction: true,
-      by: { actor: "firstmate", label: "your first mate" },
+      by: { actor: "firstmate", label: "your GM" },
       presented: false,
     });
     expect(completed).toMatchObject({ effect: "refused" });

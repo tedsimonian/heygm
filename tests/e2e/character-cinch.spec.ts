@@ -41,8 +41,8 @@ async function watch(page: Page): Promise<void> {
       folding = event.folding === true;
     });
     const sample = () => {
-      const face = document.querySelector<HTMLCanvasElement>('canvas[aria-label^="First mate - "]')
-        ?.dataset.face;
+      const face = document.querySelector<HTMLCanvasElement>('canvas[aria-label^="GM - "]')?.dataset
+        .face;
       const last = faces.at(-1);
       if (face && (last?.face !== face || last.folding !== folding)) faces.push({ folding, face });
       requestAnimationFrame(sample);
@@ -83,7 +83,7 @@ test("the GM's screen shows it thinking while it shortens its conversation", asy
     await turnEnded(page);
     await closeOpenCards(page);
     await restart(page);
-    const character = page.getByRole("img", { name: /^First mate - / });
+    const character = page.getByRole("img", { name: /^GM - / });
 
     await say(page, `hello ${CONTEXT_OVERFLOW_PROMPT_MARKER} ${ANSWER_PROMPT_MARKER}`);
     // The shortening starts inside the turn, and the stand-in holds its summary.

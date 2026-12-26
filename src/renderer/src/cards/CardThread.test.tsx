@@ -89,7 +89,7 @@ describe("card thread messages", () => {
             who: "firstmate",
             text: "For the record.",
             at: 3,
-            contributor: { actor: "firstmate", label: "your first mate" },
+            contributor: { actor: "firstmate", label: "your GM" },
             clarification: true,
           },
         ]}
@@ -101,7 +101,7 @@ describe("card thread messages", () => {
     expect(said).toEqual([
       "Revised by the crewmate on DOP-208",
       "Written by the crewmate on DOP-208",
-      "Written by your first mate, after the card closed",
+      "Written by your GM, after the card closed",
     ]);
   });
 
@@ -139,7 +139,7 @@ describe("an ended card's thread", () => {
         messages={[
           { id: 1, cardId: "c", who: "captain", text: "start a planning crewmate", at: 10 },
           { id: 2, cardId: "c", who: "crewmate", text: "I passed your words on.", at: 20 },
-          { id: 3, cardId: "c", who: "host", text: "Your first mate started INF-9 here.", at: 40 },
+          { id: 3, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 40 },
         ]}
         ended={<p data-ended-line="">ended</p>}
         endedAt={30}
@@ -147,7 +147,7 @@ describe("an ended card's thread", () => {
     );
     const at = (needle: string) => markup.indexOf(needle);
     expect(at("I passed your words on.")).toBeLessThan(at("data-ended-line"));
-    expect(at("data-ended-line")).toBeLessThan(at("Your first mate started INF-9"));
+    expect(at("data-ended-line")).toBeLessThan(at("Your GM started INF-9"));
   });
 
   // Only a revision's line carries change links, so only an old one says
@@ -157,13 +157,13 @@ describe("an ended card's thread", () => {
       <MessageList
         messages={[
           { id: 1, cardId: "c", who: "host", text: "revised: The meter plan", at: 1 },
-          { id: 2, cardId: "c", who: "host", text: "Your first mate started INF-9 here.", at: 2 },
+          { id: 2, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 2 },
         ]}
       />,
     );
     expect(markup.match(/data-revision-unavailable/g)).toHaveLength(1);
     expect(markup.indexOf("data-revision-unavailable")).toBeLessThan(
-      markup.indexOf("Your first mate started INF-9"),
+      markup.indexOf("Your GM started INF-9"),
     );
   });
 });

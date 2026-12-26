@@ -428,7 +428,7 @@ describe("Firstmate account choices", () => {
   });
 
   // INF-9071 part 1: one-active providers (Antigravity) list only the active account
-  // in the First mate account picker, and offer Make active in non-active rows' menus.
+  // in the GM account picker, and offer Make active in non-active rows' menus.
   it("lists only the active account for a one-active provider and offers Make active on non-active rows", () => {
     const ag = (id: string, label: string, extra: Partial<AccountView> = {}): AccountView => ({
       ...account,

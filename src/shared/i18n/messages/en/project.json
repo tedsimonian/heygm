@@ -57,7 +57,7 @@
   "projectFilesRuleDelete": "This automation comes from {json} and {md} in the project's repository. Remove those files from its default branch to delete it.",
   "projectFilesRuleRefused": "This automation comes from {json} and {md} in the project's repository. Change those files on its default branch to change it.",
   "projectFilesRunbookPartCrew": "crew sections",
-  "projectFilesRunbookPartGuide": "first-mate guide",
+  "projectFilesRunbookPartGuide": "GM guide",
   "projectFilesRunbookPartManifest": "manifest",
   "projectFilesRunbookPartOther": "other files",
   "projectFilesRunbookPartSkills": "skills",

@@ -1231,6 +1231,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     placed.through = through;
     placed.kept = through;
     placed.ended = through;
+    placed.unwritten = undefined;
     placed.placeFrom = "count";
     // The earlier conversation's reports and open calls are not this one's.
     placed.replays = [];
@@ -1268,6 +1269,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     placed.through = first - 1;
     placed.kept = Math.min(placed.kept, placed.through);
     placed.ended = Math.min(placed.ended, placed.through);
+    placed.unwritten = undefined;
     await placed.ledger.keepPlace(placed.kept, placed.ended);
   }
 

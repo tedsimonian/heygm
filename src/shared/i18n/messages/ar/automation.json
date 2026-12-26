@@ -11,7 +11,7 @@
   "automationDaysWeekends": "عطلات نهاية الأسبوع",
   "automationEventsSkipped": "أحداث متخطاة",
   "automationKeptOffer": "الأتمتة تجيب الآن عن «{offer}» بـ«{choice}»، دون بطاقة - {rule}",
-  "automationLooksFailing": "فشلت كل محاولة للبحث عن أحداث جديدة منذ {since}، لذا لا يصل أي جديد إلى نائب القبطان. ستعمل من جديد تلقائيًا بمجرد نجاح إحدى المحاولات.",
+  "automationLooksFailing": "فشلت كل محاولة للبحث عن أحداث جديدة منذ {since}، لذا لا يصل أي جديد إلى GM. ستعمل من جديد تلقائيًا بمجرد نجاح إحدى المحاولات.",
   "automationLooksFailingAnswer": "أحدث رد: {reason}",
   "automationNotesCarried": "تغيّرت ملاحظات الأتمتة \"{rule}\" بعد أن سُلّمت لهذه المهمة؛ والأسطر التي أضافتها ولا تحويها الملاحظات الأحدث تذهب إلى المهمة التالية التي تخدمها",
   "automationPanelActiveCount": {
@@ -59,7 +59,7 @@
     "other": "{count} حدث، {date}"
   },
   "automationRunSkippedState": "متخطّى",
-  "automationScreenedNote": "لم تُرسل إلى نائب القبطان: قرأ نموذج القرارات هذه الأحداث على أنها بوضوح لا تحقق شرط «فقط إذا» في هذه الأتمتة.",
+  "automationScreenedNote": "لم تُرسل إلى GM: قرأ نموذج القرارات هذه الأحداث على أنها بوضوح لا تحقق شرط «فقط إذا» في هذه الأتمتة.",
   "automationStartedTask": "بدأت أثناء الرد على الأتمتة «{name}»",
   "automationStartedTaskUnnamed": "بدأت أثناء الرد على أتمتة",
   "automationStateCompleted": "تمت",
@@ -68,7 +68,7 @@
   "automationStateFailing": "تفشل",
   "automationStatePaused": "متوقفة مؤقتًا",
   "automationWaitsFor": "فقط إذا",
-  "automationWaitsForNote": "لا يتصرف نائب القبطان إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى نائب القبطان ويبقى مدرجًا في سجل هذه الأتمتة.",
+  "automationWaitsForNote": "لا يتصرف GM إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى GM ويبقى مدرجًا في سجل هذه الأتمتة.",
   "automationWaitsForPlaceholder": "كل حدث",
   "automationWhenDaily": "كل يوم الساعة {times}",
   "automationWhenEventUnknown": "عند حدوث شيء في تكامل غير متصل الآن",

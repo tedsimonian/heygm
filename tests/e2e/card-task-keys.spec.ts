@@ -1183,7 +1183,7 @@ test("a first mate card's head names its tasks' projects, each opening its summa
 
     await test.step("the head names both projects before first mate, and no task", async () => {
       await expect(head.locator("[data-project-key-part]")).toHaveText(["APP", "WEB"]);
-      await expect(head.locator("[data-card-meta]")).toHaveText("first mate");
+      await expect(head.locator("[data-card-meta]")).toHaveText("GM");
       await expect(head.locator("[data-task-key]")).toHaveCount(0);
     });
 

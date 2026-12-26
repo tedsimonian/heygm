@@ -1,6 +1,6 @@
 {
   "crewAPart": "جزء",
-  "crewFirstmateLabel": "نائب القبطان - {state}",
+  "crewFirstmateLabel": "GM - {state}",
   "crewLabelReview": "مراجعة: {name}",
   "crewLabels": "تسميات الطاقم",
   "crewNextComputers": "الحواسيب التالية",
@@ -22,7 +22,7 @@
   "crewStateWorking": "يعمل",
   "crewSummaryAnotherTask": "مهمة أخرى",
   "crewSummaryBlockedBy": "تعيقها",
-  "crewSummaryFirstmate": "نائب القبطان",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "جزء من",
   "crewSummaryParts": "الأجزاء",
   "crewSummaryReviewing": "يراجع",

@@ -11,12 +11,15 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Import from the First Mate terminal tool.** Removed.
 - **Community links and translated readmes.** Removed, because they led to the original project's pages.
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
-- **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
+- **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. Our own checks for pull requests are new: `docs/contributions.md`.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes.
-- **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
+- **Game code.** Added our own skill, `game-code`, a page of facts for choosing a coding language.
+- **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
+- **The GM.** The agent the person talks to is called the GM in every language.
+- **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 - **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.
@@ -25,7 +28,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## Not changed yet
 
 - The pictures in `docs-site/` and `resources/readme/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
-- The words "first mate", "crewmate" and "captain".
+- The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "crew" and "you".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
 ## Tests that still fail

@@ -11,7 +11,7 @@
   "automationDaysWeekends": "Nos fins de semana",
   "automationEventsSkipped": "Eventos ignorados",
   "automationKeptOffer": "A automação agora responde a “{offer}” com “{choice}”, sem cartão - {rule}",
-  "automationLooksFailing": "Toda verificação de novos eventos falha desde {since}, então nada novo chega ao seu imediato. Ela volta a funcionar sozinha assim que uma verificação der certo.",
+  "automationLooksFailing": "Toda verificação de novos eventos falha desde {since}, então nada novo chega ao seu GM. Ela volta a funcionar sozinha assim que uma verificação der certo.",
   "automationLooksFailingAnswer": "A resposta mais recente: {reason}",
   "automationNotesCarried": "As notas da automação \"{rule}\" mudaram depois de serem entregues a esta tarefa; as linhas que ela acrescentou e que faltam nas notas mais novas vão para a próxima tarefa dessa automação",
   "automationPanelActiveCount": {
@@ -47,7 +47,7 @@
     "other": "{count} eventos, {date}"
   },
   "automationRunSkippedState": "Ignorado",
-  "automationScreenedNote": "Não enviado ao seu imediato: o modelo de decisão leu estes eventos como claramente fora da condição Somente se desta automação.",
+  "automationScreenedNote": "Não enviado ao seu GM: o modelo de decisão leu estes eventos como claramente fora da condição Somente se desta automação.",
   "automationStartedTask": "Iniciada ao responder à automação “{name}”",
   "automationStartedTaskUnnamed": "Iniciada ao responder a uma automação",
   "automationStateCompleted": "Concluída",
@@ -56,7 +56,7 @@
   "automationStateFailing": "Com falha",
   "automationStatePaused": "Pausada",
   "automationWaitsFor": "Somente se",
-  "automationWaitsForNote": "Seu imediato só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu imediato e continua no histórico desta automação.",
+  "automationWaitsForNote": "Seu GM só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu GM e continua no histórico desta automação.",
   "automationWaitsForPlaceholder": "Todo evento",
   "automationWhenDaily": "Todo dia às {times}",
   "automationWhenEventUnknown": "Quando algo acontece em uma integração não conectada agora",

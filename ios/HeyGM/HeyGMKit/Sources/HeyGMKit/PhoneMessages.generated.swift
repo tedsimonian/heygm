@@ -2568,6 +2568,7 @@ public enum PhoneMessages {
     public static func `feedTagCheckFinished`(`count`: Int, `project`: String) -> String { PhoneWords.format("feedTagCheckFinished", [`count`, `project`]) }
     public static func `feedTagCheckFinishedMissed`(`count`: Int, `missed`: String, `project`: String) -> String { PhoneWords.format("feedTagCheckFinishedMissed", [`count`, `missed`, `project`]) }
     public static func `feedUndelivered`(`why`: String) -> String { PhoneWords.format("feedUndelivered", [`why`]) }
+    public static func `feedUnknownWorkingCopiesKept`(`names`: String) -> String { PhoneWords.format("feedUnknownWorkingCopiesKept", [`names`]) }
     public static func `feedUnsafeDataReaderReported`() -> String { PhoneWords.format("feedUnsafeDataReaderReported", []) }
     public static func `feedUpdated`(`text`: String) -> String { PhoneWords.format("feedUpdated", [`text`]) }
     public static func `feedWorkHoursCleared`(`computer`: String, `who`: String) -> String { PhoneWords.format("feedWorkHoursCleared", [`computer`, `who`]) }
@@ -2851,12 +2852,15 @@ public enum PhoneMessages {
     public static func `gamePurposeWhy`() -> String { PhoneWords.format("gamePurposeWhy", []) }
     public static func `gameQuestionOf`(`number`: String, `total`: String) -> String { PhoneWords.format("gameQuestionOf", [`number`, `total`]) }
     public static func `gameReadyAgain`() -> String { PhoneWords.format("gameReadyAgain", []) }
+    public static func `gameReadyAsk`() -> String { PhoneWords.format("gameReadyAsk", []) }
     public static func `gameReadyBrowser`() -> String { PhoneWords.format("gameReadyBrowser", []) }
     public static func `gameReadyFound`() -> String { PhoneWords.format("gameReadyFound", []) }
     public static func `gameReadyGet`() -> String { PhoneWords.format("gameReadyGet", []) }
     public static func `gameReadyHave`() -> String { PhoneWords.format("gameReadyHave", []) }
+    public static func `gameReadyLook`() -> String { PhoneWords.format("gameReadyLook", []) }
     public static func `gameReadyLooking`() -> String { PhoneWords.format("gameReadyLooking", []) }
     public static func `gameReadyMissing`() -> String { PhoneWords.format("gameReadyMissing", []) }
+    public static func `gameReadyNeeds`(`engine`: String, `tool`: String) -> String { PhoneWords.format("gameReadyNeeds", [`engine`, `tool`]) }
     public static func `gameReadyOther`() -> String { PhoneWords.format("gameReadyOther", []) }
     public static func `gameReadyTeach`() -> String { PhoneWords.format("gameReadyTeach", []) }
     public static func `gameReadyTitle`(`engine`: String) -> String { PhoneWords.format("gameReadyTitle", [`engine`]) }
@@ -3658,6 +3662,7 @@ public enum PhoneMessages {
     public static func `mergeStartHoldUnread`(`id`: String) -> String { PhoneWords.format("mergeStartHoldUnread", [`id`]) }
     public static func `mergeStartSet`(`id`: String) -> String { PhoneWords.format("mergeStartSet", [`id`]) }
     public static func `mergeStartSetItem`(`id`: String, `item`: String) -> String { PhoneWords.format("mergeStartSetItem", [`id`, `item`]) }
+    public static func `mergeUnsureAsks`() -> String { PhoneWords.format("mergeUnsureAsks", []) }
     public static func `mergeWaitsForReview`() -> String { PhoneWords.format("mergeWaitsForReview", []) }
     public static func `mergedAt`(`at`: String) -> String { PhoneWords.format("mergedAt", [`at`]) }
     public static func `mergedChangeNewerOn`(`change`: String, `place`: String) -> String { PhoneWords.format("mergedChangeNewerOn", [`change`, `place`]) }
@@ -9534,6 +9539,17 @@ public enum PhoneMessages {
     public static func `settleFollowupDeferred`() -> String { PhoneWords.format("settleFollowupDeferred", []) }
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
+    public static func `settleGameCheckCouldNotTell`() -> String { PhoneWords.format("settleGameCheckCouldNotTell", []) }
+    public static func `settleGameCheckEarlier`() -> String { PhoneWords.format("settleGameCheckEarlier", []) }
+    public static func `settleGameCheckFailed`() -> String { PhoneWords.format("settleGameCheckFailed", []) }
+    public static func `settleGameCheckLabel`() -> String { PhoneWords.format("settleGameCheckLabel", []) }
+    public static func `settleGameCheckNotPlayed`() -> String { PhoneWords.format("settleGameCheckNotPlayed", []) }
+    public static func `settleGameCheckPartlyTested`() -> String { PhoneWords.format("settleGameCheckPartlyTested", []) }
+    public static func `settleGameCheckPassed`() -> String { PhoneWords.format("settleGameCheckPassed", []) }
+    public static func `settleGameCheckRowCouldNotTell`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowCouldNotTell", [`what`]) }
+    public static func `settleGameCheckRowFailed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowFailed", [`what`]) }
+    public static func `settleGameCheckRowNotTested`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowNotTested", [`what`]) }
+    public static func `settleGameCheckRowPassed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowPassed", [`what`]) }
     public static func `settleHoldAllowance`() -> String { PhoneWords.format("settleHoldAllowance", []) }
     public static func `settleHoldAlreadyMerged`() -> String { PhoneWords.format("settleHoldAlreadyMerged", []) }
     public static func `settleHoldAnswerTask`() -> String { PhoneWords.format("settleHoldAnswerTask", []) }
@@ -10159,6 +10175,7 @@ public enum PhoneMessages {
     public static func `taskHoldChecks`() -> String { PhoneWords.format("taskHoldChecks", []) }
     public static func `taskHoldCostLimit`() -> String { PhoneWords.format("taskHoldCostLimit", []) }
     public static func `taskHoldDecisions`() -> String { PhoneWords.format("taskHoldDecisions", []) }
+    public static func `taskHoldGameCheck`() -> String { PhoneWords.format("taskHoldGameCheck", []) }
     public static func `taskHoldLoadLine`() -> String { PhoneWords.format("taskHoldLoadLine", []) }
     public static func `taskHoldParts`() -> String { PhoneWords.format("taskHoldParts", []) }
     public static func `taskHoldProof`() -> String { PhoneWords.format("taskHoldProof", []) }
@@ -13310,6 +13327,7 @@ extension PhoneWords {
         "feedTagCheckFinished": ["count", "project"],
         "feedTagCheckFinishedMissed": ["count", "missed", "project"],
         "feedUndelivered": ["why"],
+        "feedUnknownWorkingCopiesKept": ["names"],
         "feedUnsafeDataReaderReported": [],
         "feedUpdated": ["text"],
         "feedWorkHoursCleared": ["computer", "who"],
@@ -13593,12 +13611,15 @@ extension PhoneWords {
         "gamePurposeWhy": [],
         "gameQuestionOf": ["number", "total"],
         "gameReadyAgain": [],
+        "gameReadyAsk": [],
         "gameReadyBrowser": [],
         "gameReadyFound": [],
         "gameReadyGet": [],
         "gameReadyHave": [],
+        "gameReadyLook": [],
         "gameReadyLooking": [],
         "gameReadyMissing": [],
+        "gameReadyNeeds": ["engine", "tool"],
         "gameReadyOther": [],
         "gameReadyTeach": [],
         "gameReadyTitle": ["engine"],
@@ -14400,6 +14421,7 @@ extension PhoneWords {
         "mergeStartHoldUnread": ["id"],
         "mergeStartSet": ["id"],
         "mergeStartSetItem": ["id", "item"],
+        "mergeUnsureAsks": [],
         "mergeWaitsForReview": [],
         "mergedAt": ["at"],
         "mergedChangeNewerOn": ["change", "place"],
@@ -20276,6 +20298,17 @@ extension PhoneWords {
         "settleFollowupDeferred": [],
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
+        "settleGameCheckCouldNotTell": [],
+        "settleGameCheckEarlier": [],
+        "settleGameCheckFailed": [],
+        "settleGameCheckLabel": [],
+        "settleGameCheckNotPlayed": [],
+        "settleGameCheckPartlyTested": [],
+        "settleGameCheckPassed": [],
+        "settleGameCheckRowCouldNotTell": ["what"],
+        "settleGameCheckRowFailed": ["what"],
+        "settleGameCheckRowNotTested": ["what"],
+        "settleGameCheckRowPassed": ["what"],
         "settleHoldAllowance": [],
         "settleHoldAlreadyMerged": [],
         "settleHoldAnswerTask": [],
@@ -20901,6 +20934,7 @@ extension PhoneWords {
         "taskHoldChecks": [],
         "taskHoldCostLimit": [],
         "taskHoldDecisions": [],
+        "taskHoldGameCheck": [],
         "taskHoldLoadLine": [],
         "taskHoldParts": [],
         "taskHoldProof": [],

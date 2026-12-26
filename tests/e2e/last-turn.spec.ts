@@ -111,8 +111,8 @@ async function recordOnPage(page: Page): Promise<void> {
           }
           if (record.attributeName === "aria-label" && record.target instanceof HTMLCanvasElement) {
             const name = record.target.getAttribute("aria-label") ?? "";
-            if (name.startsWith("First mate - ")) {
-              log.push(`state:${name.slice("First mate - ".length)}`);
+            if (name.startsWith("GM - ")) {
+              log.push(`state:${name.slice("GM - ".length)}`);
             }
           }
           continue;

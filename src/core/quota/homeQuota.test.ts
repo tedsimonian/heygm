@@ -337,7 +337,7 @@ describe("the names a Claude sign-in goes by in the published views", () => {
     await start().quota.refresh("startup");
     new ActivityStore(db).record({
       kind: "info",
-      text: "Your first mate is answering again on sam@example.com.",
+      text: "Your GM is answering again on sam@example.com.",
     });
 
     await store.vault.remove(home.id);
@@ -368,7 +368,7 @@ describe("the names a Claude sign-in goes by in the published views", () => {
       { signIn: "sam@example.com", name: "Account 3" },
     ]);
     expect(db.prepare("SELECT text FROM v_feed_v1").all()).toEqual([
-      { text: "Your first mate is answering again on Account 3." },
+      { text: "Your GM is answering again on Account 3." },
     ]);
   });
 });

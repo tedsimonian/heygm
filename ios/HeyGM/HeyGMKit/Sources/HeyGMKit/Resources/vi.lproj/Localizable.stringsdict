@@ -1274,7 +1274,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Còn %2$ld bước chưa bắt đầu · thuyền phó của bạn vẫn tiếp tục chạy trên %1$@</string>
+      <string>Còn %2$ld bước chưa bắt đầu · GM của bạn vẫn tiếp tục chạy trên %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1386,7 +1386,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld lần sửa chữa vẫn chưa giúp các kiểm tra đạt – thuyền phó của bạn sẽ hỏi bạn muốn làm gì</string>
+      <string>%1$ld lần sửa chữa vẫn chưa giúp các kiểm tra đạt – GM của bạn sẽ hỏi bạn muốn làm gì</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2506,7 +2506,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Thuyền phó của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển.</string>
+      <string>GM của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3458,7 +3458,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Chạy khoảng %1$ld lần mỗi ngày. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.</string>
+      <string>Chạy khoảng %1$ld lần mỗi ngày. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3472,7 +3472,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Kiểm tra mỗi %1$ld phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của thuyền phó, tối đa %2$@ lượt mỗi giờ.</string>
+      <string>Kiểm tra mỗi %1$ld phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của GM, tối đa %2$@ lượt mỗi giờ.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3486,7 +3486,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Chạy khoảng %1$ld lần mỗi tuần. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.</string>
+      <string>Chạy khoảng %1$ld lần mỗi tuần. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập %2$@ qua đăng nhập này.</string>
+      <string>Máy tính của GM. GM và thủy thủ đoàn trên mọi máy tính truy cập %2$@ qua đăng nhập này.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4550,7 +4550,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Thuyền phó của bạn trả lời từ %2$@, và %1$ld mô hình của nguồn này cần một lần kiểm tra mới. Việc kiểm tra có thể dùng token tính phí và chỉ gửi văn bản thử nghiệm, không bao giờ gửi công việc của bạn.</string>
+      <string>GM của bạn trả lời từ %2$@, và %1$ld mô hình của nguồn này cần một lần kiểm tra mới. Việc kiểm tra có thể dùng token tính phí và chỉ gửi văn bản thử nghiệm, không bao giờ gửi công việc của bạn.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>

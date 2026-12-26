@@ -676,13 +676,13 @@ describe("why the work is done", () => {
     const { facts } = recorded(world);
     const english = [
       "2 commits not on the main branch and uncommitted edits, saved",
-      "Release named by the first mate: Version 1.2.3",
+      "Release named by the GM: Version 1.2.3",
     ];
     expect(facts.map((fact) => fact.text)).toEqual(english);
     for (const text of english) expect(closed.text).toContain(text);
     expect(inLanguage("de", () => facts.map(wordedLine))).toEqual([
       "2 Commits nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert",
-      "Vom ersten Offizier genannte Veröffentlichung: Version 1.2.3",
+      "Vom GM genannte Veröffentlichung: Version 1.2.3",
     ]);
   });
 

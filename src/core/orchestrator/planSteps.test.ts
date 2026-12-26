@@ -707,7 +707,7 @@ describe("an approved plan's chain", () => {
     });
 
     it("starts nothing whole while the first mate cannot answer, or when its turn files nothing", async () => {
-      const h = await saved(TWO_PARTS, "your first mate is paused");
+      const h = await saved(TWO_PARTS, "your GM is paused");
       h.supervisor.hostOps.runTaskOp(h.build.id, "start-task");
       await tick();
       expect(h.tasks.get(h.build.id)?.status).toBe("open");

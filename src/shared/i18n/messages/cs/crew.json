@@ -1,6 +1,6 @@
 {
   "crewAPart": "Část",
-  "crewFirstmateLabel": "První důstojník – {state}",
+  "crewFirstmateLabel": "GM – {state}",
   "crewLabelReview": "Posouzení: {name}",
   "crewLabels": "Popisky posádky",
   "crewNextComputers": "Další počítače",
@@ -22,7 +22,7 @@
   "crewStateWorking": "Pracuje",
   "crewSummaryAnotherTask": "jiný úkol",
   "crewSummaryBlockedBy": "Blokováno",
-  "crewSummaryFirstmate": "První důstojník",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "Součást",
   "crewSummaryParts": "Části",
   "crewSummaryReviewing": "Posuzuje",

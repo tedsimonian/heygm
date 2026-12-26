@@ -59,7 +59,7 @@
   "projectFilesRuleDelete": "Ta automatyzacja pochodzi z plików {json} i {md} w repozytorium projektu. Aby ją usunąć, usuń te pliki z jego gałęzi domyślnej.",
   "projectFilesRuleRefused": "Ta automatyzacja pochodzi z plików {json} i {md} w repozytorium projektu. Aby ją zmienić, zmień te pliki na jego gałęzi domyślnej.",
   "projectFilesRunbookPartCrew": "sekcje dla załogi",
-  "projectFilesRunbookPartGuide": "wskazówki dla pierwszego oficera",
+  "projectFilesRunbookPartGuide": "wskazówki dla GM",
   "projectFilesRunbookPartManifest": "manifest",
   "projectFilesRunbookPartOther": "inne pliki",
   "projectFilesRunbookPartSkills": "umiejętności",

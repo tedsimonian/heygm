@@ -411,6 +411,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       standbys?.dispose();
       stopAppPanels();
       services.jobs.disposeAll();
+      services.stopGameChecks();
       services.ticker.stop();
       services.corrections?.stop();
       services.tagging?.stop();

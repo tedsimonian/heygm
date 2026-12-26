@@ -328,25 +328,25 @@ describe("a crewmate tool on a computer that runs work", () => {
     expect(
       await computer.onFollowup?.({ title: "Reproduce", goal: "Done", why: "Issue", issue: 412 }),
     ).toBe(
-      "Refused: the computer where your first mate lives runs an older HeyGM that does not take this follow-up's issue or offer. Nothing was filed.",
+      "Refused: the computer where your GM lives runs an older HeyGM that does not take this follow-up's issue or offer. Nothing was filed.",
     );
     expect(
       await computer.onFollowup?.({ title: "Plan", goal: "Done", why: "Issue", offer: "plan" }),
     ).toBe(
-      "Refused: the computer where your first mate lives runs an older HeyGM that does not take this follow-up's issue or offer. Nothing was filed.",
+      "Refused: the computer where your GM lives runs an older HeyGM that does not take this follow-up's issue or offer. Nothing was filed.",
     );
     expect(await computer.onReport?.("Blocked.", undefined, { waitsOn: ["INF-8802"] })).toBe(
-      "Refused: the computer where your first mate lives runs an older HeyGM that cannot keep a report's waits_on. Nothing was reported; report again without waits_on and name the tasks in your text.",
+      "Refused: the computer where your GM lives runs an older HeyGM that cannot keep a report's waits_on. Nothing was reported; report again without waits_on and name the tasks in your text.",
     );
     await expect(
       Promise.resolve().then(() => computer.onQueryTasks?.({ key: "INF-8730", tag: "^desktop-v" })),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older HeyGM that cannot filter first_tag by tag.",
+      "the computer where your GM lives runs an older HeyGM that cannot filter first_tag by tag.",
     );
     await expect(
       Promise.resolve().then(() => computer.onQueryTasks?.({ status: "open", side_effect: true })),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older HeyGM that cannot list tasks by side_effect.",
+      "the computer where your GM lives runs an older HeyGM that cannot list tasks by side_effect.",
     );
     expect(
       await computer.onFollowup?.({
@@ -356,12 +356,12 @@ describe("a crewmate tool on a computer that runs work", () => {
         markers: ["item:412"],
       }),
     ).toBe(
-      "Refused: the computer where your first mate lives runs an older HeyGM that does not take this follow-up's markers. Nothing was filed.",
+      "Refused: the computer where your GM lives runs an older HeyGM that does not take this follow-up's markers. Nothing was filed.",
     );
     await expect(
       Promise.resolve().then(() => computer.onQueryTasks?.({ marker_prefix: "item:" })),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older HeyGM that cannot list tasks by marker.",
+      "the computer where your GM lives runs an older HeyGM that cannot list tasks by marker.",
     );
     expect(asked).toEqual([]);
 

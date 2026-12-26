@@ -1,6 +1,6 @@
 {
   "crewAPart": "パート",
-  "crewFirstmateLabel": "一等航海士 - {state}",
+  "crewFirstmateLabel": "GM - {state}",
   "crewLabelReview": "レビュー: {name}",
   "crewLabels": "乗組員のラベル",
   "crewNextComputers": "次のコンピューター",
@@ -22,7 +22,7 @@
   "crewStateWorking": "作業中",
   "crewSummaryAnotherTask": "別のタスク",
   "crewSummaryBlockedBy": "待っている作業",
-  "crewSummaryFirstmate": "一等航海士",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "所属",
   "crewSummaryParts": "パート",
   "crewSummaryReviewing": "レビュー中",

@@ -1017,7 +1017,7 @@ export async function startPhoneHome(
           };
           break;
         }
-        // The captain's click on this computer's own enrollment card, after comparing its code with the phone's.
+        // The user's click on this computer's own enrollment card, after comparing its code with the phone's.
         case "POST secrets-confirm": {
           const cards = await core.dispatch("inf:cards:list", []);
           const card = cards.find((one) => one.id.startsWith("card-secrets-enroll-"));

@@ -157,7 +157,7 @@ const STATES: [string, TabState][] = [
     "Its work runs HeyGM 0.8.5, as this computer does",
     onMini({ appVersion: { app: "0.8.4", same: true }, workVersion: "0.8.5" }),
   ],
-  ["Your first mate stays on this computer. Your other computer", opened("link")],
+  ["Your GM stays on this computer. Your other computer", opened("link")],
   ["Your phone needs to share this computer’s network", opened("phone")],
   ["The firewall on this computer", opened("phone")],
 ];
@@ -174,7 +174,7 @@ it("says this computer in French on the tile, the row and each sentence that nam
   expect(drawn("fr", onMini({ carrying: RUNS_ON_THIS_MAC }))).toContain(
     "Déplacement de ses tâches vers cet ordinateur…",
   );
-  expect(drawn("fr", opened("link"))).toContain("Votre second reste sur cet ordinateur.");
+  expect(drawn("fr", opened("link"))).toContain("Votre GM reste sur cet ordinateur.");
 });
 
 it.each(STATES)("says it in every shipped language where English says %s", (english, props) => {

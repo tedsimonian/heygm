@@ -4,7 +4,7 @@ import { lineKeepCases } from "../scripts/evals/lineKeep";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-12506 finding 3's live check needs the evaluated first mate to reach move_task's
-// stay_from over the disposable record, with a First mate only direction to cite.
+// stay_from over the disposable record, with a GM only direction to cite.
 describe("line keep evaluation isolation", () => {
   it("serves move_task and the line's wake, and records a keep a direction gives", async () => {
     const test = lineKeepCases.find(({ id }) => id === "direction-places-some-tasks");

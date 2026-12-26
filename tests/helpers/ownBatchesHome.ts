@@ -43,7 +43,7 @@ export const LEGEND = {
 export type Change = typeof PARSER;
 export const branchOf = (change: Change) => `fm/task-${change.id}`;
 
-/** The captain's click on a change's merge card: no pull request of its own, at this version. */
+/** The user's click on a change's merge card: no pull request of its own, at this version. */
 export function approvalOf(
   change: Change,
   patch: Partial<MergeAuthorization> = {},

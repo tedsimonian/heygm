@@ -18,7 +18,7 @@
   "localYesCliUpdateAllowed": "Se permitió a {device} actualizar HeyGM aquí de {from} a {to}, solo esta vez.",
   "localYesCliUpdateHow": "Ejecuta allow --update seguido del nombre del dispositivo para permitir solo esa actualización.",
   "localYesCliWhich": "Varios dispositivos piden permiso aquí: {devices}.",
-  "localYesControl": "Controlar al primer oficial de esta computadora",
+  "localYesControl": "Controlar al GM de esta computadora",
   "localYesDevice": "Dispositivo",
   "localYesFiles": "Copiar archivos desde esta computadora",
   "localYesFor": "Durante",

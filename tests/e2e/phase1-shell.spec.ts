@@ -53,7 +53,7 @@ for (const theme of themes) {
         "data-screen-label",
         "Listening",
       );
-      await expect(page.getByRole("img", { name: "First mate - listening" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "GM - listening" })).toBeVisible();
       await expect(page.getByRole("img", { name: "Live voice level" })).toBeVisible();
       await nextFrame(page);
       await page.screenshot({ path: test.info().outputPath(`${theme.name}-listening.png`) });
@@ -97,7 +97,7 @@ for (const theme of themes) {
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} refactor the auth middleware`);
       await input.press("Enter");
-      await expect(page.getByRole("img", { name: "First mate - working" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "GM - working" })).toBeVisible();
       const key = await taskKey(page, "refactor the auth middleware");
       await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
       // Crew work is not a task card and does not animate the GM.
@@ -108,7 +108,7 @@ for (const theme of themes) {
       await expect(
         reportLine(page, key).filter({ hasText: reportSummary(MOCK_COMPLETION_TEXT) }),
       ).toBeVisible({ timeout: 20_000 });
-      await expect(page.getByRole("img", { name: "First mate - idle" })).toBeVisible({
+      await expect(page.getByRole("img", { name: "GM - idle" })).toBeVisible({
         timeout: 20_000,
       });
       await nextFrame(page);

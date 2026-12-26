@@ -147,7 +147,7 @@
   "nowPanelBoardTileActions": "Acciones de {key}",
   "nowPanelBoardTileFoundOn": "encontrada en {key}",
   "nowPanelBoardTilePartOf": "parte de {key}",
-  "nowPanelBoardTileVerdict": "Primer oficial: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "Vuelve a listarla según su estado en Tareas · al instante",
   "nowPanelBoardUnqueueLabel": "Volver a pendientes",
   "nowPanelBoardViewAsks": "Tus peticiones",
@@ -182,7 +182,7 @@
     "many": "{count} de ellas no pudieron iniciarse",
     "other": "{count} no pudieron iniciarse"
   },
-  "nowPanelRowFirstmate": "primer oficial",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "hallada en {key}",
   "nowPanelRowHeld": "retenida",
   "nowPanelRowMaintainers": "mantenedores",

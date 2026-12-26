@@ -112,7 +112,7 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
 
     await test.step("Shift+Tab reaches the work and the period on the unit's line, and typing picks one", async () => {
       await page.keyboard.press("Shift+Tab");
-      await typeInto(usage.scope, "First mate");
+      await typeInto(usage.scope, "GM");
       await expect(usage.scope).toHaveValue("firstmate");
       await page.keyboard.press("Shift+Tab");
       await typeInto(usage.period, "All");

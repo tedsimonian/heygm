@@ -2562,6 +2562,7 @@ feedStopped
 feedTagCheckFinished	count,project	count
 feedTagCheckFinishedMissed	count,missed,project	count
 feedUndelivered	why	
+feedUnknownWorkingCopiesKept	names	
 feedUnsafeDataReaderReported		
 feedUpdated	text	
 feedWorkHoursCleared	computer,who	
@@ -2845,12 +2846,15 @@ gamePurposeTitle
 gamePurposeWhy		
 gameQuestionOf	number,total	
 gameReadyAgain		
+gameReadyAsk		
 gameReadyBrowser		
 gameReadyFound		
 gameReadyGet		
 gameReadyHave		
+gameReadyLook		
 gameReadyLooking		
 gameReadyMissing		
+gameReadyNeeds	engine,tool	
 gameReadyOther		
 gameReadyTeach		
 gameReadyTitle	engine	
@@ -3652,6 +3656,7 @@ mergeStartHoldRisk	id
 mergeStartHoldUnread	id	
 mergeStartSet	id	
 mergeStartSetItem	id,item	
+mergeUnsureAsks		
 mergeWaitsForReview		
 mergedAt	at	
 mergedChangeNewerOn	change,place	
@@ -9528,6 +9533,17 @@ settleDurationUnderMinute
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleGameCheckCouldNotTell		
+settleGameCheckEarlier		
+settleGameCheckFailed		
+settleGameCheckLabel		
+settleGameCheckNotPlayed		
+settleGameCheckPartlyTested		
+settleGameCheckPassed		
+settleGameCheckRowCouldNotTell	what	
+settleGameCheckRowFailed	what	
+settleGameCheckRowNotTested	what	
+settleGameCheckRowPassed	what	
 settleHoldAllowance		
 settleHoldAlreadyMerged		
 settleHoldAnswerTask		
@@ -10153,6 +10169,7 @@ taskHoldAsksFirst
 taskHoldChecks		
 taskHoldCostLimit		
 taskHoldDecisions		
+taskHoldGameCheck		
 taskHoldLoadLine		
 taskHoldParts		
 taskHoldProof		

@@ -107,6 +107,18 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator('[data-game-engine-way="list"]').click();
       await expect(page.locator("[data-game-engine]")).toHaveCount(16);
       await picture(page, "9-engine-list");
+      // Nothing is looked for on the computer before the person says yes.
+      await page.locator('[data-game-engine="godot"]').click();
+      await at(page, "prototype/engineReady");
+      await expect(page.locator('[data-game-engine-here="not-checked"]')).toBeVisible();
+      await picture(page, "9b-may-i-look");
+      await page.locator("[data-game-look]").click();
+      await expect(page.locator("[data-game-engine-here]")).toHaveAttribute(
+        "data-game-engine-here",
+        /^(found|missing)$/,
+      );
+      await picture(page, "9c-looked");
+      await page.getByText(m.gameBack(), { exact: true }).click();
       await page.locator('[data-game-engine-way="other"]').click();
       await page.getByLabel(m.gameEngineOtherLabel()).fill("School Engine");
       await page.keyboard.press("Enter");

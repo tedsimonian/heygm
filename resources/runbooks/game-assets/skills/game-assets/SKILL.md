@@ -39,6 +39,8 @@ Every piece of art or sound goes through `heygm-assets-axi`. It measures the fil
 
 When the person says no, run `set <name> --refused "their reason"`. Read a piece's `refusals` in `art/assets.json` before the next try.
 
+For a set of alike things, such as enemies or houses, run `lineup <name> <name> ...` on early drafts. It draws them as plain shapes side by side at play size and names pairs that nearly match. Look at the sheet yourself, put it in your report, and change a shape before you change a color.
+
 After a hand edit in `art/ready`, run `set <name> --human-edits "what changed"`. Real human edits on hero pieces also help the person claim the work as theirs.
 
 ## A pack or folder the person already has

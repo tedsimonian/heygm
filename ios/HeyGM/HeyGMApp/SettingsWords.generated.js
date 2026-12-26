@@ -6727,37 +6727,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل على Antigravity أفراد الطاقم فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل نائب القبطان على اشتراك آخر.`;
+        return `يعمل على Antigravity أفراد الطاقم فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
       case "cs":
-        return `V Antigravity běží jen členové posádky a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš první důstojník běží na jiném předplatném.`;
+        return `V Antigravity běží jen členové posádky a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
       case "de":
-        return `Auf Antigravity laufen nur Crewmitglieder, jedes mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein erster Offizier läuft auf einem anderen Abo.`;
+        return `Auf Antigravity laufen nur Crewmitglieder, jedes mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
       case "es":
-        return `En Antigravity solo trabajan los tripulantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu primer oficial trabaja en otra suscripción.`;
+        return `En Antigravity solo trabajan los tripulantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
       case "fr":
-        return `Seuls les équipiers tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre second tourne sur un autre abonnement.`;
+        return `Seuls les équipiers tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
       case "ja":
-        return `Antigravity で動くのは乗組員だけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。一等航海士は別のサブスクリプションで動きます。`;
+        return `Antigravity で動くのは乗組員だけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
       case "ko":
-        return `Antigravity에서는 선원만 실행되고, 각 선원에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. 일등항해사는 다른 구독에서 실행돼요.`;
+        return `Antigravity에서는 선원만 실행되고, 각 선원에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
       case "pl":
-        return `Na Antigravity działają tylko członkowie załogi, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój pierwszy oficer działa na innej subskrypcji.`;
+        return `Na Antigravity działają tylko członkowie załogi, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
       case "pt-BR":
-        return `Só os tripulantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu imediato roda em outra assinatura.`;
+        return `Só os tripulantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
       case "ru":
-        return `На Antigravity работают только члены экипажа, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. Старпом работает на другой подписке.`;
+        return `На Antigravity работают только члены экипажа, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
       case "vi":
-        return `Chỉ các thủy thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. Thuyền phó của bạn chạy trên một gói đăng ký khác.`;
+        return `Chỉ các thủy thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
       case "zh-Hans":
-        return `Antigravity 上只运行船员，每位船员接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的大副在另一个订阅上运行。`;
+        return `Antigravity 上只运行船员，每位船员接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
       case "zh-Hant":
-        return `Antigravity 上只執行船員，每位船員接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的大副在另一個訂閱方案上執行。`;
+        return `Antigravity 上只執行船員，每位船員接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
       case "en-XA":
-        return `[Öñļý çŕéŵɱáţéš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý çŕéŵɱáţéš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your first mate runs on another subscription.‬`;
+        return `‮Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
     }
-    return `Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your first mate runs on another subscription.`;
+    return `Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
   }
   function accountsAntigravityWarningFaq() {
     switch (currentLanguage()) {
@@ -7324,37 +7324,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const since = input.since;
     switch (currentLanguage()) {
       case "ar":
-        return `فشلت كل محاولة للبحث عن أحداث جديدة منذ ${since}، لذا لا يصل أي جديد إلى نائب القبطان. ستعمل من جديد تلقائيًا بمجرد نجاح إحدى المحاولات.`;
+        return `فشلت كل محاولة للبحث عن أحداث جديدة منذ ${since}، لذا لا يصل أي جديد إلى GM. ستعمل من جديد تلقائيًا بمجرد نجاح إحدى المحاولات.`;
       case "cs":
-        return `Od ${since} selhává každé hledání nových událostí, takže se k vašemu prvnímu důstojníkovi nedostane nic nového. Jakmile hledání uspěje, automatizace se znovu rozběhne sama.`;
+        return `Od ${since} selhává každé hledání nových událostí, takže se k vašemu GM nedostane nic nového. Jakmile hledání uspěje, automatizace se znovu rozběhne sama.`;
       case "de":
-        return `Jede Suche nach neuen Ereignissen schlägt seit ${since} fehl, daher erreicht deinen ersten Offizier nichts Neues. Sie läuft von selbst wieder, sobald eine Suche gelingt.`;
+        return `Jede Suche nach neuen Ereignissen schlägt seit ${since} fehl, daher erreicht deinen GM nichts Neues. Sie läuft von selbst wieder, sobald eine Suche gelingt.`;
       case "es":
-        return `Cada consulta de eventos nuevos falla desde ${since}, así que no llega nada nuevo a tu primer oficial. Vuelve a funcionar sola en cuanto una consulta salga bien.`;
+        return `Cada consulta de eventos nuevos falla desde ${since}, así que no llega nada nuevo a tu GM. Vuelve a funcionar sola en cuanto una consulta salga bien.`;
       case "fr":
-        return `Chaque vérification des nouveaux événements échoue depuis ${since}, donc rien de nouveau n’arrive à votre second. Elle reprend d’elle-même dès qu’une vérification réussit.`;
+        return `Chaque vérification des nouveaux événements échoue depuis ${since}, donc rien de nouveau n’arrive à votre GM. Elle reprend d’elle-même dès qu’une vérification réussit.`;
       case "ja":
-        return `${since} から新しいイベントの確認がすべて失敗しているため、一等航海士には何も届いていません。確認が成功すると自動的に再開します。`;
+        return `${since} から新しいイベントの確認がすべて失敗しているため、GMには何も届いていません。確認が成功すると自動的に再開します。`;
       case "ko":
-        return `${since}부터 새 이벤트 확인이 모두 실패해 일등항해사에게 새로운 내용이 전달되지 않습니다. 확인이 성공하면 자동으로 다시 실행됩니다.`;
+        return `${since}부터 새 이벤트 확인이 모두 실패해 GM에게 새로운 내용이 전달되지 않습니다. 확인이 성공하면 자동으로 다시 실행됩니다.`;
       case "pl":
-        return `Od ${since} nie udało się żadne sprawdzenie nowych zdarzeń, więc nic nowego nie dociera do twojego pierwszego oficera. Automatyzacja ruszy sama, gdy tylko sprawdzenie się powiedzie.`;
+        return `Od ${since} nie udało się żadne sprawdzenie nowych zdarzeń, więc nic nowego nie dociera do twojego GM. Automatyzacja ruszy sama, gdy tylko sprawdzenie się powiedzie.`;
       case "pt-BR":
-        return `Toda verificação de novos eventos falha desde ${since}, então nada novo chega ao seu imediato. Ela volta a funcionar sozinha assim que uma verificação der certo.`;
+        return `Toda verificação de novos eventos falha desde ${since}, então nada novo chega ao seu GM. Ela volta a funcionar sozinha assim que uma verificação der certo.`;
       case "ru":
-        return `С ${since} все попытки найти новые события не удаются, поэтому до вашего старпома ничего нового не доходит. Автоматизация снова заработает сама, как только попытка удастся.`;
+        return `С ${since} все попытки найти новые события не удаются, поэтому до вашего GM ничего нового не доходит. Автоматизация снова заработает сама, как только попытка удастся.`;
       case "vi":
-        return `Mọi lần kiểm tra sự kiện mới đều thất bại từ ${since}, nên không có gì mới đến được thuyền phó của bạn. Tự động hóa sẽ tự chạy lại khi một lần kiểm tra thành công.`;
+        return `Mọi lần kiểm tra sự kiện mới đều thất bại từ ${since}, nên không có gì mới đến được GM của bạn. Tự động hóa sẽ tự chạy lại khi một lần kiểm tra thành công.`;
       case "zh-Hans":
-        return `自 ${since} 起，每次查看新事件都失败了，因此大副收不到任何新内容。一旦查看成功，它会自动恢复运行。`;
+        return `自 ${since} 起，每次查看新事件都失败了，因此 GM 收不到任何新内容。一旦查看成功，它会自动恢复运行。`;
       case "zh-Hant":
-        return `自 ${since} 起，每次查看新事件都失敗了，因此大副收不到任何新內容。一旦查看成功，它會自動恢復執行。`;
+        return `自 ${since} 起，每次查看新事件都失敗了，因此 GM 收不到任何新內容。一旦查看成功，它會自動恢復執行。`;
       case "en-XA":
-        return `[Éṽéŕý ļööķ ƒöŕ ñéŵ éṽéñţš ĥáš ƒáîļéð šîñçé ${since}, šö ñöţĥîñĝ ñéŵ ŕéáçĥéš ýöûŕ ƒîŕšţ ɱáţé. Îţ ŕûñš áĝáîñ ƀý îţšéļƒ öñçé á ļööķ ŵöŕķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý ļööķ ƒöŕ ñéŵ éṽéñţš ĥáš ƒáîļéð šîñçé ${since}, šö ñöţĥîñĝ ñéŵ ŕéáçĥéš ýöûŕ ĜṀ. Îţ ŕûñš áĝáîñ ƀý îţšéļƒ öñçé á ļööķ ŵöŕķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every look for new events has failed since ‬${since}‮, so nothing new reaches your first mate. It runs again by itself once a look works.‬`;
+        return `‮Every look for new events has failed since ‬${since}‮, so nothing new reaches your GM. It runs again by itself once a look works.‬`;
     }
-    return `Every look for new events has failed since ${since}, so nothing new reaches your first mate. It runs again by itself once a look works.`;
+    return `Every look for new events has failed since ${since}, so nothing new reaches your GM. It runs again by itself once a look works.`;
   }
   function automationLooksFailingAnswer(input) {
     const reason = input.reason;
@@ -7599,37 +7599,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function automationScreenedNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم تُرسل إلى نائب القبطان: قرأ نموذج القرارات هذه الأحداث على أنها بوضوح لا تحقق شرط «فقط إذا» في هذه الأتمتة.`;
+        return `لم تُرسل إلى GM: قرأ نموذج القرارات هذه الأحداث على أنها بوضوح لا تحقق شرط «فقط إذا» في هذه الأتمتة.`;
       case "cs":
-        return `Neodesláno vašemu prvnímu důstojníkovi: model pro rozhodování vyhodnotil, že tyto události zjevně nesplňují podmínku „Jen pokud“ této automatizace.`;
+        return `Neodesláno vašemu GM: model pro rozhodování vyhodnotil, že tyto události zjevně nesplňují podmínku „Jen pokud“ této automatizace.`;
       case "de":
-        return `Nicht an deinen ersten Offizier gesendet: Das Entscheidungsmodell hat diese Ereignisse als eindeutig nicht passend zur Nur-wenn-Bedingung dieser Automatisierung gelesen.`;
+        return `Nicht an deinen GM gesendet: Das Entscheidungsmodell hat diese Ereignisse als eindeutig nicht passend zur Nur-wenn-Bedingung dieser Automatisierung gelesen.`;
       case "es":
-        return `No se envió a tu primer oficial: el modelo de decisión leyó estos eventos como claramente fuera de la condición Solo si de esta automatización.`;
+        return `No se envió a tu GM: el modelo de decisión leyó estos eventos como claramente fuera de la condición Solo si de esta automatización.`;
       case "fr":
-        return `Non envoyé à votre second : le modèle de décision a lu ces événements comme ne remplissant clairement pas la condition Seulement si de cette automatisation.`;
+        return `Non envoyé à votre GM : le modèle de décision a lu ces événements comme ne remplissant clairement pas la condition Seulement si de cette automatisation.`;
       case "ja":
-        return `一等航海士には送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。`;
+        return `GMには送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。`;
       case "ko":
-        return `일등항해사에게 보내지 않았어요. 결정 모델이 이 이벤트들은 이 자동화의 조건에 분명히 맞지 않는다고 판단했어요.`;
+        return `GM에게 보내지 않았어요. 결정 모델이 이 이벤트들은 이 자동화의 조건에 분명히 맞지 않는다고 판단했어요.`;
       case "pl":
-        return `Nie wysłano do twojego pierwszego oficera: model decyzji uznał, że te zdarzenia wyraźnie nie spełniają warunku „Tylko jeśli” tej automatyzacji.`;
+        return `Nie wysłano do twojego GM: model decyzji uznał, że te zdarzenia wyraźnie nie spełniają warunku „Tylko jeśli” tej automatyzacji.`;
       case "pt-BR":
-        return `Não enviado ao seu imediato: o modelo de decisão leu estes eventos como claramente fora da condição Somente se desta automação.`;
+        return `Não enviado ao seu GM: o modelo de decisão leu estes eventos como claramente fora da condição Somente se desta automação.`;
       case "ru":
-        return `Не отправлено вашему старпому: модель решений сочла, что эти события явно не соответствуют условию «Только если» этой автоматизации.`;
+        return `Не отправлено вашему GM: модель решений сочла, что эти события явно не соответствуют условию «Только если» этой автоматизации.`;
       case "vi":
-        return `Không gửi đến thuyền phó của bạn: mô hình quyết định nhận thấy các sự kiện này rõ ràng không đáp ứng điều kiện Chỉ khi của tự động hóa này.`;
+        return `Không gửi đến GM của bạn: mô hình quyết định nhận thấy các sự kiện này rõ ràng không đáp ứng điều kiện Chỉ khi của tự động hóa này.`;
       case "zh-Hans":
-        return `未发送给你的大副：决定模型认为这些事件明显不符合此自动化的“仅当”条件。`;
+        return `未发送给你的 GM：决定模型认为这些事件明显不符合此自动化的“仅当”条件。`;
       case "zh-Hant":
-        return `未傳送給你的大副：判斷模型認為這些事件明顯不符合此自動化的「僅當」條件。`;
+        return `未傳送給你的 GM：判斷模型認為這些事件明顯不符合此自動化的「僅當」條件。`;
       case "en-XA":
-        return `[Ñöţ šéñţ ţö ýöûŕ ƒîŕšţ ɱáţé: ţĥé ðéçîšîöñ ɱöðéļ ŕéáð ţĥéšé éṽéñţš áš þļáîñļý ñöţ ɱééţîñĝ ţĥîš áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ šéñţ ţö ýöûŕ ĜṀ: ţĥé ðéçîšîöñ ɱöðéļ ŕéáð ţĥéšé éṽéñţš áš þļáîñļý ñöţ ɱééţîñĝ ţĥîš áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.‬`;
+        return `‮Not sent to your GM: the decision model read these events as plainly not meeting this automation's Only if condition.‬`;
     }
-    return `Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.`;
+    return `Not sent to your GM: the decision model read these events as plainly not meeting this automation's Only if condition.`;
   }
   function automationStateCompleted() {
     switch (currentLanguage()) {
@@ -7844,37 +7844,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function automationWaitsForNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يتصرف نائب القبطان إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى نائب القبطان ويبقى مدرجًا في سجل هذه الأتمتة.`;
+        return `لا يتصرف GM إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى GM ويبقى مدرجًا في سجل هذه الأتمتة.`;
       case "cs":
-        return `Váš první důstojník reaguje jen na události, které tuto podmínku splňují. Dokud je v Nastavení zapnutý filtr událostí, událost, která ji zjevně nesplňuje, se k prvnímu důstojníkovi nedostane, ale v historii této automatizace zůstane uvedená.`;
+        return `Váš GM reaguje jen na události, které tuto podmínku splňují. Dokud je v Nastavení zapnutý filtr událostí, událost, která ji zjevně nesplňuje, se k GM nedostane, ale v historii této automatizace zůstane uvedená.`;
       case "de":
-        return `Dein erster Offizier handelt nur bei Ereignissen, die dies erfüllen. Solange die Ereignisprüfung in den Einstellungen an ist, überspringt ein Ereignis, das dies eindeutig nicht erfüllt, deinen ersten Offizier und steht weiter im Verlauf dieser Automatisierung.`;
+        return `Dein GM handelt nur bei Ereignissen, die dies erfüllen. Solange die Ereignisprüfung in den Einstellungen an ist, überspringt ein Ereignis, das dies eindeutig nicht erfüllt, deinen GM und steht weiter im Verlauf dieser Automatisierung.`;
       case "es":
-        return `Tu primer oficial solo actúa ante los eventos que cumplen esto. Mientras el filtro de eventos esté activado en Configuración, un evento que claramente no cumple esto no llega a tu primer oficial y sigue en el historial de esta automatización.`;
+        return `Tu GM solo actúa ante los eventos que cumplen esto. Mientras el filtro de eventos esté activado en Configuración, un evento que claramente no cumple esto no llega a tu GM y sigue en el historial de esta automatización.`;
       case "fr":
-        return `Votre second n’agit que sur les événements qui remplissent cette condition. Tant que le tri des événements est activé dans les Réglages, un événement qui ne remplit clairement pas cette condition ne passe pas par votre second et reste listé dans l’historique de cette automatisation.`;
+        return `Votre GM n’agit que sur les événements qui remplissent cette condition. Tant que le tri des événements est activé dans les Réglages, un événement qui ne remplit clairement pas cette condition ne passe pas par votre GM et reste listé dans l’historique de cette automatisation.`;
       case "ja":
-        return `一等航海士はこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントは一等航海士に届かず、この自動化の履歴には残ります。`;
+        return `GMはこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントはGMに届かず、この自動化の履歴には残ります。`;
       case "ko":
-        return `일등항해사는 이 조건에 맞는 이벤트에만 대응해요. 설정에서 이벤트 선별이 켜져 있는 동안, 이 조건에 분명히 맞지 않는 이벤트는 일등항해사에게 가지 않고 이 자동화의 기록에는 남아요.`;
+        return `GM은 이 조건에 맞는 이벤트에만 대응해요. 설정에서 이벤트 선별이 켜져 있는 동안, 이 조건에 분명히 맞지 않는 이벤트는 GM에게 가지 않고 이 자동화의 기록에는 남아요.`;
       case "pl":
-        return `Twój pierwszy oficer reaguje tylko na zdarzenia, które spełniają ten warunek. Gdy w Ustawieniach włączony jest filtr zdarzeń, zdarzenie, które wyraźnie go nie spełnia, omija twojego pierwszego oficera, ale nadal trafia do historii tej automatyzacji.`;
+        return `Twój GM reaguje tylko na zdarzenia, które spełniają ten warunek. Gdy w Ustawieniach włączony jest filtr zdarzeń, zdarzenie, które wyraźnie go nie spełnia, omija twojego GM, ale nadal trafia do historii tej automatyzacji.`;
       case "pt-BR":
-        return `Seu imediato só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu imediato e continua no histórico desta automação.`;
+        return `Seu GM só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu GM e continua no histórico desta automação.`;
       case "ru":
-        return `Ваш старпом реагирует только на события, которые этому соответствуют. Пока в Настройках включён отбор событий, событие, которое явно этому не соответствует, минует вашего старпома, но всё равно попадает в историю этой автоматизации.`;
+        return `Ваш GM реагирует только на события, которые этому соответствуют. Пока в Настройках включён отбор событий, событие, которое явно этому не соответствует, минует вашего GM, но всё равно попадает в историю этой автоматизации.`;
       case "vi":
-        return `Thuyền phó của bạn chỉ xử lý các sự kiện đáp ứng điều kiện này. Khi bộ lọc sự kiện đang bật trong Cài đặt, sự kiện rõ ràng không đáp ứng sẽ bỏ qua thuyền phó của bạn nhưng vẫn được liệt kê trong lịch sử của tự động hóa này.`;
+        return `GM của bạn chỉ xử lý các sự kiện đáp ứng điều kiện này. Khi bộ lọc sự kiện đang bật trong Cài đặt, sự kiện rõ ràng không đáp ứng sẽ bỏ qua GM của bạn nhưng vẫn được liệt kê trong lịch sử của tự động hóa này.`;
       case "zh-Hans":
-        return `你的大副只会处理符合此条件的事件。在设置中开启事件筛选时，明显不符合此条件的事件不会交给你的大副，但仍列在此自动化的记录中。`;
+        return `你的 GM 只会处理符合此条件的事件。在设置中开启事件筛选时，明显不符合此条件的事件不会交给你的 GM，但仍列在此自动化的记录中。`;
       case "zh-Hant":
-        return `你的大副只會處理符合此條件的事件。在設定中開啟事件篩選時，明顯不符合此條件的事件不會交給你的大副，但仍列在此自動化的紀錄中。`;
+        return `你的 GM 只會處理符合此條件的事件。在設定中開啟事件篩選時，明顯不符合此條件的事件不會交給你的 GM，但仍列在此自動化的紀錄中。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áçţš öñļý öñ éṽéñţš ţĥáţ ɱééţ ţĥîš. Ŵĥîļé ţĥé éṽéñţ šçŕééñ îš öñ îñ Šéţţîñĝš, áñ éṽéñţ ţĥáţ þļáîñļý ðöéš ñöţ ɱééţ ţĥîš šķîþš ýöûŕ ƒîŕšţ ɱáţé áñð îš šţîļļ ļîšţéð îñ ţĥîš áûţöɱáţîöñ'š ĥîšţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ áçţš öñļý öñ éṽéñţš ţĥáţ ɱééţ ţĥîš. Ŵĥîļé ţĥé éṽéñţ šçŕééñ îš öñ îñ Šéţţîñĝš, áñ éṽéñţ ţĥáţ þļáîñļý ðöéš ñöţ ɱééţ ţĥîš šķîþš ýöûŕ ĜṀ áñð îš šţîļļ ļîšţéð îñ ţĥîš áûţöɱáţîöñ'š ĥîšţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.‬`;
+        return `‮Your GM acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your GM and is still listed in this automation's history.‬`;
     }
-    return `Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.`;
+    return `Your GM acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your GM and is still listed in this automation's history.`;
   }
   function automationWhenDaily(input) {
     const times = input.times;
@@ -9334,107 +9334,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationCancelCleared() {
     switch (currentLanguage()) {
       case "ar":
-        return `مُسحت محادثة نائب القبطان قبل أن يقرأ هذه.`;
+        return `مُسحت محادثة GM قبل أن يقرأ هذه.`;
       case "cs":
-        return `Konverzace vašeho prvního důstojníka byla vymazána dřív, než si to přečetl.`;
+        return `Konverzace vašeho GM byla vymazána dřív, než si to přečetl.`;
       case "de":
-        return `Die Unterhaltung deines ersten Offiziers wurde geleert, bevor er dies gelesen hat.`;
+        return `Die Unterhaltung deines GM wurde geleert, bevor er dies gelesen hat.`;
       case "es":
-        return `La conversación de tu primer oficial se borró antes de que la leyera.`;
+        return `La conversación de tu GM se borró antes de que la leyera.`;
       case "fr":
-        return `La conversation de votre second a été effacée avant qu’il ne lise ceci.`;
+        return `La conversation de votre GM a été effacée avant qu’il ne lise ceci.`;
       case "ja":
-        return `一等航海士がこれを読む前に、会話が消去されました。`;
+        return `GMがこれを読む前に、会話が消去されました。`;
       case "ko":
-        return `일등항해사가 이것을 읽기 전에 일등항해사의 대화가 지워졌어요.`;
+        return `GM이 이것을 읽기 전에 GM의 대화가 지워졌어요.`;
       case "pl":
-        return `Rozmowę twojego pierwszego oficera wyczyszczono, zanim to przeczytał.`;
+        return `Rozmowę twojego GM wyczyszczono, zanim to przeczytał.`;
       case "pt-BR":
-        return `A conversa do seu imediato foi apagada antes que ele lesse isto.`;
+        return `A conversa do seu GM foi apagada antes que ele lesse isto.`;
       case "ru":
-        return `Разговор вашего старпома был очищен раньше, чем он это прочитал.`;
+        return `Разговор вашего GM был очищен раньше, чем он это прочитал.`;
       case "vi":
-        return `Cuộc trò chuyện của thuyền phó đã bị xóa trước khi thuyền phó kịp đọc yêu cầu này.`;
+        return `Cuộc trò chuyện của GM đã bị xóa trước khi GM kịp đọc yêu cầu này.`;
       case "zh-Hans":
-        return `你的大副读到这条之前，它的对话已被清空。`;
+        return `你的 GM 读到这条之前，它的对话已被清空。`;
       case "zh-Hant":
-        return `你的大副讀到這則之前，它的對話已被清除。`;
+        return `你的 GM 讀到這則之前，它的對話已被清除。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ ŵáš çļéáŕéð ƀéƒöŕé îţ ŕéáð ţĥîš. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ'š çöñṽéŕšáţîöñ ŵáš çļéáŕéð ƀéƒöŕé îţ ŕéáð ţĥîš. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate's conversation was cleared before it read this.‬`;
+        return `‮Your GM's conversation was cleared before it read this.‬`;
     }
-    return `Your first mate's conversation was cleared before it read this.`;
+    return `Your GM's conversation was cleared before it read this.`;
   }
   function settingsAutomationCancelEdited() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُحبت قبل أن يقرأها نائب القبطان، لأن الأتمتة تغيّرت.`;
+        return `سُحبت قبل أن يقرأها GM، لأن الأتمتة تغيّرت.`;
       case "cs":
-        return `Odvoláno dřív, než si to váš první důstojník přečetl, protože se automatizace změnila.`;
+        return `Odvoláno dřív, než si to váš GM přečetl, protože se automatizace změnila.`;
       case "de":
-        return `Zurückgenommen, bevor dein erster Offizier es gelesen hat, weil die Automatisierung geändert wurde.`;
+        return `Zurückgenommen, bevor dein GM es gelesen hat, weil die Automatisierung geändert wurde.`;
       case "es":
-        return `Se retiró antes de que tu primer oficial la leyera, porque se cambió la automatización.`;
+        return `Se retiró antes de que tu GM la leyera, porque se cambió la automatización.`;
       case "fr":
-        return `Retirée avant que votre second ne la lise, car l’automatisation a été modifiée.`;
+        return `Retirée avant que votre GM ne la lise, car l’automatisation a été modifiée.`;
       case "ja":
-        return `自動化が変更されたため、一等航海士が読む前に取り消されました。`;
+        return `自動化が変更されたため、GMが読む前に取り消されました。`;
       case "ko":
-        return `자동화가 바뀌어서 일등항해사가 읽기 전에 거둬들였어요.`;
+        return `자동화가 바뀌어서 GM이 읽기 전에 거둬들였어요.`;
       case "pl":
-        return `Wycofano, zanim twój pierwszy oficer to przeczytał, ponieważ automatyzację zmieniono.`;
+        return `Wycofano, zanim twój GM to przeczytał, ponieważ automatyzację zmieniono.`;
       case "pt-BR":
-        return `Retirada antes que seu imediato a lesse, porque a automação foi alterada.`;
+        return `Retirada antes que seu GM a lesse, porque a automação foi alterada.`;
       case "ru":
-        return `Отозвано до того, как старпом это прочитал: автоматизацию изменили.`;
+        return `Отозвано до того, как GM это прочитал: автоматизацию изменили.`;
       case "vi":
-        return `Đã thu hồi trước khi thuyền phó đọc, vì tự động hóa đã được thay đổi.`;
+        return `Đã thu hồi trước khi GM đọc, vì tự động hóa đã được thay đổi.`;
       case "zh-Hans":
-        return `在你的大副读到之前已收回，因为这项自动化被更改了。`;
+        return `在你的 GM 读到之前已收回，因为这项自动化被更改了。`;
       case "zh-Hant":
-        return `在你的大副讀到之前已收回，因為這項自動化已變更。`;
+        return `在你的 GM 讀到之前已收回，因為這項自動化已變更。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your first mate read it, because the automation was changed.‬`;
+        return `‮Taken back before your GM read it, because the automation was changed.‬`;
     }
-    return `Taken back before your first mate read it, because the automation was changed.`;
+    return `Taken back before your GM read it, because the automation was changed.`;
   }
   function settingsAutomationCancelPaused() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُحبت قبل أن يقرأها نائب القبطان، لأن الأتمتة أُوقفت مؤقتًا.`;
+        return `سُحبت قبل أن يقرأها GM، لأن الأتمتة أُوقفت مؤقتًا.`;
       case "cs":
-        return `Odvoláno dřív, než si to váš první důstojník přečetl, protože byla automatizace pozastavena.`;
+        return `Odvoláno dřív, než si to váš GM přečetl, protože byla automatizace pozastavena.`;
       case "de":
-        return `Zurückgenommen, bevor dein erster Offizier es gelesen hat, weil die Automatisierung pausiert wurde.`;
+        return `Zurückgenommen, bevor dein GM es gelesen hat, weil die Automatisierung pausiert wurde.`;
       case "es":
-        return `Se retiró antes de que tu primer oficial la leyera, porque se pausó la automatización.`;
+        return `Se retiró antes de que tu GM la leyera, porque se pausó la automatización.`;
       case "fr":
-        return `Retirée avant que votre second ne la lise, car l’automatisation a été mise en pause.`;
+        return `Retirée avant que votre GM ne la lise, car l’automatisation a été mise en pause.`;
       case "ja":
-        return `自動化が一時停止されたため、一等航海士が読む前に取り消されました。`;
+        return `自動化が一時停止されたため、GMが読む前に取り消されました。`;
       case "ko":
-        return `자동화가 일시 정지되어서 일등항해사가 읽기 전에 거둬들였어요.`;
+        return `자동화가 일시 정지되어서 GM이 읽기 전에 거둬들였어요.`;
       case "pl":
-        return `Wycofano, zanim twój pierwszy oficer to przeczytał, ponieważ automatyzację zapauzowano.`;
+        return `Wycofano, zanim twój GM to przeczytał, ponieważ automatyzację zapauzowano.`;
       case "pt-BR":
-        return `Retirada antes que seu imediato a lesse, porque a automação foi pausada.`;
+        return `Retirada antes que seu GM a lesse, porque a automação foi pausada.`;
       case "ru":
-        return `Отозвано до того, как старпом это прочитал: автоматизацию поставили на паузу.`;
+        return `Отозвано до того, как GM это прочитал: автоматизацию поставили на паузу.`;
       case "vi":
-        return `Đã thu hồi trước khi thuyền phó đọc, vì tự động hóa đã bị tạm dừng.`;
+        return `Đã thu hồi trước khi GM đọc, vì tự động hóa đã bị tạm dừng.`;
       case "zh-Hans":
-        return `在你的大副读到之前已收回，因为这项自动化被暂停了。`;
+        return `在你的 GM 读到之前已收回，因为这项自动化被暂停了。`;
       case "zh-Hant":
-        return `在你的大副讀到之前已收回，因為這項自動化已暫停。`;
+        return `在你的 GM 讀到之前已收回，因為這項自動化已暫停。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your first mate read it, because the automation was paused.‬`;
+        return `‮Taken back before your GM read it, because the automation was paused.‬`;
     }
-    return `Taken back before your first mate read it, because the automation was paused.`;
+    return `Taken back before your GM read it, because the automation was paused.`;
   }
   function settingsAutomationCard(input) {
     const title = input.title;
@@ -9584,166 +9584,166 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "one":
-            return `يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "two":
-            return `يعمل نحو مرتين في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو مرتين في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "few":
-            return `يعمل نحو ${count} مرات في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرات في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "many":
-            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           default:
-            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
         }
       case "cs":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Běží asi jednou denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi jednou denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
           case "few":
-            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
           case "many":
-            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
           default:
-            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
         }
       case "de":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+            return `Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.`;
           default:
-            return `Läuft etwa ${count}-mal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+            return `Läuft etwa ${count}-mal am Tag. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.`;
         }
       case "es":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+            return `Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.`;
           case "many":
-            return `Se ejecuta unas ${count} de veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+            return `Se ejecuta unas ${count} de veces al día. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.`;
           default:
-            return `Se ejecuta unas ${count} veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+            return `Se ejecuta unas ${count} veces al día. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.`;
         }
       case "fr":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `S’exécute environ une fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+            return `S’exécute environ une fois par jour. Chaque exécution est un tour de votre GM, même si rien n’a changé.`;
           case "many":
-            return `S’exécute environ ${count} fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+            return `S’exécute environ ${count} fois par jour. Chaque exécution est un tour de votre GM, même si rien n’a changé.`;
           default:
-            return `S’exécute environ ${count} fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+            return `S’exécute environ ${count} fois par jour. Chaque exécution est un tour de votre GM, même si rien n’a changé.`;
         }
       case "ja":
         switch (pluralCategory(input.count)) {
           default:
-            return `1日に約${count}回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。`;
+            return `1日に約${count}回実行します。何も変わっていなくても、実行のたびにGMの1ターンになります。`;
         }
       case "ko":
         switch (pluralCategory(input.count)) {
           default:
-            return `하루에 약 ${count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 일등항해사의 차례 한 번이에요.`;
+            return `하루에 약 ${count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 GM의 차례 한 번이에요.`;
         }
       case "pl":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
           case "few":
-            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
           case "many":
-            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
           default:
-            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
         }
       case "pt-BR":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+            return `Executa cerca de uma vez por dia. Cada execução é um turno do seu GM, mesmo quando nada mudou.`;
           case "many":
-            return `Executa cerca de ${count} vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+            return `Executa cerca de ${count} vezes por dia. Cada execução é um turno do seu GM, mesmo quando nada mudou.`;
           default:
-            return `Executa cerca de ${count} vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+            return `Executa cerca de ${count} vezes por dia. Cada execução é um turno do seu GM, mesmo quando nada mudou.`;
         }
       case "ru":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Запускается примерно ${count} раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раз в день. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
           case "few":
-            return `Запускается примерно ${count} раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раза в день. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
           case "many":
-            return `Запускается примерно ${count} раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раз в день. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
           default:
-            return `Запускается примерно ${count} раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раза в день. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
         }
       case "vi":
         switch (pluralCategory(input.count)) {
           default:
-            return `Chạy khoảng ${count} lần mỗi ngày. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.`;
+            return `Chạy khoảng ${count} lần mỗi ngày. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input.count)) {
           default:
-            return `每天约运行 ${count} 次。即使没有变化，每次运行也是大副的一轮。`;
+            return `每天约运行 ${count} 次。即使没有变化，每次运行也是 GM 的一轮。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input.count)) {
           default:
-            return `每天約執行 ${count} 次。即使沒有變化，每次執行也是大副的一輪。`;
+            return `每天約執行 ${count} 次。即使沒有變化，每次執行也是 GM 的一輪。`;
         }
       case "en-XA":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `[Ŕûñš áƀöûţ öñçé á ðáý. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ŕûñš áƀöûţ öñçé á ðáý. Éáçĥ ŕûñ îš á ĜṀ ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ŕûñš áƀöûţ ${count} ţîɱéš á ðáý. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ŕûñš áƀöûţ ${count} ţîɱéš á ðáý. Éáçĥ ŕûñ îš á ĜṀ ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `‮Runs about once a day. Each run is a first mate turn, even when nothing changed.‬`;
+            return `‮Runs about once a day. Each run is a GM turn, even when nothing changed.‬`;
           default:
-            return `‮Runs about ‬${count}‮ times a day. Each run is a first mate turn, even when nothing changed.‬`;
+            return `‮Runs about ‬${count}‮ times a day. Each run is a GM turn, even when nothing changed.‬`;
         }
     }
     switch (pluralCategory(input.count)) {
       case "one":
-        return `Runs about once a day. Each run is a first mate turn, even when nothing changed.`;
+        return `Runs about once a day. Each run is a GM turn, even when nothing changed.`;
       default:
-        return `Runs about ${count} times a day. Each run is a first mate turn, even when nothing changed.`;
+        return `Runs about ${count} times a day. Each run is a GM turn, even when nothing changed.`;
     }
   }
   function settingsAutomationCostOnce() {
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل مرة واحدة، في جولة واحدة لنائب القبطان.`;
+        return `يعمل مرة واحدة، في جولة واحدة لـ GM.`;
       case "cs":
-        return `Proběhne jednou, jako jedno kolo vašeho prvního důstojníka.`;
+        return `Proběhne jednou, jako jedno kolo vašeho GM.`;
       case "de":
-        return `Läuft einmal, als ein Durchgang deines ersten Offiziers.`;
+        return `Läuft einmal, als ein Durchgang deines GM.`;
       case "es":
-        return `Se ejecuta una vez, como un turno de tu primer oficial.`;
+        return `Se ejecuta una vez, como un turno de tu GM.`;
       case "fr":
-        return `S’exécute une fois, soit un tour de votre second.`;
+        return `S’exécute une fois, soit un tour de votre GM.`;
       case "ja":
-        return `1回だけ実行します。一等航海士の1ターンです。`;
+        return `1回だけ実行します。GMの1ターンです。`;
       case "ko":
-        return `한 번 실행돼요. 일등항해사의 차례 한 번이에요.`;
+        return `한 번 실행돼요. GM의 차례 한 번이에요.`;
       case "pl":
-        return `Uruchamia się raz, jako jedna tura pierwszego oficera.`;
+        return `Uruchamia się raz, jako jedna tura GM.`;
       case "pt-BR":
-        return `Executa uma vez, como um turno do seu imediato.`;
+        return `Executa uma vez, como um turno do seu GM.`;
       case "ru":
-        return `Запускается один раз — это один ход старпома.`;
+        return `Запускается один раз — это один ход GM.`;
       case "vi":
-        return `Chạy một lần, là một lượt của thuyền phó.`;
+        return `Chạy một lần, là một lượt của GM.`;
       case "zh-Hans":
-        return `运行一次，即大副的一轮。`;
+        return `运行一次，即 GM 的一轮。`;
       case "zh-Hant":
-        return `執行一次，即大副的一輪。`;
+        return `執行一次，即 GM 的一輪。`;
       case "en-XA":
-        return `[Ŕûñš öñçé, áš öñé ƒîŕšţ ɱáţé ţûŕñ. ~~~~~~~~~~~~]`;
+        return `[Ŕûñš öñçé, áš öñé ĜṀ ţûŕñ. ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs once, as one first mate turn.‬`;
+        return `‮Runs once, as one GM turn.‬`;
     }
-    return `Runs once, as one first mate turn.`;
+    return `Runs once, as one GM turn.`;
   }
   function settingsAutomationCostWatch(input) {
     const count = formatNumber(input.count);
@@ -9752,130 +9752,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى ${perHour} في الساعة.`;
           case "one":
-            return `يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+            return `يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى ${perHour} في الساعة.`;
           case "two":
-            return `يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+            return `يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى ${perHour} في الساعة.`;
           case "few":
-            return `يتحقق كل ${count} دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+            return `يتحقق كل ${count} دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى ${perHour} في الساعة.`;
           case "many":
-            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى ${perHour} في الساعة.`;
           default:
-            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى ${perHour} في الساعة.`;
         }
       case "cs":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+            return `Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš ${perHour} za hodinu.`;
           case "few":
-            return `Kontroluje každé ${count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+            return `Kontroluje každé ${count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš ${perHour} za hodinu.`;
           case "many":
-            return `Kontroluje každých ${count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+            return `Kontroluje každých ${count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš ${perHour} za hodinu.`;
           default:
-            return `Kontroluje každých ${count} minut a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+            return `Kontroluje každých ${count} minut a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš ${perHour} za hodinu.`;
         }
       case "de":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens ${perHour} pro Stunde.`;
+            return `Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines GM, höchstens ${perHour} pro Stunde.`;
           default:
-            return `Schaut alle ${count} Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens ${perHour} pro Stunde.`;
+            return `Schaut alle ${count} Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines GM, höchstens ${perHour} pro Stunde.`;
         }
       case "es":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo ${perHour} por hora.`;
+            return `Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu GM, como máximo ${perHour} por hora.`;
           case "many":
-            return `Revisa cada ${count} de minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo ${perHour} por hora.`;
+            return `Revisa cada ${count} de minutos sin gastar tu cuota. Cada cambio es un turno de tu GM, como máximo ${perHour} por hora.`;
           default:
-            return `Revisa cada ${count} minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo ${perHour} por hora.`;
+            return `Revisa cada ${count} minutos sin gastar tu cuota. Cada cambio es un turno de tu GM, como máximo ${perHour} por hora.`;
         }
       case "fr":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre second, ${perHour} par heure au plus.`;
+            return `Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre GM, ${perHour} par heure au plus.`;
           case "many":
-            return `Vérifie toutes les ${count} minutes sans entamer votre quota. Chaque changement est un tour de votre second, ${perHour} par heure au plus.`;
+            return `Vérifie toutes les ${count} minutes sans entamer votre quota. Chaque changement est un tour de votre GM, ${perHour} par heure au plus.`;
           default:
-            return `Vérifie toutes les ${count} minutes sans entamer votre quota. Chaque changement est un tour de votre second, ${perHour} par heure au plus.`;
+            return `Vérifie toutes les ${count} minutes sans entamer votre quota. Chaque changement est un tour de votre GM, ${perHour} par heure au plus.`;
         }
       case "ja":
         switch (pluralCategory(input.count)) {
           default:
-            return `${count}分ごとに確認し、利用枠は使いません。変化があるたびに一等航海士の1ターンになり、1時間に最大${perHour}回です。`;
+            return `${count}分ごとに確認し、利用枠は使いません。変化があるたびにGMの1ターンになり、1時間に最大${perHour}回です。`;
         }
       case "ko":
         switch (pluralCategory(input.count)) {
           default:
-            return `${count}분마다 확인하고 사용 한도는 쓰지 않아요. 바뀔 때마다 일등항해사의 차례 한 번이며, 한 시간에 최대 ${perHour}번이에요.`;
+            return `${count}분마다 확인하고 사용 한도는 쓰지 않아요. 바뀔 때마다 GM의 차례 한 번이며, 한 시간에 최대 ${perHour}번이에요.`;
         }
       case "pl":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+            return `Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej ${perHour} na godzinę.`;
           case "few":
-            return `Sprawdza co ${count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+            return `Sprawdza co ${count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej ${perHour} na godzinę.`;
           case "many":
-            return `Sprawdza co ${count} minut i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+            return `Sprawdza co ${count} minut i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej ${perHour} na godzinę.`;
           default:
-            return `Sprawdza co ${count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+            return `Sprawdza co ${count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej ${perHour} na godzinę.`;
         }
       case "pt-BR":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo ${perHour} por hora.`;
+            return `Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu GM, no máximo ${perHour} por hora.`;
           case "many":
-            return `Verifica a cada ${count} minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo ${perHour} por hora.`;
+            return `Verifica a cada ${count} minutos sem gastar seu limite. Cada mudança é um turno do seu GM, no máximo ${perHour} por hora.`;
           default:
-            return `Verifica a cada ${count} minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo ${perHour} por hora.`;
+            return `Verifica a cada ${count} minutos sem gastar seu limite. Cada mudança é um turno do seu GM, no máximo ${perHour} por hora.`;
         }
       case "ru":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Проверяет раз в ${count} минуту, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+            return `Проверяет раз в ${count} минуту, не расходуя ваш лимит. Каждое изменение — один ход GM, не больше ${perHour} в час.`;
           case "few":
-            return `Проверяет раз в ${count} минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+            return `Проверяет раз в ${count} минуты, не расходуя ваш лимит. Каждое изменение — один ход GM, не больше ${perHour} в час.`;
           case "many":
-            return `Проверяет раз в ${count} минут, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+            return `Проверяет раз в ${count} минут, не расходуя ваш лимит. Каждое изменение — один ход GM, не больше ${perHour} в час.`;
           default:
-            return `Проверяет раз в ${count} минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+            return `Проверяет раз в ${count} минуты, не расходуя ваш лимит. Каждое изменение — один ход GM, не больше ${perHour} в час.`;
         }
       case "vi":
         switch (pluralCategory(input.count)) {
           default:
-            return `Kiểm tra mỗi ${count} phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của thuyền phó, tối đa ${perHour} lượt mỗi giờ.`;
+            return `Kiểm tra mỗi ${count} phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của GM, tối đa ${perHour} lượt mỗi giờ.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input.count)) {
           default:
-            return `每 ${count} 分钟查看一次，不占用你的额度。每次变化是大副的一轮，每小时最多 ${perHour} 轮。`;
+            return `每 ${count} 分钟查看一次，不占用你的额度。每次变化是 GM 的一轮，每小时最多 ${perHour} 轮。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input.count)) {
           default:
-            return `每 ${count} 分鐘查看一次，不佔用你的額度。每次變化是大副的一輪，每小時最多 ${perHour} 輪。`;
+            return `每 ${count} 分鐘查看一次，不佔用你的額度。每次變化是 GM 的一輪，每小時最多 ${perHour} 輪。`;
         }
       case "en-XA":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `[Ļööķš éṽéŕý ɱîñûţé áţ ñö çöšţ ţö ýöûŕ þļáñ. Éáçĥ çĥáñĝé îš öñé ƒîŕšţ ɱáţé ţûŕñ, áţ ɱöšţ ${perHour} áñ ĥöûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ļööķš éṽéŕý ɱîñûţé áţ ñö çöšţ ţö ýöûŕ þļáñ. Éáçĥ çĥáñĝé îš öñé ĜṀ ţûŕñ, áţ ɱöšţ ${perHour} áñ ĥöûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ļööķš éṽéŕý ${count} ɱîñûţéš áţ ñö çöšţ ţö ýöûŕ þļáñ. Éáçĥ çĥáñĝé îš öñé ƒîŕšţ ɱáţé ţûŕñ, áţ ɱöšţ ${perHour} áñ ĥöûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ļööķš éṽéŕý ${count} ɱîñûţéš áţ ñö çöšţ ţö ýöûŕ þļáñ. Éáçĥ çĥáñĝé îš öñé ĜṀ ţûŕñ, áţ ɱöšţ ${perHour} áñ ĥöûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `‮Looks every minute at no cost to your plan. Each change is one first mate turn, at most ‬${perHour}‮ an hour.‬`;
+            return `‮Looks every minute at no cost to your plan. Each change is one GM turn, at most ‬${perHour}‮ an hour.‬`;
           default:
-            return `‮Looks every ‬${count}‮ minutes at no cost to your plan. Each change is one first mate turn, at most ‬${perHour}‮ an hour.‬`;
+            return `‮Looks every ‬${count}‮ minutes at no cost to your plan. Each change is one GM turn, at most ‬${perHour}‮ an hour.‬`;
         }
     }
     switch (pluralCategory(input.count)) {
       case "one":
-        return `Looks every minute at no cost to your plan. Each change is one first mate turn, at most ${perHour} an hour.`;
+        return `Looks every minute at no cost to your plan. Each change is one GM turn, at most ${perHour} an hour.`;
       default:
-        return `Looks every ${count} minutes at no cost to your plan. Each change is one first mate turn, at most ${perHour} an hour.`;
+        return `Looks every ${count} minutes at no cost to your plan. Each change is one GM turn, at most ${perHour} an hour.`;
     }
   }
   function settingsAutomationCostWeek(input) {
@@ -9884,130 +9884,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "one":
-            return `يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "two":
-            return `يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "few":
-            return `يعمل نحو ${count} مرات في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرات في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           case "many":
-            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
           default:
-            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.`;
         }
       case "cs":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Běží asi jednou týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi jednou týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
           case "few":
-            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
           case "many":
-            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
           default:
-            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.`;
         }
       case "de":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+            return `Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.`;
           default:
-            return `Läuft etwa ${count}-mal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+            return `Läuft etwa ${count}-mal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.`;
         }
       case "es":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+            return `Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.`;
           case "many":
-            return `Se ejecuta unas ${count} de veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+            return `Se ejecuta unas ${count} de veces por semana. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.`;
           default:
-            return `Se ejecuta unas ${count} veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+            return `Se ejecuta unas ${count} veces por semana. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.`;
         }
       case "fr":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `S’exécute environ une fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+            return `S’exécute environ une fois par semaine. Chaque exécution est un tour de votre GM, même si rien n’a changé.`;
           case "many":
-            return `S’exécute environ ${count} fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+            return `S’exécute environ ${count} fois par semaine. Chaque exécution est un tour de votre GM, même si rien n’a changé.`;
           default:
-            return `S’exécute environ ${count} fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+            return `S’exécute environ ${count} fois par semaine. Chaque exécution est un tour de votre GM, même si rien n’a changé.`;
         }
       case "ja":
         switch (pluralCategory(input.count)) {
           default:
-            return `週に約${count}回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。`;
+            return `週に約${count}回実行します。何も変わっていなくても、実行のたびにGMの1ターンになります。`;
         }
       case "ko":
         switch (pluralCategory(input.count)) {
           default:
-            return `일주일에 약 ${count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 일등항해사의 차례 한 번이에요.`;
+            return `일주일에 약 ${count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 GM의 차례 한 번이에요.`;
         }
       case "pl":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
           case "few":
-            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
           case "many":
-            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
           default:
-            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.`;
         }
       case "pt-BR":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+            return `Executa cerca de uma vez por semana. Cada execução é um turno do seu GM, mesmo quando nada mudou.`;
           case "many":
-            return `Executa cerca de ${count} vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+            return `Executa cerca de ${count} vezes por semana. Cada execução é um turno do seu GM, mesmo quando nada mudou.`;
           default:
-            return `Executa cerca de ${count} vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+            return `Executa cerca de ${count} vezes por semana. Cada execução é um turno do seu GM, mesmo quando nada mudou.`;
         }
       case "ru":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Запускается примерно ${count} раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раз в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
           case "few":
-            return `Запускается примерно ${count} раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раза в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
           case "many":
-            return `Запускается примерно ${count} раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раз в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
           default:
-            return `Запускается примерно ${count} раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+            return `Запускается примерно ${count} раза в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.`;
         }
       case "vi":
         switch (pluralCategory(input.count)) {
           default:
-            return `Chạy khoảng ${count} lần mỗi tuần. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.`;
+            return `Chạy khoảng ${count} lần mỗi tuần. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input.count)) {
           default:
-            return `每周约运行 ${count} 次。即使没有变化，每次运行也是大副的一轮。`;
+            return `每周约运行 ${count} 次。即使没有变化，每次运行也是 GM 的一轮。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input.count)) {
           default:
-            return `每週約執行 ${count} 次。即使沒有變化，每次執行也是大副的一輪。`;
+            return `每週約執行 ${count} 次。即使沒有變化，每次執行也是 GM 的一輪。`;
         }
       case "en-XA":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `[Ŕûñš áƀöûţ öñçé á ŵééķ. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ŕûñš áƀöûţ öñçé á ŵééķ. Éáçĥ ŕûñ îš á ĜṀ ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ŕûñš áƀöûţ ${count} ţîɱéš á ŵééķ. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ŕûñš áƀöûţ ${count} ţîɱéš á ŵééķ. Éáçĥ ŕûñ îš á ĜṀ ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `‮Runs about once a week. Each run is a first mate turn, even when nothing changed.‬`;
+            return `‮Runs about once a week. Each run is a GM turn, even when nothing changed.‬`;
           default:
-            return `‮Runs about ‬${count}‮ times a week. Each run is a first mate turn, even when nothing changed.‬`;
+            return `‮Runs about ‬${count}‮ times a week. Each run is a GM turn, even when nothing changed.‬`;
         }
     }
     switch (pluralCategory(input.count)) {
       case "one":
-        return `Runs about once a week. Each run is a first mate turn, even when nothing changed.`;
+        return `Runs about once a week. Each run is a GM turn, even when nothing changed.`;
       default:
-        return `Runs about ${count} times a week. Each run is a first mate turn, even when nothing changed.`;
+        return `Runs about ${count} times a week. Each run is a GM turn, even when nothing changed.`;
     }
   }
   function settingsAutomationDeliveryCancelled() {
@@ -10293,37 +10293,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationFirstMateGets() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يتلقاه نائب القبطان`;
+        return `ما يتلقاه GM`;
       case "cs":
-        return `Váš první důstojník dostane`;
+        return `Váš GM dostane`;
       case "de":
-        return `Dein erster Offizier bekommt`;
+        return `Dein GM bekommt`;
       case "es":
-        return `Tu primer oficial recibe`;
+        return `Tu GM recibe`;
       case "fr":
-        return `Votre second reçoit`;
+        return `Votre GM reçoit`;
       case "ja":
-        return `一等航海士が受け取る内容`;
+        return `GMが受け取る内容`;
       case "ko":
-        return `일등항해사가 받는 것`;
+        return `GM이 받는 것`;
       case "pl":
-        return `Twój pierwszy oficer dostaje`;
+        return `Twój GM dostaje`;
       case "pt-BR":
-        return `Seu imediato recebe`;
+        return `Seu GM recebe`;
       case "ru":
-        return `Ваш старпом получит`;
+        return `Ваш GM получит`;
       case "vi":
-        return `Thuyền phó của bạn sẽ nhận`;
+        return `GM của bạn sẽ nhận`;
       case "zh-Hans":
-        return `你的大副会收到`;
+        return `你的 GM 会收到`;
       case "zh-Hant":
-        return `你的大副會收到`;
+        return `你的 GM 會收到`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĝéţš ~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ĝéţš ~~~~]`;
       case "ar-XB":
-        return `‮Your first mate gets‬`;
+        return `‮Your GM gets‬`;
     }
-    return `Your first mate gets`;
+    return `Your GM gets`;
   }
   function settingsAutomationFri() {
     switch (currentLanguage()) {
@@ -10585,7 +10585,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `この自動化はこのコンピューターの時計に従うため、移動すると時刻も変わります。固定するにはタイムゾーンを選んでください。`;
       case "ko":
-        return `이 자동화는 이 컴퓨터의 시계를 따르므로, 선장님이 이동하면 시각도 바뀌어요. 고정하려면 시간대를 고르세요.`;
+        return `이 자동화는 이 컴퓨터의 시계를 따르므로, 사용자님이 이동하면 시각도 바뀌어요. 고정하려면 시간대를 고르세요.`;
       case "pl":
         return `Ta automatyzacja korzysta z zegara tego komputera, więc przesuwa się, gdy podróżujesz. Wybierz strefę czasową, aby godzina była stała.`;
       case "pt-BR":
@@ -11032,179 +11032,179 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationNoteCancelled() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُحبت قبل أن يقرأها نائب القبطان.`;
+        return `سُحبت قبل أن يقرأها GM.`;
       case "cs":
-        return `Odvoláno dřív, než si to váš první důstojník přečetl.`;
+        return `Odvoláno dřív, než si to váš GM přečetl.`;
       case "de":
-        return `Zurückgenommen, bevor dein erster Offizier es gelesen hat.`;
+        return `Zurückgenommen, bevor dein GM es gelesen hat.`;
       case "es":
-        return `Se retiró antes de que tu primer oficial la leyera.`;
+        return `Se retiró antes de que tu GM la leyera.`;
       case "fr":
-        return `Retirée avant que votre second ne la lise.`;
+        return `Retirée avant que votre GM ne la lise.`;
       case "ja":
-        return `一等航海士が読む前に取り消されました。`;
+        return `GMが読む前に取り消されました。`;
       case "ko":
-        return `일등항해사가 읽기 전에 거둬들였어요.`;
+        return `GM이 읽기 전에 거둬들였어요.`;
       case "pl":
-        return `Wycofano, zanim twój pierwszy oficer to przeczytał.`;
+        return `Wycofano, zanim twój GM to przeczytał.`;
       case "pt-BR":
-        return `Retirada antes que seu imediato a lesse.`;
+        return `Retirada antes que seu GM a lesse.`;
       case "ru":
-        return `Отозвано до того, как старпом это прочитал.`;
+        return `Отозвано до того, как GM это прочитал.`;
       case "vi":
-        return `Đã thu hồi trước khi thuyền phó đọc.`;
+        return `Đã thu hồi trước khi GM đọc.`;
       case "zh-Hans":
-        return `在你的大副读到之前已收回。`;
+        return `在你的 GM 读到之前已收回。`;
       case "zh-Hant":
-        return `在你的大副讀到之前已收回。`;
+        return `在你的 GM 讀到之前已收回。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ. ~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ. ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your first mate read it.‬`;
+        return `‮Taken back before your GM read it.‬`;
     }
-    return `Taken back before your first mate read it.`;
+    return `Taken back before your GM read it.`;
   }
   function settingsAutomationNoteHandledAt(input) {
     const time2 = input.time;
     switch (currentLanguage()) {
       case "ar":
-        return `عالجها نائب القبطان في ${time2}.`;
+        return `عالجها GM في ${time2}.`;
       case "cs":
-        return `Váš první důstojník to vyřídil v ${time2}.`;
+        return `Váš GM to vyřídil v ${time2}.`;
       case "de":
-        return `Dein erster Offizier hat es um ${time2} bearbeitet.`;
+        return `Dein GM hat es um ${time2} bearbeitet.`;
       case "es":
-        return `Tu primer oficial la atendió a las ${time2}.`;
+        return `Tu GM la atendió a las ${time2}.`;
       case "fr":
-        return `Votre second l’a traitée à ${time2}.`;
+        return `Votre GM l’a traitée à ${time2}.`;
       case "ja":
-        return `一等航海士が ${time2} に対応しました。`;
+        return `GMが ${time2} に対応しました。`;
       case "ko":
-        return `일등항해사가 ${time2}에 처리했어요.`;
+        return `GM이 ${time2}에 처리했어요.`;
       case "pl":
-        return `Twój pierwszy oficer zajął się tym o ${time2}.`;
+        return `Twój GM zajął się tym o ${time2}.`;
       case "pt-BR":
-        return `Seu imediato tratou dela às ${time2}.`;
+        return `Seu GM tratou dela às ${time2}.`;
       case "ru":
-        return `Ваш старпом обработал это в ${time2}.`;
+        return `Ваш GM обработал это в ${time2}.`;
       case "vi":
-        return `Thuyền phó của bạn đã xử lý lúc ${time2}.`;
+        return `GM của bạn đã xử lý lúc ${time2}.`;
       case "zh-Hans":
-        return `你的大副已在 ${time2} 处理。`;
+        return `你的 GM 已在 ${time2} 处理。`;
       case "zh-Hant":
-        return `你的大副已在 ${time2} 處理。`;
+        return `你的 GM 已在 ${time2} 處理。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáñðļéð îţ áţ ${time2}. ~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ĥáñðļéð îţ áţ ${time2}. ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate handled it at ‬${time2}‮.‬`;
+        return `‮Your GM handled it at ‬${time2}‮.‬`;
     }
-    return `Your first mate handled it at ${time2}.`;
+    return `Your GM handled it at ${time2}.`;
   }
   function settingsAutomationNoteHandledOn(input) {
     const date2 = input.date;
     switch (currentLanguage()) {
       case "ar":
-        return `عالجها نائب القبطان في ${date2}.`;
+        return `عالجها GM في ${date2}.`;
       case "cs":
-        return `Váš první důstojník to vyřídil dne ${date2}.`;
+        return `Váš GM to vyřídil dne ${date2}.`;
       case "de":
-        return `Dein erster Offizier hat es am ${date2} bearbeitet.`;
+        return `Dein GM hat es am ${date2} bearbeitet.`;
       case "es":
-        return `Tu primer oficial la atendió el ${date2}.`;
+        return `Tu GM la atendió el ${date2}.`;
       case "fr":
-        return `Votre second l’a traitée le ${date2}.`;
+        return `Votre GM l’a traitée le ${date2}.`;
       case "ja":
-        return `一等航海士が ${date2} に対応しました。`;
+        return `GMが ${date2} に対応しました。`;
       case "ko":
-        return `일등항해사가 ${date2}에 처리했어요.`;
+        return `GM이 ${date2}에 처리했어요.`;
       case "pl":
-        return `Twój pierwszy oficer zajął się tym ${date2}.`;
+        return `Twój GM zajął się tym ${date2}.`;
       case "pt-BR":
-        return `Seu imediato tratou dela em ${date2}.`;
+        return `Seu GM tratou dela em ${date2}.`;
       case "ru":
-        return `Ваш старпом обработал это ${date2}.`;
+        return `Ваш GM обработал это ${date2}.`;
       case "vi":
-        return `Thuyền phó của bạn đã xử lý vào ${date2}.`;
+        return `GM của bạn đã xử lý vào ${date2}.`;
       case "zh-Hans":
-        return `你的大副已在 ${date2} 处理。`;
+        return `你的 GM 已在 ${date2} 处理。`;
       case "zh-Hant":
-        return `你的大副已在 ${date2} 處理。`;
+        return `你的 GM 已在 ${date2} 處理。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáñðļéð îţ öñ ${date2}. ~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ĥáñðļéð îţ öñ ${date2}. ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate handled it on ‬${date2}‮.‬`;
+        return `‮Your GM handled it on ‬${date2}‮.‬`;
     }
-    return `Your first mate handled it on ${date2}.`;
+    return `Your GM handled it on ${date2}.`;
   }
   function settingsAutomationNoteRetrying() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يتمكن نائب القبطان من استلامها بعد. تجري إعادة المحاولة.`;
+        return `لم يتمكن GM من استلامها بعد. تجري إعادة المحاولة.`;
       case "cs":
-        return `Váš první důstojník to zatím nemohl převzít. Zkouší se to znovu.`;
+        return `Váš GM to zatím nemohl převzít. Zkouší se to znovu.`;
       case "de":
-        return `Dein erster Offizier konnte es noch nicht annehmen. Es wird erneut versucht.`;
+        return `Dein GM konnte es noch nicht annehmen. Es wird erneut versucht.`;
       case "es":
-        return `Tu primer oficial todavía no pudo recibirla. Se está volviendo a intentar.`;
+        return `Tu GM todavía no pudo recibirla. Se está volviendo a intentar.`;
       case "fr":
-        return `Votre second n’a pas encore pu la prendre. Un nouvel essai est en cours.`;
+        return `Votre GM n’a pas encore pu la prendre. Un nouvel essai est en cours.`;
       case "ja":
-        return `一等航海士がまだ受け取れませんでした。もう一度試しています。`;
+        return `GMがまだ受け取れませんでした。もう一度試しています。`;
       case "ko":
-        return `일등항해사가 아직 받을 수 없었어요. 다시 시도하고 있어요.`;
+        return `GM이 아직 받을 수 없었어요. 다시 시도하고 있어요.`;
       case "pl":
-        return `Twój pierwszy oficer nie mógł jeszcze tego przyjąć. Trwa ponowna próba.`;
+        return `Twój GM nie mógł jeszcze tego przyjąć. Trwa ponowna próba.`;
       case "pt-BR":
-        return `Seu imediato ainda não conseguiu recebê-la. Uma nova tentativa está em andamento.`;
+        return `Seu GM ainda não conseguiu recebê-la. Uma nova tentativa está em andamento.`;
       case "ru":
-        return `Ваш старпом пока не смог это принять. Идёт повторная попытка.`;
+        return `Ваш GM пока не смог это принять. Идёт повторная попытка.`;
       case "vi":
-        return `Thuyền phó của bạn chưa nhận được. Hệ thống đang thử gửi lại.`;
+        return `GM của bạn chưa nhận được. Hệ thống đang thử gửi lại.`;
       case "zh-Hans":
-        return `你的大副暂时无法接收，正在再次尝试。`;
+        return `你的 GM 暂时无法接收，正在再次尝试。`;
       case "zh-Hant":
-        return `你的大副暫時無法接收，正在再試一次。`;
+        return `你的 GM 暫時無法接收，正在再試一次。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ ţáķé îţ ýéţ. Îţ îš ƀéîñĝ ţŕîéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ çöûļð ñöţ ţáķé îţ ýéţ. Îţ îš ƀéîñĝ ţŕîéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate could not take it yet. It is being tried again.‬`;
+        return `‮Your GM could not take it yet. It is being tried again.‬`;
     }
-    return `Your first mate could not take it yet. It is being tried again.`;
+    return `Your GM could not take it yet. It is being tried again.`;
   }
   function settingsAutomationNoteWaiting() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يعالجها نائب القبطان بعد.`;
+        return `لم يعالجها GM بعد.`;
       case "cs":
-        return `Váš první důstojník to zatím nevyřídil.`;
+        return `Váš GM to zatím nevyřídil.`;
       case "de":
-        return `Dein erster Offizier hat es noch nicht bearbeitet.`;
+        return `Dein GM hat es noch nicht bearbeitet.`;
       case "es":
-        return `Tu primer oficial todavía no la ha atendido.`;
+        return `Tu GM todavía no la ha atendido.`;
       case "fr":
-        return `Votre second ne l’a pas encore traitée.`;
+        return `Votre GM ne l’a pas encore traitée.`;
       case "ja":
-        return `一等航海士はまだ対応していません。`;
+        return `GMはまだ対応していません。`;
       case "ko":
-        return `일등항해사가 아직 처리하지 않았어요.`;
+        return `GM이 아직 처리하지 않았어요.`;
       case "pl":
-        return `Twój pierwszy oficer jeszcze się tym nie zajął.`;
+        return `Twój GM jeszcze się tym nie zajął.`;
       case "pt-BR":
-        return `Seu imediato ainda não tratou dela.`;
+        return `Seu GM ainda não tratou dela.`;
       case "ru":
-        return `Ваш старпом ещё не обработал это.`;
+        return `Ваш GM ещё не обработал это.`;
       case "vi":
-        return `Thuyền phó của bạn chưa xử lý.`;
+        return `GM của bạn chưa xử lý.`;
       case "zh-Hans":
-        return `你的大副还没有处理它。`;
+        return `你的 GM 还没有处理它。`;
       case "zh-Hant":
-        return `你的大副還沒處理它。`;
+        return `你的 GM 還沒處理它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš ñöţ ĥáñðļéð îţ ýéţ. ~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ĥáš ñöţ ĥáñðļéð îţ ýéţ. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate has not handled it yet.‬`;
+        return `‮Your GM has not handled it yet.‬`;
     }
-    return `Your first mate has not handled it yet.`;
+    return `Your GM has not handled it yet.`;
   }
   function settingsAutomationNothingRun() {
     switch (currentLanguage()) {
@@ -11420,37 +11420,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationPrompt() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما تقوله لنائب القبطان`;
+        return `ما تقوله لـ GM`;
       case "cs":
-        return `Řekněte svému prvnímu důstojníkovi`;
+        return `Řekněte svému GM`;
       case "de":
-        return `Sag deinem ersten Offizier`;
+        return `Sag deinem GM`;
       case "es":
-        return `Dile a tu primer oficial`;
+        return `Dile a tu GM`;
       case "fr":
-        return `Dites à votre second`;
+        return `Dites à votre GM`;
       case "ja":
-        return `一等航海士に伝えること`;
+        return `GMに伝えること`;
       case "ko":
-        return `일등항해사에게 전할 말`;
+        return `GM에게 전할 말`;
       case "pl":
-        return `Powiedz pierwszemu oficerowi`;
+        return `Powiedz GM`;
       case "pt-BR":
-        return `Diga ao seu imediato`;
+        return `Diga ao seu GM`;
       case "ru":
-        return `Сообщение старпому`;
+        return `Сообщение GM`;
       case "vi":
-        return `Yêu cầu gửi thuyền phó`;
+        return `Yêu cầu gửi GM`;
       case "zh-Hans":
-        return `告诉你的大副`;
+        return `告诉你的 GM`;
       case "zh-Hant":
-        return `告訴你的大副`;
+        return `告訴你的 GM`;
       case "en-XA":
-        return `[Ţéļļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+        return `[Ţéļļ ýöûŕ ĜṀ ~~~~]`;
       case "ar-XB":
-        return `‮Tell your first mate‬`;
+        return `‮Tell your GM‬`;
     }
-    return `Tell your first mate`;
+    return `Tell your GM`;
   }
   function settingsAutomationPromptAsSent() {
     switch (currentLanguage()) {
@@ -11560,72 +11560,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationReviewSends() {
     switch (currentLanguage()) {
       case "ar":
-        return `تذهب هذه الرسالة وتفاصيل جدولها إلى اشتراكك في الذكاء الاصطناعي وتبقى في محادثة نائب القبطان. لا يحصل أي شيء آخر على صلاحية جديدة.`;
+        return `تذهب هذه الرسالة وتفاصيل جدولها إلى اشتراكك في الذكاء الاصطناعي وتبقى في محادثة GM. لا يحصل أي شيء آخر على صلاحية جديدة.`;
       case "cs":
-        return `Tato zpráva a údaje jejího časového plánu jdou do vašeho předplatného AI a zůstanou v konverzaci vašeho prvního důstojníka. Nic jiného nový přístup nezíská.`;
+        return `Tato zpráva a údaje jejího časového plánu jdou do vašeho předplatného AI a zůstanou v konverzaci vašeho GM. Nic jiného nový přístup nezíská.`;
       case "de":
-        return `Diese Nachricht und ihre Zeitplanangaben gehen an dein KI-Abo und bleiben in der Unterhaltung deines ersten Offiziers. Sonst bekommt nichts neuen Zugriff.`;
+        return `Diese Nachricht und ihre Zeitplanangaben gehen an dein KI-Abo und bleiben in der Unterhaltung deines GM. Sonst bekommt nichts neuen Zugriff.`;
       case "es":
-        return `Esta indicación y los datos de su programación van a tu suscripción de IA y quedan en la conversación de tu primer oficial. Nada más obtiene acceso nuevo.`;
+        return `Esta indicación y los datos de su programación van a tu suscripción de IA y quedan en la conversación de tu GM. Nada más obtiene acceso nuevo.`;
       case "fr":
-        return `Cette consigne et les détails de sa planification sont envoyés à votre abonnement d’IA et restent dans la conversation de votre second. Rien d’autre n’obtient de nouvel accès.`;
+        return `Cette consigne et les détails de sa planification sont envoyés à votre abonnement d’IA et restent dans la conversation de votre GM. Rien d’autre n’obtient de nouvel accès.`;
       case "ja":
-        return `このプロンプトとスケジュールの詳細は AI サブスクリプションに送られ、一等航海士の会話に残ります。ほかに新しくアクセスできるようになるものはありません。`;
+        return `このプロンプトとスケジュールの詳細は AI サブスクリプションに送られ、GMの会話に残ります。ほかに新しくアクセスできるようになるものはありません。`;
       case "ko":
-        return `이 메시지와 일정 정보는 AI 구독으로 전달되고 일등항해사의 대화에 남아요. 그 밖에 새로 접근 권한을 얻는 것은 없어요.`;
+        return `이 메시지와 일정 정보는 AI 구독으로 전달되고 GM의 대화에 남아요. 그 밖에 새로 접근 권한을 얻는 것은 없어요.`;
       case "pl":
-        return `Ta wiadomość i szczegóły jej harmonogramu trafiają do twojej subskrypcji AI i pozostają w rozmowie twojego pierwszego oficera. Nic innego nie otrzymuje nowego dostępu.`;
+        return `Ta wiadomość i szczegóły jej harmonogramu trafiają do twojej subskrypcji AI i pozostają w rozmowie twojego GM. Nic innego nie otrzymuje nowego dostępu.`;
       case "pt-BR":
-        return `Este pedido e os detalhes do agendamento vão para sua assinatura de IA e ficam na conversa do seu imediato. Nada mais ganha novo acesso.`;
+        return `Este pedido e os detalhes do agendamento vão para sua assinatura de IA e ficam na conversa do seu GM. Nada mais ganha novo acesso.`;
       case "ru":
-        return `Это сообщение и данные расписания уходят в вашу подписку на ИИ и остаются в разговоре старпома. Больше ничто не получает нового доступа.`;
+        return `Это сообщение и данные расписания уходят в вашу подписку на ИИ и остаются в разговоре GM. Больше ничто не получает нового доступа.`;
       case "vi":
-        return `Yêu cầu này và chi tiết lịch chạy sẽ được gửi đến gói đăng ký AI của bạn và lưu trong cuộc trò chuyện của thuyền phó. Không có gì khác được cấp thêm quyền truy cập.`;
+        return `Yêu cầu này và chi tiết lịch chạy sẽ được gửi đến gói đăng ký AI của bạn và lưu trong cuộc trò chuyện của GM. Không có gì khác được cấp thêm quyền truy cập.`;
       case "zh-Hans":
-        return `这条提示及其计划详情会发送到你的 AI 订阅，并保留在大副的对话中。不会有其他内容获得新的访问权限。`;
+        return `这条提示及其计划详情会发送到你的 AI 订阅，并保留在 GM 的对话中。不会有其他内容获得新的访问权限。`;
       case "zh-Hant":
-        return `這段提示和它的排程詳細資料會送到你的 AI 訂閱方案，並保留在大副的對話中。其他內容都不會取得新的存取權。`;
+        return `這段提示和它的排程詳細資料會送到你的 AI 訂閱方案，並保留在 GM 的對話中。其他內容都不會取得新的存取權。`;
       case "en-XA":
-        return `[Ţĥîš þŕöɱþţ áñð îţš šçĥéðûļé ðéţáîļš ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þŕöɱþţ áñð îţš šçĥéðûļé ðéţáîļš ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ĜṀ'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This prompt and its schedule details go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.‬`;
+        return `‮This prompt and its schedule details go to your AI subscription and stay in your GM's conversation. Nothing else gets new access.‬`;
     }
-    return `This prompt and its schedule details go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.`;
+    return `This prompt and its schedule details go to your AI subscription and stay in your GM's conversation. Nothing else gets new access.`;
   }
   function settingsAutomationReviewSendsEvents() {
     switch (currentLanguage()) {
       case "ar":
-        return `تذهب هذه الرسالة وملخص قصير لكل حدث إلى اشتراكك في الذكاء الاصطناعي وتبقى في محادثة نائب القبطان. لا يحصل أي شيء آخر على صلاحية جديدة.`;
+        return `تذهب هذه الرسالة وملخص قصير لكل حدث إلى اشتراكك في الذكاء الاصطناعي وتبقى في محادثة GM. لا يحصل أي شيء آخر على صلاحية جديدة.`;
       case "cs":
-        return `Tato zpráva a krátké shrnutí každé události jdou do vašeho předplatného AI a zůstanou v konverzaci vašeho prvního důstojníka. Nic jiného nový přístup nezíská.`;
+        return `Tato zpráva a krátké shrnutí každé události jdou do vašeho předplatného AI a zůstanou v konverzaci vašeho GM. Nic jiného nový přístup nezíská.`;
       case "de":
-        return `Diese Nachricht und eine kurze Zusammenfassung jedes Ereignisses gehen an dein KI-Abo und bleiben in der Unterhaltung deines ersten Offiziers. Sonst bekommt nichts neuen Zugriff.`;
+        return `Diese Nachricht und eine kurze Zusammenfassung jedes Ereignisses gehen an dein KI-Abo und bleiben in der Unterhaltung deines GM. Sonst bekommt nichts neuen Zugriff.`;
       case "es":
-        return `Esta indicación y un breve resumen de cada evento van a tu suscripción de IA y quedan en la conversación de tu primer oficial. Nada más obtiene acceso nuevo.`;
+        return `Esta indicación y un breve resumen de cada evento van a tu suscripción de IA y quedan en la conversación de tu GM. Nada más obtiene acceso nuevo.`;
       case "fr":
-        return `Cette consigne et un court résumé de chaque événement sont envoyés à votre abonnement d’IA et restent dans la conversation de votre second. Rien d’autre n’obtient de nouvel accès.`;
+        return `Cette consigne et un court résumé de chaque événement sont envoyés à votre abonnement d’IA et restent dans la conversation de votre GM. Rien d’autre n’obtient de nouvel accès.`;
       case "ja":
-        return `このプロンプトと各イベントの短い要約は AI サブスクリプションに送られ、一等航海士の会話に残ります。ほかに新しくアクセスできるようになるものはありません。`;
+        return `このプロンプトと各イベントの短い要約は AI サブスクリプションに送られ、GMの会話に残ります。ほかに新しくアクセスできるようになるものはありません。`;
       case "ko":
-        return `이 메시지와 각 이벤트의 짧은 요약은 AI 구독으로 전달되고 일등항해사의 대화에 남아요. 그 밖에 새로 접근 권한을 얻는 것은 없어요.`;
+        return `이 메시지와 각 이벤트의 짧은 요약은 AI 구독으로 전달되고 GM의 대화에 남아요. 그 밖에 새로 접근 권한을 얻는 것은 없어요.`;
       case "pl":
-        return `Ta wiadomość i krótkie podsumowanie każdego zdarzenia trafiają do twojej subskrypcji AI i pozostają w rozmowie twojego pierwszego oficera. Nic innego nie otrzymuje nowego dostępu.`;
+        return `Ta wiadomość i krótkie podsumowanie każdego zdarzenia trafiają do twojej subskrypcji AI i pozostają w rozmowie twojego GM. Nic innego nie otrzymuje nowego dostępu.`;
       case "pt-BR":
-        return `Este pedido e um breve resumo de cada evento vão para sua assinatura de IA e ficam na conversa do seu imediato. Nada mais ganha novo acesso.`;
+        return `Este pedido e um breve resumo de cada evento vão para sua assinatura de IA e ficam na conversa do seu GM. Nada mais ganha novo acesso.`;
       case "ru":
-        return `Это сообщение и краткая сводка по каждому событию уходят в вашу подписку на ИИ и остаются в разговоре старпома. Больше ничто не получает нового доступа.`;
+        return `Это сообщение и краткая сводка по каждому событию уходят в вашу подписку на ИИ и остаются в разговоре GM. Больше ничто не получает нового доступа.`;
       case "vi":
-        return `Yêu cầu này và bản tóm tắt ngắn của từng sự kiện sẽ được gửi đến gói đăng ký AI của bạn và lưu trong cuộc trò chuyện của thuyền phó. Không có gì khác được cấp thêm quyền truy cập.`;
+        return `Yêu cầu này và bản tóm tắt ngắn của từng sự kiện sẽ được gửi đến gói đăng ký AI của bạn và lưu trong cuộc trò chuyện của GM. Không có gì khác được cấp thêm quyền truy cập.`;
       case "zh-Hans":
-        return `这条提示和每个事件的简短摘要会发送到你的 AI 订阅，并保留在大副的对话中。不会有其他内容获得新的访问权限。`;
+        return `这条提示和每个事件的简短摘要会发送到你的 AI 订阅，并保留在 GM 的对话中。不会有其他内容获得新的访问权限。`;
       case "zh-Hant":
-        return `這段提示和每個事件的簡短摘要會送到你的 AI 訂閱方案，並保留在大副的對話中。其他內容都不會取得新的存取權。`;
+        return `這段提示和每個事件的簡短摘要會送到你的 AI 訂閱方案，並保留在 GM 的對話中。其他內容都不會取得新的存取權。`;
       case "en-XA":
-        return `[Ţĥîš þŕöɱþţ áñð á šĥöŕţ šûɱɱáŕý öƒ éáçĥ éṽéñţ ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þŕöɱþţ áñð á šĥöŕţ šûɱɱáŕý öƒ éáçĥ éṽéñţ ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ĜṀ'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This prompt and a short summary of each event go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.‬`;
+        return `‮This prompt and a short summary of each event go to your AI subscription and stay in your GM's conversation. Nothing else gets new access.‬`;
     }
-    return `This prompt and a short summary of each event go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.`;
+    return `This prompt and a short summary of each event go to your AI subscription and stay in your GM's conversation. Nothing else gets new access.`;
   }
   function settingsAutomationRunCatchingUp(input) {
     const planned = input.planned;
@@ -12898,7 +12898,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `${who} não disse em que está com login. Talvez precise da versão do HeyGM de ${home}.`;
       case "ru":
-        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия HeyGM, что у компьютера старпома (${home}).`;
+        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия HeyGM, что у компьютера GM (${home}).`;
       case "vi":
         return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản HeyGM giống ${home}.`;
       case "zh-Hans":
@@ -13118,37 +13118,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPhoneAutomationLead() {
     switch (currentLanguage()) {
       case "ar":
-        return `رسائل يتلقاها نائب القبطان وفق جدول.`;
+        return `رسائل يتلقاها GM وفق جدول.`;
       case "cs":
-        return `Zprávy, které váš první důstojník dostává podle rozvrhu.`;
+        return `Zprávy, které váš GM dostává podle rozvrhu.`;
       case "de":
-        return `Nachrichten, die dein erster Offizier nach Zeitplan bekommt.`;
+        return `Nachrichten, die dein GM nach Zeitplan bekommt.`;
       case "es":
-        return `Indicaciones que tu primer oficial recibe según una programación.`;
+        return `Indicaciones que tu GM recibe según una programación.`;
       case "fr":
-        return `Des consignes que votre second reçoit selon une planification.`;
+        return `Des consignes que votre GM reçoit selon une planification.`;
       case "ja":
-        return `スケジュールに沿って一等航海士に届くプロンプトです。`;
+        return `スケジュールに沿ってGMに届くプロンプトです。`;
       case "ko":
-        return `일정에 따라 일등항해사가 받는 메시지예요.`;
+        return `일정에 따라 GM이 받는 메시지예요.`;
       case "pl":
-        return `Wiadomości, które twój pierwszy oficer dostaje według harmonogramu.`;
+        return `Wiadomości, które twój GM dostaje według harmonogramu.`;
       case "pt-BR":
-        return `Pedidos que seu imediato recebe em horários agendados.`;
+        return `Pedidos que seu GM recebe em horários agendados.`;
       case "ru":
-        return `Сообщения, которые ваш старпом получает по расписанию.`;
+        return `Сообщения, которые ваш GM получает по расписанию.`;
       case "vi":
-        return `Các yêu cầu thuyền phó nhận theo lịch.`;
+        return `Các yêu cầu GM nhận theo lịch.`;
       case "zh-Hans":
-        return `按计划发给你的大副的提示。`;
+        return `按计划发给你的 GM 的提示。`;
       case "zh-Hant":
-        return `依排程傳給你的大副的提示。`;
+        return `依排程傳給你的 GM 的提示。`;
       case "en-XA":
-        return `[Þŕöɱþţš ýöûŕ ƒîŕšţ ɱáţé ĝéţš öñ á šçĥéðûļé. ~~~~~~~~~~~~~~~]`;
+        return `[Þŕöɱþţš ýöûŕ ĜṀ ĝéţš öñ á šçĥéðûļé. ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Prompts your first mate gets on a schedule.‬`;
+        return `‮Prompts your GM gets on a schedule.‬`;
     }
-    return `Prompts your first mate gets on a schedule.`;
+    return `Prompts your GM gets on a schedule.`;
   }
   function settingsPhoneAutomationPaused(input) {
     const active = input.active;
@@ -13358,37 +13358,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPhoneByFirstMate() {
     switch (currentLanguage()) {
       case "ar":
-        return `من إعداد نائب القبطان`;
+        return `من إعداد GM`;
       case "cs":
-        return `Nastavil váš první důstojník`;
+        return `Nastavil váš GM`;
       case "de":
-        return `Von deinem ersten Offizier eingerichtet`;
+        return `Von deinem GM eingerichtet`;
       case "es":
-        return `La configuró tu primer oficial`;
+        return `La configuró tu GM`;
       case "fr":
-        return `Configurée par votre second`;
+        return `Configurée par votre GM`;
       case "ja":
-        return `一等航海士が設定`;
+        return `GMが設定`;
       case "ko":
-        return `일등항해사가 설정함`;
+        return `GM이 설정함`;
       case "pl":
-        return `Skonfigurowane przez twojego pierwszego oficera`;
+        return `Skonfigurowane przez twojego GM`;
       case "pt-BR":
-        return `Configurada pelo seu imediato`;
+        return `Configurada pelo seu GM`;
       case "ru":
-        return `Настроил ваш старпом`;
+        return `Настроил ваш GM`;
       case "vi":
-        return `Do thuyền phó thiết lập`;
+        return `Do GM thiết lập`;
       case "zh-Hans":
-        return `由你的大副设置`;
+        return `由你的 GM 设置`;
       case "zh-Hant":
-        return `由你的大副設定`;
+        return `由你的 GM 設定`;
       case "en-XA":
-        return `[Šéţ ûþ ƀý ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+        return `[Šéţ ûþ ƀý ýöûŕ ĜṀ ~~~~~~]`;
       case "ar-XB":
-        return `‮Set up by your first mate‬`;
+        return `‮Set up by your GM‬`;
     }
-    return `Set up by your first mate`;
+    return `Set up by your GM`;
   }
   function settingsPhoneLastRan() {
     switch (currentLanguage()) {
@@ -13499,37 +13499,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لا توجد عمليات أتمتة بعد. أنشئ واحدة على ${home}، أو أخبر نائب القبطان بما تريد تشغيله ومتى.`;
+        return `لا توجد عمليات أتمتة بعد. أنشئ واحدة على ${home}، أو أخبر GM بما تريد تشغيله ومتى.`;
       case "cs":
-        return `Zatím žádné automatizace. Vytvořte nějakou na počítači ${home}, nebo řekněte prvnímu důstojníkovi, co a kdy má spouštět.`;
+        return `Zatím žádné automatizace. Vytvořte nějakou na počítači ${home}, nebo řekněte GM, co a kdy má spouštět.`;
       case "de":
-        return `Noch keine Automatisierungen. Erstell eine auf ${home} oder sag deinem ersten Offizier, was wann laufen soll.`;
+        return `Noch keine Automatisierungen. Erstell eine auf ${home} oder sag deinem GM, was wann laufen soll.`;
       case "es":
-        return `Aún no hay automatizaciones. Crea una en ${home}, o dile a tu primer oficial qué ejecutar y cuándo.`;
+        return `Aún no hay automatizaciones. Crea una en ${home}, o dile a tu GM qué ejecutar y cuándo.`;
       case "fr":
-        return `Pas encore d’automatisation. Créez-en une sur ${home}, ou dites à votre second quoi exécuter et quand.`;
+        return `Pas encore d’automatisation. Créez-en une sur ${home}, ou dites à votre GM quoi exécuter et quand.`;
       case "ja":
-        return `自動化はまだありません。${home} で作成するか、何をいつ実行するかを一等航海士に伝えてください。`;
+        return `自動化はまだありません。${home} で作成するか、何をいつ実行するかをGMに伝えてください。`;
       case "ko":
-        return `아직 자동화가 없어요. ${home}에서 만들거나, 일등항해사에게 무엇을 언제 실행할지 말해 주세요.`;
+        return `아직 자동화가 없어요. ${home}에서 만들거나, GM에게 무엇을 언제 실행할지 말해 주세요.`;
       case "pl":
-        return `Nie ma jeszcze automatyzacji. Utwórz ją na komputerze ${home} albo powiedz swojemu pierwszemu oficerowi, co i kiedy ma uruchamiać.`;
+        return `Nie ma jeszcze automatyzacji. Utwórz ją na komputerze ${home} albo powiedz swojemu GM, co i kiedy ma uruchamiać.`;
       case "pt-BR":
-        return `Ainda não há automações. Crie uma em ${home} ou diga ao seu imediato o que executar e quando.`;
+        return `Ainda não há automações. Crie uma em ${home} ou diga ao seu GM o que executar e quando.`;
       case "ru":
-        return `Автоматизаций пока нет. Создайте автоматизацию на компьютере ${home} или скажите старпому, что и когда запускать.`;
+        return `Автоматизаций пока нет. Создайте автоматизацию на компьютере ${home} или скажите GM, что и когда запускать.`;
       case "vi":
-        return `Chưa có tự động hóa nào. Hãy tạo trên ${home}, hoặc nói với thuyền phó cần chạy gì và vào lúc nào.`;
+        return `Chưa có tự động hóa nào. Hãy tạo trên ${home}, hoặc nói với GM cần chạy gì và vào lúc nào.`;
       case "zh-Hans":
-        return `还没有自动化。在 ${home} 上创建一个，或者告诉你的大副要运行什么、何时运行。`;
+        return `还没有自动化。在 ${home} 上创建一个，或者告诉你的 GM 要运行什么、何时运行。`;
       case "zh-Hant":
-        return `還沒有自動化。請在 ${home} 上建立一個，或告訴你的大副要執行什麼、何時執行。`;
+        return `還沒有自動化。請在 ${home} 上建立一個，或告訴你的 GM 要執行什麼、何時執行。`;
       case "en-XA":
-        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé öñ ${home}, öŕ ţéļļ ýöûŕ ƒîŕšţ ɱáţé ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé öñ ${home}, öŕ ţéļļ ýöûŕ ĜṀ ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No automations yet. Make one on ‬${home}‮, or tell your first mate what to run and when.‬`;
+        return `‮No automations yet. Make one on ‬${home}‮, or tell your GM what to run and when.‬`;
     }
-    return `No automations yet. Make one on ${home}, or tell your first mate what to run and when.`;
+    return `No automations yet. Make one on ${home}, or tell your GM what to run and when.`;
   }
   function settingsPhoneNoProjects(input) {
     const home = input.home;
@@ -13738,37 +13738,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPhoneRunbooksLead() {
     switch (currentLanguage()) {
       case "ar":
-        return `إرشادات يتبعها نائب القبطان والطاقم. أوقف أحدها للعمل من دونه.`;
+        return `إرشادات يتبعها GM والطاقم. أوقف أحدها للعمل من دونه.`;
       case "cs":
-        return `Návody, kterými se řídí váš první důstojník a posádka. Když některý vypnete, pracují bez něj.`;
+        return `Návody, kterými se řídí váš GM a posádka. Když některý vypnete, pracují bez něj.`;
       case "de":
-        return `Anleitungen, denen dein erster Offizier und deine Crew folgen. Schalte eine aus, um ohne sie zu arbeiten.`;
+        return `Anleitungen, denen dein GM und deine Crew folgen. Schalte eine aus, um ohne sie zu arbeiten.`;
       case "es":
-        return `Guía que siguen tu primer oficial y tu tripulación. Desactiva un manual para trabajar sin él.`;
+        return `Guía que siguen tu GM y tu tripulación. Desactiva un manual para trabajar sin él.`;
       case "fr":
-        return `Les instructions que suivent votre second et l’équipage. Désactivez-en une pour travailler sans elle.`;
+        return `Les instructions que suivent votre GM et l’équipage. Désactivez-en une pour travailler sans elle.`;
       case "ja":
-        return `一等航海士と乗組員が従う手引きです。オフにすると、その手引きなしで作業します。`;
+        return `GMと乗組員が従う手引きです。オフにすると、その手引きなしで作業します。`;
       case "ko":
-        return `일등항해사와 선원들이 따르는 안내예요. 하나를 끄면 그 안내 없이 일해요.`;
+        return `GM과 선원들이 따르는 안내예요. 하나를 끄면 그 안내 없이 일해요.`;
       case "pl":
-        return `Wskazówki, którymi kierują się twój pierwszy oficer i załoga. Wyłącz procedurę, aby pracować bez niej.`;
+        return `Wskazówki, którymi kierują się twój GM i załoga. Wyłącz procedurę, aby pracować bez niej.`;
       case "pt-BR":
-        return `Orientações que seu imediato e a tripulação seguem. Desative uma para trabalhar sem ela.`;
+        return `Orientações que seu GM e a tripulação seguem. Desative uma para trabalhar sem ela.`;
       case "ru":
-        return `Руководства, которым следуют ваш старпом и экипаж. Выключите любое из них, чтобы работать без него.`;
+        return `Руководства, которым следуют ваш GM и экипаж. Выключите любое из них, чтобы работать без него.`;
       case "vi":
-        return `Hướng dẫn mà thuyền phó và thủy thủ đoàn làm theo. Tắt một mục để làm việc không dùng đến nó.`;
+        return `Hướng dẫn mà GM và thủy thủ đoàn làm theo. Tắt một mục để làm việc không dùng đến nó.`;
       case "zh-Hans":
-        return `你的大副和船员们遵循的指南。关闭其中一份，工作时就不再使用它。`;
+        return `你的 GM 和船员们遵循的指南。关闭其中一份，工作时就不再使用它。`;
       case "zh-Hant":
-        return `你的大副和船員遵循的指引。關閉其中一項，工作時就不會用到它。`;
+        return `你的 GM 和船員遵循的指引。關閉其中一項，工作時就不會用到它。`;
       case "en-XA":
-        return `[Ĝûîðáñçé ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ƒöļļöŵ. Ţûŕñ öñé öƒƒ ţö ŵöŕķ ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝûîðáñçé ýöûŕ ĜṀ áñð çŕéŵ ƒöļļöŵ. Ţûŕñ öñé öƒƒ ţö ŵöŕķ ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Guidance your first mate and crew follow. Turn one off to work without it.‬`;
+        return `‮Guidance your GM and crew follow. Turn one off to work without it.‬`;
     }
-    return `Guidance your first mate and crew follow. Turn one off to work without it.`;
+    return `Guidance your GM and crew follow. Turn one off to work without it.`;
   }
   function settingsPhoneRunbooksOff(input) {
     const count = formatNumber(input.count);
@@ -14518,7 +14518,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `完了した作業はあなたの承認を待ちます。`;
       case "ko":
-        return `끝난 작업은 선장님의 말을 기다려요.`;
+        return `끝난 작업은 사용자님의 말을 기다려요.`;
       case "pl":
         return `Ukończona praca czeka na twoje słowo.`;
       case "pt-BR":
@@ -15175,7 +15175,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `乗組員が求める判断は、すべてあなたの選択を待ちます。`;
       case "ko":
-        return `선원이 묻는 모든 결정은 선장님의 선택을 기다려요.`;
+        return `선원이 묻는 모든 결정은 사용자님의 선택을 기다려요.`;
       case "pl":
         return `Każda decyzja, o którą pyta członek załogi, czeka na twój wybór.`;
       case "pt-BR":
@@ -15280,7 +15280,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `マージ、シークレット、支出、サインインなどの同意は、必ずあなたに確認します。`;
       case "ko":
-        return `병합, 시크릿, 지출, 로그인 같은 동의는 언제나 선장님께 물어요.`;
+        return `병합, 시크릿, 지출, 로그인 같은 동의는 언제나 사용자님께 물어요.`;
       case "pl":
         return `Scalanie, sekrety, wydatki, logowania i inne zgody zawsze czekają na twoją odpowiedź.`;
       case "pt-BR":
@@ -15350,7 +15350,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `判断はこれまでどおりあなたを待ちますが、乗組員の既定の選択と推奨の回答があらかじめ選ばれていて、ワンタップで受け入れられます。`;
       case "ko":
-        return `결정은 여전히 선장님을 기다리지만, 선원의 기본 선택과 추천 답이 미리 골라져 있어 한 번 누르면 받아들여져요.`;
+        return `결정은 여전히 사용자님을 기다리지만, 선원의 기본 선택과 추천 답이 미리 골라져 있어 한 번 누르면 받아들여져요.`;
       case "pl":
         return `Każda decyzja nadal czeka na ciebie, ale opcje domyślne i polecane odpowiedzi członka załogi są już zaznaczone, więc wystarczy jedno naciśnięcie, aby je przyjąć.`;
       case "pt-BR":
@@ -16773,37 +16773,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookCasualProjectsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف يجهّز نائب القبطان مشاريع صغيرة للمتعة أو للاستخدام الشخصي.`;
+        return `كيف يجهّز GM مشاريع صغيرة للمتعة أو للاستخدام الشخصي.`;
       case "cs":
-        return `Jak první důstojník zakládá malé projekty pro zábavu nebo osobní potřebu.`;
+        return `Jak GM zakládá malé projekty pro zábavu nebo osobní potřebu.`;
       case "de":
-        return `Wie der erste Offizier kleine Projekte zum Spaß oder für den eigenen Gebrauch anlegt.`;
+        return `Wie der GM kleine Projekte zum Spaß oder für den eigenen Gebrauch anlegt.`;
       case "es":
-        return `Cómo prepara el primer oficial proyectos pequeños por diversión o para uso personal.`;
+        return `Cómo prepara el GM proyectos pequeños por diversión o para uso personal.`;
       case "fr":
-        return `Comment le second met en place de petits projets pour le plaisir ou un usage personnel.`;
+        return `Comment le GM met en place de petits projets pour le plaisir ou un usage personnel.`;
       case "ja":
-        return `一等航海士が趣味や個人用の小さなプロジェクトをどう用意するか。`;
+        return `GMが趣味や個人用の小さなプロジェクトをどう用意するか。`;
       case "ko":
-        return `일등항해사가 재미나 개인 용도의 작은 프로젝트를 어떻게 준비하는지.`;
+        return `GM이 재미나 개인 용도의 작은 프로젝트를 어떻게 준비하는지.`;
       case "pl":
-        return `Jak pierwszy oficer przygotowuje małe projekty dla zabawy lub do użytku osobistego.`;
+        return `Jak GM przygotowuje małe projekty dla zabawy lub do użytku osobistego.`;
       case "pt-BR":
-        return `Como o imediato monta projetos pequenos por diversão ou para uso pessoal.`;
+        return `Como o GM monta projetos pequenos por diversão ou para uso pessoal.`;
       case "ru":
-        return `Как старпом настраивает небольшие проекты для развлечения или личного использования.`;
+        return `Как GM настраивает небольшие проекты для развлечения или личного использования.`;
       case "vi":
-        return `Cách thuyền phó thiết lập các dự án nhỏ để giải trí hoặc dùng cá nhân.`;
+        return `Cách GM thiết lập các dự án nhỏ để giải trí hoặc dùng cá nhân.`;
       case "zh-Hans":
-        return `大副如何搭建用于娱乐或个人用途的小项目。`;
+        return `GM 如何搭建用于娱乐或个人用途的小项目。`;
       case "zh-Hant":
-        return `大副如何建立用於娛樂或個人用途的小專案。`;
+        return `GM 如何建立用於娛樂或個人用途的小專案。`;
       case "en-XA":
-        return `[Ĥöŵ ţĥé ƒîŕšţ ɱáţé šéţš ûþ šɱáļļ þŕöĵéçţš ƒöŕ ƒûñ öŕ þéŕšöñáļ ûšé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ţĥé ĜṀ šéţš ûþ šɱáļļ þŕöĵéçţš ƒöŕ ƒûñ öŕ þéŕšöñáļ ûšé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How the first mate sets up small projects for fun or personal use.‬`;
+        return `‮How the GM sets up small projects for fun or personal use.‬`;
     }
-    return `How the first mate sets up small projects for fun or personal use.`;
+    return `How the GM sets up small projects for fun or personal use.`;
   }
   function settingsRunbookCasualProjectsName() {
     switch (currentLanguage()) {
@@ -17333,37 +17333,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookHeartbeatDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `حين يبدأ العمل بالانتظار دون ما يعيده إلى الواجهة، أو بعد 55 دقيقة هادئة، يراجعه نائب القبطان، أو يدفعه إلى الأمام، أو يسألك مرة واحدة.`;
+        return `حين يبدأ العمل بالانتظار دون ما يعيده إلى الواجهة، أو بعد 55 دقيقة هادئة، يراجعه GM، أو يدفعه إلى الأمام، أو يسألك مرة واحدة.`;
       case "cs":
-        return `Když práce začne čekat a nic ji znovu nepřipomene, nebo po 55 minutách klidu ji váš první důstojník projde, posune dál, nebo se vás jednou zeptá.`;
+        return `Když práce začne čekat a nic ji znovu nepřipomene, nebo po 55 minutách klidu ji váš GM projde, posune dál, nebo se vás jednou zeptá.`;
       case "de":
-        return `Wenn Arbeit zu warten beginnt und nichts sie wieder aufbringt, oder nach 55 ruhigen Minuten, sieht dein erster Offizier sie durch, bringt sie voran oder fragt dich einmal.`;
+        return `Wenn Arbeit zu warten beginnt und nichts sie wieder aufbringt, oder nach 55 ruhigen Minuten, sieht dein GM sie durch, bringt sie voran oder fragt dich einmal.`;
       case "es":
-        return `Cuando un trabajo empieza a esperar sin nada que lo retome, o tras 55 minutos sin actividad, tu primer oficial lo revisa, lo hace avanzar o te pregunta una vez.`;
+        return `Cuando un trabajo empieza a esperar sin nada que lo retome, o tras 55 minutos sin actividad, tu GM lo revisa, lo hace avanzar o te pregunta una vez.`;
       case "fr":
-        return `Quand un travail se met à attendre sans rien pour le relancer, ou après 55 minutes calmes, votre second le passe en revue, le fait avancer ou vous pose la question une fois.`;
+        return `Quand un travail se met à attendre sans rien pour le relancer, ou après 55 minutes calmes, votre GM le passe en revue, le fait avancer ou vous pose la question une fois.`;
       case "ja":
-        return `作業が待ち状態になり、それを再び取り上げるものがないとき、または静かな状態が55分続いたとき、一等航海士が様子を見て、先に進めるか、あなたに一度尋ねます。`;
+        return `作業が待ち状態になり、それを再び取り上げるものがないとき、または静かな状態が55分続いたとき、GMが様子を見て、先に進めるか、あなたに一度尋ねます。`;
       case "ko":
-        return `작업이 기다리기 시작했는데 다시 꺼낼 계기가 없거나 55분 동안 조용하면, 일등항해사가 살펴보고 진행시키거나 한 번 물어봐요.`;
+        return `작업이 기다리기 시작했는데 다시 꺼낼 계기가 없거나 55분 동안 조용하면, GM이 살펴보고 진행시키거나 한 번 물어봐요.`;
       case "pl":
-        return `Gdy praca zaczyna czekać i nic jej nie wznowi albo po 55 minutach ciszy, twój pierwszy oficer ją przegląda, popycha dalej albo pyta cię jeden raz.`;
+        return `Gdy praca zaczyna czekać i nic jej nie wznowi albo po 55 minutach ciszy, twój GM ją przegląda, popycha dalej albo pyta cię jeden raz.`;
       case "pt-BR":
-        return `Quando um trabalho começa a esperar sem nada que o retome, ou depois de 55 minutos sem atividade, seu imediato dá uma olhada, faz ele andar ou pergunta a você uma vez.`;
+        return `Quando um trabalho começa a esperar sem nada que o retome, ou depois de 55 minutos sem atividade, seu GM dá uma olhada, faz ele andar ou pergunta a você uma vez.`;
       case "ru":
-        return `Когда работа начинает ждать и ничто о ней не напомнит или после 55 минут затишья, ваш старпом просматривает её, продвигает дальше или один раз спрашивает вас.`;
+        return `Когда работа начинает ждать и ничто о ней не напомнит или после 55 минут затишья, ваш GM просматривает её, продвигает дальше или один раз спрашивает вас.`;
       case "vi":
-        return `Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, thuyền phó sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.`;
+        return `Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, GM sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.`;
       case "zh-Hans":
-        return `当工作开始等待却没有东西让它重新被注意到，或者安静了 55 分钟后，你的大副会查看一遍，推进它，或者问你一次。`;
+        return `当工作开始等待却没有东西让它重新被注意到，或者安静了 55 分钟后，你的 GM 会查看一遍，推进它，或者问你一次。`;
       case "zh-Hant":
-        return `當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的大副會查看一遍，推進它，或者問你一次。`;
+        return `當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的 GM 會查看一遍，推進它，或者問你一次。`;
       case "en-XA":
-        return `[Ŵĥéñ ŵöŕķ šţáŕţš ŵáîţîñĝ ŵîţĥ ñöţĥîñĝ ţö ƀŕîñĝ îţ ûþ, öŕ áƒţéŕ 55 ǫûîéţ ɱîñûţéš, ýöûŕ ƒîŕšţ ɱáţé ļööķš îţ öṽéŕ, ɱöṽéš îţ öñ öŕ ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ŵöŕķ šţáŕţš ŵáîţîñĝ ŵîţĥ ñöţĥîñĝ ţö ƀŕîñĝ îţ ûþ, öŕ áƒţéŕ 55 ǫûîéţ ɱîñûţéš, ýöûŕ ĜṀ ļööķš îţ öṽéŕ, ɱöṽéš îţ öñ öŕ ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your first mate looks it over, moves it on or asks you once.‬`;
+        return `‮When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your GM looks it over, moves it on or asks you once.‬`;
     }
-    return `When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your first mate looks it over, moves it on or asks you once.`;
+    return `When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your GM looks it over, moves it on or asks you once.`;
   }
   function settingsRunbookHeartbeatName() {
     switch (currentLanguage()) {
@@ -17613,37 +17613,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookProgramsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف يصبح العمل الذي يستطيع نص برمجي أن يقرره برنامجًا: يسلّمه نائب القبطان إلى فرد من الطاقم، فيكتبه ويبدأه.`;
+        return `كيف يصبح العمل الذي يستطيع نص برمجي أن يقرره برنامجًا: يسلّمه GM إلى فرد من الطاقم، فيكتبه ويبدأه.`;
       case "cs":
-        return `Jak se z práce, o které může rozhodnout skript, stane program: první důstojník ji předá členovi posádky, který program napíše a spustí.`;
+        return `Jak se z práce, o které může rozhodnout skript, stane program: GM ji předá členovi posádky, který program napíše a spustí.`;
       case "de":
-        return `Wie Arbeit, die ein Skript entscheiden kann, zu einem Programm wird: Der erste Offizier gibt sie einem Crewmitglied, das es schreibt und startet.`;
+        return `Wie Arbeit, die ein Skript entscheiden kann, zu einem Programm wird: Der GM gibt sie einem Crewmitglied, das es schreibt und startet.`;
       case "es":
-        return `Cómo el trabajo que un script puede decidir se convierte en un programa: el primer oficial lo pasa a un tripulante, que lo escribe y lo inicia.`;
+        return `Cómo el trabajo que un script puede decidir se convierte en un programa: el GM lo pasa a un tripulante, que lo escribe y lo inicia.`;
       case "fr":
-        return `Comment un travail qu’un script peut décider devient un programme : le second le confie à un équipier, qui l’écrit et le lance.`;
+        return `Comment un travail qu’un script peut décider devient un programme : le GM le confie à un équipier, qui l’écrit et le lance.`;
       case "ja":
-        return `スクリプトで決められる作業がプログラムになる仕組み：一等航海士が乗組員に渡し、乗組員がそれを書いて開始します。`;
+        return `スクリプトで決められる作業がプログラムになる仕組み：GMが乗組員に渡し、乗組員がそれを書いて開始します。`;
       case "ko":
-        return `스크립트로 정할 수 있는 작업이 프로그램이 되는 방식: 일등항해사가 선원에게 맡기면 선원이 작성하고 시작해요.`;
+        return `스크립트로 정할 수 있는 작업이 프로그램이 되는 방식: GM이 선원에게 맡기면 선원이 작성하고 시작해요.`;
       case "pl":
-        return `Jak praca, o której może decydować skrypt, staje się programem: pierwszy oficer przekazuje ją członkowi załogi, który pisze program i go uruchamia.`;
+        return `Jak praca, o której może decydować skrypt, staje się programem: GM przekazuje ją członkowi załogi, który pisze program i go uruchamia.`;
       case "pt-BR":
-        return `Como um trabalho que um script pode decidir vira um programa: o imediato o passa a um tripulante, que o escreve e o inicia.`;
+        return `Como um trabalho que um script pode decidir vira um programa: o GM o passa a um tripulante, que o escreve e o inicia.`;
       case "ru":
-        return `Как работа, которую можно решить скриптом, становится программой: старпом поручает её члену экипажа, а тот пишет скрипт и запускает его.`;
+        return `Как работа, которую можно решить скриптом, становится программой: GM поручает её члену экипажа, а тот пишет скрипт и запускает его.`;
       case "vi":
-        return `Cách công việc mà kịch bản có thể tự quyết định trở thành một chương trình: thuyền phó giao cho một thủy thủ viết và khởi chạy nó.`;
+        return `Cách công việc mà kịch bản có thể tự quyết định trở thành một chương trình: GM giao cho một thủy thủ viết và khởi chạy nó.`;
       case "zh-Hans":
-        return `脚本能决定的工作如何变成程序：大副把它交给一位船员，由船员编写并启动。`;
+        return `脚本能决定的工作如何变成程序：GM 把它交给一位船员，由船员编写并启动。`;
       case "zh-Hant":
-        return `腳本能決定的工作如何變成程序：大副把它交給一位船員，由船員撰寫並啟動。`;
+        return `腳本能決定的工作如何變成程序：GM 把它交給一位船員，由船員撰寫並啟動。`;
       case "en-XA":
-        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ƒîŕšţ ɱáţé ĥáñðš îţ ţö á çŕéŵɱáţé, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ĜṀ ĥáñðš îţ ţö á çŕéŵɱáţé, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it.‬`;
+        return `‮How work a script can decide becomes a program: the GM hands it to a crewmate, which writes and starts it.‬`;
     }
-    return `How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it.`;
+    return `How work a script can decide becomes a program: the GM hands it to a crewmate, which writes and starts it.`;
   }
   function settingsRunbookProgramsName() {
     switch (currentLanguage()) {
@@ -17753,37 +17753,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookSelfImprovementDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضيف مراجعة أسبوعية لعمل الطاقم تقترح تغييرات على إعدادك، وبطاقة تخطيط يساعدك فيها نائب القبطان على اختيار المراجعات لكل مشروع.`;
+        return `يضيف مراجعة أسبوعية لعمل الطاقم تقترح تغييرات على إعدادك، وبطاقة تخطيط يساعدك فيها GM على اختيار المراجعات لكل مشروع.`;
       case "cs":
-        return `Přidá týdenní posouzení posádky, které navrhuje změny vašeho nastavení, a plánovací kartu, na které vám první důstojník pomůže vybrat posouzení pro každý projekt.`;
+        return `Přidá týdenní posouzení posádky, které navrhuje změny vašeho nastavení, a plánovací kartu, na které vám GM pomůže vybrat posouzení pro každý projekt.`;
       case "de":
-        return `Bringt einen wöchentlichen Crew-Rückblick, der Änderungen an deinem Setup vorschlägt, und eine Planungskarte, auf der dein erster Offizier dir hilft, Rückblicke für jedes Projekt zu wählen.`;
+        return `Bringt einen wöchentlichen Crew-Rückblick, der Änderungen an deinem Setup vorschlägt, und eine Planungskarte, auf der dein GM dir hilft, Rückblicke für jedes Projekt zu wählen.`;
       case "es":
-        return `Añade una revisión semanal de la tripulación que propone cambios en tu configuración, y una tarjeta de planificación donde tu primer oficial te ayuda a elegir revisiones para cada proyecto.`;
+        return `Añade una revisión semanal de la tripulación que propone cambios en tu configuración, y una tarjeta de planificación donde tu GM te ayuda a elegir revisiones para cada proyecto.`;
       case "fr":
-        return `Ajoute une revue hebdomadaire de l’équipage qui propose des changements à votre configuration, et une carte de planification où votre second vous aide à choisir les revues de chaque projet.`;
+        return `Ajoute une revue hebdomadaire de l’équipage qui propose des changements à votre configuration, et une carte de planification où votre GM vous aide à choisir les revues de chaque projet.`;
       case "ja":
-        return `設定の変更を提案する毎週の乗組員レビューと、一等航海士がプロジェクトごとのレビュー選びを手伝う計画カードを追加します。`;
+        return `設定の変更を提案する毎週の乗組員レビューと、GMがプロジェクトごとのレビュー選びを手伝う計画カードを追加します。`;
       case "ko":
-        return `설정 변경을 제안하는 주간 선원 검토와, 일등항해사가 프로젝트마다 받을 검토를 고르도록 돕는 계획 카드를 추가해요.`;
+        return `설정 변경을 제안하는 주간 선원 검토와, GM이 프로젝트마다 받을 검토를 고르도록 돕는 계획 카드를 추가해요.`;
       case "pl":
-        return `Dodaje cotygodniowy przegląd załogi, który proponuje zmiany w twojej konfiguracji, i kartę planowania, na której pierwszy oficer pomaga ci wybrać przeglądy dla każdego projektu.`;
+        return `Dodaje cotygodniowy przegląd załogi, który proponuje zmiany w twojej konfiguracji, i kartę planowania, na której GM pomaga ci wybrać przeglądy dla każdego projektu.`;
       case "pt-BR":
-        return `Traz uma revisão semanal da tripulação que propõe mudanças na sua configuração, e um cartão de planejamento em que o seu imediato ajuda você a escolher revisões para cada projeto.`;
+        return `Traz uma revisão semanal da tripulação que propõe mudanças na sua configuração, e um cartão de planejamento em que o seu GM ajuda você a escolher revisões para cada projeto.`;
       case "ru":
-        return `Добавляет еженедельный обзор работы экипажа, который предлагает изменения в вашей настройке, и карточку планирования, где старпом помогает выбрать обзоры для каждого проекта.`;
+        return `Добавляет еженедельный обзор работы экипажа, который предлагает изменения в вашей настройке, и карточку планирования, где GM помогает выбрать обзоры для каждого проекта.`;
       case "vi":
-        return `Thêm một buổi rà soát thủy thủ đoàn hằng tuần đề xuất thay đổi cho thiết lập của bạn, và một thẻ lập kế hoạch nơi thuyền phó giúp bạn chọn các buổi rà soát cho từng dự án.`;
+        return `Thêm một buổi rà soát thủy thủ đoàn hằng tuần đề xuất thay đổi cho thiết lập của bạn, và một thẻ lập kế hoạch nơi GM giúp bạn chọn các buổi rà soát cho từng dự án.`;
       case "zh-Hans":
-        return `带来每周一次的船员回顾，提出对你的设置的改动；还有一张规划卡片，由大副帮你为每个项目选择回顾。`;
+        return `带来每周一次的船员回顾，提出对你的设置的改动；还有一张规划卡片，由 GM 帮你为每个项目选择回顾。`;
       case "zh-Hant":
-        return `帶來每週一次的船員回顧，提出對你的設定的改動；還有一張規劃卡片，由大副幫你為每個專案選擇回顧。`;
+        return `帶來每週一次的船員回顧，提出對你的設定的改動；還有一張規劃卡片，由 GM 幫你為每個專案選擇回顧。`;
       case "en-XA":
-        return `[Ɓŕîñĝš á ŵééķļý çŕéŵ ŕéṽîéŵ ţĥáţ þŕöþöšéš çĥáñĝéš ţö ýöûŕ šéţûþ, áñð á þļáññîñĝ çáŕð ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ĥéļþš ýöû çĥööšé ŕéṽîéŵš ƒöŕ éáçĥ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓŕîñĝš á ŵééķļý çŕéŵ ŕéṽîéŵ ţĥáţ þŕöþöšéš çĥáñĝéš ţö ýöûŕ šéţûþ, áñð á þļáññîñĝ çáŕð ŵĥéŕé ýöûŕ ĜṀ ĥéļþš ýöû çĥööšé ŕéṽîéŵš ƒöŕ éáçĥ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project.‬`;
+        return `‮Brings a weekly crew review that proposes changes to your setup, and a planning card where your GM helps you choose reviews for each project.‬`;
     }
-    return `Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project.`;
+    return `Brings a weekly crew review that proposes changes to your setup, and a planning card where your GM helps you choose reviews for each project.`;
   }
   function settingsRunbookSelfImprovementName() {
     switch (currentLanguage()) {
@@ -17823,37 +17823,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookSequencesDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف يتناول نائب القبطان التخطيط والبناء والإصلاح والبحث.`;
+        return `كيف يتناول GM التخطيط والبناء والإصلاح والبحث.`;
       case "cs":
-        return `Jak první důstojník přistupuje k plánování, vývoji, opravám a průzkumu.`;
+        return `Jak GM přistupuje k plánování, vývoji, opravám a průzkumu.`;
       case "de":
-        return `Wie der erste Offizier Planung, Umsetzung, Fehlerbehebung und Recherche angeht.`;
+        return `Wie der GM Planung, Umsetzung, Fehlerbehebung und Recherche angeht.`;
       case "es":
-        return `Cómo aborda el primer oficial la planificación, la construcción, las correcciones y la investigación.`;
+        return `Cómo aborda el GM la planificación, la construcción, las correcciones y la investigación.`;
       case "fr":
-        return `Comment le second aborde la planification, la construction, les correctifs et la recherche.`;
+        return `Comment le GM aborde la planification, la construction, les correctifs et la recherche.`;
       case "ja":
-        return `一等航海士が計画、構築、修正、調査にどう取り組むか。`;
+        return `GMが計画、構築、修正、調査にどう取り組むか。`;
       case "ko":
-        return `일등항해사가 계획, 구현, 수정, 조사를 어떻게 진행하는지.`;
+        return `GM이 계획, 구현, 수정, 조사를 어떻게 진행하는지.`;
       case "pl":
-        return `Jak pierwszy oficer podchodzi do planowania, budowania, poprawiania i badań.`;
+        return `Jak GM podchodzi do planowania, budowania, poprawiania i badań.`;
       case "pt-BR":
-        return `Como o imediato aborda planejamento, construção, correções e pesquisa.`;
+        return `Como o GM aborda planejamento, construção, correções e pesquisa.`;
       case "ru":
-        return `Как старпом подходит к планированию, разработке, исправлению ошибок и исследованиям.`;
+        return `Как GM подходит к планированию, разработке, исправлению ошибок и исследованиям.`;
       case "vi":
-        return `Cách thuyền phó tiếp cận việc lập kế hoạch, xây dựng, sửa chữa và nghiên cứu.`;
+        return `Cách GM tiếp cận việc lập kế hoạch, xây dựng, sửa chữa và nghiên cứu.`;
       case "zh-Hans":
-        return `大副如何着手规划、构建、修复和调研。`;
+        return `GM 如何着手规划、构建、修复和调研。`;
       case "zh-Hant":
-        return `大副如何著手規劃、建置、修正和研究。`;
+        return `GM 如何著手規劃、建置、修正和研究。`;
       case "en-XA":
-        return `[Ĥöŵ ţĥé ƒîŕšţ ɱáţé áþþŕöáçĥéš þļáññîñĝ, ƀûîļðîñĝ, ƒîẋîñĝ áñð ŕéšéáŕçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ţĥé ĜṀ áþþŕöáçĥéš þļáññîñĝ, ƀûîļðîñĝ, ƒîẋîñĝ áñð ŕéšéáŕçĥ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How the first mate approaches planning, building, fixing and research.‬`;
+        return `‮How the GM approaches planning, building, fixing and research.‬`;
     }
-    return `How the first mate approaches planning, building, fixing and research.`;
+    return `How the GM approaches planning, building, fixing and research.`;
   }
   function settingsRunbookSequencesName() {
     switch (currentLanguage()) {
@@ -18606,37 +18606,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbooksYoursEmpty() {
     switch (currentLanguage()) {
       case "ar":
-        return `تظهر هنا أدلة التشغيل التي تضيفها أو تصنعها مع نائب القبطان.`;
+        return `تظهر هنا أدلة التشغيل التي تضيفها أو تصنعها مع GM.`;
       case "cs":
-        return `Tady se zobrazí postupy, které přidáte nebo vytvoříte s prvním důstojníkem.`;
+        return `Tady se zobrazí postupy, které přidáte nebo vytvoříte s GM.`;
       case "de":
-        return `Leitfäden, die du hinzufügst oder mit deinem ersten Offizier erstellst, erscheinen hier.`;
+        return `Leitfäden, die du hinzufügst oder mit deinem GM erstellst, erscheinen hier.`;
       case "es":
-        return `Aquí aparecen los manuales que agregues o crees con el primer oficial.`;
+        return `Aquí aparecen los manuales que agregues o crees con el GM.`;
       case "fr":
-        return `Les procédures que vous ajoutez ou créez avec le second apparaissent ici.`;
+        return `Les procédures que vous ajoutez ou créez avec le GM apparaissent ici.`;
       case "ja":
-        return `追加したランブックや、一等航海士と作ったランブックがここに表示されます。`;
+        return `追加したランブックや、GMと作ったランブックがここに表示されます。`;
       case "ko":
-        return `직접 추가하거나 일등항해사와 함께 만든 런북이 여기에 나타나요.`;
+        return `직접 추가하거나 GM과 함께 만든 런북이 여기에 나타나요.`;
       case "pl":
-        return `Tu pojawią się procedury, które dodasz lub utworzysz z pierwszym oficerem.`;
+        return `Tu pojawią się procedury, które dodasz lub utworzysz z GM.`;
       case "pt-BR":
-        return `Os manuais que você adicionar ou criar com o imediato aparecem aqui.`;
+        return `Os manuais que você adicionar ou criar com o GM aparecem aqui.`;
       case "ru":
-        return `Здесь появятся руководства, которые вы добавите или создадите вместе со старпомом.`;
+        return `Здесь появятся руководства, которые вы добавите или создадите вместе со GM.`;
       case "vi":
-        return `Các quy trình bạn thêm hoặc tạo cùng thuyền phó sẽ xuất hiện ở đây.`;
+        return `Các quy trình bạn thêm hoặc tạo cùng GM sẽ xuất hiện ở đây.`;
       case "zh-Hans":
-        return `你添加的或与大副一起制作的操作手册会显示在这里。`;
+        return `你添加的或与 GM 一起制作的操作手册会显示在这里。`;
       case "zh-Hant":
-        return `你加入的或和大副一起製作的作業手冊會顯示在這裡。`;
+        return `你加入的或和 GM 一起製作的作業手冊會顯示在這裡。`;
       case "en-XA":
-        return `[Ŕûñƀööķš ýöû áðð öŕ ɱáķé ŵîţĥ ţĥé ƒîŕšţ ɱáţé áþþéáŕ ĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñƀööķš ýöû áðð öŕ ɱáķé ŵîţĥ ţĥé ĜṀ áþþéáŕ ĥéŕé. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runbooks you add or make with the first mate appear here.‬`;
+        return `‮Runbooks you add or make with the GM appear here.‬`;
     }
-    return `Runbooks you add or make with the first mate appear here.`;
+    return `Runbooks you add or make with the GM appear here.`;
   }
   function settingsRunsOnAutomatically() {
     switch (currentLanguage()) {
@@ -20665,31 +20665,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsFirstmateAccountTag() {
     switch (currentLanguage()) {
       case "ar":
-        return `النائب`;
+        return ledRightToLeft(`GM`);
       case "cs":
         return `důstojník`;
       case "de":
         return `Offizier`;
       case "es":
-        return `primer oficial`;
+        return `GM`;
       case "fr":
         return `second`;
       case "ja":
-        return `航海士`;
+        return `GM`;
       case "ko":
-        return `일등항해사`;
+        return `GM`;
       case "pl":
-        return `pierwszy oficer`;
+        return `GM`;
       case "pt-BR":
         return `imediato`;
       case "ru":
-        return `старпом`;
+        return `GM`;
       case "vi":
-        return `thuyền phó`;
+        return `GM`;
       case "zh-Hans":
-        return `大副`;
+        return `GM`;
       case "zh-Hant":
-        return `大副`;
+        return `GM`;
       case "en-XA":
         return `[ƒîŕšţɱáţé ~~~]`;
       case "ar-XB":
@@ -20700,37 +20700,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsFirstmateAccountTagTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل نائب القبطان على هذا الحساب`;
+        return `يعمل GM على هذا الحساب`;
       case "cs":
-        return `Váš první důstojník běží na tomto účtu`;
+        return `Váš GM běží na tomto účtu`;
       case "de":
-        return `Dein erster Offizier läuft mit diesem Konto`;
+        return `Dein GM läuft mit diesem Konto`;
       case "es":
-        return `Tu primer oficial funciona con esta cuenta`;
+        return `Tu GM funciona con esta cuenta`;
       case "fr":
-        return `Votre second fonctionne avec ce compte`;
+        return `Votre GM fonctionne avec ce compte`;
       case "ja":
-        return `一等航海士はこのアカウントで動いています`;
+        return `GMはこのアカウントで動いています`;
       case "ko":
-        return `일등항해사가 이 계정에서 실행돼요`;
+        return `GM이 이 계정에서 실행돼요`;
       case "pl":
-        return `Twój pierwszy oficer działa na tym koncie`;
+        return `Twój GM działa na tym koncie`;
       case "pt-BR":
-        return `Seu imediato roda nesta conta`;
+        return `Seu GM roda nesta conta`;
       case "ru":
-        return `Ваш старпом работает на этом аккаунте`;
+        return `Ваш GM работает на этом аккаунте`;
       case "vi":
-        return `Thuyền phó của bạn chạy trên tài khoản này`;
+        return `GM của bạn chạy trên tài khoản này`;
       case "zh-Hans":
-        return `你的大副在这个账户上运行`;
+        return `你的 GM 在这个账户上运行`;
       case "zh-Hant":
-        return `你的大副在這個帳號上運作`;
+        return `你的 GM 在這個帳號上運作`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ ţĥîš áççöûñţ ~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ŕûñš öñ ţĥîš áççöûñţ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate runs on this account‬`;
+        return `‮Your GM runs on this account‬`;
     }
-    return `Your first mate runs on this account`;
+    return `Your GM runs on this account`;
   }
   function settingsSubscriptionsKindSubscription() {
     switch (currentLanguage()) {
@@ -21810,37 +21810,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageEmptyLead() {
     switch (currentLanguage()) {
       case "ar":
-        return `يظهر الاستخدام بعد أن يُنهي نائب القبطان أو فرد من الطاقم ردًّا من نموذج.`;
+        return `يظهر الاستخدام بعد أن يُنهي GM أو فرد من الطاقم ردًّا من نموذج.`;
       case "cs":
-        return `Využití se zobrazí, jakmile první důstojník nebo člen posádky dokončí odpověď modelu.`;
+        return `Využití se zobrazí, jakmile GM nebo člen posádky dokončí odpověď modelu.`;
       case "de":
-        return `Die Nutzung erscheint, sobald dein erster Offizier oder ein Crewmitglied eine Modellantwort abschließt.`;
+        return `Die Nutzung erscheint, sobald dein GM oder ein Crewmitglied eine Modellantwort abschließt.`;
       case "es":
-        return `El uso aparece cuando el primer oficial o un tripulante termina una respuesta de un modelo.`;
+        return `El uso aparece cuando el GM o un tripulante termina una respuesta de un modelo.`;
       case "fr":
-        return `L’utilisation apparaît dès que le second ou un équipier termine une réponse d’un modèle.`;
+        return `L’utilisation apparaît dès que le GM ou un équipier termine une réponse d’un modèle.`;
       case "ja":
-        return `一等航海士か乗組員がモデルの応答を1回終えると、使用量が表示されます。`;
+        return `GMか乗組員がモデルの応答を1回終えると、使用量が表示されます。`;
       case "ko":
-        return `일등항해사나 선원이 모델 응답을 하나 끝내면 사용량이 나타나요.`;
+        return `GM이나 선원이 모델 응답을 하나 끝내면 사용량이 나타나요.`;
       case "pl":
-        return `Użycie pojawia się, gdy pierwszy oficer lub członek załogi zakończy odpowiedź modelu.`;
+        return `Użycie pojawia się, gdy GM lub członek załogi zakończy odpowiedź modelu.`;
       case "pt-BR":
-        return `O uso aparece depois que o imediato ou um tripulante termina uma resposta de um modelo.`;
+        return `O uso aparece depois que o GM ou um tripulante termina uma resposta de um modelo.`;
       case "ru":
-        return `Данные об использовании появятся, когда старпом или член экипажа получит ответ модели.`;
+        return `Данные об использовании появятся, когда GM или член экипажа получит ответ модели.`;
       case "vi":
-        return `Dữ liệu sử dụng xuất hiện sau khi thuyền phó hoặc thủy thủ hoàn thành một phản hồi từ mô hình.`;
+        return `Dữ liệu sử dụng xuất hiện sau khi GM hoặc thủy thủ hoàn thành một phản hồi từ mô hình.`;
       case "zh-Hans":
-        return `大副或船员完成一次模型回复后，这里会显示用量。`;
+        return `GM 或船员完成一次模型回复后，这里会显示用量。`;
       case "zh-Hant":
-        return `大副或船員完成一次模型回應後，這裡就會顯示用量。`;
+        return `GM 或船員完成一次模型回應後，這裡就會顯示用量。`;
       case "en-XA":
-        return `[Ûšáĝé áþþéáŕš áƒţéŕ ţĥé ƒîŕšţ ɱáţé öŕ á çŕéŵɱáţé ƒîñîšĥéš á ɱöðéļ ŕéšþöñšé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšáĝé áþþéáŕš áƒţéŕ ţĥé ĜṀ öŕ á çŕéŵɱáţé ƒîñîšĥéš á ɱöðéļ ŕéšþöñšé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Usage appears after the first mate or a crewmate finishes a model response.‬`;
+        return `‮Usage appears after the GM or a crewmate finishes a model response.‬`;
     }
-    return `Usage appears after the first mate or a crewmate finishes a model response.`;
+    return `Usage appears after the GM or a crewmate finishes a model response.`;
   }
   function settingsUsageEmptyTitle() {
     switch (currentLanguage()) {
@@ -23396,37 +23396,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageScopeFirstmate() {
     switch (currentLanguage()) {
       case "ar":
-        return `نائب القبطان`;
+        return ledRightToLeft(`GM`);
       case "cs":
-        return `První důstojník`;
+        return `GM`;
       case "de":
-        return `Erster Offizier`;
+        return `GM`;
       case "es":
-        return `Primer oficial`;
+        return `GM`;
       case "fr":
-        return `Second`;
+        return `GM`;
       case "ja":
-        return `一等航海士`;
+        return `GM`;
       case "ko":
-        return `일등항해사`;
+        return `GM`;
       case "pl":
-        return `Pierwszy oficer`;
+        return `GM`;
       case "pt-BR":
-        return `Imediato`;
+        return `GM`;
       case "ru":
-        return `Старпом`;
+        return `GM`;
       case "vi":
-        return `Thuyền phó`;
+        return `GM`;
       case "zh-Hans":
-        return `大副`;
+        return `GM`;
       case "zh-Hant":
-        return `大副`;
+        return `GM`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[ĜṀ ~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮GM‬`;
     }
-    return `First mate`;
+    return `GM`;
   }
   function settingsUsageScopeOther() {
     switch (currentLanguage()) {

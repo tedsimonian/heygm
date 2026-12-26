@@ -467,7 +467,7 @@ export class KnowledgeService {
         this.changed();
         if (input.action === "retire_many") {
           this.deps.announce?.(
-            `First mate · retired ${outcome.ids.length} knowledge ${outcome.ids.length === 1 ? "entry" : "entries"} the captain approved${input.task ? ` (${input.task.trim()})` : ""}`,
+            `GM · retired ${outcome.ids.length} knowledge ${outcome.ids.length === 1 ? "entry" : "entries"} you approved${input.task ? ` (${input.task.trim()})` : ""}`,
           );
         }
       }

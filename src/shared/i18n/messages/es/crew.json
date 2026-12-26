@@ -1,6 +1,6 @@
 {
   "crewAPart": "Una parte",
-  "crewFirstmateLabel": "Primer oficial - {state}",
+  "crewFirstmateLabel": "GM - {state}",
   "crewLabelReview": "Revisión: {name}",
   "crewLabels": "Etiquetas de la tripulación",
   "crewNextComputers": "Computadoras siguientes",
@@ -22,7 +22,7 @@
   "crewStateWorking": "Trabajando",
   "crewSummaryAnotherTask": "otra tarea",
   "crewSummaryBlockedBy": "Bloqueada por",
-  "crewSummaryFirstmate": "Primer oficial",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "Parte de",
   "crewSummaryParts": "Partes",
   "crewSummaryReviewing": "Revisando",

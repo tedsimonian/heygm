@@ -176,7 +176,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
     zone: () => "America/Los_Angeles",
   });
   const read = (repo: Repository) => reader.read(repo.id, { fetch: false });
-  /** The captain's click on the add card raised last for `id`, as the host op sends it. */
+  /** The user's click on the add card raised last for `id`, as the host op sends it. */
   const click = async (id: string, which: "add" | "decline" = "add") => {
     const card = cards.findLast((one) => one.id.endsWith(id.replace("@", "-")));
     const action = card?.actions.find((one) => one.id === which);

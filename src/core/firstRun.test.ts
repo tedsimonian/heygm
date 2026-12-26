@@ -246,7 +246,7 @@ describe("stage greeting", () => {
     for (const [id, title] of [
       ["saved", "custom connection saved"],
       ["slot", "custom/operator-model added to medium"],
-      ["seat", "First mate model custom/operator-model"],
+      ["seat", "GM model custom/operator-model"],
     ] as const)
       f.tasks.capture.fileOperation({
         id,

@@ -752,6 +752,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/jobs/jobManager.ts": {
     SYNC_CAP_MS: record("the command goes on as a background job; its exit wakes the owner"),
     OUTPUT_CAP: physical("tail kept; the rest spills to a file the output names"),
+    OUTPUT_FILE_CAP_BYTES: physical(
+      "the file keeps the first 64 MB and the end, and says how much is left out between; a command that needs all of it writes its own file",
+    ),
   },
   "src/core/knowledge/access.ts": {
     KNOWLEDGE_LIMITS: physical("pages carry a cursor; a write past 16 KB is refused: split it"),
@@ -1299,6 +1302,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/gameAssets/checks.ts": {
     ASSET_BYTES_MAX: physical(
       "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
+    ),
+  },
+  "src/core/gameAssets/lineup.ts": {
+    LINEUP_MAX: physical(
+      "past 40 sprites one sheet no longer fits a card at play size; it refuses, saying so, and the crewmate draws one family at a time",
     ),
   },
   "src/core/gameAssets/packs.ts": {

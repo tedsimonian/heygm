@@ -164,7 +164,7 @@ export function requiredActionCard(
         ? saidMark(said("cardRequiredActionTerminalCompletes"), "p")
         : byHand
           ? "<p>Your confirmation runs nothing.</p>"
-          : "<p>Your first mate will check a fresh connection from its own computer. Opening Settings does not complete this action.</p>"),
+          : "<p>Your GM will check a fresh connection from its own computer. Opening Settings does not complete this action.</p>"),
     actions: [
       {
         id: "defer",

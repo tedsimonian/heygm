@@ -145,7 +145,7 @@ it("leaves the temporary folder on the first mate's computer and names it to the
   expect(readFileSync(join(temp, "notes.txt"), "utf8")).toBe("half a footer\n");
   expect(existsSync(join(at.folders("t-stays").temp, "notes.txt"))).toBe(false);
   const first = await firstMessageAfter(from);
-  expect(first).toContain("What stays on the computer where your first mate lives: ");
+  expect(first).toContain("What stays on the computer where your GM lives: ");
   expect(first).toContain(crossingTold("home").stayed.join("; "));
 });
 

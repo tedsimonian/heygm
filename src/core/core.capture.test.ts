@@ -381,7 +381,7 @@ describe("capture: every captain ask lands in a task", () => {
         // close reads as the landing, not a decommission.
         expect(keyed.some((text) => text === "Merged")).toBe(true);
         expect(
-          feed.some((line) => line.taskKey === undefined && line.text.startsWith("Captain: ")),
+          feed.some((line) => line.taskKey === undefined && line.text.startsWith("You: ")),
         ).toBe(true);
         expect(new Set(feed.map((line) => `${line.at}|${line.text}`)).size).toBe(feed.length);
       },
