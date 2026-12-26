@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-look",
+      "reason": "Docs website only: new colors, layout, pictures and logo marks for the home page and docs; app behavior is unchanged."
+    }
+  ]
+}

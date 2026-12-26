@@ -1,7 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { base, languages, name, repoUrl, site, tagline } from './site.config.mjs';
+import { base, languages, look, name, repoUrl, site, tagline } from './site.config.mjs';
+
+const lookFolder = new URL(`./src/looks/${look}/`, import.meta.url);
+const { fonts } = JSON.parse(readFileSync(new URL('look.json', lookFolder), 'utf8'));
 
 const wordsOf = (locale) => {
 	const file = new URL(`./src/content/i18n/${locale}.json`, import.meta.url);
@@ -21,6 +25,7 @@ export default defineConfig({
 	site,
 	base: base || '/',
 	trailingSlash: 'always',
+	vite: { resolve: { alias: { '@look': fileURLToPath(lookFolder).replace(/\/$/, '') } } },
 	integrations: [
 		starlight({
 			title: name,
@@ -28,13 +33,14 @@ export default defineConfig({
 			locales: languages,
 			favicon: '/favicon.svg',
 			customCss: [
-				'@fontsource-variable/gabarito',
-				'@fontsource-variable/nunito-sans',
-				'./src/styles/overworld.css',
+				...fonts,
+				`./src/looks/${look}/look.css`,
+				'./src/styles/site.css',
 			],
 			components: {
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
 				SocialIcons: './src/components/SiteLinks.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},

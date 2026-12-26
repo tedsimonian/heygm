@@ -1,0 +1,9 @@
+{
+  "name": "Lantern Isles",
+  "logo": "keeper",
+  "fonts": ["@fontsource-variable/nunito", "@fontsource-variable/nunito-sans"],
+  "stops": [[556,258],[798,243],[1040,252],[1283,265],[534,510],[790,493],[1046,506],[1303,519],[512,789],[782,767],[1052,785],[1322,754]],
+  "map": { "left": 392, "top": 84, "width": 1048, "height": 770 },
+  "tiles": [{ "size": 220, "up": 165 }, { "size": 220, "up": 165 }, { "size": 310, "up": 250 }],
+  "rows": [{ "top": 92, "height": 190 }, { "top": 335, "height": 190 }, { "top": 500, "height": 300 }]
+}

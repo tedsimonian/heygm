@@ -1,0 +1,41 @@
+/* Lantern Isles: soft plum greys, with one purple for the main button and links. */
+:root {
+	--display: 'Nunito Variable', system-ui, sans-serif;
+	--display-weight: 850;
+	--sl-font: 'Nunito Sans Variable';
+	--type-scale: 1;
+	--corner: 1.5rem;
+	--corner-small: 0.8rem;
+	--corner-button: 1.5rem;
+
+	--page: #1f1c26;
+	--page-2: #17151c;
+	--panel: #2b2733;
+	--box: #383341;
+	--line: #463f51;
+	--ink: #f2ecef;
+	--muted: #c5bbc8;
+	--accent: #d9bdf2;
+	--on-accent: #2a1a3e;
+	--link: #d9bdf2;
+	--done: #8fd6b4;
+	--work: #f2c384;
+	--error: #ffb0a3;
+	--idle: #b9bfd0;
+}
+:root[data-theme='light'] {
+	--page: #f3eeee;
+	--page-2: #e7dfe3;
+	--panel: #fffdfa;
+	--box: #eae1e4;
+	--line: #d3c6cf;
+	--ink: #2c2436;
+	--muted: #5f5468;
+	--accent: #5b4085;
+	--on-accent: #ffffff;
+	--link: #5b4085;
+	--done: #17694f;
+	--work: #8c5200;
+	--error: #b3261e;
+	--idle: #555a6e;
+}
