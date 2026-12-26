@@ -4,7 +4,7 @@ import { base, name, repoUrl, site, tagline } from './site.config.mjs';
 
 export default defineConfig({
 	site,
-	base,
+	base: base || '/',
 	trailingSlash: 'always',
 	integrations: [
 		starlight({

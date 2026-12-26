@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-address",
+      "reason": "Docs website only: the build now asks GitHub for the site's address, so it can move to its own domain; app behavior is unchanged."
+    }
+  ]
+}
