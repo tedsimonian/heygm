@@ -29,6 +29,7 @@ You can choose differently. If your friends all use Steam, starting there is fin
 | [Poki](https://sdk.poki.com/deals) | Web games. The normal deal says your web game stays **only** on Poki for five years |
 | [Microsoft Store](https://learn.microsoft.com/en-us/windows/apps/publish/faq/get-started-with-the-microsoft-store) | Windows games |
 | [Google Play](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) | Android games. New personal accounts need 12 testers for 14 days first |
+| Consoles | Planned. The guide for Xbox, PlayStation and Nintendo is not ready yet |
 
 ## Guides
 

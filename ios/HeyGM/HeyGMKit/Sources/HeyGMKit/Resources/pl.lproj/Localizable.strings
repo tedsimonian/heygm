@@ -7568,6 +7568,13 @@
 "settingsOutsideDataDescription" = "Zastępuje notatką dane (%3$@) odczytane przez twojego GM i załogę – w każdej zapisanej rozmowie, na komputerze %1$@ i na komputerach, na których działa twoja praca. Dane znikają też same po %2$@ dniach od odczytania.";
 "settingsOutsideDataGoogleContent" = "Treści Google";
 "settingsOutsideDataXContent" = "Treści X";
+"settingsPaidJobLimitAmountLabel" = "Najwyższy koszt płatnego zlecenia, zanim padnie pytanie, w dolarach";
+"settingsPaidJobLimitDescription" = "Dotyczy usług, które pobierają opłatę za każdy obraz, dźwięk lub głos. Zawsze poznasz prawdopodobny koszt, a pytanie padnie wcześniej powyżej %1$@ lub gdy cena jest nieznana.";
+"settingsPaidJobLimitDescriptionOff" = "Dotyczy usług, które pobierają opłatę za każdy obraz, dźwięk lub głos. Zawsze poznasz prawdopodobny koszt, ale pytanie padnie wcześniej tylko wtedy, gdy cena jest nieznana.";
+"settingsPaidJobLimitSwitchLabel" = "Pytaj, zanim płatna grafika lub dźwięk będzie kosztować więcej";
+"settingsPaidJobLimitTitle" = "Pytaj, zanim płatna grafika lub dźwięk będzie kosztować więcej niż";
+"settingsPaidJobModelsDescription" = "Także gdy kosztuje mniej niż twój limit.";
+"settingsPaidJobModelsTitle" = "Pytaj przed każdym nowym modelem 3D";
 "settingsPanelsAppOnlyHides" = "Własne panele aplikacji można tylko ukryć";
 "settingsPanelsBottom" = "Dół";
 "settingsPanelsCollapsed" = "Zwinięty";
@@ -7638,6 +7645,7 @@
 "settingsPlaceWordsInbox" = "skrzynka odbiorcza, notatki, wiersz poleceń, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, skróty, klawisze";
 "settingsPlaceWordsNotifications" = "powiadomienia, alerty, banery";
+"settingsPlaceWordsPaidJobLimit" = "grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra";
 "settingsPlaceWordsPrivateDetails" = "prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj";
 "settingsPlaceWordsPurge" = "usuń, wymaż, wyczyść, miejsce na dysku";
 "settingsPlaceWordsReset" = "zacznij od nowa, wymaż, reset, ustawienia fabryczne";
@@ -8028,6 +8036,8 @@
 "settingsRunbookFeedbackName" = "Opinia";
 "settingsRunbookFormalVerificationDescription" = "Maszynowe sprawdzenie, na wielu przypadkach, każdej wprowadzanej przez zmianę reguły, która musi obowiązywać zawsze. Funkcja eksperymentalna.";
 "settingsRunbookFormalVerificationName" = "Weryfikacja formalna";
+"settingsRunbookGameAssetsDescription" = "Jak znaleźć, stworzyć, sprawdzić i podpisać grafikę i dźwięk gry oraz podać cenę przed płatnym zleceniem.";
+"settingsRunbookGameAssetsName" = "Grafika i dźwięk gry";
 "settingsRunbookGameCraftDescription" = "Jak zaplanować, zbudować, przetestować i dopracować grę, z osobnym skillem do każdej części pracy.";
 "settingsRunbookGameCraftName" = "Tworzenie gier";
 "settingsRunbookGameFunDescription" = "Sprawdza, dlaczego gra nie bawi albo sprawia złe wrażenie, i pokazuje poprawki do wyboru.";

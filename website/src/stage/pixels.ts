@@ -1,0 +1,212 @@
+// Everything the console shows on its screen, drawn in big pixels, and the pictures on the cartridge labels.
+export const W = 96;
+export const H = 67;
+type Ctx = CanvasRenderingContext2D;
+
+const PAINT: Record<string, string> = {
+	k: '#2a1018',
+	r: '#e8432f',
+	y: '#ffc23a',
+	m: '#4fc79f',
+	b: '#4585e8',
+	p: '#ff8a9c',
+	w: '#fff6e6',
+};
+
+/** Label pictures, in the order of the steps. The last one is the cup for the release. */
+export const LABELS = [
+	['..rrrr..', '.r....r.', '.r.yy.r.', '.r.yy.r.', '.r....r.', '.r....r.', '.rrrrrr.'],
+	['..yyy..', '.yyyyy.', '.yyyyy.', '.yykyy.', '..yyy..', '..kkk..', '..kkk..'],
+	['kkkkkkkk', 'kbbbbbyk', 'kbbbbbbk', 'kbbmbbbk', 'kbmmmbmk', 'kmmmmmmk', 'kkkkkkkk'],
+	['...bb...', '.b.bb.b.', '.bbbbbb.', 'bbbkkbbb', '.bbbbbb.', '.b.bb.b.', '...bb...'],
+	['kkkkkkk', 'k.....k', 'krr.bbk', 'k.....k', 'kmm.yyk', 'k.....k', 'kkkkkkk'],
+	['......kk', '......kk', '...kk.kk', '...kk.kk', 'kk.kk.kk', 'kk.kk.kk'],
+	['.k......', '.krrr...', '.krrrr..', '.krrr...', '.k......', '.k......', 'mmmmmmm.'],
+	['.yy....pp.', '.yy....pp.', 'yyyy..pppp', 'yyyy..pppp', '.yy....pp.', '.yy....pp.'],
+	['rr.bb.mm', 'rr.bb.mm', '........', 'bb.mm.yy', 'bb.mm.yy', '........', 'kkkkkkkk'],
+	['...rr...', '..rrrr..', '.rrrrrr.', '.k.kk.k.', '.k.kk.k.', '.kkkkkk.', 'mmmmmmmm'],
+	['..y.....', '..y..b..', 'yyyyy...', '..y.....', '..y...r.', 'b....rrr', '......r.'],
+	['yyyyyyy', 'y.yyy.y', 'y.yyy.y', '.yyyyy.', '...y...', '..yyy..', '.kkkkk.'],
+];
+
+function sprite(c: Ctx, rows: string[], x: number, y: number, size = 1) {
+	rows.forEach((row, j) =>
+		[...row].forEach((ch, i) => {
+			if (ch === '.') return;
+			c.fillStyle = PAINT[ch];
+			c.fillRect(Math.round(x) + i * size, Math.round(y) + j * size, size, size);
+		})
+	);
+}
+
+export function drawLabel(c: Ctx, step: number) {
+	const rows = LABELS[step];
+	const width = Math.max(...rows.map((r) => r.length));
+	c.fillStyle = PAINT.w;
+	c.fillRect(0, 0, 124, 106);
+	sprite(c, rows, (124 - width * 11) / 2, (106 - rows.length * 11) / 2, 11);
+}
+
+const rect = (c: Ctx, color: string, x: number, y: number, w: number, h: number) => {
+	c.fillStyle = color;
+	c.fillRect(Math.round(x), Math.round(y), w, h);
+};
+const mod = (n: number, m: number) => ((n % m) + m) % m;
+
+// The GM's face. `x` and `y` say where it looks, from -1 to 1.
+export function face(c: Ctx, t: number, x: number, y: number, mood: 'happy' | 'asking' | 'proud' = 'happy') {
+	rect(c, '#2a1a28', 0, 0, W, H);
+	const dx = x * 9;
+	const dy = y * 5;
+	const blink = mod(t, 3.7) < 0.13 || mod(t, 9.1) < 0.12;
+	for (const ex of [26, 56]) {
+		if (blink) rect(c, '#fff6ea', ex + dx, 31 + dy, 14, 3);
+		else if (mood === 'proud') {
+			// Two happy arches
+			rect(c, '#fff6ea', ex + 3 + dx, 22 + dy, 8, 4);
+			rect(c, '#fff6ea', ex + dx, 26 + dy, 4, 6);
+			rect(c, '#fff6ea', ex + 10 + dx, 26 + dy, 4, 6);
+		} else rect(c, '#fff6ea', ex + dx, (mood === 'asking' && ex === 56 ? 19 : 22) + dy, 14, 14);
+	}
+	const mx = 48 + dx * 0.7;
+	const my = 46 + dy * 0.8;
+	if (mood === 'asking') rect(c, '#ffc83d', mx - 6, my + 1, 12, 4);
+	else {
+		rect(c, '#ffc83d', mx - 14, my - 2, 5, 4);
+		rect(c, '#ffc83d', mx + 9, my - 2, 5, 4);
+		rect(c, '#ffc83d', mx - 9, my + 2, 18, 4);
+	}
+}
+
+/** Before the GM opens its eyes, a line grows into a picture, like an old television. */
+export function wake(c: Ctx, part: number) {
+	rect(c, '#160c14', 0, 0, W, H);
+	const w = Math.round(W * Math.min(1, part * 2));
+	const h = Math.max(2, Math.round(H * Math.max(0, part * 2 - 1)));
+	rect(c, '#fff6ea', (W - w) / 2, (H - h) / 2, w, h);
+}
+
+const HERO = ['.wwww.', 'wwwwww', 'wwkkkw', 'wwkwkw', 'wwwwww', '.w..w.'];
+const TREE = ['...m...', '..mmm..', '.mmmmm.', '..mmm..', '.mmmmm.', 'mmmmmmm', '...r...'];
+
+function night(c: Ctx, drift: number) {
+	rect(c, '#3b2a66', 0, 0, W, H);
+	for (let i = 0; i < 22; i++) rect(c, i % 3 ? '#8f7ac0' : '#fff6ea', mod(i * 37 - drift * 2, W), (i * 23) % 34, 1, 1);
+	rect(c, '#fff6ea', 74, 7, 8, 8);
+	for (let x = 0; x < W; x += 4) {
+		const h = 10 + 7 * Math.sin((x + drift * 6) / 11) + 4 * Math.sin((x + drift * 6) / 5);
+		rect(c, '#5b3f94', x, 50 - h, 4, 30);
+	}
+}
+
+/** How long one try at the jump takes, in seconds. */
+export const TRY = 2.6;
+
+/** The jump that is too hard. With `step`, the GM has put a step in the middle. */
+export function jump(c: Ctx, t: number, step: boolean) {
+	night(c, 0);
+	const ground = 50;
+	for (const [x, w] of [[0, 34], [64, 32]]) {
+		rect(c, '#b5562f', x, ground, w, H);
+		rect(c, '#7fd8b5', x, ground, w, 4);
+	}
+	sprite(c, TREE, 4, ground - 7);
+	sprite(c, TREE, 85, ground - 7);
+	rect(c, '#fff6ea', 78, ground - 15, 1, 15);
+	rect(c, '#ff6a55', 79, ground - 15, 6, 4);
+	const p = mod(t, TRY) / TRY;
+	const arc = (from: number, to: number, up: number, k: number) => [from + (to - from) * k, -up * 4 * k * (1 - k)];
+	let x = 0;
+	let y = 0;
+	if (step) {
+		const rise = Math.min(1, t / 0.4);
+		rect(c, '#b5562f', 45, ground + 2 + (1 - rise) * 16, 10, 20);
+		rect(c, '#7fd8b5', 45, ground + 2 + (1 - rise) * 16, 10, 3);
+		if (p < 0.25) x = 6 + p * 88;
+		else if (p < 0.45) [x, y] = arc(28, 47, 13, (p - 0.25) / 0.2);
+		else if (p < 0.5) x = 47;
+		else if (p < 0.7) [x, y] = arc(47, 66, 13, (p - 0.5) / 0.2);
+		else if (p < 0.8) x = 66 + (p - 0.7) * 50;
+		else [x, y] = [71, -Math.abs(Math.sin((p - 0.8) * 47)) * 5];
+	} else if (p < 0.35) x = 6 + p * 63;
+	else {
+		const k = (p - 0.35) / 0.3;
+		[x, y] = [28 + k * 24, -15 * 4 * k * (1 - k) + (k > 1 ? (k - 1) * 14 : 0)];
+	}
+	if (ground + y < H + 8) sprite(c, HERO, x, ground - 6 + y + (step && p >= 0.45 && p < 0.5 ? 2 : 0));
+	if (step && p > 0.8) for (let i = 0; i < 5; i++) rect(c, '#ffc83d', 64 + i * 6, 22 + ((i * 7) % 9) - (p - 0.8) * 30, 2, 2);
+}
+
+/** A car on a road that comes towards you. */
+function race(c: Ctx, t: number) {
+	rect(c, '#ff9a7a', 0, 0, W, 30);
+	rect(c, '#ffc83d', 40, 12, 16, 18);
+	rect(c, '#3f9d7c', 0, 30, W, H);
+	const bend = Math.sin(t * 0.9) * 16;
+	for (let y = 30; y < H; y++) {
+		const k = (y - 29) / (H - 29);
+		const mid = 48 + bend * (1 - k) * (1 - k);
+		const half = 3 + k * 38;
+		const stripe = mod(6 / k + t * 9, 2) < 1;
+		rect(c, stripe ? '#4fc79f' : '#3f9d7c', 0, y, W, 1);
+		rect(c, stripe ? '#fff6ea' : '#e8432f', mid - half - 2, y, Math.round(half * 2 + 4), 1);
+		rect(c, '#4a4152', mid - half, y, Math.round(half * 2), 1);
+		if (stripe) rect(c, '#fff6ea', mid - 1, y, Math.max(1, Math.round(k * 3)), 1);
+	}
+	const x = 40 + Math.sin(t * 0.9 + 0.6) * 10;
+	rect(c, '#e8432f', x + 2, 50, 14, 4);
+	rect(c, '#e8432f', x, 54, 18, 6);
+	rect(c, '#2a1018', x + 4, 51, 10, 3);
+	rect(c, '#2a1018', x, 60, 4, 3);
+	rect(c, '#2a1018', x + 14, 60, 4, 3);
+}
+
+/** A small ship in space. */
+function space(c: Ctx, t: number) {
+	rect(c, '#1d1838', 0, 0, W, H);
+	for (let i = 0; i < 30; i++) rect(c, i % 4 ? '#6f64a8' : '#fff6ea', mod(i * 41 - t * (8 + (i % 4) * 9), W), (i * 29) % H, i % 4 ? 1 : 2, 1);
+	const y = 30 + Math.sin(t * 1.7) * 13;
+	for (let i = 0; i < 3; i++) {
+		const x = 110 - mod(t * 26 + i * 40, 120);
+		const ey = 14 + i * 18 + Math.sin(t * 2 + i) * 4;
+		sprite(c, ['.p..p.', 'pppppp', 'pkppkp', 'pppppp', 'p.pp.p'], x, ey);
+	}
+	for (let i = 0; i < 4; i++) rect(c, '#ffc83d', 26 + mod(t * 70 + i * 22, 80), y + 3, 4, 1);
+	sprite(c, ['bb......', '.bbb....', 'bbbbbww.', 'bbbbbbbb', '.bbb....', 'bb......'], 14, y);
+	rect(c, mod(t, 0.2) < 0.1 ? '#ffc83d' : '#ff6a55', 11, y + 2, 3, 2);
+}
+
+/** A runner that goes on and on. */
+function run(c: Ctx, t: number) {
+	night(c, t);
+	rect(c, '#b5562f', 0, 52, W, H);
+	rect(c, '#7fd8b5', 0, 52, W, 3);
+	for (let i = 0; i < 3; i++) sprite(c, TREE, 110 - mod(t * 30 + i * 47, 141), 45);
+	const near = mod(t * 30, 47);
+	const k = (near - 24) / 26;
+	const y = k > 0 && k < 1 ? -14 * 4 * k * (1 - k) : 0;
+	sprite(c, HERO, 30, 46 + y);
+	for (let i = 0; i < 4; i++) rect(c, '#ffc83d', 104 - mod(t * 30 + i * 28, 112), 30, 3, 3);
+}
+
+export const games = [run, race, space];
+
+/** A coin with a question: the GM asks before it spends. */
+export function coin(c: Ctx, t: number) {
+	rect(c, '#2a1a28', 0, 0, W, H);
+	const bob = Math.round(Math.sin(t * 3) * 2);
+	rect(c, '#d3922a', 20, 20 + bob, 26, 28);
+	rect(c, '#ffc83d', 22, 18 + bob, 22, 30);
+	rect(c, '#ffe08a', 25, 22 + bob, 3, 20);
+	rect(c, '#d3922a', 32, 25 + bob, 3, 16);
+	const q = ['.www.', 'ww.ww', '...ww', '..ww.', '..ww.', '.....', '..ww.'];
+	sprite(c, q, 58, 20, 4);
+}
+
+/** The game is out: a cup and falling paper. */
+export function party(c: Ctx, t: number) {
+	rect(c, '#2a1a28', 0, 0, W, H);
+	const colors = ['#e8432f', '#ffc23a', '#4fc79f', '#4585e8', '#ff8a9c'];
+	for (let i = 0; i < 26; i++) rect(c, colors[i % 5], mod(i * 31 + Math.sin(t + i) * 4, W), mod(i * 17 + t * (12 + (i % 3) * 5), H + 6) - 4, 2, 3);
+	sprite(c, LABELS.at(-1)!.map((r) => r.replaceAll('k', 'r')), 34, 16 + Math.round(Math.abs(Math.sin(t * 3)) * -3), 4);
+}

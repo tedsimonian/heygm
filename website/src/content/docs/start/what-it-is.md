@@ -28,7 +28,7 @@ An AI model is like a strong horse. A harness is the gear that lets the horse pu
 
 | Question | Answer |
 | --- | --- |
-| What kinds of games? | All kinds: 2D, 3D, web, computer and mobile games |
+| What kinds of games? | Any kind: 2D, 3D, web, mobile, computer and console games |
 | Which engine? | Any. We do not have a favorite. See [Choosing an engine](../../make/engines/) |
 | Which computers will the app run on first? | Windows and Linux |
 | What about iPhone and iPad? | Not in the first release, because we have no Apple device to test on |

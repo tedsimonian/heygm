@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "repair-two-notes",
+      "reason": "Repairs two existing notes so the release note check passes. Nothing in the app changes."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import type { HooksChange } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
 import type { ImageGenerationRow } from "@shared/imageGeneration";
 import { PolicyLocked } from "@shared/managedPolicy";
+import type { PaidJobLimit } from "@shared/paidJobs";
 import { projectPanelItemOf } from "@shared/projectPanels";
 import { projectRunbookOf } from "@shared/runbooks";
 import type { SummaryPoint, SummaryPointView } from "@shared/summaryPoint";
@@ -132,6 +133,11 @@ export function plainSettingsChannels(
     "inf:settings:web-search:set": (row: WebSearchRow, allowed: boolean) => {
       services.settings.setWebSearchRow(row, allowed);
       return webSearchSettingsView(services);
+    },
+    "inf:settings:paid-job-limit:get": () => services.settings.getPaidJobLimit(),
+    "inf:settings:paid-job-limit:set": (limit: PaidJobLimit) => {
+      services.settings.setPaidJobLimit(limit);
+      return services.settings.getPaidJobLimit();
     },
     "inf:settings:image-generation:get": () => services.images.view(),
     "inf:settings:image-generation:set": (row: ImageGenerationRow, allowed: boolean) => {

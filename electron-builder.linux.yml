@@ -44,7 +44,7 @@ linux:
   # One picture for each size the hicolor icon theme's index lists, which
   # electron-builder installs as hicolor/NxN/apps/heygm.png: a desktop
   # finds the menu entry's icon only in a size folder that index lists
-  # (scripts/render-app-linux-icons.mjs, docs/linux-packages.md).
+  # (scripts/render-app-icon.mjs, docs/linux-packages.md).
   icon: packaging/build/linux-icons
   category: Development
   maintainer: HeyGM contributors <help@heygm.invalid>

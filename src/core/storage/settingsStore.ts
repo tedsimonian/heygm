@@ -64,6 +64,7 @@ import {
 import { type OfferDecline, offerDeclinesSchema } from "@shared/offerAnswers";
 import { ownColorThemesSchema } from "@shared/ownColorThemes";
 import type { OwnList, OwnListChange } from "@shared/ownList";
+import { DEFAULT_PAID_JOB_LIMIT, type PaidJobLimit, paidJobLimitSchema } from "@shared/paidJobs";
 import {
   type Appearance,
   ambientStyleSchema,
@@ -1406,6 +1407,20 @@ export class SettingsStore {
 
   setTaskCostLimit(limit: CostLimit): void {
     this.set("task-cost-limit", costLimitSchema.parse(limit));
+  }
+
+  /**
+   * When a paid art, sound or voice job asks first (docs/game-assets.md,
+   * "Paid jobs"). A saved value this build cannot read reads as the default,
+   * which asks.
+   */
+  getPaidJobLimit(): PaidJobLimit {
+    const parsed = paidJobLimitSchema.safeParse(this.get("paid-job-limit"));
+    return parsed.success ? parsed.data : DEFAULT_PAID_JOB_LIMIT;
+  }
+
+  setPaidJobLimit(limit: PaidJobLimit): void {
+    this.set("paid-job-limit", paidJobLimitSchema.parse(limit));
   }
 
   /**

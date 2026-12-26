@@ -9257,6 +9257,13 @@
     <string name="settingsOutsideDataDescription">Ve všech uložených konverzacích nahradí poznámkou data, která četli váš GM a posádka: %3$s. Platí to pro %1$s i pro počítače, na kterých běží vaše práce. Data se navíc smažou sama po uplynutí lhůty od přečtení (počet dní: %2$s).</string>
     <string name="settingsOutsideDataGoogleContent">obsah z Googlu</string>
     <string name="settingsOutsideDataXContent">obsah z X</string>
+    <string name="settingsPaidJobLimitAmountLabel">Kolik smí placená práce nejvýš stát bez zeptání, v dolarech</string>
+    <string name="settingsPaidJobLimitDescription">Pro služby, které účtují každý obrázek, zvuk nebo hlas. Pravděpodobnou cenu se dozvíte vždy a předem se zeptáme nad %1$s nebo když cena není známá.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Pro služby, které účtují každý obrázek, zvuk nebo hlas. Pravděpodobnou cenu se dozvíte vždy, ale předem se zeptáme jen tehdy, když cena není známá.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Zeptat se, než placená grafika nebo zvuk bude stát víc</string>
+    <string name="settingsPaidJobLimitTitle">Zeptat se, než placená grafika nebo zvuk bude stát víc než</string>
+    <string name="settingsPaidJobModelsDescription">I když stojí méně než váš limit.</string>
+    <string name="settingsPaidJobModelsTitle">Zeptat se před každým novým 3D modelem</string>
     <string name="settingsPanelsAppOnlyHides">Vlastní panely aplikace lze jen skrýt</string>
     <string name="settingsPanelsBottom">Dole</string>
     <string name="settingsPanelsCollapsed">Sbalený</string>
@@ -9357,6 +9364,7 @@
     <string name="settingsPlaceWordsInbox">doručená pošta, inbox, poznámky, příkazový řádek, terminál</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, zkratky, klávesy</string>
     <string name="settingsPlaceWordsNotifications">upozornění, oznámení, výstrahy, bannery</string>
+    <string name="settingsPlaceWordsPaidJobLimit">grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra</string>
     <string name="settingsPlaceWordsPrivateDetails">soukromí, e-mail, IP adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt</string>
     <string name="settingsPlaceWordsPurge">smazat, vymazat, uklidit, místo na disku</string>
     <string name="settingsPlaceWordsReset">začít znovu, vymazat, tovární nastavení</string>
@@ -9825,6 +9833,8 @@
     <string name="settingsRunbookFeedbackName">Zpětná vazba</string>
     <string name="settingsRunbookFormalVerificationDescription">Strojově ověří na mnoha případech každé pravidlo, které změna zavádí a které musí platit vždy. Experimentální.</string>
     <string name="settingsRunbookFormalVerificationName">Formální verifikace</string>
+    <string name="settingsRunbookGameAssetsDescription">Jak najít, vytvořit, zkontrolovat a uvést autory grafiky a zvuku hry a říct cenu před placenou prací.</string>
+    <string name="settingsRunbookGameAssetsName">Grafika a zvuk hry</string>
     <string name="settingsRunbookGameCraftDescription">Jak hru naplánovat, vytvořit, otestovat a vyladit, se skillem pro každou část práce.</string>
     <string name="settingsRunbookGameCraftName">Tvorba her</string>
     <string name="settingsRunbookGameFunDescription">Zjistí, proč hra nebaví nebo působí divně, a ukáže opravy na výběr.</string>

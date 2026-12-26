@@ -325,8 +325,8 @@ describe("the row on the card", () => {
     );
     const alt = cardAlt("0.8.18", 293, "3 days since 0.8.17", 40, logins, 11);
     expect(alt.length).toBeLessThanOrEqual(1000);
-    // 21 logins of 41 characters fit; the other 8 drawn and the 11 undrawn are counted.
-    expect(alt).toMatch(/: 00x{37}, .*, 20x{37}, and 19 more\.$/);
+    // 22 logins of 41 characters fit; the other 7 drawn and the 11 undrawn are counted.
+    expect(alt).toMatch(/: 00x{37}, .*, 21x{37}, and 18 more\.$/);
   });
 
   it("keeps today's card when no one outside contributed", () => {

@@ -995,6 +995,7 @@ export type CrewSupervisorOptions = {
         files?: TaskFiles;
         stops?: import("../tasks/taskStops").TaskStopsCommand;
         feedback?: import("../feedback/feedbackCommand").TaskFeedback;
+        assets?: import("../axi/assetCommands").TaskAssets;
       },
     ) => TaskShell;
     grantAppTools?: (
@@ -1009,6 +1010,12 @@ export type CrewSupervisorOptions = {
    * Feedback runbook's skill tells it how to use. Absent, none does.
    */
   feedback?: { forTask: (taskId: string) => import("../feedback/feedbackCommand").TaskFeedback };
+  /**
+   * A game's art and sound (docs/game-assets.md): every crewmate on this
+   * computer with a task channel gets `heygm-assets-axi`, which the Game art
+   * and sound runbook's skill tells it how to use. Absent, none does.
+   */
+  assets?: { forTask: (taskId: string) => import("../axi/assetCommands").TaskAssets };
   /**
    * Each task's registered stops (docs/leftover-programs.md): every crewmate
    * on this Mac with a task channel gets `heygm-stops-axi`. Absent, none does.

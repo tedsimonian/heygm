@@ -9257,6 +9257,13 @@
     <string name="settingsOutsideDataDescription">Заменяет %3$s, которое прочитали GM и экипаж, примечанием во всех сохранённых разговорах, которые хранят %1$s и компьютеры, выполняющие вашу работу. Кроме того, оно удаляется само через %2$s дн. после прочтения.</string>
     <string name="settingsOutsideDataGoogleContent">содержимое Google</string>
     <string name="settingsOutsideDataXContent">содержимое X</string>
+    <string name="settingsPaidJobLimitAmountLabel">Сколько может стоить платная работа без вопроса (в долларах)</string>
+    <string name="settingsPaidJobLimitDescription">Для сервисов, которые берут плату за каждое изображение, звук или голос. Вы всегда узнаёте примерную стоимость, а вопрос задаётся заранее, если она выше %1$s или цена неизвестна.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Для сервисов, которые берут плату за каждое изображение, звук или голос. Вы всегда узнаёте примерную стоимость, но вопрос задаётся заранее, только если цена неизвестна.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Спрашивать, когда платная графика или звук стоит больше</string>
+    <string name="settingsPaidJobLimitTitle">Спрашивать, когда платная графика или звук стоит больше</string>
+    <string name="settingsPaidJobModelsDescription">Даже если она стоит меньше вашего лимита.</string>
+    <string name="settingsPaidJobModelsTitle">Спрашивать перед каждой новой 3D-моделью</string>
     <string name="settingsPanelsAppOnlyHides">Собственные панели приложения можно только скрыть</string>
     <string name="settingsPanelsBottom">Внизу</string>
     <string name="settingsPanelsCollapsed">Свёрнута</string>
@@ -9357,6 +9364,7 @@
     <string name="settingsPlaceWordsInbox">входящие, заметки, командная строка, терминал</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, сочетания, клавиши</string>
     <string name="settingsPlaceWordsNotifications">уведомления, оповещения, баннеры</string>
+    <string name="settingsPlaceWordsPaidJobLimit">графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра</string>
     <string name="settingsPlaceWordsPrivateDetails">конфиденциальность, почта, IP-адрес, ключ, демонстрация экрана, трансляция, запись, скрыть</string>
     <string name="settingsPlaceWordsPurge">удалить, стереть, очистить, место на диске</string>
     <string name="settingsPlaceWordsReset">начать заново, стереть, заводские</string>
@@ -9825,6 +9833,8 @@
     <string name="settingsRunbookFeedbackName">Отзывы</string>
     <string name="settingsRunbookFormalVerificationDescription">Машинно проверяйте на множестве случаев каждое правило изменения, которое должно выполняться всегда. Экспериментальное.</string>
     <string name="settingsRunbookFormalVerificationName">Формальная верификация</string>
+    <string name="settingsRunbookGameAssetsDescription">Как находить, создавать и проверять графику и звук игры, указывать авторов и называть цену перед платной работой.</string>
+    <string name="settingsRunbookGameAssetsName">Графика и звук игры</string>
     <string name="settingsRunbookGameCraftDescription">Как спланировать, создать, проверить и отшлифовать игру, с отдельным навыком для каждой части работы.</string>
     <string name="settingsRunbookGameCraftName">Создание игр</string>
     <string name="settingsRunbookGameFunDescription">Выясняет, почему игра не увлекает или кажется странной, и показывает исправления на выбор.</string>
