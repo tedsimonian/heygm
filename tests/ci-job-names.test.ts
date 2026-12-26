@@ -599,7 +599,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
           workflow_run: {
             path: ".github/upstream-workflows/contributors.yml",
             event: "pull_request",
-            head_repository: { full_name: "contributor/heygm-apps" },
+            head_repository: { full_name: "contributor/heygm" },
           },
         },
       },
@@ -619,7 +619,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
         event: {
           workflow_run: {
             event: "pull_request",
-            head_repository: { full_name: "octo-contributor/heygm-apps" },
+            head_repository: { full_name: "octo-contributor/heygm" },
           },
         },
       },

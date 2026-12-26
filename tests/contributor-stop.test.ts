@@ -12,7 +12,7 @@ const run = {
   run_attempt: 2,
   path: ".github/upstream-workflows/contributors.yml",
   event: "pull_request",
-  head_repository: { full_name: "contributor/heygm-apps" },
+  head_repository: { full_name: "contributor/heygm" },
 };
 const repository = "tedsimonian/heygm";
 const workflow = loadYamlFile(".github/upstream-workflows/contributor-stop.yml") as {
@@ -36,7 +36,7 @@ const checks = loadYamlFile(".github/upstream-workflows/contributors.yml") as {
   jobs: Record<string, { uses?: string; concurrency?: string }>;
 };
 const context = {
-  repo: { owner: "tedsimonian", repo: "heygm-apps" },
+  repo: { owner: "tedsimonian", repo: "heygm" },
   payload: { workflow_run: run },
 };
 const actions = { listJobsForWorkflowRunAttempt: Symbol("attempt jobs") };

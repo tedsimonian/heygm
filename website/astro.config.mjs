@@ -1,17 +1,32 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { base, name, repoUrl, site, tagline } from './site.config.mjs';
+import { base, languages, name, repoUrl, site, tagline } from './site.config.mjs';
+
+const wordsOf = (locale) => {
+	const file = new URL(`./src/content/i18n/${locale}.json`, import.meta.url);
+	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+};
+const english = wordsOf('en');
+
+/** A menu heading in every language of the site. A language without the word shows English. */
+function heading(key) {
+	const others = Object.entries(languages)
+		.filter(([locale]) => locale !== 'root')
+		.map(([locale, { lang }]) => [lang ?? locale, wordsOf(locale)[key] ?? english[key]]);
+	return { label: english[key], translations: Object.fromEntries(others) };
+}
 
 export default defineConfig({
 	site,
-	base,
+	base: base || '/',
 	trailingSlash: 'always',
 	integrations: [
 		starlight({
 			title: name,
 			description: tagline,
+			locales: languages,
 			favicon: '/favicon.svg',
-			social: [{ icon: 'github', label: 'GitHub', href: repoUrl }],
 			customCss: [
 				'@fontsource-variable/gabarito',
 				'@fontsource-variable/nunito-sans',
@@ -20,25 +35,27 @@ export default defineConfig({
 			components: {
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				SocialIcons: './src/components/SiteLinks.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			sidebar: [
 				{
-					label: 'Start here',
+					...heading('menu.start'),
 					items: ['start/what-it-is', 'start/what-works-today', 'start/install', 'start/words'],
 				},
 				{
-					label: 'The journey',
+					...heading('menu.journey'),
 					items: ['journey', 'journey/decide', 'journey/prove', 'journey/finish', 'journey/levels'],
 				},
 				{
-					label: 'Making the game',
-					items: ['make/director', 'make/engines', 'make/art-and-sound', 'make/playtesting', 'make/costs'],
+					...heading('menu.make'),
+					items: ['make/gm', 'make/engines', 'make/art-and-sound', 'make/playtesting', 'make/costs'],
 				},
 				{
-					label: 'Releasing the game',
+					...heading('menu.release'),
 					items: ['release/stores', 'release/itch', 'release/steam', 'release/epic', 'release/money'],
 				},
-				{ label: 'About', items: ['about/sources', 'about/credits', 'about/help-out'] },
+				{ ...heading('menu.about'), items: ['about/sources', 'about/credits', 'about/help-out'] },
 			],
 		}),
 	],

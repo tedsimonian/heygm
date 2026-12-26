@@ -575,7 +575,7 @@ describe("the Android check's caches", () => {
         },
       };
       const context = {
-        repo: { owner: "tedsimonian", repo: "heygm-apps" },
+        repo: { owner: "tedsimonian", repo: "heygm" },
         runId: 48239145582,
         ref: "refs/heads/main",
         sha: SHA,

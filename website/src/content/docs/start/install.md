@@ -1,16 +1,39 @@
 ---
 title: Install
-description: How to install the app. There is no download yet.
-status: planned
+description: There is no download yet. If you know the command line, you can build the app from its code.
+status: testing
 ---
 
-There is **no download yet**. We will put the steps here only after we have followed them ourselves on a real Windows computer and a real Linux computer.
+There is **no download yet**. If you are a beginner, please wait a little. We will put easy steps here after we have followed them ourselves on a real Windows computer and a real Linux computer.
 
-## What you can do now
+While you wait, read [the journey](../../journey/) or [Choosing an engine](../../make/engines/).
 
-1. Read [the journey](../../journey/) to see how making a game will work.
-2. Read [Choosing an engine](../../make/engines/) if you want to start on your own today.
-3. Follow the project on GitHub. The link is at the top of this page.
+## For people who know the command line
+
+You can build the app from its code. We have done this on Linux only.
+
+**You need:**
+
+- Git
+- [Node.js](https://nodejs.org/) 24 or newer
+- [pnpm](https://pnpm.io/) 11
+
+**Then run:**
+
+```sh
+git clone https://github.com/tedsimonian/heygm.git
+cd heygm
+pnpm install
+pnpm build
+```
+
+**What we saw:** these steps finished, and the built app opened to its welcome screen.
+
+**What we have not tried:**
+
+- signing in to an AI and giving it a real task
+- Windows
+- starting it with `pnpm dev`, which the project's README suggests
 
 ## What you will need later
 

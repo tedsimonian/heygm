@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-gm",
+      "reason": "Docs website only: the pages now call the lead agent the GM; app behavior is unchanged."
+    }
+  ]
+}

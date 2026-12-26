@@ -14,12 +14,20 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 
 ## Not changed yet
 
 - The app icon and logo, and the pictures in `docs-site/` and `resources/readme/`, are still the original ones. They must be replaced before any public download.
 - The words "first mate", "crewmate" and "captain".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
+
+## Tests that still fail
+
+Only part of the full test set has been run on HeyGM so far. In that part, these fail:
+
+- `tests/contributor-agreement.test.ts`, one test in `tests/outside-intake.test.ts` and two in `tests/release-announce.test.ts` test the original project's agreement, security address and X posts, which HeyGM does not use.
+- One test each in `src/core/session/stagedPlugins.test.ts` and `src/core/runbooks/runbooks.test.ts` fail when run as the root user. They fail the same way in the original.
 
 ## How to rename it
 

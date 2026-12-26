@@ -149,7 +149,7 @@ async function github(scenario: Scenario) {
       kind: "github",
       host: "github.com",
       owner: "tedsimonian",
-      name: "heygm-apps",
+      name: "heygm",
       dir,
     },
     {
@@ -163,7 +163,7 @@ async function github(scenario: Scenario) {
   });
   seedProject(db, {
     id: "r1",
-    name: "heygm-apps",
+    name: "heygm",
     path: dir,
     setupKind: "adopt",
     origin: "https://github.com/tedsimonian/heygm.git",

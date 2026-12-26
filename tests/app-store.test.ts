@@ -734,7 +734,7 @@ describe("the App Store workflows", () => {
       expect(
         holds(job.if, {
           ...watchInputs("1.0.0"),
-          github: { ...main, repository: "someone/heygm-apps" },
+          github: { ...main, repository: "someone/heygm" },
         }),
         name,
       ).toBe(false);

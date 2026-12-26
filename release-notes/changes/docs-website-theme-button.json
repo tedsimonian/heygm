@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-theme-button",
+      "reason": "Docs website only: a light and dark button, a simpler home header and a new headline; app behavior is unchanged."
+    }
+  ]
+}

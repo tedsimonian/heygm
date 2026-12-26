@@ -10,7 +10,7 @@ User instructions and migration precautions are in `docs/mac-installation.md`.
 `packaging/release-source.json` selects the public download origin and hidden download page at build time.
 The selected download destination is `downloads.heygm.invalid`; its Cloudflare storage configuration is separate from the source repository's visibility.
 The workflow keeps each immutable signed `v<version>` record on the active source repository using its own token.
-The source moves to the public development repository `heygm-apps` at the cutover below; the preparation changes do not switch publication.
+The source moves to the public development repository `heygm` at the cutover below; the preparation changes do not switch publication.
 Bucket-scoped R2 credentials publish the public copy only after storage is configured.
 Without those settings, the approved fallback keeps a stable's Homebrew and Linux publishing through the taps and skips disk images and direct feeds, its Windows installer and zip reaching the release record alone; a live alpha refuses to publish, since its Windows installer and zip reach testers only through download storage.
 
@@ -925,7 +925,7 @@ A stable inherits its alpha's update check and does not run it.
 
 The five-copy check below stays available on request.
 In the legacy private repository, a pull request that changes Electron or `electron-updater`, update code, signing, packaging or shutdown runs the five-copy check before merging through `verify.yml` with `installer_only=true`.
-On `heygm-apps`, the first alpha and subsequent alphas with changes to installer inputs must pass this check after merge and before any uploads.
+On `heygm`, the first alpha and subsequent alphas with changes to installer inputs must pass this check after merge and before any uploads.
 The installer inputs are what the check guards, compared with the previous release (`signedInstallerChanges`, `scripts/desktop-build.ts`): the Mac update code, including the update file Mac shares with Linux and Windows, but not the builds file only Linux and Windows read (`src/core/update/releaseBuilds.ts`); the `electron`, `electron-updater` or `electron-builder` version, or a patch to the updater library, Electron or the universal merge; the app's own executables the packaging steps place and the receipt they write; signing and notarization; and app shutdown.
 In `electron-builder.yml` only the `appId`, `productName`, `mac`, `afterPack`, `afterSign`, `electronFuses`, `publish` and `dmg` settings count, so a copyright line, a license file the app carries or a comment does not.
 Inside `mac`, the language list `electronLanguages` does not count either: a new language alone runs no five-copy check, and a language beside any other Mac setting still does.
@@ -938,7 +938,7 @@ The update check covers only the path from the current alpha to the release; cha
 ## Isolated signed verification
 
 `verify.yml` with `installer_only=true` invokes `mac-installer.yml` and runs no personal-Mac signing job.
-A fresh manual run in `heygm-apps` must use the exact commit of its protected `main` dispatch.
+A fresh manual run in `heygm` must use the exact commit of its protected `main` dispatch.
 The build and the Apple silicon check request the `build` and `light` kinds' queues, or the placement service's `mini-mac-virtual` virtual-only label where those have none; a publishing release hands the build its `release_build` kind's queue instead (`docs/testing.md`, "Each Mac job's kind and size").
 The installed check runs on Apple silicon only: no Intel Mac runs it.
 A fresh build checks its own copies in the build job, on the Mac that built them, after it removes the signing material and returns to the runner's own home without the signing home's variables.

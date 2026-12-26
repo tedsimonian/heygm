@@ -202,7 +202,7 @@ The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at b
   which is kept for internal development,
   and keep Discord for support,
   not installation.
-- Link to [heygm-apps](https://github.com/tedsimonian/heygm) when referring to the source; it is the development and release repository.
+- Link to [heygm](https://github.com/tedsimonian/heygm) when referring to the source; it is the development and release repository.
 - Make no promise the privacy policy and terms do not make.
 - The site loads nothing from another host: no analytics, no web fonts from a service, no embeds.
 

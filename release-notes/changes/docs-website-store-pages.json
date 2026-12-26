@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-store-pages",
+      "reason": "Docs website only: the store pages were left out by an ignore rule, and the status pages now say what has been tried; app behavior is unchanged."
+    }
+  ]
+}
