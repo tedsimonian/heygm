@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { access } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import {
   type GameCheck,
   type GameCheckRow,
@@ -15,12 +15,15 @@ import {
   gameMapSchema,
   orderedChecks,
 } from "@shared/factory/gameMap";
+import type { PlaytestReport } from "@shared/playtest";
 import { zodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
 import { type BoundedOutcome, runBoundedCommand } from "../jobs/boundedCommand";
 import { crewmateJobEndWake } from "../jobs/jobManager";
 import type { TypedWake } from "../orchestrator/wakes";
 import { hostPlatform } from "../platform";
+import { RUNS_FOLDER } from "../playtest/gameFiles";
+import type { Playtests } from "../playtest/playtests";
 import type { TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
 import { gameCheckRefusal, gameCheckWords } from "./gameCheckWords";
@@ -43,6 +46,8 @@ export type GameChecksHost = {
   head: (taskId: string) => Promise<string>;
   /** A wake to the task's crewmate, once per name. */
   steer?: (taskId: string, wake: TypedWake) => void;
+  /** HeyGM's own playtester, which asks the person before it opens the game (docs/playtest.md). */
+  playtests?: Pick<Playtests, "run"> | undefined;
   now: () => number;
   /** Test seams. */
   waitMs?: number;
@@ -54,6 +59,7 @@ export type GameCheckStep =
   | { did?: string }
   | { missing: string; by: "crewmate" | "checks" | "app" };
 
+type Found = Pick<GameCheckRow, "result" | "why" | "output">;
 type Run = { head: string; abort: AbortController; done: Promise<GameCheck>; told: boolean };
 
 /**
@@ -207,6 +213,7 @@ export class GameChecks {
     // A task that only reads untrusted data holds no shell, and its files never become one.
     const reader = record?.shape?.unsafe_data_reader === true;
     const rows: GameCheckRow[] = [];
+    const visit = randomBytes(8).toString("hex");
     let skip = !copy
       ? // i18n-exempt: served to the crewmate as a tool answer
         "its files are on another computer, where HeyGM does not check games yet"
@@ -221,7 +228,9 @@ export class GameChecks {
         rows.push({ ...row, result: "not-tested", why: skip });
         continue;
       }
-      const found = await this.one(check, copy, signal);
+      const found = await this.one(check, copy, signal, (plan, withoutInput) =>
+        this.play({ record, copy, head, plan, withoutInput, signal, visit }),
+      );
       signal.throwIfAborted();
       rows.push({ ...row, ...found });
       // i18n-exempt: served to the crewmate as a tool answer
@@ -246,6 +255,43 @@ export class GameChecks {
     const check = { head, at: this.host.now(), rows: this.afterEarlier(record, head, rows) };
     this.host.tasks.delivery.recordChangeEvidence(taskId, { gameCheck: check });
     return check;
+  }
+
+  /** Plays the plan as the offered version holds it, in the task's own copy of the game. */
+  private async play({
+    record,
+    copy,
+    head,
+    plan,
+    withoutInput,
+    signal,
+    visit,
+  }: {
+    record: TaskRecord | null | undefined;
+    copy: string;
+    head: string;
+    plan: string;
+    withoutInput: boolean;
+    signal: AbortSignal;
+    /** One check of the game asks the person once, however many plays it holds. */
+    visit: string;
+  }): Promise<PlaytestReport> {
+    // i18n-exempt: served to the crewmate as a tool answer
+    if (!this.host.playtests) throw new Error("This copy of the app cannot play games.");
+    const text = await git(copy, ["show", `${head}:${plan}`]).catch(() => {
+      // i18n-exempt: served to the crewmate as a tool answer
+      throw new Error(`This version has no ${plan}.`);
+    });
+    // The person's yes is for the project, whichever task's copy of it is played.
+    const home = record ? this.host.projectDir(record) : copy;
+    return this.host.playtests.run({
+      gameDir: copy,
+      plan: parsed(plan, text),
+      game: { id: record?.repoId ?? home, name: basename(home) },
+      signal,
+      withoutInput,
+      visit,
+    });
   }
 
   private head(taskId: string): Promise<string | undefined> {
@@ -279,13 +325,15 @@ export class GameChecks {
     check: GameMapCheck,
     cwd: string,
     signal: AbortSignal,
-  ): Promise<Pick<GameCheckRow, "result" | "why" | "output">> {
+    play: (plan: string, withoutInput: boolean) => Promise<PlaytestReport>,
+  ): Promise<Found> {
     const here = ({ win32: "windows", darwin: "macos" } as Record<string, "windows" | "macos">)[
       hostPlatform()
     ];
     if (check.os && !check.os.includes(here ?? "linux"))
       // i18n-exempt: served to the crewmate as a tool answer
       return { result: "not-tested", why: `it runs only on ${check.os.join(" and ")}` };
+    if (check.plan !== undefined) return planned(check.plan, play);
     const seconds = check.seconds ?? GAME_CHECK_SECONDS.usual;
     const run = (command: string) =>
       (this.host.run ?? runBoundedCommand)(command, {
@@ -295,7 +343,7 @@ export class GameChecks {
         cwd,
         tail: true,
       });
-    const good = await run(check.run);
+    const good = await run(check.run ?? "");
     if (good.kind !== "exited") return { result: "could-not-tell", why: endWords(good, seconds) };
     const output = good.output.trim() ? { output: good.output.trim() } : {};
     if (good.code !== null && NOT_FOUND.has(good.code))
@@ -331,6 +379,54 @@ function hasMap(dir: string): Promise<boolean> {
     () => true,
     () => false,
   );
+}
+
+function parsed(plan: string, text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (caught) {
+    // i18n-exempt: served to the crewmate as a tool answer
+    throw new Error(`${plan} is not JSON: ${(caught as Error).message}`);
+  }
+}
+
+/**
+ * Plays a plan, then plays it again with no keys pressed: a plan that passes
+ * either way never saw the player do anything. A plan that cannot be played
+ * is the crewmate's to mend, so it fails.
+ */
+async function planned(
+  plan: string,
+  play: (plan: string, withoutInput: boolean) => Promise<PlaytestReport>,
+): Promise<Found> {
+  try {
+    const good = await play(plan, false);
+    if (good.result !== "passed")
+      return { result: good.result, why: good.reason, output: playedWords(good) };
+    const idle = await play(plan, true);
+    if (idle.result === "failed") return { result: "passed" };
+    return {
+      result: "could-not-tell",
+      why:
+        idle.result === "passed"
+          ? // i18n-exempt: served to the crewmate as a tool answer
+            "the plan also passes with no keys pressed, so it cannot see what the player does"
+          : // i18n-exempt: served to the crewmate as a tool answer
+            `playing it again with no keys pressed gave no answer: ${idle.reason}`,
+    };
+  } catch (caught) {
+    return { result: "failed", why: caught instanceof Error ? caught.message : String(caught) };
+  }
+}
+
+/** Every doubt or failure of one play, and where its pictures and log are. */
+function playedWords(report: PlaytestReport): string {
+  const doubts = report.checks
+    .filter((check) => check.result !== "passed")
+    .map((check) => `${check.id}: ${check.detail}`);
+  // i18n-exempt: served to the crewmate as a tool answer
+  const proof = `The pictures and the game's log are in ${RUNS_FOLDER}/${report.id}.`;
+  return [...(report.pictures.length ? [proof] : []), ...doubts].join("\n").slice(0, OUTPUT_KEPT);
 }
 
 function endWords(outcome: Exclude<BoundedOutcome, { kind: "exited" }>, seconds: number): string {

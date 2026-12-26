@@ -640,8 +640,14 @@ async function buildServices(
   };
   const source = () => readSelfSource(sourceLocation);
   const selfSourceDir = runbookSource;
+  const playtests = new Playtests({
+    file: paths.playtestFile,
+    pages: host.playtestPages,
+    changed: (view) => emit("inf:playtest:changed", view),
+  });
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
+    playtests,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -903,11 +909,6 @@ async function buildServices(
     availableModels: () => routableModels(),
     catalog: () => quota.latestModels()?.models ?? [],
     recordUsage,
-  });
-  const playtests = new Playtests({
-    file: paths.playtestFile,
-    pages: host.playtestPages,
-    changed: (view) => emit("inf:playtest:changed", view),
   });
   // The crew's restore draws each open merge card's project-files line, which
   // names rules the scheduler keeps, but startHomeAutomation makes the

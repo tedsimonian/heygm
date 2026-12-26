@@ -109,7 +109,32 @@ describe("a run", () => {
     const saved = join(gameDir, ".heygm/playtests", report.id, "report.json");
     expect(JSON.parse(readFileSync(saved, "utf8"))).toEqual(report);
     expect(report).toMatchObject({ withoutInput: true, build: { path: expect.any(String) } });
-    expect(playtests.view()).toMatchObject({ playing: null, runs: [{ id: report.id }] });
+    // It was meant to fail, so the person is not shown it as the game's result.
+    expect(playtests.view()).toMatchObject({ playing: null, runs: [] });
+    const shown = run();
+    playtests.answer((await asked()).id, "once");
+    const { id } = await shown;
+    expect(playtests.view()).toMatchObject({ playing: null, runs: [{ id }] });
+  });
+
+  it("asks once for all the runs of one visit, whether the answer is yes or no", async () => {
+    const { playtests, start, run, asked } = setUp();
+    const first = run({ visit: "one" });
+    playtests.answer((await asked()).id, "once");
+    await first;
+    await run({ visit: "one", withoutInput: true });
+    expect(start).toHaveBeenCalledTimes(2);
+    const refused = run({ visit: "two" });
+    playtests.answer((await asked()).id, "no");
+    expect(await refused).toMatchObject({ result: "not-tested" });
+    expect(await run({ visit: "two" })).toMatchObject({
+      result: "not-tested",
+      reason: "The person said no to playing the game here.",
+    });
+    const next = run({ visit: "three" });
+    playtests.answer((await asked()).id, "no");
+    await next;
+    expect(start).toHaveBeenCalledTimes(2);
   });
 
   it("plays one game at a time", async () => {
