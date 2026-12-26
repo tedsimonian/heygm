@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "docs-website-words",
-      "reason": "Docs website only: the approved home page wording and grouped links at the bottom; app behavior is unchanged."
+      "reason": "Docs website only: product copy for the home page, planned console help in the docs and the maker's name in the footer; app behavior is unchanged."
     }
   ]
 }
