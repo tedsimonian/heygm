@@ -7570,6 +7570,13 @@
 "settingsOutsideDataDescription" = "Ersetzt die %3$@, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$@ und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$@ Tage, nachdem sie gelesen wurden.";
 "settingsOutsideDataGoogleContent" = "Google-Inhalte";
 "settingsOutsideDataXContent" = "X-Inhalte";
+"settingsPaidJobLimitAmountLabel" = "Höchstbetrag für einen bezahlten Auftrag, bevor du gefragt wirst, in Dollar";
+"settingsPaidJobLimitDescription" = "Für Dienste, die jedes Bild, jeden Ton oder jede Stimme berechnen. Du erfährst immer die voraussichtlichen Kosten und wirst über %1$@ oder bei unbekanntem Preis vorher gefragt.";
+"settingsPaidJobLimitDescriptionOff" = "Für Dienste, die jedes Bild, jeden Ton oder jede Stimme berechnen. Du erfährst immer die voraussichtlichen Kosten, wirst aber nur bei unbekanntem Preis vorher gefragt.";
+"settingsPaidJobLimitSwitchLabel" = "Fragen, bevor bezahlte Grafik oder Ton mehr kostet";
+"settingsPaidJobLimitTitle" = "Fragen, bevor bezahlte Grafik oder Ton mehr kostet als";
+"settingsPaidJobModelsDescription" = "Auch wenn es weniger als dein Limit kostet.";
+"settingsPaidJobModelsTitle" = "Vor jedem neuen 3D-Modell fragen";
 "settingsPanelsAppOnlyHides" = "Die eigenen Panels der App lassen sich nur ausblenden";
 "settingsPanelsBottom" = "Unten";
 "settingsPanelsCollapsed" = "Eingeklappt";
@@ -7640,6 +7647,7 @@
 "settingsPlaceWordsInbox" = "Posteingang, Notizen, Befehlszeile, Terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, Tastenkürzel, Tasten";
 "settingsPlaceWordsNotifications" = "Mitteilungen, Benachrichtigungen, Hinweise";
+"settingsPlaceWordsPaidJobLimit" = "Grafik, Ton, Musik, Stimme, 3D-Modell, Preis, bezahlt, Ausgaben, Spiel";
 "settingsPlaceWordsPrivateDetails" = "Datenschutz, E-Mail, IP-Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen";
 "settingsPlaceWordsPurge" = "löschen, entfernen, aufräumen, Speicherplatz";
 "settingsPlaceWordsReset" = "neu beginnen, löschen, Werkseinstellungen";
@@ -8030,6 +8038,8 @@
 "settingsRunbookFeedbackName" = "Feedback";
 "settingsRunbookFormalVerificationDescription" = "Prüfe maschinell über viele Fälle jede Regel, die eine Änderung aufstellt und die in jedem Fall gelten muss. Experimentell.";
 "settingsRunbookFormalVerificationName" = "Formale Verifikation";
+"settingsRunbookGameAssetsDescription" = "Wie man Grafik und Ton eines Spiels findet, erstellt, prüft und die Urheber nennt, und den Preis vor einem bezahlten Auftrag nennt.";
+"settingsRunbookGameAssetsName" = "Spielgrafik und Ton";
 "settingsRunbookGameCraftDescription" = "Wie man ein Spiel plant, baut, testet und verfeinert, mit einem Skill für jeden Teil der Arbeit.";
 "settingsRunbookGameCraftName" = "Spielentwicklung";
 "settingsRunbookHeartbeatDescription" = "Wenn Arbeit zu warten beginnt und nichts sie wieder aufbringt, oder nach 55 ruhigen Minuten, sieht dein erster Offizier sie durch, bringt sie voran oder fragt dich einmal.";

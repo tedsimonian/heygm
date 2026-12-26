@@ -1291,6 +1291,35 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     // One page's rounds, each read with its card and answer, in one message to the window.
     CONVERSATION_PAGE_MAX: physical("refused by the channel; read the next page from the last round"),
   },
+  "src/core/gameAssets/assetFacts.ts": {
+    PIXELS_READ_MAX: physical(
+      "past 40 million pixels only the header is read, and the check says the pixels were not; the crewmate splits the sheet or looks at it",
+    ),
+  },
+  "src/core/gameAssets/checks.ts": {
+    ASSET_BYTES_MAX: physical(
+      "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
+    ),
+  },
+  "src/core/gameAssets/packs.ts": {
+    PACK_FILES_MAX: physical(
+      "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the crewmate scans one folder inside at a time",
+    ),
+  },
+  "src/shared/paidJobs.ts": {
+    PAID_JOB_LIMIT_DEFAULT_USD: {
+      rests: "consent",
+      way: "the crewmate asks before the job; the captain says yes, or changes the limit in Settings",
+    },
+    PAID_JOB_LIMIT_MAX_USD: {
+      rests: "consent",
+      way: "Settings keeps the last amount; the captain turns the limit off instead",
+    },
+    DEFAULT_PAID_JOB_LIMIT: {
+      rests: "consent",
+      way: "the crewmate asks before the job; the captain says yes, or changes the limit in Settings",
+    },
+  },
   "src/shared/costLimit.ts": {
     // The captain chose $50 on INF-3112's plan, drawn from their own ledger.
     COST_LIMIT_DEFAULT_USD: {

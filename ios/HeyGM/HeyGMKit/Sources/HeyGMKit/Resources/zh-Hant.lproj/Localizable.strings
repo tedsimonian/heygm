@@ -7570,6 +7570,13 @@
 "settingsOutsideDataDescription" = "在 %1$@ 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 %3$@替換成一則說明。它在被讀取 %2$@ 天後也會自行刪除。";
 "settingsOutsideDataGoogleContent" = "Google 內容";
 "settingsOutsideDataXContent" = "X 內容";
+"settingsPaidJobLimitAmountLabel" = "付費製作在詢問前最多花費的金額（美元）";
+"settingsPaidJobLimitDescription" = "適用於按每張圖片、每段聲音或語音收費的服務。每次都會告訴你大致費用，超過 %1$@ 或價格不明時會先問過你。";
+"settingsPaidJobLimitDescriptionOff" = "適用於按每張圖片、每段聲音或語音收費的服務。每次都會告訴你大致費用，但只有價格不明時才會先問過你。";
+"settingsPaidJobLimitSwitchLabel" = "付費美術或聲音花更多錢前先問過你";
+"settingsPaidJobLimitTitle" = "付費美術或聲音超過此金額前先問過你";
+"settingsPaidJobModelsDescription" = "即使費用低於你的上限也會詢問。";
+"settingsPaidJobModelsTitle" = "每次製作新的 3D 模型前先問過你";
 "settingsPanelsAppOnlyHides" = "應用程式內建的面板只能隱藏";
 "settingsPanelsBottom" = "下方";
 "settingsPanelsCollapsed" = "已收合";
@@ -7640,6 +7647,7 @@
 "settingsPlaceWordsInbox" = "收件匣, 筆記, 命令列, 終端機";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, 快捷鍵, 按鍵";
 "settingsPlaceWordsNotifications" = "通知, 提醒, 橫幅";
+"settingsPlaceWordsPaidJobLimit" = "美術, 聲音, 音樂, 語音, 3D 模型, 價格, 付費, 花費, 遊戲";
 "settingsPlaceWordsPrivateDetails" = "隱私, 電子郵件, IP 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏";
 "settingsPlaceWordsPurge" = "刪除, 清除, 清理, 磁碟空間";
 "settingsPlaceWordsReset" = "重新開始, 清除, 回復原廠";
@@ -8030,6 +8038,8 @@
 "settingsRunbookFeedbackName" = "意見回饋";
 "settingsRunbookFormalVerificationDescription" = "用機器在大量情形中檢查一次變更定下的、必須在每種情形下都成立的每條規則。實驗性。";
 "settingsRunbookFormalVerificationName" = "形式化驗證";
+"settingsRunbookGameAssetsDescription" = "如何尋找、製作、檢查遊戲的美術與聲音並註明來源，以及在付費製作前說明價格。";
+"settingsRunbookGameAssetsName" = "遊戲美術與聲音";
 "settingsRunbookGameCraftDescription" = "如何規劃、製作、測試和打磨遊戲，每個環節都有對應的技能。";
 "settingsRunbookGameCraftName" = "遊戲製作";
 "settingsRunbookHeartbeatDescription" = "當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的大副會查看一遍，推進它，或者問你一次。";

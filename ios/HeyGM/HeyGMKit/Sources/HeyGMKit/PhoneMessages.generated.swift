@@ -7856,6 +7856,13 @@ public enum PhoneMessages {
     public static func `settingsOutsideDataDescription`(`computer`: String, `days`: String, `what`: String) -> String { PhoneWords.format("settingsOutsideDataDescription", [`computer`, `days`, `what`]) }
     public static func `settingsOutsideDataGoogleContent`() -> String { PhoneWords.format("settingsOutsideDataGoogleContent", []) }
     public static func `settingsOutsideDataXContent`() -> String { PhoneWords.format("settingsOutsideDataXContent", []) }
+    public static func `settingsPaidJobLimitAmountLabel`() -> String { PhoneWords.format("settingsPaidJobLimitAmountLabel", []) }
+    public static func `settingsPaidJobLimitDescription`(`limit`: String) -> String { PhoneWords.format("settingsPaidJobLimitDescription", [`limit`]) }
+    public static func `settingsPaidJobLimitDescriptionOff`() -> String { PhoneWords.format("settingsPaidJobLimitDescriptionOff", []) }
+    public static func `settingsPaidJobLimitSwitchLabel`() -> String { PhoneWords.format("settingsPaidJobLimitSwitchLabel", []) }
+    public static func `settingsPaidJobLimitTitle`() -> String { PhoneWords.format("settingsPaidJobLimitTitle", []) }
+    public static func `settingsPaidJobModelsDescription`() -> String { PhoneWords.format("settingsPaidJobModelsDescription", []) }
+    public static func `settingsPaidJobModelsTitle`() -> String { PhoneWords.format("settingsPaidJobModelsTitle", []) }
     public static func `settingsPanelsAppOnlyHides`() -> String { PhoneWords.format("settingsPanelsAppOnlyHides", []) }
     public static func `settingsPanelsBottom`() -> String { PhoneWords.format("settingsPanelsBottom", []) }
     public static func `settingsPanelsCollapsed`() -> String { PhoneWords.format("settingsPanelsCollapsed", []) }
@@ -7931,6 +7938,7 @@ public enum PhoneMessages {
     public static func `settingsPlaceWordsInbox`() -> String { PhoneWords.format("settingsPlaceWordsInbox", []) }
     public static func `settingsPlaceWordsKeyboardPreset`() -> String { PhoneWords.format("settingsPlaceWordsKeyboardPreset", []) }
     public static func `settingsPlaceWordsNotifications`() -> String { PhoneWords.format("settingsPlaceWordsNotifications", []) }
+    public static func `settingsPlaceWordsPaidJobLimit`() -> String { PhoneWords.format("settingsPlaceWordsPaidJobLimit", []) }
     public static func `settingsPlaceWordsPrivateDetails`() -> String { PhoneWords.format("settingsPlaceWordsPrivateDetails", []) }
     public static func `settingsPlaceWordsPurge`() -> String { PhoneWords.format("settingsPlaceWordsPurge", []) }
     public static func `settingsPlaceWordsReset`() -> String { PhoneWords.format("settingsPlaceWordsReset", []) }
@@ -8334,6 +8342,8 @@ public enum PhoneMessages {
     public static func `settingsRunbookFeedbackName`() -> String { PhoneWords.format("settingsRunbookFeedbackName", []) }
     public static func `settingsRunbookFormalVerificationDescription`() -> String { PhoneWords.format("settingsRunbookFormalVerificationDescription", []) }
     public static func `settingsRunbookFormalVerificationName`() -> String { PhoneWords.format("settingsRunbookFormalVerificationName", []) }
+    public static func `settingsRunbookGameAssetsDescription`() -> String { PhoneWords.format("settingsRunbookGameAssetsDescription", []) }
+    public static func `settingsRunbookGameAssetsName`() -> String { PhoneWords.format("settingsRunbookGameAssetsName", []) }
     public static func `settingsRunbookGameCraftDescription`() -> String { PhoneWords.format("settingsRunbookGameCraftDescription", []) }
     public static func `settingsRunbookGameCraftName`() -> String { PhoneWords.format("settingsRunbookGameCraftName", []) }
     public static func `settingsRunbookHeartbeatDescription`() -> String { PhoneWords.format("settingsRunbookHeartbeatDescription", []) }
@@ -18265,6 +18275,13 @@ extension PhoneWords {
         "settingsOutsideDataDescription": ["computer", "days", "what"],
         "settingsOutsideDataGoogleContent": [],
         "settingsOutsideDataXContent": [],
+        "settingsPaidJobLimitAmountLabel": [],
+        "settingsPaidJobLimitDescription": ["limit"],
+        "settingsPaidJobLimitDescriptionOff": [],
+        "settingsPaidJobLimitSwitchLabel": [],
+        "settingsPaidJobLimitTitle": [],
+        "settingsPaidJobModelsDescription": [],
+        "settingsPaidJobModelsTitle": [],
         "settingsPanelsAppOnlyHides": [],
         "settingsPanelsBottom": [],
         "settingsPanelsCollapsed": [],
@@ -18340,6 +18357,7 @@ extension PhoneWords {
         "settingsPlaceWordsInbox": [],
         "settingsPlaceWordsKeyboardPreset": [],
         "settingsPlaceWordsNotifications": [],
+        "settingsPlaceWordsPaidJobLimit": [],
         "settingsPlaceWordsPrivateDetails": [],
         "settingsPlaceWordsPurge": [],
         "settingsPlaceWordsReset": [],
@@ -18743,6 +18761,8 @@ extension PhoneWords {
         "settingsRunbookFeedbackName": [],
         "settingsRunbookFormalVerificationDescription": [],
         "settingsRunbookFormalVerificationName": [],
+        "settingsRunbookGameAssetsDescription": [],
+        "settingsRunbookGameAssetsName": [],
         "settingsRunbookGameCraftDescription": [],
         "settingsRunbookGameCraftName": [],
         "settingsRunbookHeartbeatDescription": [],

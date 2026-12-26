@@ -9259,6 +9259,13 @@
     <string name="settingsOutsideDataDescription">Zastępuje notatką dane (%3$s) odczytane przez twojego pierwszego oficera i załogę – w każdej zapisanej rozmowie, na komputerze %1$s i na komputerach, na których działa twoja praca. Dane znikają też same po %2$s dniach od odczytania.</string>
     <string name="settingsOutsideDataGoogleContent">Treści Google</string>
     <string name="settingsOutsideDataXContent">Treści X</string>
+    <string name="settingsPaidJobLimitAmountLabel">Najwyższy koszt płatnego zlecenia, zanim padnie pytanie, w dolarach</string>
+    <string name="settingsPaidJobLimitDescription">Dotyczy usług, które pobierają opłatę za każdy obraz, dźwięk lub głos. Zawsze poznasz prawdopodobny koszt, a pytanie padnie wcześniej powyżej %1$s lub gdy cena jest nieznana.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Dotyczy usług, które pobierają opłatę za każdy obraz, dźwięk lub głos. Zawsze poznasz prawdopodobny koszt, ale pytanie padnie wcześniej tylko wtedy, gdy cena jest nieznana.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Pytaj, zanim płatna grafika lub dźwięk będzie kosztować więcej</string>
+    <string name="settingsPaidJobLimitTitle">Pytaj, zanim płatna grafika lub dźwięk będzie kosztować więcej niż</string>
+    <string name="settingsPaidJobModelsDescription">Także gdy kosztuje mniej niż twój limit.</string>
+    <string name="settingsPaidJobModelsTitle">Pytaj przed każdym nowym modelem 3D</string>
     <string name="settingsPanelsAppOnlyHides">Własne panele aplikacji można tylko ukryć</string>
     <string name="settingsPanelsBottom">Dół</string>
     <string name="settingsPanelsCollapsed">Zwinięty</string>
@@ -9359,6 +9366,7 @@
     <string name="settingsPlaceWordsInbox">skrzynka odbiorcza, notatki, wiersz poleceń, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, skróty, klawisze</string>
     <string name="settingsPlaceWordsNotifications">powiadomienia, alerty, banery</string>
+    <string name="settingsPlaceWordsPaidJobLimit">grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra</string>
     <string name="settingsPlaceWordsPrivateDetails">prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj</string>
     <string name="settingsPlaceWordsPurge">usuń, wymaż, wyczyść, miejsce na dysku</string>
     <string name="settingsPlaceWordsReset">zacznij od nowa, wymaż, reset, ustawienia fabryczne</string>
@@ -9827,6 +9835,8 @@
     <string name="settingsRunbookFeedbackName">Opinia</string>
     <string name="settingsRunbookFormalVerificationDescription">Maszynowe sprawdzenie, na wielu przypadkach, każdej wprowadzanej przez zmianę reguły, która musi obowiązywać zawsze. Funkcja eksperymentalna.</string>
     <string name="settingsRunbookFormalVerificationName">Weryfikacja formalna</string>
+    <string name="settingsRunbookGameAssetsDescription">Jak znaleźć, stworzyć, sprawdzić i podpisać grafikę i dźwięk gry oraz podać cenę przed płatnym zleceniem.</string>
+    <string name="settingsRunbookGameAssetsName">Grafika i dźwięk gry</string>
     <string name="settingsRunbookGameCraftDescription">Jak zaplanować, zbudować, przetestować i dopracować grę, z osobnym skillem do każdej części pracy.</string>
     <string name="settingsRunbookGameCraftName">Tworzenie gier</string>
     <string name="settingsRunbookHeartbeatDescription">Gdy praca zaczyna czekać i nic jej nie wznowi albo po 55 minutach ciszy, twój pierwszy oficer ją przegląda, popycha dalej albo pyta cię jeden raz.</string>

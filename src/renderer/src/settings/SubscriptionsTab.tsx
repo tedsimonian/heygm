@@ -40,6 +40,7 @@ import { ImageGenerationSection } from "./ImageGenerationSection";
 import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
+import { PaidJobLimitRows } from "./PaidJobLimitRows";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { StoryWriterRow } from "./StoryWriterRow";
 import { SummaryPointRow } from "./SummaryPointRow";
@@ -914,6 +915,7 @@ export function SubscriptionsTab() {
           additionalSettings={
             <>
               <CostLimitRow />
+              <PaidJobLimitRows />
               <UsageConnectionRow />
               <StoryWriterRow accountsKey={webSearchAccountsKey(accounts)} />
               <SummaryPointRow />

@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { downloads, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
 import Logo from './Logo.astro';
-import { pictures, stops } from '../look';
+import { pictures, steps } from '../look';
 
 const { locale } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key, { name });
@@ -18,20 +18,6 @@ const downloadButtons = [
 	{ href: downloads.linux, label: t('home.downloadLinux') },
 ].filter((d) => d.href);
 
-const steps = [
-	'journey/decide/#1-start',
-	'journey/decide/#2-idea',
-	'journey/decide/#3-look',
-	'journey/decide/#4-engine',
-	'journey/prove/#5-demo-plan',
-	'journey/prove/#6-first-playable',
-	'journey/prove/#7-demo',
-	'journey/prove/#8-player-test',
-	'journey/finish/#9-full-game-plan',
-	'journey/finish/#10-build-it-all',
-	'journey/finish/#11-finish',
-	'journey/finish/#12-release',
-];
 const promises = [
 	{ key: 'engine', page: 'make/engines/' },
 	{ key: 'cost', page: 'make/costs/' },
@@ -43,6 +29,15 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 ---
 
 <div class="home not-content">
+	{/* The moving scene. It is on unless the person asked for less motion or the browser has no 3D. Then the pictures stay. */}
+	<script is:inline>
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.WebGL2RenderingContext) document.currentScript.parentElement.classList.add('live');
+	</script>
+	<div class="stage" aria-hidden="true"><canvas></canvas></div>
+	<button class="pause" type="button" data-pause={t('motion.pause')} data-play={t('motion.play')} title={t('motion.pause')} aria-label={t('motion.pause')}>
+		<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 4h4v16H6zM14 4h4v16h-4z" /><path class="when-paused" d="M7 4v16l13-8z" /></svg>
+	</button>
+
 	<header class="top">
 		<h1 id="_top" data-page-title>{sentences.map((s) => <><span>{s}</span>{' '}</>)}</h1>
 		<div>
@@ -54,13 +49,15 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			</div>
 			{!downloadButtons.length && <p class="not-ready">{t('home.notReady')}</p>}
 		</div>
-		<Image src={pictures.hero} alt="" widths={[800, 1440, 2160]} sizes="(max-width: 80rem) 96vw, 80rem" loading="eager" fetchpriority="high" />
+		<div class="place" data-console="0">
+			<Image src={pictures.gm} alt="" widths={[480, 960]} sizes="(max-width: 60rem) 88vw, 42rem" loading="eager" />
+		</div>
 		<ul class="facts">
 			{[1, 2, 3].map((n) => <li>{t(`home.fact${n}`)}</li>)}
 		</ul>
 	</header>
 
-	<section class="band talk">
+	<section class="talk">
 		<div>
 			<p class="kicker">{t('talk.kicker')}</p>
 			<h2>{t('talk.title')}</h2>
@@ -80,7 +77,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 				<label><input type="radio" name="shot" value="before" checked /><span>{t('talk.before')}</span></label>
 				<label><input type="radio" name="shot" value="after" /><span>{t('talk.after')}</span></label>
 			</div>
-			<div class="shots">
+			<div class="shots place" data-console="-0.24">
 				<Image src={pictures.before} alt="" widths={[600, 1000]} sizes="(max-width: 60rem) 92vw, 42rem" />
 				<Image src={pictures.after} alt="" widths={[600, 1000]} sizes="(max-width: 60rem) 92vw, 42rem" class="after" />
 			</div>
@@ -89,24 +86,30 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</section>
 
 	<section class="map">
+		<div class="hold">
 		<div>
+			<div class="place small" data-console="0.3"></div>
 			<p class="kicker">{t('map.kicker')}</p>
 			<h2>{t('map.title')}</h2>
 			<p>{t('map.text')}</p>
 		</div>
 		<nav aria-label={t('map.label')}>
-			<Image src={pictures.map} alt="" widths={[800, 1400]} sizes="(max-width: 60rem) 96vw, 56rem" />
 			<ol>
-				{steps.map((page, i) => (
-					<li style={`--x:${stops[i].x}%;--y:${stops[i].y}%`}>
-						<a href={to(page)}><span class="n">{i + 1}</span>{t(`map.${i + 1}`)}</a>
+				{steps.map(({ page, label, image }, i) => (
+					<li>
+						<a href={to(page)}>
+							<span class="cell" data-cell={label}><Image src={image} alt="" width={200} /></span>
+							<span class="name"><span class="n">{i + 1}</span>{t(`map.${i + 1}`)}</span>
+						</a>
 					</li>
 				))}
 			</ol>
 		</nav>
+		</div>
 	</section>
 
-	<section>
+	<section class="pay">
+		<div>
 		<p class="kicker">{t('you.kicker')}</p>
 		<h2>{t('you.title')}</h2>
 		<ul class="promises">
@@ -117,12 +120,15 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 				</li>
 			))}
 		</ul>
+		</div>
+		<div class="place" data-console="-0.3"></div>
 	</section>
 
 	<section class="split">
 		<div>
 			<h2>{t('who.title')}</h2>
 			<a class="more" href={to('journey/levels/')}>{t('who.more')}</a>
+			<div class="place small" data-console="0.34"></div>
 		</div>
 		<dl class="people">
 			{people.map((p) => (
@@ -132,7 +138,10 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</section>
 
 	<section class="split">
-		<h2>{t('ask.title')}</h2>
+		<div>
+			<h2>{t('ask.title')}</h2>
+			<div class="place small" data-console="0.34"></div>
+		</div>
 		<div class="questions">
 			{questions.map((q) => (
 				<details>
@@ -152,7 +161,9 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 				<a class="button soft" href={repoUrl}>{t('home.github')}</a>
 			</div>
 		</div>
-		<Image src={pictures.gm} alt="" widths={[280, 560]} sizes="17rem" />
+		<div class="place" data-console="0">
+			<Image src={pictures.gm} alt="" widths={[480, 960]} sizes="(max-width: 60rem) 88vw, 36rem" />
+		</div>
 	</section>
 
 	<footer>
@@ -172,8 +183,39 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</footer>
 </div>
 
+<script>
+	const home = document.querySelector<HTMLElement>('.home.live');
+	const canvas = home?.querySelector('canvas');
+	const button = home?.querySelector<HTMLButtonElement>('.pause');
+
+	async function start() {
+		if (!home || !canvas || !button) return;
+		const still = () => home.classList.remove('live');
+		try {
+			const { startStage } = await import('../stage/stage');
+			const stage = startStage(home, canvas);
+			stage.onLost(() => {
+				stage.stop();
+				still();
+			});
+			let paused = false;
+			button.addEventListener('click', () => {
+				paused = !paused;
+				stage.pause(paused);
+				button.classList.toggle('paused', paused);
+				button.title = button.ariaLabel = (paused ? button.dataset.play : button.dataset.pause)!;
+			});
+		} catch {
+			still(); // No 3D on this computer: show the pictures.
+		}
+	}
+	start();
+</script>
+
 <style>
 	.home {
+		position: relative;
+		isolation: isolate;
 		width: 100vw;
 		margin-inline: calc(50% - 50vw);
 		margin-top: -1.5rem;
@@ -259,17 +301,68 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		filter: brightness(1.08);
 	}
 
-	/* The first screen: quiet words, then one big picture. */
+	/* The moving scene lies behind the words. A "place" is where the console stands. */
+	.stage,
+	.pause {
+		display: none;
+	}
+	.live .stage {
+		display: block;
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: -1;
+		width: 100%;
+		height: 100lvh;
+		pointer-events: none;
+	}
+	.stage canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.live .pause {
+		display: block;
+		position: fixed;
+		inset-block-end: 1rem;
+		inset-inline-end: 1rem;
+		z-index: 2;
+		padding: 0.8rem;
+		border: 0;
+		border-radius: var(--corner-button);
+		background: var(--panel);
+		color: var(--ink);
+		line-height: 0;
+		cursor: pointer;
+	}
+	.pause:not(.paused) .when-paused,
+	.paused .when-moving {
+		display: none;
+	}
+	.live .pause:hover {
+		background: var(--box);
+	}
+	.live .place {
+		aspect-ratio: 6.4 / 4.6;
+	}
+	.live .place > :global(img) {
+		display: none;
+	}
+	.home:not(.live) .place:empty {
+		display: none;
+	}
+
+	/* The first screen */
 	.top {
 		display: grid;
-		grid-template-columns: 8fr 5fr;
-		gap: 2rem 3.5rem;
-		align-items: end;
-		padding: clamp(1.5rem, 5svh, 3.5rem) var(--side) 0;
+		justify-items: center;
+		align-content: start;
+		min-height: calc(100svh - 4.25rem);
+		padding: clamp(1.5rem, 6svh, 4.5rem) var(--side) 0;
+		text-align: center;
 	}
 	h1 {
 		margin: 0;
-		font-size: calc(min(8.4vw, max(2.6rem, 4.9vw), 4.5rem) * var(--type-scale));
+		font-size: calc(min(8.6vw, max(2.6rem, 5.4vw), 5.5rem) * var(--type-scale));
 		line-height: 1;
 		letter-spacing: var(--title-spacing, -0.025em);
 	}
@@ -277,26 +370,25 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		display: block;
 	}
 	.top p {
-		margin: 0;
+		margin: 1.25rem auto 0;
+	}
+	.top .actions {
+		justify-content: center;
 	}
 	.top .not-ready {
 		margin-top: 0.75rem;
 		font-size: calc(1rem * var(--type-scale));
 	}
-	.top > img {
-		grid-column: 1 / -1;
-		aspect-ratio: 5 / 2;
-		object-fit: cover;
-		object-position: 50% var(--hero-focus, 62%);
-		border-radius: calc(var(--corner) * 1.3);
+	.top .place {
+		width: min(41rem, 100%, 66svh);
+		margin-top: 2.5rem;
 	}
 	.facts {
-		grid-column: 1 / -1;
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.4rem 2.5rem;
-		margin: 0;
+		justify-content: center;
+		gap: 0.6rem;
+		margin: 2rem 0 0;
 		padding: 0;
 		list-style: none;
 		color: var(--muted);
@@ -304,15 +396,21 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		font-size: calc(1.0625rem * var(--type-scale));
 	}
 
+	.facts li {
+		padding: 0.4rem 1rem;
+		border-radius: var(--corner-button);
+		background: var(--page-2);
+	}
+
 	/* Sections */
 	section {
 		margin: 0;
 		padding: var(--space) var(--side) 0;
 	}
-	.band {
-		margin-top: var(--space);
-		padding-bottom: var(--space);
-		background: var(--page-2);
+	.live section {
+		box-sizing: border-box;
+		min-height: 100svh;
+		align-content: center;
 	}
 	.talk {
 		display: grid;
@@ -395,11 +493,21 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	}
 	.shots {
 		display: grid;
-		overflow: hidden;
-		border-radius: var(--corner);
 	}
 	.shots img {
 		grid-area: 1 / 1;
+		border-radius: var(--corner);
+	}
+	/* While the scene moves, each message arrives at its moment of the story. */
+	.live .talk dl > div {
+		transition:
+			opacity 0.35s,
+			translate 0.45s cubic-bezier(0.3, 1.5, 0.6, 1);
+	}
+	.live .talk:not(.asked) .you,
+	.live .talk:not(.fixed) .gm {
+		opacity: 0;
+		translate: 0 1.25rem;
 	}
 	.after {
 		visibility: hidden;
@@ -412,34 +520,34 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		font-size: calc(0.98rem * var(--type-scale));
 	}
 
-	/* The twelve steps */
-	.map {
+	/* The steps */
+	.hold {
 		display: grid;
 		grid-template-columns: 5fr 9fr;
 		gap: 2.5rem 3rem;
 		align-items: center;
 	}
-	.map nav {
-		position: relative;
-	}
-	.map img {
-		border-radius: calc(var(--corner) * 1.3);
-	}
 	.map ol {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2rem 1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.map li {
-		position: absolute;
-		left: var(--x);
-		top: var(--y);
-		width: max-content;
-		transform: translate(-50%, -50%);
-	}
 	.map li a {
+		display: block;
+		text-decoration: none;
+	}
+	.cell > :global(img) {
+		border-radius: var(--corner);
+	}
+	.name {
+		width: fit-content;
+		margin: 0.5rem auto 0;
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.45rem;
 		padding: 0.35rem 0.8rem;
 		border-radius: var(--corner-button);
@@ -448,9 +556,9 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		font-weight: 700;
 		font-size: calc(0.9rem * var(--type-scale));
 		line-height: 1.4;
-		text-decoration: none;
+		transition: background-color 0.2s;
 	}
-	.map li a:hover {
+	.map li a:hover .name {
 		background: var(--accent);
 		color: var(--on-accent);
 	}
@@ -460,8 +568,26 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	.n {
 		color: var(--muted);
 	}
+	/* The scene draws a cartridge in every cell. The words stay on the screen while the cartridges arrive. */
+	.live .cell {
+		display: block;
+		height: clamp(8rem, 27svh, 14rem);
+	}
+	.live .cell > :global(img) {
+		display: none;
+	}
 
 	/* Promises, people, questions */
+	.live .pay {
+		display: grid;
+		grid-template-columns: 7fr 5fr;
+		gap: 2.5rem 4rem;
+		align-items: center;
+	}
+	.place.small {
+		width: min(19rem, 100%);
+		margin-block: 3.5rem 2.5rem;
+	}
 	.promises,
 	.people {
 		display: grid;
@@ -472,6 +598,9 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	}
 	.promises {
 		grid-template-columns: repeat(4, 1fr);
+	}
+	.live .promises {
+		grid-template-columns: 1fr 1fr;
 	}
 	.people {
 		gap: 1.75rem;
@@ -513,16 +642,18 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	/* The end */
 	.end {
 		display: grid;
-		grid-template-columns: 1fr 17rem;
-		gap: 2rem 4rem;
-		align-items: center;
-		margin: var(--space) var(--side) 0;
-		padding: clamp(2rem, 5vw, 4rem);
-		border-radius: calc(var(--corner) * 1.3);
-		background: var(--page-2);
+		justify-items: center;
+		text-align: center;
 	}
-	.end .soft {
-		background: var(--panel);
+	.end p {
+		margin-inline: auto;
+	}
+	.end .actions {
+		justify-content: center;
+	}
+	.end .place {
+		width: min(34rem, 100%, 56svh);
+		margin-top: 4.5rem;
 	}
 	footer {
 		display: flex;
@@ -564,54 +695,95 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			grid-template-columns: 1fr 1fr;
 		}
 	}
+	@media (min-width: 60.01rem) and (min-height: 40rem) {
+		.live section.map {
+			height: 260vh;
+			align-content: start;
+			padding-block: 0;
+		}
+		.live .hold {
+			position: sticky;
+			top: 0;
+			box-sizing: border-box;
+			height: 100svh;
+			padding-top: 4.25rem;
+			align-content: center;
+		}
+	}
 	@media (max-width: 60rem) {
-		.top,
 		.talk,
 		.split,
-		.map {
+		.hold,
+		.live .pay {
 			grid-template-columns: 1fr;
 		}
-		.top {
-			gap: 1.5rem;
+		.live section {
+			min-height: 0;
+			padding-top: 7rem;
 		}
 		.facts {
 			flex-direction: column;
+			align-items: center;
+		}
+		.live .place:not(.top *) {
+			width: min(28rem, 100%);
+			margin-inline: auto;
+		}
+		.live .end {
+			padding-bottom: 8rem;
+		}
+		.live .place.small {
+			width: min(15rem, 70%);
+			margin-top: 3rem;
 		}
 		.map ol {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 0.6rem;
+			grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+			gap: 1.5rem 0.5rem;
+		}
+		.live .map ol {
 			margin-top: 1rem;
 		}
-		.map li {
-			position: static;
-			width: auto;
-			transform: none;
-		}
-		.map li a {
-			padding: 0.65rem 1rem;
-			font-size: calc(1rem * var(--type-scale));
+		.live .cell {
+			height: 10rem;
 		}
 	}
 	@media (max-width: 40rem) {
-		.top > img {
-			aspect-ratio: 4 / 3;
-			object-position: 82% 62%;
-		}
 		.promises,
-		.end {
+		.live .promises {
 			grid-template-columns: 1fr;
-		}
-		.end img {
-			width: 10rem;
-			justify-self: center;
-			grid-row: 1;
 		}
 		footer {
 			gap: 2rem 4rem;
 		}
 		.brand {
 			width: 100%;
+		}
+	}
+
+	/* Words rise a little as they come in. Browsers without scroll timelines just show them. */
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 2.25rem;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		h1 span,
+		.top > :not(h1, .place) {
+			animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+		h1 span:nth-of-type(2) {
+			animation-delay: 0.14s;
+		}
+		.top > :not(h1, .place) {
+			animation-delay: 0.3s;
+		}
+		@supports (animation-timeline: view()) {
+			section:not(.map) :is(h2, .kicker, h2 + p, .promises li, .people > div, details, .switch) {
+				animation: rise linear backwards;
+				animation-timeline: view();
+				animation-range: entry 0% entry 90%;
+			}
 		}
 	}
 </style>

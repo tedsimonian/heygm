@@ -704,9 +704,18 @@ The app's own release workflows and Homebrew cask distribution carry the release
   In a direct copy, `update-channel.json` persists Stable or Alpha before the first check; Settings → General may change it, invalidating the old offer and cancelling its download, but never downgrading.
   An Alpha subscription survives a promoted Stable release, and a staged update locks channel changes until restart.
   Linux and paired devices read the configured builds metadata, retaining a historical-tap fallback for older downloads (`docs/alpha.md`, "Builds by system and chip").
-- **App icon** from the skill's `assets/app-icon.svg`, rendered by `scripts/render-app-icon.mjs` into a transparent 1024px PNG with an inset rounded body, which `scripts/render-app-icns.mjs` turns into the Mac icon with Apple's `iconutil`, `scripts/render-app-ico.mjs` into the Windows icon, an `.ico` holding PNG data at each size Windows asks for, and `scripts/render-app-linux-icons.mjs` into the Linux icon, a PNG for each application size the hicolor icon theme lists (`docs/linux-packages.md`). macOS 12–15 draw that shape as supplied; macOS 26 applies its system squircle.
+- **App icon**: `scripts/render-app-icon.mjs` draws every size straight from the logo, so each is sharp.
+  Windows and Linux show the console alone,
+  from `website/public/favicon.svg`:
+  `packaging/build/icon.png`,
+  an `.ico` holding PNG data at each size Windows asks for,
+  and a PNG for each application size the hicolor icon theme lists (`docs/linux-packages.md`).
+  A Mac shows the skill's `assets/app-icon.svg`,
+  the console on a tile,
+  with an inset rounded body and a transparent margin. macOS 12–15 draw that shape as supplied;
+  macOS 26 applies its system squircle.
   The Mac package ships that committed `icon.icns`, never electron-builder's own conversion: electron-builder 26.15 stores the 16-64px sizes as PNG in `icp4`/`icp5`/`icp6`, which macOS's icon service draws as a striped square at small 1x sizes such as System Settings' Privacy & Security list (`tests/app-icon.test.ts`).
-  Regenerate with `pnpm exec electron scripts/render-app-icon.mjs` on a Mac after changing the art or its packaging shape.
+  Regenerate with `pnpm exec electron scripts/render-app-icon.mjs`, on any computer, after changing the art or its packaging shape.
 
 ## 11. UI decisions folded in
 
@@ -1348,7 +1357,7 @@ A unit that needs one takes it from its composer rather than reading the host it
 - Keys: a Mac's ⌘, or Ctrl in ⌘'s place on every other desktop (`docs/keyboard.md`, "Keys on each system").
 - Window controls: a Mac's inset buttons under `hiddenInset`, centred on the top bar's line (`src/shared/macWindowButtons.ts`), or a window with no system frame or menu bar whose top bar draws Minimize, Maximize or Restore and Close window at its right (`src/main/windowControls.ts`, the host channels `inf:window:control` and `inf:window:state`).
   Such a desktop sets no application menu, so no window carries Electron's default menu or its keys; the window takes Ctrl+Q and Ctrl+W itself (`followWindowCommands`).
-- Closing: a Mac keeps HeyGM in its Dock; another desktop keeps it working with its icon in the top bar (`src/main/trayIcon.ts`, its mark rendered by `scripts/render-tray-icon.mjs`).
+- Closing: a Mac keeps HeyGM in its Dock; another desktop keeps it working with its icon in the top bar (`src/main/trayIcon.ts`, drawn by `scripts/render-app-icon.mjs`).
   Pressing that icon, a second launch or a notification's click opens the window again, shown and focused, even one that is there but hidden (`bringWindowForward`, `src/main/runCommand.ts`); a development run quits on either desktop, except one `pnpm dev`'s starter started, which keeps working as the installed app does (`docs/alpha.md`, "Updates from source").
 - Showing a new window: it is made hidden and shows once its page first painted, so it never opens blank; where Chromium draws on Wayland, a compositor sends no frame to a window not yet shown, so it shows once its page finished loading instead (`src/main/showWhenReady.ts`).
 - Notifications: a click on a card's notification brings the window forward with that card at the front, on every desktop (`docs/view.md`, "Notifications").

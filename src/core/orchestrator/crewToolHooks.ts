@@ -433,6 +433,7 @@ export class CrewToolHooks {
       secrets,
       stops,
       feedback,
+      assets,
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
@@ -474,6 +475,8 @@ export class CrewToolHooks {
     const taskStops = stops?.forTask(task.id);
     // Every crewmate here can draft a /feedback report (docs/feedback.md).
     const taskFeedback = feedback?.forTask(task.id);
+    // Every crewmate here can keep a game's art and sound (docs/game-assets.md).
+    const taskAssets = assets?.forTask(task.id);
     if (
       !browserRoute &&
       !reach &&
@@ -481,7 +484,8 @@ export class CrewToolHooks {
       !otherFiles &&
       !secretRequests &&
       !taskStops &&
-      !taskFeedback
+      !taskFeedback &&
+      !taskAssets
     )
       return {};
     return {
@@ -500,6 +504,7 @@ export class CrewToolHooks {
         ...(secretRequests ? { secrets: secretRequests } : {}),
         ...(taskStops ? { stops: taskStops } : {}),
         ...(taskFeedback ? { feedback: taskFeedback } : {}),
+        ...(taskAssets ? { assets: taskAssets } : {}),
       }),
     };
   }

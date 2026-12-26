@@ -580,6 +580,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
   ],
+  "inf:settings:paid-job-limit:set": [
+    "consent",
+    "The captain's own limit on what is spent with outside art and sound services before they are asked; a model cannot raise it",
+  ],
   "inf:settings:image-generation:set": [
     "consent",
     "The captain's own yes to the crew making pictures on their Codex plan, sent to an outside company; a model cannot grant it",

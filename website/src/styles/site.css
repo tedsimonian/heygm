@@ -235,6 +235,28 @@ h4 {
 	overflow-x: clip;
 }
 
+/* One page melts into the next. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+	.pagination-links a svg {
+		transition: translate 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+	}
+	.pagination-links a[rel='next']:hover svg {
+		translate: 0.35rem 0;
+	}
+	.pagination-links a[rel='prev']:hover svg {
+		translate: -0.35rem 0;
+	}
+}
+
+/* The moving scene shows softly through the home header. */
+[data-has-hero] .page > header {
+	background: color-mix(in srgb, var(--page) 82%, transparent);
+	backdrop-filter: blur(10px);
+}
+
 /* The home header: links on every screen size, and search as a small button instead of a wide box. */
 [data-has-hero] div.header {
 	display: flex;

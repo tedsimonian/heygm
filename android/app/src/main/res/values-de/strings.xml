@@ -8697,6 +8697,13 @@
     <string name="settingsOutsideDataDescription">Ersetzt die %3$s, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$s und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$s Tage, nachdem sie gelesen wurden.</string>
     <string name="settingsOutsideDataGoogleContent">Google-Inhalte</string>
     <string name="settingsOutsideDataXContent">X-Inhalte</string>
+    <string name="settingsPaidJobLimitAmountLabel">Höchstbetrag für einen bezahlten Auftrag, bevor du gefragt wirst, in Dollar</string>
+    <string name="settingsPaidJobLimitDescription">Für Dienste, die jedes Bild, jeden Ton oder jede Stimme berechnen. Du erfährst immer die voraussichtlichen Kosten und wirst über %1$s oder bei unbekanntem Preis vorher gefragt.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Für Dienste, die jedes Bild, jeden Ton oder jede Stimme berechnen. Du erfährst immer die voraussichtlichen Kosten, wirst aber nur bei unbekanntem Preis vorher gefragt.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Fragen, bevor bezahlte Grafik oder Ton mehr kostet</string>
+    <string name="settingsPaidJobLimitTitle">Fragen, bevor bezahlte Grafik oder Ton mehr kostet als</string>
+    <string name="settingsPaidJobModelsDescription">Auch wenn es weniger als dein Limit kostet.</string>
+    <string name="settingsPaidJobModelsTitle">Vor jedem neuen 3D-Modell fragen</string>
     <string name="settingsPanelsAppOnlyHides">Die eigenen Panels der App lassen sich nur ausblenden</string>
     <string name="settingsPanelsBottom">Unten</string>
     <string name="settingsPanelsCollapsed">Eingeklappt</string>
@@ -8787,6 +8794,7 @@
     <string name="settingsPlaceWordsInbox">Posteingang, Notizen, Befehlszeile, Terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, Tastenkürzel, Tasten</string>
     <string name="settingsPlaceWordsNotifications">Mitteilungen, Benachrichtigungen, Hinweise</string>
+    <string name="settingsPlaceWordsPaidJobLimit">Grafik, Ton, Musik, Stimme, 3D-Modell, Preis, bezahlt, Ausgaben, Spiel</string>
     <string name="settingsPlaceWordsPrivateDetails">Datenschutz, E-Mail, IP-Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen</string>
     <string name="settingsPlaceWordsPurge">löschen, entfernen, aufräumen, Speicherplatz</string>
     <string name="settingsPlaceWordsReset">neu beginnen, löschen, Werkseinstellungen</string>
@@ -9229,6 +9237,8 @@
     <string name="settingsRunbookFeedbackName">Feedback</string>
     <string name="settingsRunbookFormalVerificationDescription">Prüfe maschinell über viele Fälle jede Regel, die eine Änderung aufstellt und die in jedem Fall gelten muss. Experimentell.</string>
     <string name="settingsRunbookFormalVerificationName">Formale Verifikation</string>
+    <string name="settingsRunbookGameAssetsDescription">Wie man Grafik und Ton eines Spiels findet, erstellt, prüft und die Urheber nennt, und den Preis vor einem bezahlten Auftrag nennt.</string>
+    <string name="settingsRunbookGameAssetsName">Spielgrafik und Ton</string>
     <string name="settingsRunbookGameCraftDescription">Wie man ein Spiel plant, baut, testet und verfeinert, mit einem Skill für jeden Teil der Arbeit.</string>
     <string name="settingsRunbookGameCraftName">Spielentwicklung</string>
     <string name="settingsRunbookHeartbeatDescription">Wenn Arbeit zu warten beginnt und nichts sie wieder aufbringt, oder nach 55 ruhigen Minuten, sieht dein erster Offizier sie durch, bringt sie voran oder fragt dich einmal.</string>

@@ -312,7 +312,7 @@ What differs is decided by the system, never by the person's choice of desktop: 
 - **Menus:** there is no menu bar.
   Settings is the gear and Ctrl+,; Keyboard settings, Reset all keys and What's new are in Settings and command search.
 - **Closing the window:** the first mate and its crew keep working.
-  The app's icon stays in the desktop's top bar while HeyGM runs: the app icon's mark (`assets/app-icon.svg`) without its rounded body, and pressing it opens the window again.
+  The app's icon stays in the desktop's top bar while HeyGM runs: the logo, without a tile behind it, and pressing it opens the window again.
   Its menu holds Open HeyGM and Quit HeyGM, in that order; opening HeyGM again from the desktop's app list also opens the window.
 - **Settings:** Start at login stays, with the same words, and writes the desktop's autostart entry.
   Show in dock and Window wash are absent: Linux has no Dock, and the window is the opaque void (`--bg-0`), so nothing washes over a desktop behind it.
@@ -338,12 +338,14 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
   Used sparingly: controls on the voice input (x / check / arrow-up), card actions, settings rows.
 - **Services' logos:** the one exception to the set, only on Settings -> Integrations' connect chips and only where the owner's rules allow it (`components/core/ConnectChips`, "Logos").
 - No icon font, no emoji, no unicode-as-icon (except keybind glyphs ⌥ ⌘ ⇧ in KeyCap, which are legitimate keyboard symbols).
-- **App icon:** `assets/app-icon.svg` — two nested hexagon rings (outer bright accent with a dot at each corner, inner twisted 30° in the deeper accent) with a center dot on a navy tile: the first mate's listening form, calm and geometric.
-  Its lines are bold so it holds at 16–24 px beside other apps: the outer ring is 60 and the inner 42 of the 1024 base, and the outer ring spans 75% of the tile; the tile is lifted navy so its edge shows on black.
-  The source is a square 1024 base; `scripts/render-app-icon.mjs` scales it into an 824px rounded body (185px radius) with a 100px transparent margin for macOS packaging. macOS 12–15 draw the supplied shape; macOS 26 normalizes it with the system squircle.
+- **Logo and app icon:** the GM's console, a red handheld with a smiling pixel face and a yellow cartridge in its top.
+  The drawing is `website/public/favicon.svg`, 64 by 64 with a see-through background.
+  Windows, Linux and the Linux top bar show the console alone, so it stays as large as it can at 16–24 px, where the face still reads.
+  A Mac shows `assets/app-icon.svg`: the same console on a cream tile, 74% of its width.
+  The source is a square 1024 base; `scripts/render-app-icon.mjs` scales it into an 824px rounded body (185px radius) with a 100px transparent margin. macOS 12–15 draw the supplied shape; macOS 26 normalizes it with the system squircle.
   Do not depend on the system mask to shape the legacy icon.
-  Android's adaptive icon keeps the same proportions with the tile filling the 72 dp a mask shows, so the mark stays whole in every launcher's shape; a themed icon is the mark alone in the launcher's one color, its two rings and dots alike.
-  No logo was provided; this mark derives from the character itself.
+  The phone apps still carry the original project's icon.
+  Android's adaptive icon keeps its proportions with the tile filling the 72 dp a mask shows, so the mark stays whole in every launcher's shape; a themed icon is the mark alone in the launcher's one color, its two rings and dots alike.
 - The first mate and crewmate structures are canvas-rendered, never SVG icons.
 - **No logo exists** (none provided; none invented).
   Wordmark = "HeyGM" in Space Grotesk 500.
