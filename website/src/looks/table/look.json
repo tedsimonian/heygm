@@ -1,9 +1,0 @@
-{
-  "name": "The Game Table",
-  "logo": "keeper",
-  "fonts": ["@fontsource-variable/alegreya", "@fontsource/alegreya-sans/400.css", "@fontsource/alegreya-sans/500.css", "@fontsource/alegreya-sans/700.css"],
-  "stops": [[597,323],[810,323],[1023,324],[1237,324],[565,475],[805,475],[1044,476],[1284,476],[522,683],[797,683],[1073,684],[1349,684]],
-  "map": { "left": 392, "top": 130, "width": 1048, "height": 640 },
-  "tiles": [{ "size": 180, "up": 152 }, { "size": 172, "up": 146 }, { "size": 240, "up": 205 }],
-  "rows": [{ "top": 170, "height": 165 }, { "top": 335, "height": 165 }, { "top": 460, "height": 240 }]
-}

@@ -1,11 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { base, languages, look, name, repoUrl, site, tagline } from './site.config.mjs';
-
-const lookFolder = new URL(`./src/looks/${look}/`, import.meta.url);
-const { fonts } = JSON.parse(readFileSync(new URL('look.json', lookFolder), 'utf8'));
+import { base, languages, name, repoUrl, site, tagline } from './site.config.mjs';
 
 const wordsOf = (locale) => {
 	const file = new URL(`./src/content/i18n/${locale}.json`, import.meta.url);
@@ -25,7 +21,6 @@ export default defineConfig({
 	site,
 	base: base || '/',
 	trailingSlash: 'always',
-	vite: { resolve: { alias: { '@look': fileURLToPath(lookFolder).replace(/\/$/, '') } } },
 	integrations: [
 		starlight({
 			title: name,
@@ -33,8 +28,9 @@ export default defineConfig({
 			locales: languages,
 			favicon: '/favicon.svg',
 			customCss: [
-				...fonts,
-				`./src/looks/${look}/look.css`,
+				'@fontsource-variable/onest',
+				'@fontsource/pixelify-sans/600.css',
+				'./src/look/look.css',
 				'./src/styles/site.css',
 			],
 			components: {

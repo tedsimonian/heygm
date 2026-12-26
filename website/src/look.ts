@@ -1,17 +1,16 @@
-// The pictures and places of the look this site is built with. site.config.mjs picks the look.
+// The pictures of the site, and where the steps sit on the map.
 import type { ImageMetadata } from 'astro';
-import settings from '@look/look.json';
-import after from '@look/art/after.jpg';
-import before from '@look/art/before.jpg';
-import gm from '@look/art/gm.png';
-import hero from '@look/art/hero.jpg';
-import map from '@look/cut/map.jpg';
+import settings from './look/look.json';
+import after from './look/art/after.jpg';
+import before from './look/art/before.jpg';
+import gm from './look/art/gm.png';
+import hero from './look/art/hero.jpg';
+import map from './look/cut/map.jpg';
 
-const cuts = import.meta.glob<ImageMetadata>('@look/cut/*.jpg', { eager: true, import: 'default' });
+const cuts = import.meta.glob<ImageMetadata>('./look/cut/*.jpg', { eager: true, import: 'default' });
 const cut = (name: string) => Object.entries(cuts).find(([path]) => path.endsWith(`/${name}.jpg`))![1];
 
 export const pictures = { after, before, gm, hero, map };
-export const logo = settings.logo;
 
 /** Where each step's label sits on the map picture, in percent. */
 export const stops = settings.stops.map(([x, y]) => ({

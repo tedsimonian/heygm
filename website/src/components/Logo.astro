@@ -1,18 +1,9 @@
----
-import { logo } from '../look';
-
-const marks = import.meta.glob<string>('../logos/*.svg', { eager: true, query: '?raw', import: 'default' });
----
-
-<span class="mark" aria-hidden="true" set:html={marks[`../logos/${logo}.svg`]} />
+<img class="mark" src="/favicon.svg" alt="" width="30" height="30" />
 
 <style>
 	.mark {
 		display: block;
 		width: 1.9rem;
 		height: 1.9rem;
-	}
-	.mark :global(svg) {
-		display: block;
 	}
 </style>
