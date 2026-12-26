@@ -42,13 +42,13 @@ jobs:
       - run: pnpm build
 
   tests:
-    name: Tests, part ${{ matrix.part }} of 4
+    name: Tests, part ${{ matrix.part }} of 8
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - *checkout
       - *pnpm
@@ -56,7 +56,7 @@ jobs:
       - *install
       - uses: ./.github/actions/browser-chromium
       - uses: ./.github/actions/linux-test-tools
-      - run: pnpm test --project pure --project unit --project unit-isolated --project integration --shard="$PART/4"
+      - run: pnpm test --project pure --project unit --project unit-isolated --project integration --shard="$PART/8"
         env:
           PART: ${{ matrix.part }}
 
