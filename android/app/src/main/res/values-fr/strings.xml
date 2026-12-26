@@ -1193,7 +1193,7 @@
     <string name="cardHeadingWhatChanged">Ce qui a changé</string>
     <string name="cardHeadingWhy">Pourquoi</string>
     <string name="cardIntegrationAskAccount">Connecté en tant que %1$s.</string>
-    <string name="cardIntegrationAskPaid">Ceci peut consommer vos crédits %1$s ou vous coûter de l’argent : une demande vous est faite à chaque fois.</string>
+    <string name="cardIntegrationAskPaid">Ceci peut consommer vos crédits %1$s ou vous coûter de l’argent.</string>
     <string name="cardKnowledgeConceptRef">Concept %1$s : %2$s</string>
     <string name="cardKnowledgeFindingRef">Constat %1$s : %2$s</string>
     <string name="cardKnowledgeRetired">Retiré</string>
@@ -8551,7 +8551,7 @@
     <string name="settingsIntegrationsGameTools">Outils de jeu</string>
     <string name="settingsIntegrationsGroupAddedLater">Ajoutées plus tard : %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Chaque action destructive garde sa propre règle ; réglez-la sur sa propre ligne</string>
-    <string name="settingsIntegrationsGroupAllPaid">Les actions payantes vous demandent toujours</string>
+    <string name="settingsIntegrationsGroupAllPaid">Votre limite pour les travaux payants décide quand les actions payantes vous demandent</string>
     <string name="settingsIntegrationsGroupChanges">Modifications</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s destructive garde sa propre règle</item>
@@ -8578,7 +8578,7 @@
     <string name="settingsIntegrationsMcpAdd">Serveur MCP</string>
     <string name="settingsIntegrationsMoveProjects">Les déplacer vers %1$s et retirer</string>
     <string name="settingsIntegrationsPaid">Consomme des crédits</string>
-    <string name="settingsIntegrationsPaidNote">Ceci peut vous coûter de l’argent : une demande vous est toujours faite</string>
+    <string name="settingsIntegrationsPaidNote">Ceci peut vous coûter de l’argent : votre limite pour les travaux payants décide quand une demande vous est faite</string>
     <string name="settingsIntegrationsPauseDetail">Personne n’y accède tant que vous ne la reprenez pas</string>
     <string name="settingsIntegrationsPaused">en pause</string>
     <string name="settingsIntegrationsPlace">Toujours autorisée ici</string>

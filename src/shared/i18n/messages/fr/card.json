@@ -403,7 +403,7 @@
   "cardHeadingWhatChanged": "Ce qui a changé",
   "cardHeadingWhy": "Pourquoi",
   "cardIntegrationAskAccount": "Connecté en tant que {account}.",
-  "cardIntegrationAskPaid": "Ceci peut consommer vos crédits {place} ou vous coûter de l’argent : une demande vous est faite à chaque fois.",
+  "cardIntegrationAskPaid": "Ceci peut consommer vos crédits {place} ou vous coûter de l’argent.",
   "cardKnowledgeConceptRef": "Concept {id} : {title}",
   "cardKnowledgeFindingRef": "Constat {id} : {title}",
   "cardKnowledgeRetired": "Retiré",

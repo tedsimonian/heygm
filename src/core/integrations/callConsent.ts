@@ -10,6 +10,7 @@ import {
 import type { IntegrationActionSpec, IntegrationAnswer, IntegrationCaller } from "./binding";
 import { INTEGRATIONS_COMMAND } from "./commandWords";
 import type { IntegrationRow as Row } from "./connectionNames";
+import type { PaidLimit } from "./paidLimit";
 import { placeAsks } from "./placeAsks";
 import type { IntegrationsServiceOptions } from "./serviceTypes";
 
@@ -27,6 +28,7 @@ export class CallConsent {
       IntegrationsServiceOptions,
       "store" | "crew" | "readers" | "onlyAnswers"
     >,
+    private readonly paid: PaidLimit,
   ) {}
 
   /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
@@ -64,7 +66,9 @@ export class CallConsent {
       effect: spec.effect,
       // An MCP server receives what the call asks and may pass it on.
       passesOn: row.binding.kind === "mcp",
-      ...(spec.paid ? { paid: true as const } : {}),
+      ...(spec.paid
+        ? { paid: { under: (taskId) => this.paid.under(taskId, spec, input) !== undefined } }
+        : {}),
       yeses: {
         rule: () => this.yeses.ruleAllows(row.ref, spec),
         group: () => this.yeses.groupAllows(row.ref, spec),

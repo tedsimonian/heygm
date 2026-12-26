@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "變更內容";
 "cardHeadingWhy" = "原因";
 "cardIntegrationAskAccount" = "已作為 %1$@ 登入。";
-"cardIntegrationAskPaid" = "這可能會使用你的 %1$@ 點數或花費你的錢，因此每次都會詢問。";
+"cardIntegrationAskPaid" = "這可能會使用你的 %1$@ 點數或花費你的錢。";
 "cardKnowledgeConceptRef" = "概念 %1$@：%2$@";
 "cardKnowledgeFindingRef" = "發現 %1$@：%2$@";
 "cardKnowledgeRetired" = "已停用";
@@ -7158,7 +7158,7 @@
 "settingsIntegrationsGameTools" = "遊戲工具";
 "settingsIntegrationsGroupAddedLater" = "之後新增的：%1$@";
 "settingsIntegrationsGroupAllDestructive" = "每個破壞性動作保留各自的規則；請在它自己的那一列設定";
-"settingsIntegrationsGroupAllPaid" = "付費動作一律詢問你";
+"settingsIntegrationsGroupAllPaid" = "付費動作何時詢問你，由你的付費工作上限決定";
 "settingsIntegrationsGroupChanges" = "變更";
 "settingsIntegrationsGroupMixed" = "混合：%2$@ 個中允許 %1$@ 個";
 "settingsIntegrationsGroupNoneOn" = "開啟一個動作後才能變更這個群組的核准方式";
@@ -7175,7 +7175,7 @@
 "settingsIntegrationsMcpAdd" = "MCP 伺服器";
 "settingsIntegrationsMoveProjects" = "移到 %1$@ 並移除";
 "settingsIntegrationsPaid" = "消耗點數";
-"settingsIntegrationsPaidNote" = "這可能會花費你的錢，因此一律詢問你";
+"settingsIntegrationsPaidNote" = "這可能會花費你的錢，因此由你的付費工作上限決定何時詢問你";
 "settingsIntegrationsPauseDetail" = "在你繼續之前，誰都無法使用它";
 "settingsIntegrationsPaused" = "已暫停";
 "settingsIntegrationsPlace" = "在這裡一律允許";

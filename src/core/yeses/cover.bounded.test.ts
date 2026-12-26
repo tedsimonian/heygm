@@ -133,6 +133,20 @@ describe("one check for an action call", () => {
                   }
     expect(cases).toBe(5 * 3 * 2 * 2 * 2 * 2 * 2 * 2);
   });
+
+  it("sends a paid change under the person's limit from a task that builds, never from one that only answers", () => {
+    const none = () => false;
+    const paid: ActionWrite = {
+      kind: "action",
+      effect: "changes",
+      passesOn: false,
+      paid: { under: () => true },
+      yeses: { rule: none, group: none, placeAsks: none, place: none, task: none },
+    };
+    const task = { kind: "task", taskId: "t-1", reader: false, mode: "full" } as const;
+    expect(cover(paid, task)).toEqual({ goes: "limit" });
+    expect(cover(paid, { ...task, answers: true })).toEqual({ asks: true, screen: false });
+  });
 });
 
 /** Every sign-in an API write goes through. */

@@ -78,6 +78,108 @@ export function face(c: Ctx, t: number, x: number, y: number, mood: 'happy' | 'a
 	}
 }
 
+const STAR = ['...y...', '...y...', 'yyyyyyy', '.yyyyy.', '.yyyyy.', 'yy...yy', 'y.....y'];
+const HEART = ['.rr.rr.', 'rrrrrrr', 'rrrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'];
+
+/** The GM pushes a cartridge into the board: eyes on the work, mouth tight. `x` says where it looks. */
+export function effort(c: Ctx, t: number, x: number) {
+	rect(c, '#2a1a28', 0, 0, W, H);
+	const dx = x * 9;
+	const shake = Math.sin(t * 40) > 0 ? 1 : 0;
+	for (const ex of [26, 56]) rect(c, '#fff6ea', ex + dx, 25 + shake, 14, 8);
+	for (let i = 0; i < 4; i++) rect(c, '#ffc83d', 38 + dx * 0.7 + i * 5, 46 + (i % 2) * 2 + shake, 5, 3);
+}
+
+/** The GM has a new face for each of the 8 steps, counted from 0. `since` is how long ago the cartridge went in. */
+export function stepFace(c: Ctx, t: number, step: number, since: number) {
+	const cream = '#fff6ea';
+	const gold = '#ffc83d';
+	if (since < 0.14) {
+		// The picture jumps while the console reads the cartridge.
+		for (let y = 0; y < H; y += 3) rect(c, ['#2a1a28', cream, gold, '#4fc79f'][Math.floor(mod(y * 7 + t * 90, 4))], 0, y, W, 3);
+		return;
+	}
+	rect(c, '#2a1a28', 0, 0, W, H);
+	const bob = Math.round(Math.sin(t * 2.4));
+	const blink = mod(t, 3.1) < 0.12;
+	const eye = (x: number, y = 22, w = 14, h = 14) => (blink ? rect(c, cream, x, y + h / 2 + 1, w, 3) : rect(c, cream, x, y, w, h));
+	const smile = (w = 18, y = 48) => {
+		rect(c, gold, 48 - w / 2 - 5, y - 4, 5, 4);
+		rect(c, gold, 48 + w / 2, y - 4, 5, 4);
+		rect(c, gold, 48 - w / 2, y, w, 4);
+	};
+	const arch = (x: number) => {
+		rect(c, cream, x + 3, 22 + bob, 8, 4);
+		rect(c, cream, x, 26 + bob, 4, 6);
+		rect(c, cream, x + 10, 26 + bob, 4, 6);
+	};
+	if (step === 0) {
+		// Idea: it looks up at a lamp that turns on.
+		eye(24, 27);
+		eye(54, 27);
+		smile(12, 52);
+		sprite(c, ['..yyy..', '.yyyyy.', '.yyyyy.', '..yyy..', '..www..', '...w...'], 41, 3 + bob, 2);
+		if (mod(t, 0.9) < 0.6) for (const [x, y, w, h] of [[34, 8, 4, 2], [58, 8, 4, 2], [35, 1, 3, 2], [58, 1, 3, 2]]) rect(c, gold, x, y + bob, w, h);
+	} else if (step === 1) {
+		// Prototype: it tries things, with a wink and its tongue out.
+		eye(26);
+		rect(c, cream, 56, 28, 14, 4);
+		smile();
+		rect(c, '#ff8a9c', 50, 52, 8, 6 + bob);
+	} else if (step === 2) {
+		// Demo: stars in its eyes
+		const s = mod(t, 1) < 0.5 ? 0 : 1;
+		sprite(c, STAR, 23, 18 + s, 3);
+		sprite(c, STAR, 53, 18 + s, 3);
+		smile(18, 52);
+	} else if (step === 3) {
+		// Plan: glasses on, reading from left to right
+		const read = Math.round(mod(t * 5, 8));
+		for (const x of [20, 52]) {
+			rect(c, '#4585e8', x, 17, 24, 22);
+			rect(c, '#2a1a28', x + 3, 20, 18, 16);
+			if (!blink) rect(c, cream, x + 4 + read, 24, 9, 9);
+			else rect(c, cream, x + 6, 28, 12, 3);
+		}
+		rect(c, '#4585e8', 44, 25, 8, 3);
+		rect(c, gold, 40, 49, 16, 4);
+	} else if (step === 4) {
+		// Build: a helmet and a firm look
+		rect(c, gold, 28, 4 + bob, 40, 12);
+		rect(c, gold, 33, 1 + bob, 30, 4);
+		rect(c, '#d3922a', 44, 1 + bob, 8, 15);
+		rect(c, gold, 20, 16 + bob, 56, 4);
+		eye(26, 26, 14, 10);
+		eye(56, 26, 14, 10);
+		smile(20, 50);
+	} else if (step === 5) {
+		// Polish: happy, and everything shines
+		arch(26);
+		arch(56);
+		smile();
+		for (const [x, y, k] of [[10, 10, 0], [82, 14, 0.4], [14, 50, 0.8], [80, 50, 1.1]]) {
+			const s = mod(t + k, 1.4) < 0.7 ? 3 : 1;
+			rect(c, cream, x - s, y, s * 2 + 2, 2);
+			rect(c, cream, x, y - s, 2, s * 2 + 2);
+		}
+	} else if (step === 6) {
+		// Release: a big cheer under falling paper
+		const colors = ['#e8432f', gold, '#4fc79f', '#4585e8', '#ff8a9c'];
+		for (let i = 0; i < 18; i++) rect(c, colors[i % 5], mod(i * 31, W), mod(i * 17 + t * (16 + (i % 3) * 6), H + 6) - 4, 3, 3);
+		arch(26);
+		arch(56);
+		rect(c, gold, 37, 42, 22, 5);
+		rect(c, gold, 39, 47, 18, 6);
+		rect(c, '#e8432f', 43, 50, 10, 5);
+	} else {
+		// After release: it loves the people who play.
+		const s = mod(t, 0.9) < 0.18 ? 1 : 0;
+		sprite(c, HEART, 23, 18 - s, 3);
+		sprite(c, HEART, 53, 18 - s, 3);
+		smile(18, 50);
+	}
+}
+
 /** Before the GM opens its eyes, a line grows into a picture, like an old television. */
 export function wake(c: Ctx, part: number) {
 	rect(c, '#160c14', 0, 0, W, H);

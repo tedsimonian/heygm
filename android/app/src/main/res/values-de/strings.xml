@@ -1139,7 +1139,7 @@
     <string name="cardHeadingWhatChanged">Was sich geändert hat</string>
     <string name="cardHeadingWhy">Warum</string>
     <string name="cardIntegrationAskAccount">Angemeldet als %1$s.</string>
-    <string name="cardIntegrationAskPaid">Das kann dein Guthaben bei %1$s verbrauchen oder dich Geld kosten, daher fragt es jedes Mal.</string>
+    <string name="cardIntegrationAskPaid">Das kann dein Guthaben bei %1$s verbrauchen oder dich Geld kosten.</string>
     <string name="cardKnowledgeConceptRef">Begriff %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Erkenntnis %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Zurückgezogen</string>
@@ -8273,7 +8273,7 @@
     <string name="settingsIntegrationsGameTools">Spieletools</string>
     <string name="settingsIntegrationsGroupAddedLater">Später hinzugefügte: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile</string>
-    <string name="settingsIntegrationsGroupAllPaid">Kostenpflichtige Aktionen fragen dich immer</string>
+    <string name="settingsIntegrationsGroupAllPaid">Dein Limit für bezahlte Aufträge bestimmt, wann kostenpflichtige Aktionen dich fragen</string>
     <string name="settingsIntegrationsGroupChanges">Ändern</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s zerstörende behält ihre eigene Regel</item>
@@ -8298,7 +8298,7 @@
     <string name="settingsIntegrationsMcpAdd">MCP-Server</string>
     <string name="settingsIntegrationsMoveProjects">Zu %1$s verschieben und entfernen</string>
     <string name="settingsIntegrationsPaid">Kostet Guthaben</string>
-    <string name="settingsIntegrationsPaidNote">Das kann dich Geld kosten, daher fragt es dich immer</string>
+    <string name="settingsIntegrationsPaidNote">Das kann dich Geld kosten. Dein Limit für bezahlte Aufträge bestimmt, wann es dich fragt</string>
     <string name="settingsIntegrationsPauseDetail">Niemand erreicht es, bis du es fortsetzt</string>
     <string name="settingsIntegrationsPaused">pausiert</string>
     <string name="settingsIntegrationsPlace">Hier immer erlaubt</string>

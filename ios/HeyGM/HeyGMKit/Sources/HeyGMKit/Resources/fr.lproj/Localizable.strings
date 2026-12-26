@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "Ce qui a changé";
 "cardHeadingWhy" = "Pourquoi";
 "cardIntegrationAskAccount" = "Connecté en tant que %1$@.";
-"cardIntegrationAskPaid" = "Ceci peut consommer vos crédits %1$@ ou vous coûter de l’argent : une demande vous est faite à chaque fois.";
+"cardIntegrationAskPaid" = "Ceci peut consommer vos crédits %1$@ ou vous coûter de l’argent.";
 "cardKnowledgeConceptRef" = "Concept %1$@ : %2$@";
 "cardKnowledgeFindingRef" = "Constat %1$@ : %2$@";
 "cardKnowledgeRetired" = "Retiré";
@@ -7158,7 +7158,7 @@
 "settingsIntegrationsGameTools" = "Outils de jeu";
 "settingsIntegrationsGroupAddedLater" = "Ajoutées plus tard : %1$@";
 "settingsIntegrationsGroupAllDestructive" = "Chaque action destructive garde sa propre règle ; réglez-la sur sa propre ligne";
-"settingsIntegrationsGroupAllPaid" = "Les actions payantes vous demandent toujours";
+"settingsIntegrationsGroupAllPaid" = "Votre limite pour les travaux payants décide quand les actions payantes vous demandent";
 "settingsIntegrationsGroupChanges" = "Modifications";
 "settingsIntegrationsGroupMixed" = "Mixte : %1$@ sur %2$@ autorisées";
 "settingsIntegrationsGroupNoneOn" = "Activez une action pour modifier l’approbation de ce groupe";
@@ -7175,7 +7175,7 @@
 "settingsIntegrationsMcpAdd" = "Serveur MCP";
 "settingsIntegrationsMoveProjects" = "Les déplacer vers %1$@ et retirer";
 "settingsIntegrationsPaid" = "Consomme des crédits";
-"settingsIntegrationsPaidNote" = "Ceci peut vous coûter de l’argent : une demande vous est toujours faite";
+"settingsIntegrationsPaidNote" = "Ceci peut vous coûter de l’argent : votre limite pour les travaux payants décide quand une demande vous est faite";
 "settingsIntegrationsPauseDetail" = "Personne n’y accède tant que vous ne la reprenez pas";
 "settingsIntegrationsPaused" = "en pause";
 "settingsIntegrationsPlace" = "Toujours autorisée ici";
