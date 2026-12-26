@@ -382,7 +382,7 @@
   "cardHeadingWhatChanged": "What changed",
   "cardHeadingWhy": "Why",
   "cardIntegrationAskAccount": "Signed in as {account}.",
-  "cardIntegrationAskPaid": "This can use your {place} credits or cost you money, so it asks each time.",
+  "cardIntegrationAskPaid": "This can use your {place} credits or cost you money.",
   "cardKnowledgeConceptRef": "Concept {id}: {title}",
   "cardKnowledgeFindingRef": "Finding {id}: {title}",
   "cardKnowledgeRetired": "Retired",

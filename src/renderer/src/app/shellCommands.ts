@@ -34,6 +34,7 @@ import {
 import { crewOrbit } from "../character/crew/crewSignal";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
+import { openGamePath } from "../game/gamePathStore";
 import { callFromOverlay } from "../overlay/overlayCall";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
@@ -488,6 +489,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
+  "game.open": () => openGamePath(),
   "settings.find": () => openCommandSearch("settings"),
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),

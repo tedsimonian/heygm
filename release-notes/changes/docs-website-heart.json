@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-heart",
+      "reason": "Docs website only: the credits share one line at the bottom left, with a pixel heart; app behavior is unchanged."
+    }
+  ]
+}

@@ -39,6 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -691,6 +692,7 @@ async function buildServices(
     keysReady,
     gateway: githubGateway,
     tasks,
+    paidJobLimit: () => settings.getPaidJobLimit(),
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,
@@ -1628,6 +1630,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
+    gamePaths: new GamePaths({ repos }),
     projectSetups,
     projectContributions,
     projectChanges,

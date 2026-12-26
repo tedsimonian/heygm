@@ -130,6 +130,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
   ],
+  "inf:game:start": [
+    "not-a-setting",
+    "The person starts their game's own plan, a file in that project (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:change": [
+    "not-a-setting",
+    "The person's own answers about their game, a file in that project (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:add-picture": [
+    "not-a-setting",
+    "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
+  ],
   "inf:repos:offer-folder": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown

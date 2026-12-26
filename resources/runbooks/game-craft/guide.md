@@ -8,12 +8,16 @@ Most asks are a small job: one bug, one feature, or the first rough version of a
 - Start one helper at once. No plan, no parent task, no separate step to reproduce, and no second guide: this page is enough.
 - Send its own words and the outcome, not a list of how. One line does it:
   `heygm-crew-axi spawn --title "<title>" --short-title "<2 or 3 words>" --goal "<what the player will notice when it works>" --user-words "<their exact words>" --repo-id "<id>" --shape-json '{"skipped_plan_because":"<why it is a small job>"}'`
-- Do not read the project first. The helper reads it anyway, and reading it twice costs twice.
+- Do not read the project first. The helper reads it anyway, and reading it twice costs twice. If it has a `game/` folder, tell the helper the person's answers are there.
 - Tell the helper to choose sensibly where the person left something open and to say what it chose, instead of asking.
 
 Plan first only when a wrong guess is costly: money, a rebuild of what exists, the engine, online play, or an idea the person has not settled.
 
 ## Bigger jobs
+
+A project with a `game/` folder has the person's own answers in it: `setup.md`, `concept.md`, `look.md` and `engine.md`. Read the ones there first, name them in the helper's brief, and never ask again what they already answer. The app writes these pages: to change an answer, ask the person to change it under Make a game.
+
+The big steps are idea, prototype, demo, plan, build, polish, release and after release. Until `concept.md` says people want more of the rough game, build with plain shapes and make no finished art.
 
 Work out where the game is, then name the skill to open in the helper's brief. Name one skill for most jobs and never more than three. Name none when the job is plain: a skill costs tokens, and the helper already knows the basics.
 
