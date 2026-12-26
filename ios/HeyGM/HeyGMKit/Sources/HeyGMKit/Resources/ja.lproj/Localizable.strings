@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "変更内容";
 "cardHeadingWhy" = "理由";
 "cardIntegrationAskAccount" = "%1$@としてサインイン済みです。";
-"cardIntegrationAskPaid" = "%1$@ のクレジットを使うか、料金がかかることがあるため、毎回確認します。";
+"cardIntegrationAskPaid" = "%1$@ のクレジットを使うか、料金がかかることがあります。";
 "cardKnowledgeConceptRef" = "概念 %1$@：%2$@";
 "cardKnowledgeFindingRef" = "知見 %1$@：%2$@";
 "cardKnowledgeRetired" = "廃止";
@@ -7186,7 +7186,7 @@
 "settingsIntegrationsGameTools" = "ゲーム制作ツール";
 "settingsIntegrationsGroupAddedLater" = "後から追加: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください";
-"settingsIntegrationsGroupAllPaid" = "有料の操作は常に確認します";
+"settingsIntegrationsGroupAllPaid" = "有料の操作は、有料ジョブの上限に応じて確認します";
 "settingsIntegrationsGroupChanges" = "変更";
 "settingsIntegrationsGroupMixed" = "混在：%2$@件中%1$@件を許可";
 "settingsIntegrationsGroupNoneOn" = "このグループの承認方法を変更するには、操作をオンにしてください";
@@ -7203,7 +7203,7 @@
 "settingsIntegrationsMcpAdd" = "MCP サーバー";
 "settingsIntegrationsMoveProjects" = "%1$@ に移して削除";
 "settingsIntegrationsPaid" = "クレジットを消費";
-"settingsIntegrationsPaidNote" = "料金がかかることがあるため、常に確認します";
+"settingsIntegrationsPaidNote" = "料金がかかることがあるため、有料ジョブの上限に応じて確認します";
 "settingsIntegrationsPauseDetail" = "再開するまで誰もアクセスできません";
 "settingsIntegrationsPaused" = "一時停止中";
 "settingsIntegrationsPlace" = "ここでは常に許可";

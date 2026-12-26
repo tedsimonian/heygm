@@ -361,7 +361,7 @@
   "cardHeadingWhatChanged": "Những gì đã thay đổi",
   "cardHeadingWhy": "Lý do",
   "cardIntegrationAskAccount": "Đã đăng nhập với tên {account}.",
-  "cardIntegrationAskPaid": "Việc này có thể dùng tín dụng {place} của bạn hoặc khiến bạn mất tiền, nên lần nào cũng hỏi.",
+  "cardIntegrationAskPaid": "Việc này có thể dùng tín dụng {place} của bạn hoặc khiến bạn mất tiền.",
   "cardKnowledgeConceptRef": "Khái niệm {id}: {title}",
   "cardKnowledgeFindingRef": "Phát hiện {id}: {title}",
   "cardKnowledgeRetired": "Không còn dùng",

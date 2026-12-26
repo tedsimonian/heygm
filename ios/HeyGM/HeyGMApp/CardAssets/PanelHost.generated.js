@@ -38059,37 +38059,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `قد يستخدم هذا اعتماداتك في ${place} أو يكلّفك مالًا، لذا يسألك في كل مرة.`;
+        return `قد يستخدم هذا اعتماداتك في ${place} أو يكلّفك مالًا.`;
       case "cs":
-        return `Může to spotřebovat vaše kredity ${place} nebo vás stát peníze, proto se to pokaždé zeptá.`;
+        return `Může to spotřebovat vaše kredity ${place} nebo vás stát peníze.`;
       case "de":
-        return `Das kann dein Guthaben bei ${place} verbrauchen oder dich Geld kosten, daher fragt es jedes Mal.`;
+        return `Das kann dein Guthaben bei ${place} verbrauchen oder dich Geld kosten.`;
       case "es":
-        return `Esto puede gastar tus créditos de ${place} o costarte dinero, así que pregunta cada vez.`;
+        return `Esto puede gastar tus créditos de ${place} o costarte dinero.`;
       case "fr":
-        return `Ceci peut consommer vos crédits ${place} ou vous coûter de l’argent : une demande vous est faite à chaque fois.`;
+        return `Ceci peut consommer vos crédits ${place} ou vous coûter de l’argent.`;
       case "ja":
-        return `${place} のクレジットを使うか、料金がかかることがあるため、毎回確認します。`;
+        return `${place} のクレジットを使うか、料金がかかることがあります。`;
       case "ko":
-        return `${place} 크레딧을 쓰거나 비용이 들 수 있어서 매번 물어봐요.`;
+        return `${place} 크레딧을 쓰거나 비용이 들 수 있어요.`;
       case "pl":
-        return `To może zużyć twoje kredyty ${place} albo kosztować, dlatego pyta za każdym razem.`;
+        return `To może zużyć twoje kredyty ${place} albo kosztować.`;
       case "pt-BR":
-        return `Isto pode usar seus créditos de ${place} ou custar dinheiro, então pergunta toda vez.`;
+        return `Isto pode usar seus créditos de ${place} ou custar dinheiro.`;
       case "ru":
-        return `Это может потратить ваши кредиты ${place} или стоить денег, поэтому спрашивает каждый раз.`;
+        return `Это может потратить ваши кредиты ${place} или стоить денег.`;
       case "vi":
-        return `Việc này có thể dùng tín dụng ${place} của bạn hoặc khiến bạn mất tiền, nên lần nào cũng hỏi.`;
+        return `Việc này có thể dùng tín dụng ${place} của bạn hoặc khiến bạn mất tiền.`;
       case "zh-Hans":
-        return `这可能会使用你的 ${place} 点数或花费你的钱，因此每次都会询问。`;
+        return `这可能会使用你的 ${place} 点数或花费你的钱。`;
       case "zh-Hant":
-        return `這可能會使用你的 ${place} 點數或花費你的錢，因此每次都會詢問。`;
+        return `這可能會使用你的 ${place} 點數或花費你的錢。`;
       case "en-XA":
-        return `[Ţĥîš çáñ ûšé ýöûŕ ${place} çŕéðîţš öŕ çöšţ ýöû ɱöñéý, šö îţ ášķš éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çáñ ûšé ýöûŕ ${place} çŕéðîţš öŕ çöšţ ýöû ɱöñéý. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This can use your ‬${place}‮ credits or cost you money, so it asks each time.‬`;
+        return `‮This can use your ‬${place}‮ credits or cost you money.‬`;
     }
-    return `This can use your ${place} credits or cost you money, so it asks each time.`;
+    return `This can use your ${place} credits or cost you money.`;
   }
   function cardKnowledgeConceptRef(input2) {
     const id2 = input2.id;
@@ -240892,37 +240892,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsIntegrationsGroupAllPaid() {
     switch (currentLanguage()) {
       case "ar":
-        return `الإجراءات المدفوعة تسألك دائمًا`;
+        return `يحدد حدّك للمهام المدفوعة متى تسألك الإجراءات المدفوعة`;
       case "cs":
-        return `Placené akce se vás vždy zeptají`;
+        return `O tom, kdy se vás placené akce zeptají, rozhoduje váš limit pro placené úlohy`;
       case "de":
-        return `Kostenpflichtige Aktionen fragen dich immer`;
+        return `Dein Limit für bezahlte Aufträge bestimmt, wann kostenpflichtige Aktionen dich fragen`;
       case "es":
-        return `Las acciones de pago siempre te preguntan`;
+        return `Tu límite para trabajos de pago decide cuándo te preguntan las acciones de pago`;
       case "fr":
-        return `Les actions payantes vous demandent toujours`;
+        return `Votre limite pour les travaux payants décide quand les actions payantes vous demandent`;
       case "ja":
-        return `有料の操作は常に確認します`;
+        return `有料の操作は、有料ジョブの上限に応じて確認します`;
       case "ko":
-        return `유료 동작은 항상 물어봐요`;
+        return `유료 동작은 유료 작업 한도에 따라 물어봐요`;
       case "pl":
-        return `Płatne działania zawsze cię pytają`;
+        return `Twój limit płatnych zadań decyduje, kiedy płatne działania cię pytają`;
       case "pt-BR":
-        return `Ações pagas sempre perguntam a você`;
+        return `Seu limite para trabalhos pagos decide quando as ações pagas perguntam a você`;
       case "ru":
-        return `Платные действия всегда спрашивают вас`;
+        return `Ваш лимит на платные работы решает, когда платные действия спрашивают вас`;
       case "vi":
-        return `Thao tác trả phí luôn hỏi bạn`;
+        return `Giới hạn việc trả phí của bạn quyết định khi nào thao tác trả phí hỏi bạn`;
       case "zh-Hans":
-        return `付费操作始终询问你`;
+        return `付费操作何时询问你，由你的付费任务上限决定`;
       case "zh-Hant":
-        return `付費動作一律詢問你`;
+        return `付費動作何時詢問你，由你的付費工作上限決定`;
       case "en-XA":
-        return `[Þáîð áçţîöñš áļŵáýš ášķ ýöû ~~~~~~~~~]`;
+        return `[Ýöûŕ ļîɱîţ ƒöŕ þáîð ĵöƀš ðéçîðéš ŵĥéñ þáîð áçţîöñš ášķ ýöû ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Paid actions always ask you‬`;
+        return `‮Your limit for paid jobs decides when paid actions ask you‬`;
     }
-    return `Paid actions always ask you`;
+    return `Your limit for paid jobs decides when paid actions ask you`;
   }
   function settingsIntegrationsGroupChanges() {
     switch (currentLanguage()) {
@@ -241757,37 +241757,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsIntegrationsPaidNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `قد يكلّفك هذا مالًا، لذا يسألك دائمًا`;
+        return `قد يكلّفك هذا مالًا، لذا يحدد حدّك للمهام المدفوعة متى يسألك`;
       case "cs":
-        return `Může vás to stát peníze, proto se vás to vždy zeptá`;
+        return `Může vás to stát peníze, proto o tom, kdy se vás to zeptá, rozhoduje váš limit pro placené úlohy`;
       case "de":
-        return `Das kann dich Geld kosten, daher fragt es dich immer`;
+        return `Das kann dich Geld kosten. Dein Limit für bezahlte Aufträge bestimmt, wann es dich fragt`;
       case "es":
-        return `Esto puede costarte dinero, así que siempre te pregunta`;
+        return `Esto puede costarte dinero, así que tu límite para trabajos de pago decide cuándo te pregunta`;
       case "fr":
-        return `Ceci peut vous coûter de l’argent : une demande vous est toujours faite`;
+        return `Ceci peut vous coûter de l’argent : votre limite pour les travaux payants décide quand une demande vous est faite`;
       case "ja":
-        return `料金がかかることがあるため、常に確認します`;
+        return `料金がかかることがあるため、有料ジョブの上限に応じて確認します`;
       case "ko":
-        return `비용이 들 수 있어서 항상 물어봐요`;
+        return `비용이 들 수 있어서 유료 작업 한도에 따라 물어봐요`;
       case "pl":
-        return `To może kosztować, dlatego zawsze cię pyta`;
+        return `To może kosztować, dlatego twój limit płatnych zadań decyduje, kiedy cię pyta`;
       case "pt-BR":
-        return `Isto pode custar dinheiro, então sempre pergunta a você`;
+        return `Isto pode custar dinheiro, então seu limite para trabalhos pagos decide quando pergunta a você`;
       case "ru":
-        return `Это может стоить денег, поэтому всегда спрашивает вас`;
+        return `Это может стоить денег, поэтому ваш лимит на платные работы решает, когда спрашивать вас`;
       case "vi":
-        return `Việc này có thể khiến bạn mất tiền, nên luôn hỏi bạn`;
+        return `Việc này có thể khiến bạn mất tiền, nên giới hạn việc trả phí của bạn quyết định khi nào hỏi bạn`;
       case "zh-Hans":
-        return `这可能会花费你的钱，因此始终询问你`;
+        return `这可能会花费你的钱，因此由你的付费任务上限决定何时询问你`;
       case "zh-Hant":
-        return `這可能會花費你的錢，因此一律詢問你`;
+        return `這可能會花費你的錢，因此由你的付費工作上限決定何時詢問你`;
       case "en-XA":
-        return `[Ţĥîš çáñ çöšţ ýöû ɱöñéý, šö îţ áļŵáýš ášķš ýöû ~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çáñ çöšţ ýöû ɱöñéý, šö ýöûŕ ļîɱîţ ƒöŕ þáîð ĵöƀš ðéçîðéš ŵĥéñ îţ ášķš ýöû ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This can cost you money, so it always asks you‬`;
+        return `‮This can cost you money, so your limit for paid jobs decides when it asks you‬`;
     }
-    return `This can cost you money, so it always asks you`;
+    return `This can cost you money, so your limit for paid jobs decides when it asks you`;
   }
   function settingsIntegrationsPauseDetail() {
     switch (currentLanguage()) {

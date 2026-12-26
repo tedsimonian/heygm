@@ -1247,7 +1247,7 @@
     <string name="cardHeadingWhatChanged">Что изменилось</string>
     <string name="cardHeadingWhy">Зачем</string>
     <string name="cardIntegrationAskAccount">Выполнен вход как %1$s.</string>
-    <string name="cardIntegrationAskPaid">Это может потратить ваши кредиты %1$s или стоить денег, поэтому спрашивает каждый раз.</string>
+    <string name="cardIntegrationAskPaid">Это может потратить ваши кредиты %1$s или стоить денег.</string>
     <string name="cardKnowledgeConceptRef">Понятие %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Вывод %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Отозвано</string>
@@ -8857,7 +8857,7 @@
     <string name="settingsIntegrationsGameTools">Инструменты для игр</string>
     <string name="settingsIntegrationsGroupAddedLater">Добавленные позже: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке</string>
-    <string name="settingsIntegrationsGroupAllPaid">Платные действия всегда спрашивают вас</string>
+    <string name="settingsIntegrationsGroupAllPaid">Ваш лимит на платные работы решает, когда платные действия спрашивают вас</string>
     <string name="settingsIntegrationsGroupChanges">Изменения</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s разрушительное сохраняет своё правило</item>
@@ -8886,7 +8886,7 @@
     <string name="settingsIntegrationsMcpAdd">Сервер MCP</string>
     <string name="settingsIntegrationsMoveProjects">Перенести на аккаунт %1$s и удалить</string>
     <string name="settingsIntegrationsPaid">Тратит кредиты</string>
-    <string name="settingsIntegrationsPaidNote">Это может стоить денег, поэтому всегда спрашивает вас</string>
+    <string name="settingsIntegrationsPaidNote">Это может стоить денег, поэтому ваш лимит на платные работы решает, когда спрашивать вас</string>
     <string name="settingsIntegrationsPauseDetail">Никто не обращается к ней, пока вы её не возобновите</string>
     <string name="settingsIntegrationsPaused">на паузе</string>
     <string name="settingsIntegrationsPlace">Всегда разрешено здесь</string>

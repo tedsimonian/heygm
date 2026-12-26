@@ -1247,7 +1247,7 @@
     <string name="cardHeadingWhatChanged">Co se změnilo</string>
     <string name="cardHeadingWhy">Proč</string>
     <string name="cardIntegrationAskAccount">Přihlášeno jako %1$s.</string>
-    <string name="cardIntegrationAskPaid">Může to spotřebovat vaše kredity %1$s nebo vás stát peníze, proto se to pokaždé zeptá.</string>
+    <string name="cardIntegrationAskPaid">Může to spotřebovat vaše kredity %1$s nebo vás stát peníze.</string>
     <string name="cardKnowledgeConceptRef">Pojem %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Zjištění %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Vyřazeno</string>
@@ -8857,7 +8857,7 @@
     <string name="settingsIntegrationsGameTools">Herní nástroje</string>
     <string name="settingsIntegrationsGroupAddedLater">Přidané později: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Každá destruktivní akce má vlastní pravidlo; nastavte ho na jejím řádku</string>
-    <string name="settingsIntegrationsGroupAllPaid">Placené akce se vás vždy zeptají</string>
+    <string name="settingsIntegrationsGroupAllPaid">O tom, kdy se vás placené akce zeptají, rozhoduje váš limit pro placené úlohy</string>
     <string name="settingsIntegrationsGroupChanges">Změny</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s destruktivní akce má vlastní pravidlo</item>
@@ -8886,7 +8886,7 @@
     <string name="settingsIntegrationsMcpAdd">Server MCP</string>
     <string name="settingsIntegrationsMoveProjects">Přesunout je na účet %1$s a odebrat</string>
     <string name="settingsIntegrationsPaid">Stojí kredity</string>
-    <string name="settingsIntegrationsPaidNote">Může vás to stát peníze, proto se vás to vždy zeptá</string>
+    <string name="settingsIntegrationsPaidNote">Může vás to stát peníze, proto o tom, kdy se vás to zeptá, rozhoduje váš limit pro placené úlohy</string>
     <string name="settingsIntegrationsPauseDetail">Nikdo k němu nemá přístup, dokud ho neobnovíte</string>
     <string name="settingsIntegrationsPaused">pozastaveno</string>
     <string name="settingsIntegrationsPlace">Zde vždy povoleno</string>

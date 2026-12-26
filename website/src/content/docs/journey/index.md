@@ -1,6 +1,6 @@
 ---
 title: The journey
-description: The 8 steps from first idea to life after release.
+description: The 8 steps from first idea to release and beyond.
 status: planned
 ---
 
@@ -15,7 +15,7 @@ The path has 8 steps in three parts. You always know where you are and what come
 | [5. Build](make/#5-build) | Make the whole game, piece by piece | A game you can play from start to end |
 | [6. Polish](make/#6-polish) | Fix, balance and test. Add nothing big | The exact version you will release |
 | [7. Release](release/#7-release) | Put it in the store you chose | A game people can get |
-| [8. After release](release/#8-after-release) | Listen, fix and update | Updates, or a happy ending |
+| [8. New Game+](release/#8-new-game) | Listen, fix and update, so the game comes back better | Updates, or a happy ending |
 
 Think of baking. You choose the cake, taste the batter, bake one perfect cupcake and write the shopping list. Then you bake the big cake, ice it, serve it and ask who wants more.
 

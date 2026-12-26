@@ -1416,7 +1416,7 @@
   "settingsIntegrationsGameTools": "ゲーム制作ツール",
   "settingsIntegrationsGroupAddedLater": "後から追加: {rule}",
   "settingsIntegrationsGroupAllDestructive": "破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください",
-  "settingsIntegrationsGroupAllPaid": "有料の操作は常に確認します",
+  "settingsIntegrationsGroupAllPaid": "有料の操作は、有料ジョブの上限に応じて確認します",
   "settingsIntegrationsGroupChanges": "変更",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1441,7 +1441,7 @@
   "settingsIntegrationsMcpAdd": "MCP サーバー",
   "settingsIntegrationsMoveProjects": "{account} に移して削除",
   "settingsIntegrationsPaid": "クレジットを消費",
-  "settingsIntegrationsPaidNote": "料金がかかることがあるため、常に確認します",
+  "settingsIntegrationsPaidNote": "料金がかかることがあるため、有料ジョブの上限に応じて確認します",
   "settingsIntegrationsPauseDetail": "再開するまで誰もアクセスできません",
   "settingsIntegrationsPaused": "一時停止中",
   "settingsIntegrationsPlace": "ここでは常に許可",

@@ -1085,7 +1085,7 @@
     <string name="cardHeadingWhatChanged">変更内容</string>
     <string name="cardHeadingWhy">理由</string>
     <string name="cardIntegrationAskAccount">%1$sとしてサインイン済みです。</string>
-    <string name="cardIntegrationAskPaid">%1$s のクレジットを使うか、料金がかかることがあるため、毎回確認します。</string>
+    <string name="cardIntegrationAskPaid">%1$s のクレジットを使うか、料金がかかることがあります。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">知見 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">廃止</string>
@@ -8023,7 +8023,7 @@
     <string name="settingsIntegrationsGameTools">ゲーム制作ツール</string>
     <string name="settingsIntegrationsGroupAddedLater">後から追加: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください</string>
-    <string name="settingsIntegrationsGroupAllPaid">有料の操作は常に確認します</string>
+    <string name="settingsIntegrationsGroupAllPaid">有料の操作は、有料ジョブの上限に応じて確認します</string>
     <string name="settingsIntegrationsGroupChanges">変更</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">破壊的な%1$s件は個別のルールのまま</item>
@@ -8046,7 +8046,7 @@
     <string name="settingsIntegrationsMcpAdd">MCP サーバー</string>
     <string name="settingsIntegrationsMoveProjects">%1$s に移して削除</string>
     <string name="settingsIntegrationsPaid">クレジットを消費</string>
-    <string name="settingsIntegrationsPaidNote">料金がかかることがあるため、常に確認します</string>
+    <string name="settingsIntegrationsPaidNote">料金がかかることがあるため、有料ジョブの上限に応じて確認します</string>
     <string name="settingsIntegrationsPauseDetail">再開するまで誰もアクセスできません</string>
     <string name="settingsIntegrationsPaused">一時停止中</string>
     <string name="settingsIntegrationsPlace">ここでは常に許可</string>

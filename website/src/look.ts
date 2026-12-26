@@ -21,7 +21,7 @@ export const steps = [
 	'journey/make/#5-build',
 	'journey/make/#6-polish',
 	'journey/release/#7-release',
-	'journey/release/#8-after-release',
+	'journey/release/#8-new-game',
 ].map((page, i) => ({ page, label: stepArt[i] - 1, image: cut(`step-${stepArt[i]}`) }));
 
 // Each page of the docs has its own small picture: a step of the map, or the GM.

@@ -92,7 +92,7 @@ describe("a paid action", () => {
     const answer = await home.service
       .forTask("task-1")
       .ahead?.([{ name: "Voices", action: "list_notes", input: {}, reason: "The whole job." }]);
-    expect(JSON.stringify(answer)).toContain("each call asks on its own");
+    expect(JSON.stringify(answer)).toContain("it takes no yes ahead");
     expect(home.asks()).toEqual([]);
   });
 

@@ -1451,7 +1451,7 @@
   "settingsIntegrationsGameTools": "Game tools",
   "settingsIntegrationsGroupAddedLater": "Added later: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Each destructive action keeps its own rule; set it on its own line",
-  "settingsIntegrationsGroupAllPaid": "Paid actions always ask you",
+  "settingsIntegrationsGroupAllPaid": "Your limit for paid jobs decides when paid actions ask you",
   "settingsIntegrationsGroupChanges": "Changes",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1478,7 +1478,7 @@
   "settingsIntegrationsMcpAdd": "MCP server",
   "settingsIntegrationsMoveProjects": "Move them to {account} and remove",
   "settingsIntegrationsPaid": "Costs credits",
-  "settingsIntegrationsPaidNote": "This can cost you money, so it always asks you",
+  "settingsIntegrationsPaidNote": "This can cost you money, so your limit for paid jobs decides when it asks you",
   "settingsIntegrationsPauseDetail": "Nobody reaches it until you resume it",
   "settingsIntegrationsPaused": "paused",
   "settingsIntegrationsPlace": "Always allowed here",

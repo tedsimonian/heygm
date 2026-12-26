@@ -5,8 +5,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { makeBoard } from './board';
+import { makeCircuit } from './circuit';
 import { cartridge, makeConsole } from './models';
-import { TRY, coin, face, games, jump, party, wake } from './pixels';
+import { TRY, coin, effort, face, games, jump, party, stepFace, wake } from './pixels';
 
 const UNIT = 100; // pixels of the page in one unit of the scene
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -50,6 +51,7 @@ const REST_PHONE = [
 	[0.16, 0.97, 0.62, -0.16],
 	[0.85, 0.965, 0.62, 0.16],
 ];
+const PLUG = 0.7; // the part of each step in which its cartridge travels. The rest is time to read.
 const TURN = 7.5; // seconds for one cartridge to go in, play and come back
 
 export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
@@ -82,10 +84,9 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const cells = [...home.querySelectorAll<HTMLElement>('[data-cell]')];
 	const carts = Array.from({ length: Math.max(cells.length, REST.length) }, (_, i) => cartridge(Number(cells[i]?.dataset.cell ?? i), i));
 	const helper = cartridge(5, 2);
-	const sockets = cells.map(() => new THREE.Mesh(socketShape(), new THREE.MeshBasicMaterial({ transparent: true })));
-	const track = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true }));
-	const spark = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.13), new THREE.MeshBasicMaterial({ color: '#ffbe2e', toneMapped: false }));
-	scene.add(gm.group, ...carts, helper, ...sockets, track, spark);
+	const circuit = makeCircuit(cells.length);
+	circuit.group.position.z = -0.45;
+	scene.add(gm.group, ...carts, helper, circuit.group);
 
 	// The places on the page
 	const find = <T extends HTMLElement>(q: string) => home.querySelector<T>(q)!;
@@ -93,6 +94,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const talk = find('.talk');
 	const map = find('.map');
 	const list = find('.map nav');
+	const tell = [...find('.map .tell').children]; // the opening words, then the words of each step
 	const pay = find('.pay');
 	const end = find('.end');
 	const stops = [...home.querySelectorAll<HTMLElement>('[data-console]')].map((el) => ({
@@ -136,8 +138,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		const color = (name: string) => css.getPropertyValue(name).trim();
 		board.paint(color(dark ? '--panel' : '--line'), dark);
 		shade.material.opacity = dark ? 0.5 : 0.2;
-		track.material.color.set(dark ? '#6d5a35' : '#c9ab6b');
-		for (const s of sockets) s.material.color.set(color('--page-2'));
+		circuit.paint(dark);
 		scene.environmentIntensity = dark ? 0.3 : 0.38;
 	}
 
@@ -154,6 +155,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	let talkStart = -1;
 	let played = false; // the person chose Before or After
 	let shown = 0;
+	let lastTold = 0;
+	let toldFor = 9; // seconds since the words of the steps changed
 
 	/** Moves a cartridge between its own place and the slot of the console. `k` is 0 at its place and 1 in the slot. */
 	function travel(o: THREE.Object3D, from: Pose, home: Pose, k: number, out = 0) {
@@ -260,40 +263,45 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			travel(o, at, pose, k);
 		});
 
-		// The steps: one cartridge after another leaves the console and clicks into its place.
-		for (const s of sockets) s.visible = mapOn;
-		track.visible = spark.visible = mapOn;
+		// The steps: one cartridge after another leaves the console and plugs into the board.
+		// Its signal runs on to the next connector, and its words appear.
+		circuit.group.visible = mapOn;
+		let told = 0; // the step that the words are about, counted from 1
+		let plugged = 0;
+		let carried = 0; // from 0 to 1 while a cartridge is on its way
 		if (mapOn) {
 			const rList = box(list);
 			const pinned = rMap.height > h * 1.4;
-			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.86 : (h * 0.82 - rList.top) / (rList.height + h * 0.1);
-			const places = cells.map((c) => {
+			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.9 : (h * 0.82 - rList.top) / (rList.height + h * 0.1);
+			const steps = done * cells.length;
+			plugged = clamp(Math.floor(steps + 1 - PLUG), 0, cells.length);
+			told = plugged;
+			const spots = cells.map((c) => {
 				const r = box(c);
-				return { x: px(r.left + r.width / 2), y: py(r.top + r.height / 2), s: Math.min(r.width / 1.75, r.height / 2.05) / UNIT };
+				const s = (Math.min(r.width / 1.75, r.height / 2.2) / UNIT) * 0.98;
+				return { x: px(r.left + r.width / 2), y: py(r.top + r.height / 2) + s * 0.06, s, top: py(r.top) };
 			});
-			layTrack(track, places);
-			const steps = done * places.length;
-			places.forEach((p, i) => {
-				sockets[i].position.set(p.x, p.y, -0.42);
-				sockets[i].scale.setScalar(p.s);
-				const k = 1 - clamp(steps - i);
+			spots.forEach((p, i) => {
 				const o = carts[i];
-				o.visible = k < 1;
-				const over = cells[i].parentElement!.matches(':hover, :focus-within') ? 1 : 0;
+				const li = cells[i].closest('li')!;
+				const go = clamp((steps - i) / PLUG); // 0 in the console, 1 in the board
+				o.visible = go > 0;
+				if (go > 0 && go < 1) carried = go;
+				const over = go === 1 && li.matches(':hover, :focus-within') ? 1 : 0;
+				if (over) told = i + 1;
 				o.userData.up = mix(o.userData.up ?? 0, over, Math.min(1, dt * 12));
 				const up = o.userData.up as number;
-				travel(o, { x: p.x, y: p.y + up * 0.16, z: -0.2 + up * 0.5, s: p.s * (1 + up * 0.1), rx: -0.16 + up * 0.1, ry: up * Math.sin(t * 5) * 0.16, rz: 0 }, pose, k * 0.72);
-				cells[i].parentElement!.classList.toggle('on', k < 0.12);
+				const high = 0.75 * p.s * (1 - click(clamp((go - 0.84) / 0.16)));
+				travel(o, { x: p.x, y: p.y + high, z: 0.1, s: p.s * (1 + up * 0.05), rx: -0.1, ry: up * Math.sin(t * 5) * 0.12, rz: 0 }, pose, (1 - clamp(go / 0.8)) * 0.72);
+				li.classList.toggle('in', i < plugged);
+				li.classList.toggle('now', i === told - 1);
 			});
-			// A light runs along the steps that are done.
-			const reach = clamp(steps, 0, places.length - 1);
-			const s = (t * 2.2) % Math.max(1, reach + 1);
-			const a = places[Math.min(Math.floor(s), places.length - 2)];
-			const b = places[Math.min(Math.floor(s), places.length - 2) + 1];
-			const along = ease(s % 1);
-			spark.visible = reach > 0.9 && s < reach && Math.abs(a.y - b.y) < 0.2;
-			spark.position.set(mix(a.x, b.x, along), mix(a.y, b.y, along), -0.36);
+			circuit.update(spots, plugged, dt);
+			tell.forEach((el, i) => el.classList.toggle('on', i === told));
+			if (plugged > 0) slot = `step${plugged}`;
 		}
+		toldFor = told === lastTold ? toldFor + dt : 0;
+		lastTold = told;
 
 		// "The first jump is too hard": the jump fails, a helper goes in, and the jump works.
 		const talking = rTalk.top < h * 0.55 && rTalk.bottom > h * 0.45;
@@ -339,8 +347,10 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			jump(p, played ? t : since, after);
 		} else if (inside >= 0) games[inside % games.length](p, t);
 		else if (paying) t % 6 < 4.6 ? (t % 3 < 1.7 ? coin(p, t) : face(p, t, 0, 0, 'asking')) : face(p, t, 0, 0, 'proud');
+		else if (mapOn && carried > 0.5) effort(p, t, 1);
+		else if (mapOn && told > 0) stepFace(p, t, told - 1, toldFor);
 		else if (endOn && t % 8 > 4) party(p, t);
-		else face(p, t, lookX, lookY, hop > 0 || (mapOn && t % 5 > 3.8) ? 'proud' : 'happy');
+		else face(p, t, lookX, lookY, hop > 0 ? 'proud' : 'happy');
 		gm.texture.needsUpdate = true;
 
 		// Buttons go down while a game plays.
@@ -406,47 +416,4 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			canvas.addEventListener('webglcontextlost', what, { once: true });
 		},
 	};
-}
-
-/** A soft square hole for a cartridge, 1.75 wide. */
-function socketShape() {
-	const s = new THREE.Shape();
-	const [x, y, r] = [0.88, 1.02, 0.16];
-	s.moveTo(-x + r, -y).lineTo(x - r, -y).quadraticCurveTo(x, -y, x, -y + r).lineTo(x, y - r).quadraticCurveTo(x, y, x - r, y);
-	s.lineTo(-x + r, y).quadraticCurveTo(-x, y, -x, y - r).lineTo(-x, -y + r).quadraticCurveTo(-x, -y, -x + r, -y);
-	return new THREE.ShapeGeometry(s, 6);
-}
-
-/** Three gold lines from each step to the next one, also around the corner to the next row. */
-function layTrack(track: THREE.Mesh, places: { x: number; y: number; s: number }[]) {
-	const v: number[] = [];
-	const bar = (ax: number, ay: number, bx: number, by: number) => {
-		const [x0, x1] = [Math.min(ax, bx) - 0.012, Math.max(ax, bx) + 0.012];
-		const [y0, y1] = [Math.min(ay, by) - 0.012, Math.max(ay, by) + 0.012];
-		v.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0);
-	};
-	for (let i = 0; i < places.length - 1; i++) {
-		const a = places[i];
-		const b = places[i + 1];
-		for (const o of [-0.09, 0, 0.09]) {
-			if (Math.abs(a.y - b.y) < 0.2) bar(a.x, a.y + o, b.x, b.y + o);
-			else {
-				const right = a.x + a.s * 1.15 + o;
-				const left = b.x - b.s * 1.15 + o;
-				const mid = (a.y + b.y) / 2 + o * 0.6;
-				bar(a.x, a.y + o, right, a.y + o);
-				bar(right, a.y + o, right, mid);
-				bar(right, mid, left, mid);
-				bar(left, mid, left, b.y + o);
-				bar(left, b.y + o, b.x, b.y + o);
-			}
-		}
-	}
-	const old = track.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
-	if (old?.array.length === v.length) {
-		(old.array as Float32Array).set(v);
-		old.needsUpdate = true;
-	} else track.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-	track.frustumCulled = false;
-	track.position.z = -0.45;
 }

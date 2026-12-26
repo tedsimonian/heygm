@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-new-game-plus",
+      "reason": "Docs website only: step 8 is now called New Game+, with a line that explains the name; app behavior is unchanged."
+    }
+  ]
+}
