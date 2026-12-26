@@ -28,13 +28,15 @@ export default defineConfig({
 			locales: languages,
 			favicon: '/favicon.svg',
 			customCss: [
-				'@fontsource-variable/gabarito',
-				'@fontsource-variable/nunito-sans',
-				'./src/styles/overworld.css',
+				'@fontsource-variable/onest',
+				'@fontsource/pixelify-sans/600.css',
+				'./src/look/look.css',
+				'./src/styles/site.css',
 			],
 			components: {
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
 				SocialIcons: './src/components/SiteLinks.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},

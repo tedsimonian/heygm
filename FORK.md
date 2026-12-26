@@ -26,10 +26,16 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 ## Tests that still fail
 
-Only part of the full test set has been run on HeyGM so far. In that part, these fail:
+Some tests make a file or folder unreadable, then check what the app does. The root user can read everything, so these fail when tests run as root, here and in the original. Run tests as an ordinary user to avoid this. Files with such tests include:
 
-- `tests/contributor-agreement.test.ts`, one test in `tests/outside-intake.test.ts` and two in `tests/release-announce.test.ts` test the original project's agreement, security address and X posts, which HeyGM does not use.
-- One test each in `src/core/session/stagedPlugins.test.ts` and `src/core/runbooks/runbooks.test.ts` fail when run as the root user. They fail the same way in the original.
+- `src/core/crewReportFiles.test.ts`
+- `src/core/homeMove/outsideWordsSetAside.test.ts`
+- `src/core/placed/loadLine.test.ts`, `loadLine.stopped.test.ts` and `schedulerSwitches.test.ts`
+- `src/core/runbooks/runbooks.test.ts`
+- `src/core/session/stagedPlugins.test.ts`
+- `src/main/linkCommand.test.ts` and `startAtBoot.test.ts`
+
+`src/core/pi/modelRuntime.test.ts` has one test that also fails on the original in our Linux container.
 
 ## How to rename it
 

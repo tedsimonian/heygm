@@ -306,6 +306,7 @@ describe("one post per version", () => {
 
 // INF-8001, approved every-change count and one X post; the notes come from stable release tags.
 describe("the X draft", () => {
+  // X counts a link as 23 characters only when its ending is real, so these use example.com.
   it("shortens the 0.8.8 headline before dropping its three long highlight titles", () => {
     const ids = [
       "tradeoff-chart-on-any-card",
@@ -315,17 +316,17 @@ describe("the X draft", () => {
     const titles = ids.map((id) => LEDGER.get(id)!.title);
     const draft = fitXText(
       "0.8.8",
-      { previous: "0.8.7", total: 41 },
+      { previous: "0.8.7", total: 410000 },
       titles,
-      "https://docs.heygm.invalid/whats-new/0-8-8/",
+      "https://docs.example.com/whats-new/0-8-8/",
     );
     expect(draft).toEqual({
       text: [
-        "HeyGM 0.8.8: 41 changes since 0.8.7.",
+        "HeyGM 0.8.8: 410000 changes since 0.8.7.",
         titles.map((title) => `– ${title}`).join("\n"),
-        "https://docs.heygm.invalid/whats-new/0-8-8/",
+        "https://docs.example.com/whats-new/0-8-8/",
       ].join("\n\n"),
-      weight: 267,
+      weight: 266,
     });
   });
   it("uses X URL and joined-emoji weights without treating settings.json as a link", () => {
@@ -333,13 +334,13 @@ describe("the X draft", () => {
       "0.8.8",
       { previous: "0.8.7", total: 41 },
       ["Open settings.json with 👩‍💻"],
-      "https://docs.heygm.invalid/whats-new/0-8-8/",
+      "https://docs.example.com/whats-new/0-8-8/",
     );
     // The approved release post labels its link “Full release notes” when it fits.
     expect(draft.text.split("\n").at(-1)).toBe(
-      "Full release notes: https://docs.heygm.invalid/whats-new/0-8-8/",
+      "Full release notes: https://docs.example.com/whats-new/0-8-8/",
     );
-    expect(draft.weight).toBe(131);
+    expect(draft.weight).toBe(126);
   });
   // The card's last line reads "N days since <previous stable>" in place of the date, as the captain asked.
   it.each([
