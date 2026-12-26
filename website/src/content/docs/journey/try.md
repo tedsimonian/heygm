@@ -1,6 +1,6 @@
 ---
 title: "Part 1: Try it small"
-description: Idea, prototype and demo. You find out if the game is fun before you make all of it.
+description: Idea and prototype. You find out if the game is fun before you make all of it.
 status: planned
 ---
 
@@ -23,32 +23,16 @@ You also pick a quick mood picture. It can change later.
 
 ## 2. Prototype
 
-**What it is for:** finding out if the main action is fun, using plain shapes.
+**What it is for:** finding out if your core game loop is fun, before anything else is built. The core loop is what the player does again and again. Start with the part that makes your game unique.
 
 1. Pick an engine, or no engine. Read [Choosing an engine](../../make/engines/) to see how.
-2. Build only the main action, with circles and boxes.
+2. Build only the core loop. Simple shapes are enough.
 3. Watch someone play it. Stay quiet and do not help.
 4. Change one thing by a lot, then try again.
 5. Decide: go on, change it, or stop here.
 
 For an online game, two plain boxes that can see each other come first.
 
-**You get:** a rough game that someone wants to play again.
-
-## 3. Demo
-
-**What it is for:** making one small part look and feel finished.
-
-The main question is: *if a friend had three minutes, what must they get to do?* Everything else goes on a "later" list. It is not lost.
-
-- **The look.** Add your own drawings, pick from style pictures, or use free art packs. You never get stuck here.
-- **The story, sound and voices,** if your game has them.
-- **New players.** People who have not seen the game try it, and you write down where they get stuck.
-
-If an outside tool would do a better job, the app says so, tells you the likely cost, and names a free choice too.
-
-**Example.** Your idea has a moth, three gardens, weather and a story. The demo keeps one garden, three lamps and one letter. Weather and story wait.
-
-**You get:** a short demo you would show to a stranger. Then you decide if the whole game is worth making. Stopping is a good ending too.
+**You get:** a rough game that someone wants to play again. If it is not fun after a few tries, stopping is a good ending too.
 
 [Next: Part 2, make the whole game](../make/)
