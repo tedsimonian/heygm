@@ -268,7 +268,7 @@ jobs:
           SOURCE: ${{ inputs.ref }}
           WORKFLOW_SOURCE: ${{ github.sha }}
           WORKFLOW_REF: ${{ github.ref }}
-          LEGACY_PRIVATE_PROJECT: ${{ github.repository == 'tedsimonian/heygm' }}
+          LEGACY_PRIVATE_PROJECT: ${{ github.repository == 'tedsimonian/heygm-archive' }}
           TASK: ${{ inputs.task }}
           REASON: ${{ inputs.reason }}
         run: |
