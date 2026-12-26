@@ -180,6 +180,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<a href={to('about/credits/')}>{t('end.credits')}</a>
 			<a href={`${repoUrl}/blob/main/LICENSE`}>{t('foot.license')}</a>
 		</nav>
+		<p class="by">{t('foot.by')} <span aria-hidden="true">·</span> <a href={to('about/credits/')}>{t('foot.base')}</a></p>
 	</footer>
 </div>
 
@@ -680,10 +681,18 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		margin-bottom: 0.25rem;
 		font: 700 calc(1rem * var(--type-scale)) / 1.4 var(--sl-font), system-ui, sans-serif;
 	}
+	.by {
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		font-size: calc(1rem * var(--type-scale));
+	}
+	.by a,
 	footer nav a {
 		color: var(--muted);
 		text-decoration: none;
 	}
+	.by a:hover,
 	footer nav a:hover {
 		color: var(--ink);
 		text-decoration: underline;

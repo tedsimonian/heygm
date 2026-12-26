@@ -51,7 +51,7 @@
   "you.cost.title": "Know the price first",
   "you.cost.text": "Some jobs cost extra, like making a 3D model. You see the likely price first, and nothing starts until you say yes.",
   "you.home.title": "Your computer, your files",
-  "you.home.text": "Your game is a normal folder on your computer. Open it, copy it or take it to another tool any time.",
+  "you.home.text": "Your game is stored on your computer. Open it, copy it, take it to another tool anytime.",
   "you.release.title": "You release it",
   "you.release.text": "Step-by-step guides cover the store page, the builds and the forms. The release button is yours to press.",
   "who.title": "Your first game or your fifteenth.",
@@ -74,7 +74,7 @@
   "ask.free.q": "Is it free?",
   "ask.free.a": "The app is free and open source. You pay for the AI you connect to it. Some art and voice tools charge too.",
   "ask.kind.q": "What kind of games can you make?",
-  "ask.kind.a": "2D or 3D, for computers, browsers or Android. HeyGM suggests starting with one short part you can play, so you know early if it’s fun.",
+  "ask.kind.a": "Any game you can imagine, be it 2D, 3D, web, mobile, or for computer or console.",
   "ask.where.q": "Which computers does it run on?",
   "ask.where.a": "Windows and Linux first, then macOS. So far it has only been tried on Linux.",
   "ask.when.q": "When can you download it?",
@@ -89,5 +89,7 @@
   "end.status": "What works today",
   "foot.learn": "Learn",
   "foot.project": "Project",
-  "foot.license": "License"
+  "foot.license": "License",
+  "foot.by": "Built with passion by Ted Simonian",
+  "foot.base": "Based on Infinitary"
 }
