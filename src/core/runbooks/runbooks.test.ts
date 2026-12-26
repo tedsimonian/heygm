@@ -1138,6 +1138,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "gamedev-craft-shipping",
       "gamedev-craft-vertical-slice",
       "gamedev-craft-visual-readability",
+      "game-assets",
       "bring-secrets",
       "feedback-report",
     ]);

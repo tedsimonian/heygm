@@ -43,7 +43,7 @@ test("an installed alpha offers Observe in Settings with the Firstmate's session
     await expect(observeElement(page)).toBeVisible();
     const frame = observeBody(page);
     await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
-    await expect(frame.locator("[data-observe-detail]")).toContainText("First mate");
+    await expect(frame.locator("[data-observe-detail]")).toContainText("GM");
   } finally {
     await launched.close();
   }

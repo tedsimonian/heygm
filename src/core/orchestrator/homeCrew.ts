@@ -611,6 +611,20 @@ export function startHomeCrew({
           ...(feedback
             ? { feedback: { forTask: (taskId: string) => taskFeedback(feedback, taskId) } }
             : {}),
+          assets: {
+            forTask: (taskId: string) => ({
+              place: () => {
+                const task = tasks.get(taskId);
+                const workingCopy = task?.worktreeDir || task?.repoDir;
+                if (!workingCopy) return undefined;
+                return {
+                  workingCopy,
+                  taskFolder: join(paths.crewmatesDir, taskId),
+                  limit: settings.getPaidJobLimit(),
+                };
+              },
+            }),
+          },
           load: {
             // A crewmate here stops its own background job with its run cancel.
             forTask: (taskId: string) => withJobStop(loadLine.forTask(taskId), jobs, taskId),

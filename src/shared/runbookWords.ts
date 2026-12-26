@@ -71,6 +71,10 @@ export const BUILTIN_RUNBOOK_WORDS: Readonly<
     name: m.settingsRunbookGameFunName,
     description: m.settingsRunbookGameFunDescription,
   },
+  "game-assets": {
+    name: m.settingsRunbookGameAssetsName,
+    description: m.settingsRunbookGameAssetsDescription,
+  },
   heartbeat: {
     name: m.settingsRunbookHeartbeatName,
     description: m.settingsRunbookHeartbeatDescription,

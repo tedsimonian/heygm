@@ -8414,6 +8414,13 @@
     <string name="settingsOutsideDataDescription">在 %1$s 以及运行你工作的电脑上的每一段已保存的对话中，把你的 GM 和船员读过的 %3$s替换成一条说明。它在被读取 %2$s 天后也会自行删除。</string>
     <string name="settingsOutsideDataGoogleContent">Google 内容</string>
     <string name="settingsOutsideDataXContent">X 内容</string>
+    <string name="settingsPaidJobLimitAmountLabel">付费制作在询问前最多花费的金额（美元）</string>
+    <string name="settingsPaidJobLimitDescription">适用于按每张图片、每段声音或语音收费的服务。每次都会告诉你大致费用，超过 %1$s 或价格未知时会先问你。</string>
+    <string name="settingsPaidJobLimitDescriptionOff">适用于按每张图片、每段声音或语音收费的服务。每次都会告诉你大致费用，但只有价格未知时才会先问你。</string>
+    <string name="settingsPaidJobLimitSwitchLabel">付费美术或声音花费更多前先询问</string>
+    <string name="settingsPaidJobLimitTitle">付费美术或声音超过此金额前先询问</string>
+    <string name="settingsPaidJobModelsDescription">即使费用低于你的上限也会询问。</string>
+    <string name="settingsPaidJobModelsTitle">每次制作新的 3D 模型前先询问</string>
     <string name="settingsPanelsAppOnlyHides">应用自带的面板只能隐藏</string>
     <string name="settingsPanelsBottom">底部</string>
     <string name="settingsPanelsCollapsed">已折叠</string>
@@ -8499,6 +8506,7 @@
     <string name="settingsPlaceWordsInbox">收件箱, 笔记, 命令行, 终端</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, 快捷键, 按键</string>
     <string name="settingsPlaceWordsNotifications">通知, 提醒, 横幅</string>
+    <string name="settingsPlaceWordsPaidJobLimit">美术, 声音, 音乐, 语音, 3D 模型, 价格, 付费, 花费, 游戏</string>
     <string name="settingsPlaceWordsPrivateDetails">隐私, 邮箱, 电子邮件, IP 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏</string>
     <string name="settingsPlaceWordsPurge">删除, 清除, 清理, 磁盘空间</string>
     <string name="settingsPlaceWordsReset">重新开始, 清除, 恢复出厂</string>
@@ -8928,6 +8936,8 @@
     <string name="settingsRunbookFeedbackName">反馈</string>
     <string name="settingsRunbookFormalVerificationDescription">用机器在大量情形中检查一次改动定下的、必须在每种情形下都成立的每条规则。实验性。</string>
     <string name="settingsRunbookFormalVerificationName">形式化验证</string>
+    <string name="settingsRunbookGameAssetsDescription">如何寻找、制作、检查游戏的美术与声音并注明来源，以及在付费制作前说明价格。</string>
+    <string name="settingsRunbookGameAssetsName">游戏美术与声音</string>
     <string name="settingsRunbookGameCraftDescription">如何规划、制作、测试和打磨游戏，每个环节都有对应的技能。</string>
     <string name="settingsRunbookGameCraftName">游戏制作</string>
     <string name="settingsRunbookGameFunDescription">找出游戏不好玩或感觉不对的原因，并展示可供选择的改法。</string>

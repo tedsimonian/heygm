@@ -83,7 +83,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "hello" }))).toEqual({
       kind: "you",
-      text: "Captain: hello",
+      text: "You: hello",
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "" }))).toEqual({
       kind: "you",

@@ -47,6 +47,7 @@ Programs,
 Casual projects,
 Game craft,
 When the game feels off,
+Game art and sound,
 Lessons,
 Batched pull requests,
 Pull request comments,
@@ -323,6 +324,7 @@ When the game feels off holds the guide the first mate reads when a person says 
 the likely cause as a guess,
 two or three small fixes shown as sketches,
 and no crewmate before the person picks.
+Game art and sound holds how a game's assets are chosen, made, checked and imported, and its `game-assets` skill names the `heygm-assets-axi` command (`docs/game-assets.md`).
 Lessons holds its first-mate section and the lesson skill with its tested card parts and warm voice.
 Its guide points to the workspace-owned `personal-panel/parts/lesson/` template; executable panel source is not inside the runbook's guidance skill.
 It declares ongoing work and a requested intelligence rather than a special task kind.

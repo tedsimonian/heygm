@@ -237,7 +237,7 @@ describe("a record's host lines in the window's language", () => {
     expect(french(task.id, ["moved", "escalated"])).toEqual([
       `fait désormais partie de «${NBSP}Ship the practice release${NBSP}» (${umbrella.key})`,
       "n’a plus de tâche parente",
-      `passée à un modèle plus puissant (difficile) après la revue du capitaine – se poursuit sous ${retry.key}`,
+      `passée à un modèle plus puissant (difficile) après la revue de l’utilisateur – se poursuit sous ${retry.key}`,
       `déplacée vers ${scratch.name} sous ${moved.key} (auparavant ${was})`,
     ]);
     expect(french(retry.id, ["escalated"])).toEqual([
