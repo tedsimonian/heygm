@@ -42,6 +42,7 @@ import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
 import { PaidJobLimitRows } from "./PaidJobLimitRows";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
+import { StoryWriterRow } from "./StoryWriterRow";
 import { SummaryPointRow } from "./SummaryPointRow";
 import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
@@ -916,6 +917,7 @@ export function SubscriptionsTab() {
               <CostLimitRow />
               <PaidJobLimitRows />
               <UsageConnectionRow />
+              <StoryWriterRow accountsKey={webSearchAccountsKey(accounts)} />
               <SummaryPointRow />
               <SettingRow
                 id="personal-resources"

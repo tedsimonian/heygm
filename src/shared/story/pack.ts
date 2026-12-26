@@ -1,0 +1,378 @@
+import { findMentions, nameIndex } from "./mentions";
+import { walkStory } from "./path";
+import {
+  pageText,
+  type StoryBook,
+  type StoryContent,
+  type StoryOutline,
+  type StoryPageKind,
+  type StoryValue,
+  sceneOrder,
+} from "./types";
+
+/**
+ * The approved story as a model reads it (docs/story.md, "What a helper
+ * reads"). Everything here comes from approved versions; drafts and notes
+ * never enter it. All of its words are read by a model, never shown to a
+ * person.
+ */
+
+export type ApprovedPage = { id: string; version: number; content: StoryContent };
+
+export type ApprovedStory = { outline: StoryOutline; pages: ApprovedPage[] };
+
+/** The most text one answer holds, so a long story never fills a helper's memory. */
+export const PACK_LIMIT = 24_000;
+const PAGE_LIMIT = 8_000;
+/** A page asked for alone, such as a long script, gets nearly the whole answer. */
+const ALONE_LIMIT = 20_000;
+const NEIGHBOR_FACTS = 4;
+
+export function approvedStory(book: Pick<StoryBook, "outline" | "pages">): ApprovedStory {
+  return {
+    outline: book.outline,
+    pages: book.pages.flatMap(({ id, draft, approved }) =>
+      approved && approved.content.kind !== "note" && draft.kind !== "note"
+        ? [{ id, version: approved.version, content: approved.content }]
+        : [],
+    ),
+  };
+}
+
+/** The page a model names: by id, title or alias. */
+export function pageNamed(
+  pages: readonly { id: string; content: StoryContent }[],
+  name: string,
+): string | undefined {
+  const wanted = name.trim().toLowerCase();
+  const by = (test: (content: StoryContent) => boolean) =>
+    pages.find((page) => test(page.content))?.id;
+  return (
+    pages.find((page) => page.id === name.trim())?.id ??
+    by((content) => content.title.trim().toLowerCase() === wanted) ??
+    by((content) => content.aliases.some((alias) => alias.trim().toLowerCase() === wanted))
+  );
+}
+
+/** Whether the player already knows a secret when a scene starts: only once its scene is behind them. */
+export function secretIsOut(
+  outline: StoryOutline,
+  secret: StoryContent,
+  sceneId: string | undefined,
+): boolean {
+  const order = sceneOrder(outline);
+  const revealed = order.indexOf(secret.revealedIn);
+  return sceneId !== undefined && revealed >= 0 && order.indexOf(sceneId) >= revealed;
+}
+
+function clip(text: string, limit: number): string {
+  const trimmed = text.trim();
+  if (trimmed.length <= limit) return trimmed;
+  // i18n-exempt: served to a model
+  return `${trimmed.slice(0, limit)}\n[cut here: ${trimmed.length - limit} more characters]`;
+}
+
+/** The secret's warning, or nothing for any other page. i18n-exempt: served to a model */
+function secrecy(story: ApprovedStory, content: StoryContent, sceneId?: string): string {
+  if (content.kind !== "secret") return "";
+  if (secretIsOut(story.outline, content, sceneId))
+    // i18n-exempt: served to a model
+    return "SECRET, already revealed at this point.";
+  const scene = story.pages.find((page) => page.id === content.revealedIn);
+  return scene
+    ? // i18n-exempt: served to a model
+      `SECRET. The player learns it in scene "${scene.content.title}". Do not show, say or hint it before then.`
+    : // i18n-exempt: served to a model
+      "SECRET. Nobody has decided when the player learns it. Do not show, say or hint it.";
+}
+
+function facts(content: StoryContent): string[] {
+  return content.facts
+    .filter((fact) => fact.text.trim() !== "")
+    .map((fact) =>
+      fact.truth === "believed"
+        ? // i18n-exempt: served to a model
+          `- People believe (it is NOT true): ${fact.text}`
+        : `- ${fact.text}`,
+    );
+}
+
+function fullPage(
+  story: ApprovedStory,
+  page: ApprovedPage,
+  sceneId?: string,
+  limit = PAGE_LIMIT,
+): string {
+  const { content } = page;
+  const { scene } = content;
+  const title = (id: string) => story.pages.find((other) => other.id === id)?.content.title;
+  const links = content.links.flatMap((link) => {
+    const to = title(link.to);
+    // i18n-exempt: served to a model
+    return to ? [`- ${link.label.trim() || "connected to"}: ${to}`] : [];
+  });
+  const lines = [
+    // i18n-exempt: served to a model
+    `## ${content.kind}: ${content.title} (id ${page.id}, version ${page.version})`,
+    // i18n-exempt: served to a model
+    content.aliases.length ? `Also called: ${content.aliases.join(", ")}` : "",
+    secrecy(story, content, sceneId),
+    // i18n-exempt: served to a model
+    ...(facts(content).length ? ["Facts:", ...facts(content)] : []),
+    ...(content.clues.length
+      ? // i18n-exempt: served to a model
+        ["What a player can find there:", ...content.clues.map((clue) => `- ${clue}`)]
+      : []),
+    // i18n-exempt: served to a model
+    ...(links.length ? ["Connections:", ...links] : []),
+  ];
+  if (scene) {
+    lines.push(
+      // i18n-exempt: served to a model
+      scene.synopsis ? `What happens: ${scene.synopsis}` : "",
+      // i18n-exempt: served to a model
+      ...(scene.beats.length
+        ? ["Beats:", ...scene.beats.map((beat, i) => `${i + 1}. ${beat}`)]
+        : []),
+      // i18n-exempt: served to a model
+      scene.condition ? `Plays only when: ${scene.condition}` : "",
+      // i18n-exempt: served to a model
+      scene.effects.length ? `Playing it changes: ${scene.effects.join("; ")}` : "",
+      ...scene.choices.map((choice) => {
+        // i18n-exempt: served to a model
+        const gate = choice.condition ? ` (only when ${choice.condition})` : "";
+        // i18n-exempt: served to a model
+        const change = choice.effects.length ? ` (changes ${choice.effects.join("; ")})` : "";
+        // i18n-exempt: served to a model
+        const seen = choice.noticed ? ` The game shows it noticed: ${choice.noticed}` : "";
+        // i18n-exempt: served to a model
+        return `Choice "${choice.label}" leads to ${title(choice.to) ?? "a scene nobody has approved"}${gate}${change}.${seen}`;
+      }),
+    );
+  }
+  if (content.body.trim()) {
+    // i18n-exempt: served to a model
+    lines.push(scene ? "Script:" : "", clip(content.body, limit));
+  }
+  return lines.filter((line) => line !== "").join("\n");
+}
+
+function shortPage(story: ApprovedStory, page: ApprovedPage, sceneId?: string): string {
+  const said = facts(page.content);
+  const lines = [
+    `- ${page.content.kind}: ${page.content.title}`,
+    secrecy(story, page.content, sceneId),
+    ...said.slice(0, NEIGHBOR_FACTS),
+    // i18n-exempt: served to a model
+    said.length > NEIGHBOR_FACTS
+      ? `- (${said.length - NEIGHBOR_FACTS} more facts on its page)`
+      : "",
+  ];
+  return lines.filter((line) => line !== "").join("\n  ");
+}
+
+/** The pages a page touches: the ones it links to or names, and the ones that link to it. */
+export function neighbors(pages: readonly ApprovedPage[], ids: ReadonlySet<string>): string[] {
+  const index = nameIndex(pages);
+  const near = new Set<string>();
+  for (const page of pages) {
+    if (ids.has(page.id)) {
+      for (const link of page.content.links) near.add(link.to);
+      for (const mention of findMentions(pageText(page.content), index, page.id))
+        if (mention.sure) for (const id of mention.pageIds) near.add(id);
+      for (const choice of page.content.scene?.choices ?? []) near.add(choice.to);
+    } else if (page.content.links.some((link) => ids.has(link.to))) near.add(page.id);
+  }
+  return [...near].filter((id) => !ids.has(id) && pages.some((page) => page.id === id));
+}
+
+function valueWords(values: StoryValue[]): string {
+  // i18n-exempt: served to a model
+  if (values.length > 12)
+    return `one of ${values.length} values, such as ${values.slice(0, 6).join(", ")}`;
+  return values.join(" or ");
+}
+
+/** What can be true as a scene starts, for a model. */
+function stateAt(story: ApprovedStory, sceneId: string): string {
+  const walk = walkStory(story.outline, new Map(story.pages.map((p) => [p.id, p.content])));
+  const entry = walk.scenes.get(sceneId);
+  // i18n-exempt: served to a model
+  const cut = "This story loops too far to follow every path, so other values may be possible too.";
+  if (!entry) {
+    if (walk.cut) return cut;
+    // i18n-exempt: served to a model
+    return "No path in the approved story reaches this scene yet, so nothing can be said about what is true when it starts.";
+  }
+  const names = Object.entries(entry.values);
+  if (names.length === 0) return "";
+  // i18n-exempt: served to a model
+  return [
+    "When this scene starts:",
+    ...names.map(([name, v]) => `- ${name} is ${valueWords(v)}`),
+    ...(walk.cut ? [cut] : []),
+  ].join("\n");
+}
+
+const KIND_ORDER: StoryPageKind[] = [
+  "character",
+  "place",
+  "group",
+  "item",
+  "term",
+  "lore",
+  "secret",
+];
+
+/** Every approved page's name, so a model knows what it can ask for. */
+function contents(story: ApprovedStory): string {
+  const lines = KIND_ORDER.flatMap((kind) => {
+    const titles = story.pages.filter((p) => p.content.kind === kind).map((p) => p.content.title);
+    return titles.length ? [`${kind}: ${titles.join(", ")}`] : [];
+  });
+  const byId = new Map(story.pages.map((page) => [page.id, page]));
+  story.outline.chapters.forEach((chapter, index) => {
+    const scenes = chapter.scenes.flatMap((id) => byId.get(id)?.content.title ?? []);
+    // i18n-exempt: served to a model
+    if (scenes.length) lines.push(`chapter ${index + 1}, ${chapter.title}: ${scenes.join(" > ")}`);
+  });
+  const placed = new Set(sceneOrder(story.outline));
+  const loose = story.pages.filter((p) => p.content.scene && !placed.has(p.id));
+  // i18n-exempt: served to a model
+  if (loose.length)
+    lines.push(`scenes in no chapter: ${loose.map((p) => p.content.title).join(", ")}`);
+  return lines.join("\n");
+}
+
+export type StoryPack = {
+  text: string;
+  /** Every page whose words the text holds, with the version it held. */
+  used: { pageId: string; version: number }[];
+};
+
+/**
+ * One answer: the rules, the pages asked for in full, their neighbors' facts
+ * in short, what can be true at the scene, and every other page's name. With
+ * nothing asked for, the rules and the names.
+ */
+export function storyPack(
+  story: ApprovedStory,
+  ask: { pageIds: readonly string[]; sceneId?: string | undefined },
+): StoryPack {
+  return pack(story, story, ask);
+}
+
+/**
+ * The approved story around a page someone is working on: the rules and every
+ * page that page touches, in full. The page itself is read as `content` has
+ * it, for what it names and where it plays, and is not in the answer.
+ */
+export function storyAround(
+  approved: ApprovedStory,
+  page: { id: string; content: StoryContent },
+): StoryPack {
+  const others = approved.pages.filter((other) => other.id !== page.id);
+  return pack(
+    { ...approved, pages: others },
+    { ...approved, pages: [...others, { ...page, version: 0 }] },
+    { pageIds: [page.id], ...(page.content.scene ? { sceneId: page.id } : {}), whole: true },
+  );
+}
+
+/** `story` is what may be printed; `known` is what links and paths are read from. */
+function pack(
+  story: ApprovedStory,
+  known: ApprovedStory,
+  ask: { pageIds: readonly string[]; sceneId?: string | undefined; whole?: boolean },
+): StoryPack {
+  const { pages } = story;
+  const { sceneId } = ask;
+  const wanted = new Set([...(sceneId ? [sceneId] : []), ...ask.pageIds]);
+  const used = new Map<string, number>();
+  const parts: string[] = [];
+  let length = 0;
+  const left: string[] = [];
+  const add = (page: ApprovedPage, text: string) => {
+    if (length + text.length > PACK_LIMIT) {
+      left.push(page.content.title);
+      return;
+    }
+    length += text.length;
+    parts.push(text);
+    used.set(page.id, page.version);
+  };
+  const section = (
+    heading: string,
+    list: ApprovedPage[],
+    render: (page: ApprovedPage) => string,
+  ) => {
+    if (list.length === 0) return;
+    parts.push(heading);
+    for (const page of list) add(page, render(page));
+  };
+
+  const rules = pages.filter((page) => page.content.kind === "rules" && !wanted.has(page.id));
+  const full = [...wanted].flatMap((id) => pages.find((page) => page.id === id) ?? []);
+  const near = neighbors(known.pages, wanted).flatMap(
+    (id) => pages.find((page) => page.id === id) ?? [],
+  );
+  // i18n-exempt: served to a model
+  section("# Rules that nothing may break", rules, (page) => fullPage(story, page, sceneId));
+  // i18n-exempt: served to a model
+  section("# The pages you asked for", full, (page) =>
+    fullPage(story, page, sceneId, full.length === 1 ? ALONE_LIMIT : PAGE_LIMIT),
+  );
+  if (sceneId) parts.push(stateAt(known, sceneId));
+  section(
+    // i18n-exempt: served to a model
+    ask.whole ? "# Connected pages" : "# Connected pages, in short",
+    near.filter((page) => page.content.kind !== "rules"),
+    (page) => (ask.whole ? fullPage(story, page, sceneId) : shortPage(story, page, sceneId)),
+  );
+  if (left.length) {
+    // i18n-exempt: served to a model
+    parts.push(
+      `Left out because the answer was full: ${left.join(", ")}. Read them in a separate call.`,
+    );
+  }
+  // i18n-exempt: served to a model
+  parts.push(`# Every approved page\n${contents(story) || "None yet."}`);
+  return {
+    text: parts.filter((part) => part !== "").join("\n\n"),
+    used: [...used].map(([pageId, version]) => ({ pageId, version })),
+  };
+}
+
+/** Pages whose name or words hold every word of the query, best first. */
+export function searchStory(story: ApprovedStory, query: string): ApprovedPage[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const scored = story.pages.flatMap((page) => {
+    const names = [page.content.title, ...page.content.aliases].join(" ").toLowerCase();
+    const all = `${names}\n${pageText(page.content).toLowerCase()}`;
+    if (!words.every((word) => all.includes(word))) return [];
+    return [{ page, score: words.filter((word) => names.includes(word)).length }];
+  });
+  return scored.sort((a, b) => b.score - a.score).map(({ page }) => page);
+}
+
+/** What text a helper wrote gets wrong that no AI is needed to see: near-miss names and early secrets. */
+export function textProblems(
+  story: ApprovedStory,
+  text: string,
+  sceneId?: string,
+): { misspelled: { word: string; name: string }[]; early: string[] } {
+  const titles = new Map(story.pages.map((page) => [page.id, page.content]));
+  const misspelled = new Map<string, string>();
+  const early = new Set<string>();
+  for (const mention of findMentions(text, nameIndex(story.pages))) {
+    for (const id of mention.pageIds) {
+      const content = titles.get(id);
+      if (!content) continue;
+      if (!mention.sure) misspelled.set(mention.quote, content.title);
+      else if (content.kind === "secret" && !secretIsOut(story.outline, content, sceneId))
+        early.add(content.title);
+    }
+  }
+  return { misspelled: [...misspelled].map(([word, name]) => ({ word, name })), early: [...early] };
+}

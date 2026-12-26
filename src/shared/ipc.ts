@@ -25,6 +25,7 @@ import {
   windowStateSchema,
 } from "./channels/shell";
 import { signInChannels } from "./channels/signIns";
+import { storyChannels } from "./channels/story";
 import { talkChannels } from "./channels/talk";
 import { taskChannels } from "./channels/tasks";
 import { upkeepChannels } from "./channels/upkeep";
@@ -150,6 +151,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof upkeepChannels &
   typeof callChannels &
   typeof knowledgeChannels &
+  typeof storyChannels &
   typeof taskChannels &
   typeof settingsChannels &
   typeof secretsChannels &
@@ -171,6 +173,7 @@ export const invokeContract: InvokeContract = {
   ...upkeepChannels,
   ...callChannels,
   ...knowledgeChannels,
+  ...storyChannels,
   ...taskChannels,
   ...settingsChannels,
   ...secretsChannels,
@@ -361,6 +364,8 @@ export const signInEndedSchema = z.object({ id: signInReturnIdSchema }).strict()
 /** Push channels (main to renderer). Payloads are validated in the preload. */
 export const pushContract = {
   "inf:secrets:changed": { payload: z.object({}), surface: "core" },
+  /** A project's story changed: a page, a suggestion, or which task read what (docs/story.md). */
+  "inf:story:changed": { payload: z.object({}), surface: "core" },
   "inf:event": { payload: fmEventSchema, surface: "core" },
   // Desktop transport only: the core and paired computers keep individual events.
   "inf:events": { payload: z.array(fmEventSchema), surface: "host" },
