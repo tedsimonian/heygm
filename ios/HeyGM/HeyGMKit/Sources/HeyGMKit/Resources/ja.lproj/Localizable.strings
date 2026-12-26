@@ -2454,6 +2454,7 @@
 "feedStarted" = "開始";
 "feedStopped" = "停止";
 "feedUndelivered" = "メッセージ未送達：%1$@";
+"feedUnknownWorkingCopiesKept" = "タスクの記録には、このコンピュータにある作業コピーが 1 つも載っていないため、別の記録のものである可能性があります。作業コピーはすべて残し、ブランチも削除していません: %1$@";
 "feedUnsafeDataReaderReported" = "安全でないデータの読み手が報告しました。その内容は記録にあります。";
 "feedUpdated" = "更新：%1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ はアプリが自ら送る作業を再びいつでも引き受けます";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "%1$@ を追加または変更";
 "integrationsAskAlways" = "常に許可";
 "integrationsAskAlwaysHere" = "ここでは常に許可";
-"integrationsAskAlwaysHereLine" = "同じ範囲を、どのタスクからでも、設定で削除するまで";
-"integrationsAskAlwaysLine" = "このアクションのすべての使用。どのタスクからでも、設定で削除するまで";
-"integrationsAskAlwaysPlaceLine" = "%1$@。どのタスクからでも、設定で削除するまで";
+"integrationsAskAlwaysHereLine" = "同じ範囲を、どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します";
+"integrationsAskAlwaysLine" = "このアクションのすべての使用。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します";
+"integrationsAskAlwaysPlaceLine" = "%1$@。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します";
 "integrationsAskChangeProject" = "プロジェクト自体の設定を変更";
 "integrationsAskChangeTitle" = "%1$@ での変更を許可しますか？";
 "integrationsAskDeny" = "今はしない";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "このプロジェクト内の削除すべて";
 "integrationsAskTaskWhole" = "このアクションのすべての使用";
 "integrationsAskWhole" = "リクエスト全体";
-"integrationsAsksAlwaysHereLine" = "同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。";
+"integrationsAsksAlwaysHereLine" = "同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。回答だけのタスクは、変更の前に引き続き確認します。";
 "integrationsClientFileNotTaken" = "このバージョンの HeyGM では、%1$@ はクライアント ファイルを受け付けません。";
 "integrationsConfirmKeeps" = "「常に」の選択は HeyGM ではなく %1$@ が保持します。";
 "integrationsConfirmNotNow" = "今はしない";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "判断モデルが指示 %1$@ のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。";
 "mergeStartSet" = "このタスクの開始時に、指示 %1$@ に基づいてGMが設定しました。";
 "mergeStartSetItem" = "このタスクの開始時に、指示 %1$@ の項目 %2$@ に基づいてGMが設定しました。";
+"mergeUnsureAsks" = "このマージが許可されているか HeyGM には判断できなかったため、あなたに確認します。";
 "mergeWaitsForReview" = "このマージは、レビューへのあなたの回答を待っています：";
 "mergedAt" = "%1$@ にマージ";
 "mergedChangeNewerOn" = "%2$@ で %1$@ をマージしました。承認後のバージョンへのプッシュも含まれています";

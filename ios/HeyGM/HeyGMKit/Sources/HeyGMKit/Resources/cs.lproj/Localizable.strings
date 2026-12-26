@@ -2454,6 +2454,7 @@
 "feedStarted" = "Spuštěno";
 "feedStopped" = "Zastaveno";
 "feedUndelivered" = "Zpráva nedoručena: %1$@";
+"feedUnknownWorkingCopiesKept" = "Záznam úkolů nezná žádnou z pracovních kopií na tomto počítači, takže možná není tím, ke kterému patří. Všechny zůstaly zachovány a žádná větev nebyla smazána: %1$@";
 "feedUnsafeDataReaderReported" = "Čtenář nebezpečných dat podal hlášení; jeho znění je v záznamu úkolu.";
 "feedUpdated" = "Aktualizováno: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ znovu kdykoli přijímá práci, kterou mu aplikace sama posílá";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "Přidat nebo změnit %1$@";
 "integrationsAskAlways" = "Vždy povolit";
 "integrationsAskAlwaysHere" = "Vždy povolit tady";
-"integrationsAskAlwaysHereLine" = "Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení";
-"integrationsAskAlwaysLine" = "Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení";
-"integrationsAskAlwaysPlaceLine" = "%1$@, z jakéhokoli úkolu, dokud to neodeberete v Nastavení";
+"integrationsAskAlwaysHereLine" = "Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá";
+"integrationsAskAlwaysLine" = "Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá";
+"integrationsAskAlwaysPlaceLine" = "%1$@, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá";
 "integrationsAskChangeProject" = "Změnit vlastní nastavení projektu";
 "integrationsAskChangeTitle" = "Povolit změnu ve službě %1$@?";
 "integrationsAskDeny" = "Teď ne";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Jakékoli odebrání v tomto projektu";
 "integrationsAskTaskWhole" = "Každé použití této akce";
 "integrationsAskWhole" = "Celý požadavek";
-"integrationsAsksAlwaysHereLine" = "Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.";
+"integrationsAsksAlwaysHereLine" = "Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá.";
 "integrationsClientFileNotTaken" = "%1$@ v této verzi aplikace HeyGM nepřijímá soubor klienta.";
 "integrationsConfirmKeeps" = "Volbu „Vždy“ si pamatuje %1$@, ne aplikace HeyGM.";
 "integrationsConfirmNotNow" = "Teď ne";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "Model pro rozhodování nemá z vaší zásady %1$@ jasné hodnocení rizik, takže se vás toto sloučení zeptá.";
 "mergeStartSet" = "Nastavil váš GM na začátku podle vaší zásady %1$@.";
 "mergeStartSetItem" = "Nastavil váš GM na začátku podle bodu %2$@ vaší zásady %1$@.";
+"mergeUnsureAsks" = "HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.";
 "mergeWaitsForReview" = "Toto sloučení čeká na vaše odpovědi k posouzení:";
 "mergedAt" = "Sloučeno v %1$@";
 "mergedChangeNewerOn" = "Sloučeno %1$@ ve službě %2$@, včetně pushe provedeného po schválené verzi";

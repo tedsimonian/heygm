@@ -2454,6 +2454,7 @@
 "feedStarted" = "已开始";
 "feedStopped" = "已停止";
 "feedUndelivered" = "消息未送达：%1$@";
+"feedUnknownWorkingCopiesKept" = "任务记录里没有这台电脑上的任何一个工作副本，因此它可能不是这些副本所属的记录。所有副本都已保留，也没有删除任何分支：%1$@";
 "feedUnsafeDataReaderReported" = "不安全数据读取者已汇报；内容在它的记录里。";
 "feedUpdated" = "已更新：%1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ 重新随时接应用自行发给它的工作";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "添加或更改 %1$@";
 "integrationsAskAlways" = "始终允许";
 "integrationsAskAlwaysHere" = "在这里始终允许";
-"integrationsAskAlwaysHereLine" = "同样的范围，来自任何任务，直到在设置中移除";
-"integrationsAskAlwaysLine" = "此操作的每次使用，来自任何任务，直到在设置中移除";
-"integrationsAskAlwaysPlaceLine" = "%1$@，来自任何任务，直到在设置中移除";
+"integrationsAskAlwaysHereLine" = "同样的范围，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问";
+"integrationsAskAlwaysLine" = "此操作的每次使用，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问";
+"integrationsAskAlwaysPlaceLine" = "%1$@，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问";
 "integrationsAskChangeProject" = "更改项目本身的设置";
 "integrationsAskChangeTitle" = "允许在 %1$@ 上进行更改吗？";
 "integrationsAskDeny" = "暂不";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "此项目中的任何删除";
 "integrationsAskTaskWhole" = "此操作的每次使用";
 "integrationsAskWhole" = "完整请求";
-"integrationsAsksAlwaysHereLine" = "同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。";
+"integrationsAsksAlwaysHereLine" = "同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。只负责回答的任务在更改前仍会询问。";
 "integrationsClientFileNotTaken" = "此版本的 HeyGM 中，%1$@ 不接受客户端文件。";
 "integrationsConfirmKeeps" = "“始终”类选择由 %1$@ 保存，而不是 HeyGM。";
 "integrationsConfirmNotNow" = "暂不";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "决策模型对你的指示 %1$@ 没有明确的风险解读，因此此次合并需要询问你。";
 "mergeStartSet" = "由你的 GM 在此任务开始时依据你的指示 %1$@ 设置。";
 "mergeStartSetItem" = "由你的 GM 在此任务开始时依据你的指示 %1$@ 第 %2$@ 项设置。";
+"mergeUnsureAsks" = "HeyGM 无法判断你是否允许了此次合并，因此需要询问你。";
 "mergeWaitsForReview" = "此合并会等你回答审查的问题：";
 "mergedAt" = "已于 %1$@ 合并";
 "mergedChangeNewerOn" = "已在 %2$@ 上合并 %1$@，其中包含批准版本之后的推送";

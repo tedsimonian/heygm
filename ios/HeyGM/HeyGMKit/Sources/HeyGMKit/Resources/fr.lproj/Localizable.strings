@@ -2454,6 +2454,7 @@
 "feedStarted" = "Démarrée";
 "feedStopped" = "Arrêtée";
 "feedUndelivered" = "Message non remis : %1$@";
+"feedUnknownWorkingCopiesKept" = "Le registre des tâches ne connaît aucune des copies de travail de cet ordinateur ; ce n’est peut-être pas celui dont elles dépendent. Toutes sont conservées et aucune branche n’a été supprimée : %1$@";
 "feedUnsafeDataReaderReported" = "Le lecteur de données non sûres a fait son rapport ; ses mots sont sur sa fiche.";
 "feedUpdated" = "Mise à jour : %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ prend de nouveau à toute heure le travail que l’app lui envoie d’elle-même";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "Ajouter ou modifier %1$@";
 "integrationsAskAlways" = "Toujours autoriser";
 "integrationsAskAlwaysHere" = "Toujours autoriser ici";
-"integrationsAskAlwaysHereLine" = "La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages";
-"integrationsAskAlwaysLine" = "Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages";
-"integrationsAskAlwaysPlaceLine" = "%1$@, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages";
+"integrationsAskAlwaysHereLine" = "La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification";
+"integrationsAskAlwaysLine" = "Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification";
+"integrationsAskAlwaysPlaceLine" = "%1$@, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification";
 "integrationsAskChangeProject" = "Modifier les réglages du projet lui-même";
 "integrationsAskChangeTitle" = "Autoriser une modification sur %1$@ ?";
 "integrationsAskDeny" = "Pas maintenant";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Toute suppression dans ce projet";
 "integrationsAskTaskWhole" = "Chaque utilisation de cette action";
 "integrationsAskWhole" = "La requête complète";
-"integrationsAsksAlwaysHereLine" = "La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.";
+"integrationsAsksAlwaysHereLine" = "La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification.";
 "integrationsClientFileNotTaken" = "%1$@ n’accepte pas de fichier de client dans cette version d’HeyGM.";
 "integrationsConfirmKeeps" = "Un choix « toujours » est gardé par %1$@, pas par HeyGM.";
 "integrationsConfirmNotNow" = "Pas maintenant";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "Le modèle de décision n’a pas de lecture claire du risque dans votre directive %1$@ : cette fusion vous est donc demandée.";
 "mergeStartSet" = "Défini par votre GM au démarrage de cette tâche, selon votre directive %1$@.";
 "mergeStartSetItem" = "Défini par votre GM au démarrage de cette tâche, selon le point %2$@ de votre directive %1$@.";
+"mergeUnsureAsks" = "HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.";
 "mergeWaitsForReview" = "Cette fusion attend que vous répondiez à la revue :";
 "mergedAt" = "Fusionnée à %1$@";
 "mergedChangeNewerOn" = "%1$@ fusionnée sur %2$@, avec un envoi fait après la version approuvée";

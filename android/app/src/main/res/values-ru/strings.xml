@@ -3075,6 +3075,7 @@
         <item quantity="other">%3$s: %1$s задачи проверены на метки; не получили ответа и остались непроверенными: %2$s.</item>
     </plurals>
     <string name="feedUndelivered">Сообщение не доставлено: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">В записях задач нет ни одной из рабочих копий на этом компьютере, поэтому, возможно, они относятся к другим записям. Все копии сохранены, и ни одна ветка не удалена: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Читатель небезопасных данных отчитался; его слова — в его журнале.</string>
     <string name="feedUpdated">Обновлено: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s снова берёт в любое время работу, которую приложение само ему отправляет</string>
@@ -3468,9 +3469,9 @@
     <string name="integrationsAskAddOrChange">Добавить или изменить %1$s</string>
     <string name="integrationsAskAlways">Разрешать всегда</string>
     <string name="integrationsAskAlwaysHere">Разрешать всегда здесь</string>
-    <string name="integrationsAskAlwaysHereLine">То же самое из любой задачи, пока вы не удалите разрешение в Настройках</string>
-    <string name="integrationsAskAlwaysLine">Любое использование этого действия из любой задачи, пока вы не удалите разрешение в Настройках</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s из любой задачи, пока вы не удалите разрешение в Настройках</string>
+    <string name="integrationsAskAlwaysHereLine">То же самое из любой задачи, пока вы не удалите разрешение в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением</string>
+    <string name="integrationsAskAlwaysLine">Любое использование этого действия из любой задачи, пока вы не удалите разрешение в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s из любой задачи, пока вы не удалите разрешение в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением</string>
     <string name="integrationsAskChangeProject">Изменить настройки самого проекта</string>
     <string name="integrationsAskChangeTitle">Разрешить изменение в %1$s?</string>
     <string name="integrationsAskDeny">Не сейчас</string>
@@ -3495,7 +3496,7 @@
     <string name="integrationsAskTaskRemovals">Любое удаление в этом проекте</string>
     <string name="integrationsAskTaskWhole">Любое использование этого действия</string>
     <string name="integrationsAskWhole">Весь запрос</string>
-    <string name="integrationsAsksAlwaysHereLine">То же самое, и последующие вызовы в этих же местах выполняются из любой задачи без вопросов, пока вы не удалите их в Настройках.</string>
+    <string name="integrationsAsksAlwaysHereLine">То же самое, и последующие вызовы в этих же местах выполняются из любой задачи без вопросов, пока вы не удалите их в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением.</string>
     <string name="integrationsClientFileNotTaken">%1$s не принимает файл клиента в этой версии HeyGM.</string>
     <string name="integrationsConfirmKeeps">Выбор «Всегда» хранит %1$s, а не HeyGM.</string>
     <string name="integrationsConfirmNotNow">Не сейчас</string>
@@ -4280,6 +4281,7 @@
     <string name="mergeStartHoldUnread">У модели принятия решений нет ясной оценки риска в вашем указании %1$s, поэтому это слияние спрашивает вас.</string>
     <string name="mergeStartSet">Задано вашим GM при запуске этой задачи по вашему указанию %1$s.</string>
     <string name="mergeStartSetItem">Задано вашим GM при запуске этой задачи по пункту %2$s вашего указания %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM не смог определить, разрешили ли вы это слияние, поэтому спрашивает вас.</string>
     <string name="mergeWaitsForReview">Это слияние ждёт, пока вы ответите на ревью:</string>
     <string name="mergedAt">Слито в %1$s</string>
     <string name="mergedChangeNewerOn">Слит %1$s на %2$s, вместе с отправкой, сделанной после одобренной версии</string>

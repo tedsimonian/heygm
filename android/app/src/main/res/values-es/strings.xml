@@ -2972,6 +2972,7 @@
         <item quantity="other">%3$s: se revisaron %1$s tareas en busca de etiquetas; %2$s no recibieron respuesta y siguen sin revisar.</item>
     </plurals>
     <string name="feedUndelivered">Mensaje no entregado: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">El registro de tareas no conoce ninguna de las copias de trabajo de este ordenador, así que quizá no sea el registro al que pertenecen. Se conservan todas y no se eliminó ninguna rama: %1$s</string>
     <string name="feedUnsafeDataReaderReported">El lector de datos no seguros informó; sus palabras están en su registro.</string>
     <string name="feedUpdated">Actualización: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s vuelve a aceptar en cualquier momento el trabajo que la app le envía por su cuenta</string>
@@ -3364,9 +3365,9 @@
     <string name="integrationsAskAddOrChange">Añadir o cambiar %1$s</string>
     <string name="integrationsAskAlways">Permitir siempre</string>
     <string name="integrationsAskAlwaysHere">Permitir siempre aquí</string>
-    <string name="integrationsAskAlwaysHereLine">Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes</string>
-    <string name="integrationsAskAlwaysLine">Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, desde cualquier tarea, hasta que lo quites en Ajustes</string>
+    <string name="integrationsAskAlwaysHereLine">Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio</string>
+    <string name="integrationsAskAlwaysLine">Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio</string>
     <string name="integrationsAskChangeProject">Cambiar la configuración del propio proyecto</string>
     <string name="integrationsAskChangeTitle">¿Permitir un cambio en %1$s?</string>
     <string name="integrationsAskDeny">Ahora no</string>
@@ -3391,7 +3392,7 @@
     <string name="integrationsAskTaskRemovals">Cualquier eliminación en este proyecto</string>
     <string name="integrationsAskTaskWhole">Cada uso de esta acción</string>
     <string name="integrationsAskWhole">La solicitud completa</string>
-    <string name="integrationsAsksAlwaysHereLine">Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.</string>
+    <string name="integrationsAsksAlwaysHereLine">Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio.</string>
     <string name="integrationsClientFileNotTaken">%1$s no acepta archivos de cliente en esta versión de HeyGM.</string>
     <string name="integrationsConfirmKeeps">Una opción de «siempre» la guarda %1$s, no HeyGM.</string>
     <string name="integrationsConfirmNotNow">Ahora no</string>
@@ -4154,6 +4155,7 @@
     <string name="mergeStartHoldUnread">El modelo de decisión no tiene una lectura de riesgo clara de tu directriz %1$s, así que esta fusión te pregunta.</string>
     <string name="mergeStartSet">Lo configuró tu GM al empezar esta tarea, según tu directriz %1$s.</string>
     <string name="mergeStartSetItem">Lo configuró tu GM al empezar esta tarea, según el punto %2$s de tu directriz %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM no pudo saber si permitiste esta fusión, así que te pregunta.</string>
     <string name="mergeWaitsForReview">Esta fusión espera a que respondas a la revisión:</string>
     <string name="mergedAt">Se fusionó a las %1$s</string>
     <string name="mergedChangeNewerOn">Se fusionó %1$s en %2$s, con un envío posterior a la versión aprobada</string>

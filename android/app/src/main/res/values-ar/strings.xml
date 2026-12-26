@@ -3281,6 +3281,7 @@
         <item quantity="other">%3$s: فُحصت %1$s مهمة بحثًا عن وسوم؛ و%2$s لم تتلقَّ إجابة وبقيت دون فحص.</item>
     </plurals>
     <string name="feedUndelivered">لم تُسلَّم الرسالة: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">لا يعرف سجل المهام أيًا من نسخ العمل على هذا الحاسوب، لذلك قد لا يكون السجل الذي تنتمي إليه. بقيت كلها محفوظة ولم يُحذف أي فرع: %1$s</string>
     <string name="feedUnsafeDataReaderReported">أرسل قارئ البيانات غير الآمنة تقريره؛ كلامه في سجله.</string>
     <string name="feedUpdated">تحديث: %1$s</string>
     <string name="feedWorkHoursCleared">%2$sيأخذ %1$s مجددًا في أي وقت العمل الذي يرسله التطبيق إليه من تلقاء نفسه</string>
@@ -3676,9 +3677,9 @@
     <string name="integrationsAskAddOrChange">إضافة %1$s أو تغييره</string>
     <string name="integrationsAskAlways">السماح دائمًا</string>
     <string name="integrationsAskAlwaysHere">السماح دائمًا هنا</string>
-    <string name="integrationsAskAlwaysHereLine">الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات</string>
-    <string name="integrationsAskAlwaysLine">كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s، من أي مهمة، حتى تزيله من الإعدادات</string>
+    <string name="integrationsAskAlwaysHereLine">الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير</string>
+    <string name="integrationsAskAlwaysLine">كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير</string>
     <string name="integrationsAskChangeProject">تغيير إعدادات المشروع نفسه</string>
     <string name="integrationsAskChangeTitle">هل تسمح بتغيير على %1$s؟</string>
     <string name="integrationsAskDeny">ليس الآن</string>
@@ -3703,7 +3704,7 @@
     <string name="integrationsAskTaskRemovals">أي حذف في هذا المشروع</string>
     <string name="integrationsAskTaskWhole">كل استخدام لهذا الإجراء</string>
     <string name="integrationsAskWhole">الطلب كاملًا</string>
-    <string name="integrationsAsksAlwaysHereLine">الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.</string>
+    <string name="integrationsAsksAlwaysHereLine">الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير.</string>
     <string name="integrationsClientFileNotTaken">لا يقبل %1$s ملف عميل في هذا الإصدار من HeyGM.</string>
     <string name="integrationsConfirmKeeps">يحتفظ %1$s بأي خيار «دائمًا»، لا HeyGM.</string>
     <string name="integrationsConfirmNotNow">ليس الآن</string>
@@ -4532,6 +4533,7 @@
     <string name="mergeStartHoldUnread">ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك %1$s، لذلك يسألك هذا الدمج.</string>
     <string name="mergeStartSet">ضبطه GM عند بدء هذه المهمة وفق توجيهك %1$s.</string>
     <string name="mergeStartSetItem">ضبطه GM عند بدء هذه المهمة وفق البند %2$s من توجيهك %1$s.</string>
+    <string name="mergeUnsureAsks">لم يتمكن HeyGM من معرفة ما إذا كنت قد سمحت بهذا الدمج، لذلك يسألك.</string>
     <string name="mergeWaitsForReview">ينتظر هذا الدمج إجابتك عن المراجعة:</string>
     <string name="mergedAt">دُمج في %1$s</string>
     <string name="mergedChangeNewerOn">دُمج %1$s على %2$s مع دفع أُجري بعد النسخة المعتمدة</string>
