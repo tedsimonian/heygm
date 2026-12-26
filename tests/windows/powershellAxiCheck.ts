@@ -50,6 +50,7 @@ const CREW_COMMANDS = [
   "heygm-browser-axi",
   "heygm-card-axi",
   "heygm-change-axi",
+  "heygm-assets-axi",
   "heygm-feedback-axi",
   "heygm-files-axi",
   "heygm-forge-axi",
@@ -461,6 +462,13 @@ export async function verifyPowerShellTaskCommands(options: {
       computers: async () => ({ data: { computers: [] } }),
       list: async () => ({ data: { entries: [] } }),
       copy: async () => ({ text: "none", refused: "refused" }),
+    },
+    assets: {
+      place: () => ({
+        workingCopy: dir,
+        taskFolder: dir,
+        limit: { usd: 1, everyModel: true },
+      }),
     },
     feedback: {
       diagnostics: async () => ({ text: "ok" }),

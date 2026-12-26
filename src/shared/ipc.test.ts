@@ -876,6 +876,8 @@ describe("ipc contract", () => {
       "inf:settings:own-list:join",
       "inf:settings:own-list:remove",
       "inf:settings:own-themes:get",
+      "inf:settings:paid-job-limit:get",
+      "inf:settings:paid-job-limit:set",
       "inf:settings:panels:set",
       "inf:settings:personal-resources:get",
       "inf:settings:personal-resources:set",

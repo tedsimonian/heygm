@@ -2,8 +2,8 @@
   "commit": "da171d24ecae26616556c3409e934a2e329d0e41",
   "subject": "fix(ci): prepare the shared Mac image for isolated proofs",
   "paths": [
-    ".github/workflows/republish-casks.yml",
-    ".github/workflows/verify.yml",
+    ".github/upstream-workflows/republish-casks.yml",
+    ".github/upstream-workflows/verify.yml",
     "docs/alpha.md",
     "docs/test-cohorts.md",
     "docs/testing.md",

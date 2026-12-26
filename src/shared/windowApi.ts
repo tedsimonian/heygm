@@ -145,6 +145,7 @@ import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
 import type { UpdateAsked } from "./ownWindow";
+import type { PaidJobLimit } from "./paidJobs";
 import type {
   PanelIntegrationsRequest,
   PanelIntegrationsResponse,
@@ -1180,6 +1181,9 @@ export type FirstmateApi = {
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;
+    /** When a paid art, sound or voice job asks first (docs/game-assets.md). */
+    getPaidJobLimit: () => Promise<PaidJobLimit>;
+    setPaidJobLimit: (limit: PaidJobLimit) => Promise<PaidJobLimit>;
     /** The Image generation list (docs/image-generation.md). */
     getImageGeneration: () => Promise<ImageGenerationView>;
     setImageGeneration: (row: ImageGenerationRow, allowed: boolean) => Promise<ImageGenerationView>;
