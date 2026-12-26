@@ -107,6 +107,7 @@ import {
 } from "./host/nativeSecrets";
 import { openWindowStandIn } from "./host/openWindowStandIn";
 import { followWindowHiding } from "./host/outsideWords";
+import { PLAYTESTS } from "./host/playtestSymbol";
 import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
@@ -1259,6 +1260,9 @@ export async function startApp(
           // while a file it names is there, so a journey stops it after its saved data was
           // accepted (tests/e2e/run-command.spec.ts), marked reached as the start's hold is.
           await devHold("RUN_STARTED_HOLD");
+          // A source build lets its journeys ask for a game test as the crew's
+          // checks do (docs/playtest.md, "Tests"); a packaged app publishes nothing.
+          if (!app.isPackaged) Reflect.set(globalThis, PLAYTESTS, core.services.playtests);
           capabilities.started?.(core);
           life.guardTells(core.services.broadcastEvent);
           // A window that runs its own first mate is connected to it once its core started.
