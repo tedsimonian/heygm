@@ -72,17 +72,19 @@ Below the two suggestions the person can always pick any listed engine, use anot
 A typed name is matched whole (`engineNamed`): a near match could be a different engine, so it stays what the person typed.
 A tiny browser story or puzzle is told that it may need no engine.
 
-The facts are in `src/shared/game/engineFacts.ts`, read from each engine's own pages on the date in `ENGINE_FACTS_AS_OF`.
+The engines' names are in the app's one list, `src/shared/engines.ts`, and the facts are in `src/shared/game/engineFacts.ts`, read from each engine's own pages on the date in `ENGINE_FACTS_AS_OF`.
 An id there is the engine's skill folder in the Game craft runbook without `engine-`.
 The scores are judgments, not measurements.
 
 ## Is the engine here?
 
 People bring their own engine, and HeyGM never installs one.
-`engineHere` (`src/core/game/engineHere.ts`) looks for the chosen engine's program by name and in the folders its installer uses, and starts nothing.
-It answers found, in the browser, missing or unknown.
-Missing means only that it is not in the usual places, so the person can say that they have it.
-The page links to the makers' own download page, and the GM can teach the setup.
+The app has one engine check (`docs/playtest.md`, "The engine check"), and this screen shows what it says.
+Nothing is looked for until the person presses **Look for it**, which is the same yes as the switch in Settings.
+The check answers found, missing or in the browser, and an engine the app does not list is unknown.
+Missing means only that it is not in the usual places, so the person can choose its folder or say that they have it.
+Some engines are code libraries, and for them the check looks for the developer tool they need, such as Node.js for Phaser.
+The page links to the download page, and the GM can teach the setup.
 
 ## The files
 

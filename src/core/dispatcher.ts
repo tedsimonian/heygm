@@ -78,7 +78,6 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
-import { engineHere } from "./game/engineHere";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -549,7 +548,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:change": (repoId, change) => services.gamePaths.change(repoId, change),
     "inf:game:add-picture": (repoId, path, mine) =>
       services.gamePaths.addPicture(repoId, path, mine),
-    "inf:game:engine-here": (choice) => engineHere(choice),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {

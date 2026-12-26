@@ -98,12 +98,13 @@ function pictureReport(
 
 type Pixels = { transparent: boolean; visible: number; offPalette: number; example: string };
 
-/** One pass over a PNG's pixels: its transparency, and any solid color outside the palette. */
-function pngPixels(
+/** One pass over a PNG's pixels: its transparency, and any solid color outside the palette. `each` hears every pixel. */
+export function pngPixels(
   png: Buffer,
   width: number,
   height: number,
   palette: ReadonlySet<string> | null,
+  each?: (x: number, y: number, alpha: number) => void,
 ): Pixels | "unread" | "broken" {
   const color = png[25] ?? 0;
   const depth = png[24] ?? 0;
@@ -135,7 +136,9 @@ function pngPixels(
   }
   if (raw.length !== (stride + 1) * height) return "broken";
   const found: Pixels = { transparent: false, visible: 0, offPalette: 0, example: "" };
+  let y = -1;
   for (const line of unfilteredRows(raw, stride, channels, height)) {
+    y += 1;
     const row = packed ? unpacked(line, width, depth) : line;
     for (let at = 0; at < row.length; at += channels) {
       let r = row[at] ?? 0;
@@ -156,6 +159,7 @@ function pngPixels(
         else if (trns && trns[1] === r && trns[3] === g && trns[5] === b) alpha = 0;
       } else if (color === 4) alpha = row[at + 1] ?? 255;
       else if (trns && trns[1] === r) alpha = 0;
+      each?.(at / channels, y, alpha);
       if (alpha < 255) found.transparent = true;
       if (alpha === 0) continue;
       found.visible += 1;
