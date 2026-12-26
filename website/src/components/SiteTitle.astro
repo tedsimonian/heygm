@@ -1,0 +1,20 @@
+---
+import { name } from '../../site.config.mjs';
+import { pageUrl } from '../page-url';
+import Logo from './Logo.astro';
+
+const { locale } = Astro.locals.starlightRoute;
+---
+
+<a href={pageUrl(locale, '')} class="site-title"><Logo /><span translate="no">{name}</span></a>
+
+<style>
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--ink);
+		font: var(--display-weight) calc(1.4rem * var(--type-scale)) / 1 var(--display);
+		text-decoration: none;
+	}
+</style>

@@ -361,6 +361,7 @@
   "cardHeadingWhatChanged": "変更内容",
   "cardHeadingWhy": "理由",
   "cardIntegrationAskAccount": "{account}としてサインイン済みです。",
+  "cardIntegrationAskPaid": "{place} のクレジットを使うか、料金がかかることがあります。",
   "cardKnowledgeConceptRef": "概念 {id}：{title}",
   "cardKnowledgeFindingRef": "知見 {id}：{title}",
   "cardKnowledgeRetired": "廃止",

@@ -466,6 +466,7 @@
   "cardHeadingWhatChanged": "ما الذي تغيّر",
   "cardHeadingWhy": "السبب",
   "cardIntegrationAskAccount": "تم تسجيل الدخول باسم {account}.",
+  "cardIntegrationAskPaid": "قد يستخدم هذا اعتماداتك في {place} أو يكلّفك مالًا.",
   "cardKnowledgeConceptRef": "مفهوم {id}: {title}",
   "cardKnowledgeFindingRef": "نتيجة {id}: {title}",
   "cardKnowledgeRetired": "مُستبعَد",

@@ -1,0 +1,279 @@
+import { createHash, randomUUID } from "node:crypto";
+import { constants, promises as fs } from "node:fs";
+import { basename, extname, join } from "node:path";
+import type { GameWay } from "@shared/game/answers";
+import {
+  applyChange,
+  GAME_PICTURES_MAX,
+  type GameListing,
+  type GameView,
+  JOURNEY_VERSION,
+  type Journey,
+  newJourney,
+  type PathChange,
+  readJourney,
+} from "@shared/game/path";
+import * as m from "@shared/i18n/messages.generated";
+import type { RepoView } from "@shared/repos";
+import { APP_GIT_IDENTITY, git } from "../workspace/git";
+import { gamePages } from "./gamePages";
+
+const FOLDER = "game";
+const JOURNEY = "journey.json";
+const JOURNEY_MAX_BYTES = 1024 * 1024;
+const PICTURE_MAX_BYTES = 50 * 1024 * 1024;
+const PICTURE_KINDS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
+
+type Read =
+  | { kind: "none" }
+  | { kind: "unreadable" | "newer" }
+  | { kind: "journey"; journey: Journey };
+
+/**
+ * The one writer of a game's path (docs/game-path.md, "The files"): the
+ * `game/` folder in the game's own project. Each change reads the file
+ * again first, one at a time for each game, and a file it cannot read is
+ * never written over.
+ */
+export class GamePaths {
+  private readonly tails = new Map<string, Promise<unknown>>();
+
+  constructor(
+    private readonly deps: {
+      repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
+      now?: () => Date;
+    },
+  ) {}
+
+  async list(): Promise<GameListing[]> {
+    const read = await Promise.all(
+      this.projects().map(async (repo): Promise<GameListing | null> => {
+        const found = await this.read(repo);
+        if (found.kind === "none") return null;
+        if (found.kind !== "journey")
+          return {
+            repoId: repo.id,
+            name: repo.name,
+            step: null,
+            engine: null,
+            problem: found.kind,
+          };
+        const { name, step, answers } = found.journey;
+        const engine = answers.engine?.kind === "listed" ? answers.engine.id : null;
+        return { repoId: repo.id, name, step, engine, problem: null };
+      }),
+    );
+    return read.filter((game) => game !== null);
+  }
+
+  async open(repoId: string): Promise<GameView> {
+    const repo = this.project(repoId);
+    return this.view(repo, this.journeyOf(await this.read(repo)));
+  }
+
+  /** Starts a path in a project; one that has a path already is opened as it is. */
+  start(repoId: string, spec: { name: string; way: GameWay }): Promise<GameView> {
+    return this.inTurn(repoId, async (repo) => {
+      const found = await this.read(repo);
+      if (found.kind !== "none") return this.view(repo, this.journeyOf(found));
+      const journey = newJourney(spec.name, spec.way, this.now());
+      return this.write(repo, journey, true);
+    });
+  }
+
+  change(repoId: string, change: PathChange): Promise<GameView> {
+    return this.inTurn(repoId, async (repo) => {
+      const before = this.journeyOf(await this.read(repo));
+      const after = applyChange(before, change, this.now());
+      return this.write(repo, after, change.step !== undefined || change.leave === true);
+    });
+  }
+
+  /** Copies a picture on this computer into the game's `art` folder. */
+  addPicture(repoId: string, path: string, mine: boolean): Promise<GameView> {
+    return this.inTurn(repoId, async (repo) => {
+      const journey = this.journeyOf(await this.read(repo));
+      const kind = extname(path).toLowerCase();
+      if (!PICTURE_KINDS.has(kind)) throw new Error(m.gamePictureKindRefused());
+      if (journey.pictures.length >= GAME_PICTURES_MAX) throw new Error(m.gamePicturesFull());
+      const stat = await fs.stat(path).catch(() => null);
+      if (!stat?.isFile()) throw new Error(m.gamePictureGone());
+      if (stat.size > PICTURE_MAX_BYTES) throw new Error(m.gamePictureTooLarge());
+      const folder = await this.folder(repo, "art");
+      const base =
+        basename(path, extname(path))
+          .normalize("NFKD")
+          .replace(/[^\w-]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 60) || "picture";
+      const file = await copyUnderFreeName(path, folder, base, kind);
+      const picture = { file, mine, at: this.now() };
+      return this.write(repo, { ...journey, pictures: [...journey.pictures, picture] }, false);
+    });
+  }
+
+  private now(): string {
+    return (this.deps.now?.() ?? new Date()).toISOString();
+  }
+
+  private projects(): RepoView[] {
+    return this.deps.repos.list().filter((repo) => repo.kind === "project");
+  }
+
+  private project(repoId: string): RepoView {
+    const repo = this.deps.repos.get(repoId);
+    if (repo?.kind !== "project") throw new Error(m.gameProjectGone());
+    return repo;
+  }
+
+  private inTurn<T>(repoId: string, run: (repo: RepoView) => Promise<T>): Promise<T> {
+    const result = (this.tails.get(repoId) ?? Promise.resolve()).then(() =>
+      run(this.project(repoId)),
+    );
+    const settled = result.then(
+      () => undefined,
+      () => undefined,
+    );
+    this.tails.set(repoId, settled);
+    void settled.then(() => {
+      if (this.tails.get(repoId) === settled) this.tails.delete(repoId);
+    });
+    return result;
+  }
+
+  /** The game's folder, made when absent. A link in its place could lead anywhere, so it is refused. */
+  private async folder(repo: RepoView, ...inside: string[]): Promise<string> {
+    let path = repo.path;
+    for (const part of [FOLDER, ...inside]) {
+      path = join(path, part);
+      await fs.mkdir(path).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "EEXIST") throw error;
+      });
+      if (!(await fs.lstat(path)).isDirectory()) throw new Error(m.gameFolderRefused({ path }));
+    }
+    return path;
+  }
+
+  private async read(repo: RepoView): Promise<Read> {
+    const folder = join(repo.path, FOLDER);
+    const text = await (async () => {
+      const at = await fs.lstat(folder).catch(() => null);
+      if (!at) return null;
+      if (!at.isDirectory()) return null;
+      return readPlainFile(join(folder, JOURNEY), JOURNEY_MAX_BYTES);
+    })().catch(() => undefined);
+    if (text === null) return { kind: "none" };
+    if (text === undefined) return { kind: "unreadable" };
+    let raw: unknown;
+    try {
+      raw = JSON.parse(text);
+    } catch {
+      return { kind: "unreadable" };
+    }
+    const version = (raw as { version?: unknown } | null)?.version;
+    if (typeof version === "number" && version > JOURNEY_VERSION) return { kind: "newer" };
+    const journey = readJourney(raw);
+    return journey ? { kind: "journey", journey } : { kind: "unreadable" };
+  }
+
+  private journeyOf(read: Read): Journey {
+    if (read.kind === "journey") return read.journey;
+    if (read.kind === "none") throw new Error(m.gamePathMissing());
+    throw new Error(read.kind === "newer" ? m.gamePathNewer() : m.gamePathUnreadable());
+  }
+
+  private async write(repo: RepoView, journey: Journey, keep: boolean): Promise<GameView> {
+    const folder = await this.folder(repo);
+    const pages = { ...journey.pages };
+    for (const [name, text] of Object.entries(gamePages(journey))) {
+      const path = join(folder, name);
+      const there = await readPlainFile(path, JOURNEY_MAX_BYTES).catch(() => undefined);
+      // A page changed by hand, or one that was there before the path, is the person's.
+      if (there !== null && (there === undefined || digest(there) !== pages[name])) continue;
+      if (there !== text) await replaceFile(path, text);
+      pages[name] = digest(text);
+    }
+    const next = { ...journey, pages };
+    await replaceFile(join(folder, JOURNEY), `${JSON.stringify(next, null, 2)}\n`);
+    if (keep) await this.keep(repo);
+    return this.view(repo, next);
+  }
+
+  private async view(repo: RepoView, journey: Journey): Promise<GameView> {
+    const folder = join(repo.path, FOLDER);
+    const ownPages: string[] = [];
+    for (const [name] of Object.entries(gamePages(journey))) {
+      const there = await readPlainFile(join(folder, name), JOURNEY_MAX_BYTES).catch(
+        () => undefined,
+      );
+      if (there !== null && (there === undefined || digest(there) !== journey.pages[name]))
+        ownPages.push(name);
+    }
+    const changed = await git(repo.path, ["status", "--porcelain", "--", FOLDER]).catch(() => "?");
+    return { repoId: repo.id, folder, journey, ownPages, kept: changed === "" };
+  }
+
+  /**
+   * Keeps the `game/` folder in the history of a project the app made, so a
+   * crewmate's working copy has it. In a folder the person brought, their
+   * own history is theirs, and the files are only written. A project in the
+   * middle of a merge keeps it at the next step.
+   */
+  private async keep(repo: RepoView): Promise<void> {
+    if (repo.setupKind !== "init") return;
+    try {
+      await git(repo.path, ["add", "--", FOLDER]);
+      if (!(await git(repo.path, ["status", "--porcelain", "--", FOLDER]))) return;
+      // i18n-exempt: a commit's subject, in English like the project's others
+      await git(repo.path, [
+        ...APP_GIT_IDENTITY,
+        "commit",
+        "--only",
+        "-m",
+        "docs(game): save the game's plan",
+        "--",
+        FOLDER,
+      ]);
+    } catch (error) {
+      console.warn(`[game] could not commit the plan in ${repo.path}`, error);
+    }
+  }
+}
+
+const digest = (text: string) => createHash("sha256").update(text).digest("hex");
+
+/** A file's text, null when there is none; a link, a folder or an oversized file throws. */
+async function readPlainFile(path: string, max: number): Promise<string | null> {
+  let at: Awaited<ReturnType<typeof fs.lstat>>;
+  try {
+    at = await fs.lstat(path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+  if (!at.isFile() || at.size > max) throw new Error(`${path} is not a file the path wrote`);
+  return fs.readFile(path, "utf8");
+}
+
+async function replaceFile(path: string, text: string): Promise<void> {
+  const beside = `${path}.${randomUUID().slice(0, 8)}.tmp`;
+  try {
+    await fs.writeFile(beside, text, { flag: "wx" });
+    await fs.rename(beside, path);
+  } catch (error) {
+    await fs.rm(beside, { force: true });
+    throw error;
+  }
+}
+
+async function copyUnderFreeName(from: string, folder: string, base: string, kind: string) {
+  for (let n = 1; ; n++) {
+    const name = n === 1 ? `${base}${kind}` : `${base}-${n}${kind}`;
+    try {
+      await fs.copyFile(from, join(folder, name), constants.COPYFILE_EXCL);
+      return name;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST" || n >= 1000) throw error;
+    }
+  }
+}

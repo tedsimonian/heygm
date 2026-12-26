@@ -1,3 +1,4 @@
+import { type GameTool, isPlainKey, needsFolder } from "@shared/gameTools";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -46,11 +47,14 @@ export function takeMcpFormAttempt(): string | undefined {
 export async function addSigningIn({
   server,
   app,
+  webKey,
   attempts,
   onSigningIn,
 }: {
   server: IntegrationMcpAdd;
   app: IntegrationAppChoice | null;
+  /** The key of the person's own account, for a server at an address that takes one. */
+  webKey?: string;
   attempts: boolean;
   onSigningIn: (attempt: Omit<McpFormWait, "form"> | null) => void;
 }): Promise<string> {
@@ -62,6 +66,7 @@ export async function addSigningIn({
       signIn: true,
       ...(attempt ? { attempt } : {}),
       ...(app ? { app } : {}),
+      ...(webKey ? { key: webKey } : {}),
     });
     return id;
   } finally {
@@ -69,6 +74,9 @@ export async function addSigningIn({
     onSigningIn(null);
   }
 }
+
+/** What the form opens with: a server, whether it connects at once, and the game tool it is. */
+export type McpFormPreset = { server: IntegrationMcpAdd; go: boolean; tool?: GameTool };
 
 const TOO_LONG_STYLE = { fontSize: "var(--text-sm)", color: "var(--danger)" } as const;
 
@@ -87,7 +95,7 @@ export function McpAddForm({
   onCancel,
 }: {
   /** The server it opens with, and whether it connects at once (a pick). */
-  preset: { server: IntegrationMcpAdd; go: boolean } | null;
+  preset: McpFormPreset | null;
   /** The home names a sign-in's attempt, so each connect makes its own. */
   attempts: boolean;
   /** The home takes the person's own app for a sign-in (the `mcp-own-app` contract change). */
@@ -103,6 +111,7 @@ export function McpAddForm({
   const [runs, setRuns] = useState(preset?.server.runs ?? "");
   const [connecting, setConnecting] = useState(false);
   const [problem, setProblem] = useState("");
+  const [key, setKey] = useState("");
   const [ownApp, setOwnApp] = useState<{ clientId: string; clientSecret: string } | null>(null);
   const ids = useId();
   const here = useHereAs();
@@ -111,12 +120,19 @@ export function McpAddForm({
   const runsTooLong = runs.trim().length > MCP_RUNS_MAX;
   // Only a server at an address signs in, so only it may take the person's own app.
   const atAddress = /^https?:\/\//i.test(runs.trim());
-  const app = ownApps && atAddress && ownApp ? ownApp : null;
+  const tool = preset?.tool;
+  const takesKey = tool?.setup === "key";
+  const app = ownApps && atAddress && !takesKey && ownApp ? ownApp : null;
+  // A tool whose line waits for the project's folder opens on that line.
+  const asksFolder = tool !== undefined && needsFolder(preset?.server.runs ?? "");
+  const folderMissing = tool !== undefined && needsFolder(runs);
   const ready =
     name.trim() !== "" &&
     runs.trim() !== "" &&
     !nameTooLong &&
     !runsTooLong &&
+    !folderMissing &&
+    (!takesKey || isPlainKey(key.trim())) &&
     (app === null || app.clientId.trim() !== "");
   const connect = async () => {
     if (!ready || connecting) return;
@@ -125,7 +141,12 @@ export function McpAddForm({
     try {
       onAdded(
         await addSigningIn({
-          server: { name, runs },
+          // A program gets its key on its line, whose values the home moves into Secrets.
+          server: {
+            name,
+            runs: takesKey && tool.keyVariable ? `${tool.keyVariable}=${key.trim()} ${runs}` : runs,
+          },
+          ...(takesKey && !tool.keyVariable ? { webKey: key.trim() } : {}),
           app: app && {
             clientId: app.clientId.trim(),
             ...(app.clientSecret ? { clientSecret: app.clientSecret } : {}),
@@ -165,7 +186,7 @@ export function McpAddForm({
           value={name}
           placeholder={INTEGRATIONS_MCP_WORDS.namePlaceholder}
           autoComplete="off"
-          autoFocus={!preset?.go}
+          autoFocus={!preset?.go && !takesKey && !asksFolder}
           aria-invalid={nameTooLong || undefined}
           aria-describedby={nameTooLong ? `${ids}-name-long` : undefined}
           onChange={(event) => setName(event.target.value)}
@@ -185,6 +206,7 @@ export function McpAddForm({
           placeholder={INTEGRATIONS_MCP_WORDS.runsPlaceholder}
           autoComplete="off"
           spellCheck={false}
+          autoFocus={asksFolder}
           aria-invalid={runsTooLong || undefined}
           aria-describedby={runsTooLong ? `${ids}-runs-long ${ids}-hint` : `${ids}-hint`}
           onChange={(event) => setRuns(event.target.value)}
@@ -198,7 +220,37 @@ export function McpAddForm({
       <div id={`${ids}-hint`} style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
         {here(INTEGRATIONS_MCP_WORDS.runsHint)}
       </div>
-      {ownApps && atAddress && (
+      {tool?.hint && (
+        <div
+          id={`${ids}-tool`}
+          data-integration-game-tool-hint={tool.id}
+          style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}
+        >
+          {tool.hint()}
+        </div>
+      )}
+      {takesKey && (
+        <div className="fm-forges-field">
+          <label htmlFor={`${ids}-key`}>{m.integrationsMcpKey()}</label>
+          <Input
+            mono
+            id={`${ids}-key`}
+            type="password"
+            value={key}
+            autoComplete="off"
+            spellCheck={false}
+            autoFocus
+            aria-required
+            aria-describedby={`${ids}-key-hint`}
+            disabled={connecting}
+            onChange={(event) => setKey(event.target.value)}
+          />
+          <span id={`${ids}-key-hint`} style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
+            {m.integrationsMcpKeyHint({ name: tool.name })}
+          </span>
+        </div>
+      )}
+      {ownApps && atAddress && !takesKey && (
         <McpOwnAppFields app={ownApp} onChange={setOwnApp} disabled={connecting} />
       )}
       <span

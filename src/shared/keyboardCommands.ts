@@ -1081,6 +1081,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsPreviousTabWords());
     },
   },
+  // Chosen by name or from the top bar; the person may give it a key.
+  "story.open": {
+    get label() {
+      return m.commandStoryOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandStoryOpenWords());
+    },
+  },
   "settings.open": {
     get label() {
       return m.commandSettingsOpen();
@@ -1090,6 +1104,20 @@ export const KEYBOARD_COMMANDS = {
     repeat: false,
     risk: "navigate",
     keys: [{ key: ",", meta: true }],
+  },
+  // The path from an idea to a finished game (docs/game-path.md): chosen by name, no default key.
+  "game.open": {
+    get label() {
+      return m.gameOpenPath();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.gameOpenPathWords());
+    },
   },
   // Chosen by name, and from the app menu's Keyboard Settings…, which no
   // change of keys can take away.

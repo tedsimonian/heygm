@@ -464,6 +464,63 @@ An older paired Settings view must update before granting new Always allow appro
 An MCP connection at a web address does not offer this edit.
 The servers, what each runs, its held network class and the lists it answered live in `userData/integrations/mcp.json`, 0600 in the same folder, with `mcp-no-resources.json` beside it naming the servers that list no resources now; what a server runs is never shown to the first mate or a crewmate.
 
+## Game tools
+
+Settings offers eight game tools in a row of their own beside the MCP picks,
+each an MCP server like any other (`GAME_TOOLS`,
+`src/shared/gameTools.ts`):
+Unity,
+Unreal Engine,
+Godot,
+Blender,
+PixelLab,
+Tripo,
+ElevenLabs and Meshy.
+Each entry names what the server runs and how its button starts it.
+Tripo and Meshy connect at once, and their sign-in opens in the browser.
+PixelLab and ElevenLabs open the form with a Key field for the person's own account; PixelLab's key goes with each request ("A key for a web address") and ElevenLabs' goes in its program's variable.
+Unity,
+Unreal Engine,
+Godot and Blender open the form filled in with a line on what to have ready;
+a line that still holds a `<…>` word opens with that field focused,
+and Connect waits until the person's own folder replaces it.
+The engines and Blender are installed by the person, and HeyGM only starts or reaches the server that works with them.
+A program's version is pinned in its line where a package runner fetches it, so an update is a change to the entry.
+A server the person added by hand is the same tool when its address or a package its line names is the entry's (`gameToolOf`), so it follows the same rules.
+An entry's `startsOff` tools are switched off once, when the server is added: PixelLab's deletions, ElevenLabs' phone calls and voice copying, and the Godot tool that edits other AI apps' settings.
+The person switches them on in the row.
+
+## Paid actions
+
+A call that may charge the person's account is a paid action (`paid` on the action).
+An entry of `GAME_TOOLS` with `paid` lists its tools that cost nothing,
+and every other tool of that server counts as paid,
+one the server adds later included,
+since a server's own marks do not say what costs money:
+ElevenLabs marks its paid tools read-only.
+A paid action asks unless the person's limit for paid jobs lets it go, and its card says it may use credits or cost money.
+The one place that decides it is `cover` (`src/core/yeses/outsideYeses.ts`), before any saved yes, group rule or screen, and after the crew's mode, so under Ask first every paid call asks.
+
+A crewmate's paid call goes without a card where the app knows its price and `paidJobAsks` lets that price go (`src/shared/paidJobs.ts`; `docs/game-assets.md`, "Paid jobs").
+`paid.jobs` on the entry reads what a call buys from its input: ElevenLabs' speech by its characters, its sound effects by their seconds, and its music by the length the call names.
+Every other paid tool, and a call whose input leaves the amount open, has no known price and asks.
+What a task spends that way since the person's last yes adds up in `paid-spend.json`,
+0600 beside `mcp.json` (`PaidLimit`,
+`src/core/integrations/paidLimit.ts`),
+so many small calls ask once they pass the limit together,
+and an unreadable file asks.
+A call counts before it runs, whatever it then answers.
+The first mate's and a panel's paid calls always ask, since neither has a task to add them up in.
+The answer tells the crewmate the price to report, and the audit stream names the approval `none` for such a call, since no yes let it go.
+
+Its card offers only Only this time and Not now,
+Settings shows a Costs credits badge with a rule that cannot be pressed,
+a group press leaves it out,
+and a request to ask ahead for one is refused on its row.
+Its signature carries the mark, so an Always allow saved before a tool counted as paid covers nothing.
+The crew reads beside the action that it says the likely cost in its reason and does not repeat a call whose outcome it does not know.
+HeyGM shows no price of its own: the services answer prices in their own credits, and the crew says when it cannot tell.
+
 ## MCP servers that sign in
 
 A server at an address that answers 401 with a `WWW-Authenticate` challenge asks for a sign-in, made the way the MCP authorization rules describe (`signIn.ts`).
@@ -518,6 +575,15 @@ Who a sign-in is, when the service names it (X's @handle), is kept in `mcp-sign-
 A sign-in whose server is gone is forgotten at launch, only when both files read whole.
 Answers and event summaries from a server at an address reach agents fenced as data from outside (`mcp-data`, "Data from outside"), kept for no days, so a read ties no conversation or panel to another kind's deletion; a program's stay unfenced.
 An older build reads `mcp.json` as before and still lists the server; its requests are refused until it signs in, which it cannot.
+
+### A key for a web address
+
+A server that takes a fixed key with each request, in place of a sign-in, is added with that key from the form (`key` on `inf:integrations:add`, the `mcp-web-key` change; `webKeys.ts`).
+The key is a hidden Secrets entry labelled "<name>: key", and `mcp-web-keys.json`, 0600 beside `mcp.json`, names which entry each server takes and holds no key.
+The `mcp-web-key` broker adds it as `Authorization: Bearer` inside Secrets, only to the server's own origin and through the same guarded fetch as any address.
+An addition that fails forgets the key, and removing the server forgets it too.
+A server that answers the key with 401 shows that the key was refused; the person removes the server and adds it again with a new key.
+A home without this change offers no Key field.
 
 ## Slack
 
@@ -1141,6 +1207,10 @@ A panel's manifest naming the retired `net` or `secrets` is refused, saying to n
 
 ## Tests
 
+`src/shared/gameTools.test.ts` holds which servers are game tools and which of their tools cost money or start off;
+`src/core/integrations/paidActions.test.ts` holds a paid action asking whatever is saved,
+and `src/core/integrations/providers/mcp/webKeys.test.ts` a web address's key.
+`tests/e2e/integrations-game-tools.spec.ts` opens the game tools' buttons by keys and sees a paid action with no Always allow, on a stand-in server.
 `src/core/integrations/service.test.ts` holds the view drawn from the github.com sign-in, settings that hold across a restart, a paused integration refusing, removal signing out, reserved names while signed out, automatic repairs and their explanations, custom names, case-insensitive conflicts and name-size boundaries, and a sign-in whose page never comes back ending at its limit with words saying it timed out.
 Its INF-950 cases exercise missing reasons, all three choices, grants across restart, existing-connection defaults, Off, account and tool changes, and honest unknown outcomes without a card.
 Transport tests explicitly choose Always allowed for their read fixtures; they do not assume reads bypass approval, and Google's tests that follow a change's card set its changes to Asks you first (`askChanges`, `tests/helpers/integrationApprovals.ts`).

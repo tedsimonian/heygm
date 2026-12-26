@@ -69,6 +69,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.
 - `programs.md`: programs, tasks whose steps a script decides.
 - `runbooks.md`: runbooks, the bundled guidance root, typed crew reach, skill precedence and switches.
+- `story.md`: a game's story: its pages, the person's approvals, what helpers read and the model that writes.
 - `lessons.md`: the teach kind, the lessons guide, learner and progress files and the lesson card.
 - `knowledge.md`: what the captain keeps for later work: personal context and saved references.
 - `personal-resources.md`: the personal instructions and skills switch.
@@ -79,6 +80,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
+- `playtest.md`: game tests on the person's computer, their permission and the engine check.
 - `files.md`: files on another computer, the files command and how a copy travels.
 - `leftover-programs.md`: programs a task leaves running, registered stops and ending them at a task's close.
 - `fseventsd.md`: Mac file change service readings, consent to restart, the opt-in automatic restart and session recovery.
@@ -109,6 +111,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `first-launch.md`: the first launch.
+- `game-path.md`: the path from an idea to a released game, its questions, the engine step and the files it keeps.
 - `translucent-window.md`: the translucent window and what stays opaque.
 - `fonts.md`: the font choice and how it reaches every view and frame.
 - `themes.md`: color themes, how six colors become every token with readability floors, and how a theme reaches the window and its frames.
@@ -134,6 +137,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `antigravity-client.md`: crewmates, never the first mate, on a Google AI plan through the Antigravity program the person installed: its sign-in, Google's terms, models and allowance.
 - `codex-client.md`: using a saved Codex reset through the Codex CLI the person installed.
 - `web-search.md`: the Web search list, which source a crewmate's search uses, and what each source receives.
+- `game-assets.md`: a game's art and sound: the asset folder, the checks, license rules, the limit for paid jobs and the import into engines.
 - `image-generation.md`: the Image generation list, which crewmate is served `generate_image`, and what one picture sends to OpenAI through a Codex plan or to xAI through a Grok subscription.
 - `account-evaluation.md`: signed-in account evaluations, a developer tool.
 

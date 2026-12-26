@@ -106,6 +106,8 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { EngineChoice, GameWay } from "./game/answers";
+import type { EngineHere, GameListing, GameView, PathChange } from "./game/path";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -144,6 +146,7 @@ import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
 import type { UpdateAsked } from "./ownWindow";
+import type { PaidJobLimit } from "./paidJobs";
 import type {
   PanelIntegrationsRequest,
   PanelIntegrationsResponse,
@@ -157,6 +160,7 @@ import type {
 import type { PanelMounts } from "./personal/mounts";
 import type { OffPanel, PanelRemoveAnswer } from "./personal/panelRemoval";
 import type { ComputerDirected } from "./placement";
+import type { PlaytestApi } from "./playtest";
 import type { MediatedFetchCall, MediatedFetchResult } from "./plugins/fetch";
 import type { FrameMountAnswer, FrameMountRequest } from "./plugins/frameDocument";
 import type {
@@ -217,6 +221,7 @@ import type {
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
+import type { StoryApi } from "./story/storyApi";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
 import type { TagSuggestionRequest, TagSuggestionResult } from "./tagSuggestion";
@@ -503,6 +508,17 @@ export type FirstmateApi = {
     removeKept: (id: string) => Promise<KeptRemoveResult>;
     /** Takes a kept job off the list without running its remove; it may still run there. */
     forgetKept: (id: string) => Promise<{ id: string }>;
+  };
+  /** The path from an idea to a finished game (docs/game-path.md). */
+  game: {
+    list: () => Promise<GameListing[]>;
+    open: (repoId: string) => Promise<GameView>;
+    start: (repoId: string, spec: { name: string; way: GameWay }) => Promise<GameView>;
+    change: (repoId: string, change: PathChange) => Promise<GameView>;
+    /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
+    addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
+    /** Whether an engine is on the first mate's computer; it starts nothing. */
+    engineHere: (choice: EngineChoice) => Promise<EngineHere>;
   };
   repos: {
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;
@@ -1178,6 +1194,9 @@ export type FirstmateApi = {
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;
+    /** When a paid art, sound or voice job asks first (docs/game-assets.md). */
+    getPaidJobLimit: () => Promise<PaidJobLimit>;
+    setPaidJobLimit: (limit: PaidJobLimit) => Promise<PaidJobLimit>;
     /** The Image generation list (docs/image-generation.md). */
     getImageGeneration: () => Promise<ImageGenerationView>;
     setImageGeneration: (row: ImageGenerationRow, allowed: boolean) => Promise<ImageGenerationView>;
@@ -1308,6 +1327,8 @@ export type FirstmateApi = {
   listings: {
     get: (fresh?: boolean) => Promise<ListingsView>;
   };
+  /** Game tests on the first mate's computer (docs/playtest.md): each answer is the whole view. */
+  playtest: PlaytestApi;
   /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
   star: {
     get: () => Promise<StarView>;
@@ -1392,6 +1413,7 @@ export type FirstmateApi = {
      */
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
   };
+  story: StoryApi;
   voice: {
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;

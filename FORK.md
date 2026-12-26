@@ -13,21 +13,41 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
+- **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
+- **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
+- **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.
+- **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money ask first, unless a listed price fits the person's limit for paid jobs (`docs/integrations.md`, "Game tools" and "Paid actions").
 
 ## Not changed yet
 
-- The app icon and logo, and the pictures in `docs-site/` and `resources/readme/`, are still the original ones. They must be replaced before any public download.
+- The pictures in `docs-site/` and `resources/readme/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
 - The words "first mate", "crewmate" and "captain".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
 ## Tests that still fail
 
-Only part of the full test set has been run on HeyGM so far. In that part, these fail:
+Some tests make a file or folder unreadable, then check what the app does. The root user can read everything, so these fail when tests run as root, here and in the original. Run tests as an ordinary user to avoid this. Files with such tests include:
 
-- `tests/contributor-agreement.test.ts`, one test in `tests/outside-intake.test.ts` and two in `tests/release-announce.test.ts` test the original project's agreement, security address and X posts, which HeyGM does not use.
-- One test each in `src/core/session/stagedPlugins.test.ts` and `src/core/runbooks/runbooks.test.ts` fail when run as the root user. They fail the same way in the original.
+- `src/core/claude/claudeFolderMove.test.ts` and `claudeRollingSession.test.ts`
+- `src/core/crewReportFiles.test.ts` and `overflow.test.ts`
+- `src/core/integrations/savedOutsideData.test.ts`
+- `src/core/homeMove/handOverJournal.test.ts` and `outsideWordsSetAside.test.ts`
+- `src/core/placed/loadLine.test.ts`, `loadLine.stopped.test.ts` and `schedulerSwitches.test.ts`
+- `src/core/runbooks/runbooks.test.ts`
+- `src/core/secrets/taskUsesElsewhere.test.ts`
+- `src/core/session/stagedPlugins.test.ts`
+- `src/main/linkCommand.test.ts`, `runCommand.test.ts` and `startAtBoot.test.ts`
+
+These fail the same way on the original in our Linux container:
+
+- One test each in `src/core/pi/modelRuntime.test.ts` and `src/core/models/accountStore.test.ts`.
+- `card-block-copy.test.ts`, `card-head-narrow.test.tsx`, `crew-under-rail.test.tsx`, `language-window.test.tsx` and `thread-settings-caret.test.tsx` in `tests/browser/`.
+- `tests/e2e/card-minimize.spec.ts`, which never finishes there.
+
+The quick tests and the `tests/browser/` tests have each run once in full. Of the real-window tests in `tests/e2e/`, 12 of about 600 files have run.
 
 ## How to change the look
 

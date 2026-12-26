@@ -363,6 +363,7 @@ export class CrewToolHooks {
             onReadConversation: (input: ConversationWindowInput) => this.readConversation(input),
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
+            ...this.storyHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -432,6 +433,7 @@ export class CrewToolHooks {
       secrets,
       stops,
       feedback,
+      assets,
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
@@ -473,6 +475,8 @@ export class CrewToolHooks {
     const taskStops = stops?.forTask(task.id);
     // Every crewmate here can draft a /feedback report (docs/feedback.md).
     const taskFeedback = feedback?.forTask(task.id);
+    // Every crewmate here can keep a game's art and sound (docs/game-assets.md).
+    const taskAssets = assets?.forTask(task.id);
     if (
       !browserRoute &&
       !reach &&
@@ -480,7 +484,8 @@ export class CrewToolHooks {
       !otherFiles &&
       !secretRequests &&
       !taskStops &&
-      !taskFeedback
+      !taskFeedback &&
+      !taskAssets
     )
       return {};
     return {
@@ -499,6 +504,7 @@ export class CrewToolHooks {
         ...(secretRequests ? { secrets: secretRequests } : {}),
         ...(taskStops ? { stops: taskStops } : {}),
         ...(taskFeedback ? { feedback: taskFeedback } : {}),
+        ...(taskAssets ? { assets: taskAssets } : {}),
       }),
     };
   }
@@ -620,6 +626,28 @@ export class CrewToolHooks {
           : undefined,
       ),
     };
+  }
+
+  /**
+   * The project's approved story (docs/story.md), read here for a crewmate
+   * on this computer; a computer that runs work does not ask for it yet.
+   */
+  private storyHooks(task: TaskRuntime, machine: string): Pick<CrewmateSpec, "story"> {
+    const { story } = this.core.options;
+    const projectId = this.storyProject(task.id, machine);
+    if (!story || !projectId) return {};
+    return { story: (input) => story.answer({ projectId, taskId: task.id }, input) };
+  }
+
+  /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */
+  approvedStoryPages(taskId: string): number {
+    const projectId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
+    return projectId ? (this.core.options.story?.approvedCount(projectId) ?? 0) : 0;
+  }
+
+  /** The project whose story a task's crewmate can read, from this computer alone. */
+  private storyProject(taskId: string, machine: string): string | null | undefined {
+    return machine === LOCAL_MACHINE_ID ? this.core.options.tasks.get(taskId)?.repoId : null;
   }
 
   /**

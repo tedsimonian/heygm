@@ -1291,6 +1291,35 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     // One page's rounds, each read with its card and answer, in one message to the window.
     CONVERSATION_PAGE_MAX: physical("refused by the channel; read the next page from the last round"),
   },
+  "src/core/gameAssets/assetFacts.ts": {
+    PIXELS_READ_MAX: physical(
+      "past 40 million pixels only the header is read, and the check says the pixels were not; the crewmate splits the sheet or looks at it",
+    ),
+  },
+  "src/core/gameAssets/checks.ts": {
+    ASSET_BYTES_MAX: physical(
+      "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
+    ),
+  },
+  "src/core/gameAssets/packs.ts": {
+    PACK_FILES_MAX: physical(
+      "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the crewmate scans one folder inside at a time",
+    ),
+  },
+  "src/shared/paidJobs.ts": {
+    PAID_JOB_LIMIT_DEFAULT_USD: {
+      rests: "consent",
+      way: "the crewmate asks before the job; the captain says yes, or changes the limit in Settings",
+    },
+    PAID_JOB_LIMIT_MAX_USD: {
+      rests: "consent",
+      way: "Settings keeps the last amount; the captain turns the limit off instead",
+    },
+    DEFAULT_PAID_JOB_LIMIT: {
+      rests: "consent",
+      way: "the crewmate asks before the job; the captain says yes, or changes the limit in Settings",
+    },
+  },
   "src/shared/costLimit.ts": {
     // The captain chose $50 on INF-3112's plan, drawn from their own ledger.
     COST_LIMIT_DEFAULT_USD: {
@@ -1617,6 +1646,64 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/silence/record.ts": {
     UNTOLD_MAX: physical(
       "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
+    ),
+  },
+  // The game's saved answers and pictures (docs/game-path.md); the answers cross
+  // to the window whole on every read.
+  "src/core/game/gamePaths.ts": {
+    JOURNEY_MAX_BYTES: physical(
+      "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",
+    ),
+    PICTURE_MAX_BYTES: physical(
+      "a picture over 50 MiB is refused in words; the person adds a smaller copy",
+    ),
+  },
+  "src/shared/game/answers.ts": {
+    GAME_LANGUAGES_MAX: physical(
+      "the 61st language is refused; the person names the rest to the GM, who can write them in the game's own pages",
+    ),
+    GAME_PITCH_MAX: physical(
+      "the field stops taking letters; the person writes the longer idea in the game's own pages or tells the GM",
+    ),
+  },
+  "src/shared/game/path.ts": {
+    GAME_PICTURES_MAX: physical(
+      "the 41st picture is refused in words; the person removes one, or keeps the rest in the game's own folder",
+    ),
+    GAME_NAME_MAX: physical("a longer name is refused; the person shortens it"),
+  },
+  // A game prints as much as it likes; its log is held in memory while it is played.
+  "src/core/playtest/logLines.ts": {
+    LINE_MAX: physical(
+      "a longer line keeps its first 2,000 characters in game.log; the crew has the game print the rest on lines of its own",
+    ),
+  },
+  // One game is played at a time on a computer, and a run holds its pictures in
+  // memory until it ends (docs/playtest.md, "The runner").
+  "src/shared/playtest.ts": {
+    PLAY_MAX_MS: physical(
+      "a plan whose steps and waits last longer is refused, saying so; the crew splits it into several plans",
+    ),
+  },
+  "src/shared/story/pack.ts": {
+    PACK_LIMIT: physical(
+      "the answer ends by naming each approved page it left out, and the reader asks for those by name",
+    ),
+    PAGE_LIMIT: physical(
+      "the page is cut and says how much is missing; asked for alone, it reads more",
+    ),
+    ALONE_LIMIT: physical(
+      "the page is cut and says how much is missing, so the person can split a scene that long",
+    ),
+  },
+  "src/shared/story/path.ts": {
+    WALK_LIMIT: physical(
+      "the reader is told that other values may be possible, and no scene is called unreachable",
+    ),
+  },
+  "src/shared/story/types.ts": {
+    STORY_LIMITS: physical(
+      "a page past a size is refused as it saves, and the words stay on the screen to split in two pages",
     ),
   },
 };

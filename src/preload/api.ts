@@ -252,6 +252,19 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       removeKept: (id) => invoke("inf:automation:kept-remove", id),
       forgetKept: (id) => invoke("inf:automation:kept-forget", id),
     },
+    game: {
+      list: () => invoke("inf:game:list"),
+      open: (repoId) => readableRequest("inf:game:open", () => invoke("inf:game:open", repoId)),
+      start: (repoId, spec) =>
+        readableRequest("inf:game:start", () => invoke("inf:game:start", repoId, spec)),
+      change: (repoId, change) =>
+        readableRequest("inf:game:change", () => invoke("inf:game:change", repoId, change)),
+      addPicture: (repoId, path, mine) =>
+        readableRequest("inf:game:add-picture", () =>
+          invoke("inf:game:add-picture", repoId, path, mine),
+        ),
+      engineHere: (choice) => invoke("inf:game:engine-here", choice),
+    },
     repos: {
       setup: (spec, accounts) =>
         readableRequest("inf:repos:setup", () =>
@@ -693,6 +706,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
       getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
       setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
+      getPaidJobLimit: () => invoke("inf:settings:paid-job-limit:get"),
+      setPaidJobLimit: (limit) => invoke("inf:settings:paid-job-limit:set", limit),
       getImageGeneration: () => invoke("inf:settings:image-generation:get"),
       setImageGeneration: (row, allowed) =>
         invoke("inf:settings:image-generation:set", row, allowed),
@@ -827,6 +842,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     listings: {
       get: (fresh = false) => invoke("inf:settings:listings:get", fresh),
     },
+    playtest: {
+      get: () => invoke("inf:playtest:get"),
+      look: (may) => invoke("inf:playtest:look", may),
+      place: (engine, folder) => invoke("inf:playtest:place", engine, folder),
+      answer: (ask, answer) => invoke("inf:playtest:answer", ask, answer),
+      forget: (game) => invoke("inf:playtest:forget", game),
+      onChanged: (listener) => subscribe("inf:playtest:changed", listener),
+    },
     star: {
       get: () => invoke("inf:star:get"),
     },
@@ -895,6 +918,21 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     knowledge: {
       enabled: () => invoke("inf:knowledge:enabled"),
+    },
+    story: {
+      shelf: () => invoke("inf:story:shelf"),
+      book: (projectId) => invoke("inf:story:book", projectId),
+      saveOutline: (save) => invoke("inf:story:outline:save", save),
+      savePage: (save) => invoke("inf:story:page:save", save),
+      approve: (page) => invoke("inf:story:page:approve", page),
+      remove: (page) => invoke("inf:story:page:remove", page),
+      answerSuggestion: (answer) => invoke("inf:story:suggestion:answer", answer),
+      write: (ask, untitled) => invoke("inf:story:write", ask, untitled),
+      check: (pageId) => invoke("inf:story:check", pageId),
+      sayOnPurpose: (said) => invoke("inf:story:on-purpose", said),
+      writer: () => invoke("inf:story:writer:get"),
+      setWriter: (model) => invoke("inf:story:writer:set", model),
+      onChange: (listener) => subscribe("inf:story:changed", () => listener()),
     },
     voice: {
       status: () => invoke("inf:voice:status"),

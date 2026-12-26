@@ -147,6 +147,14 @@ const IntegrationActionLine = memo(function IntegrationActionLine({
               <Badge tone="danger">{m.settingsIntegrationsDestructive()}</Badge>
             </span>
           )}
+          {action.paid && (
+            <span
+              className="fm-integrations-action-paid"
+              data-integration-action-paid={action.name}
+            >
+              <Badge tone="warn">{m.settingsIntegrationsPaid()}</Badge>
+            </span>
+          )}
           {action.blocked && (
             <span
               className="fm-integrations-action-blocked"

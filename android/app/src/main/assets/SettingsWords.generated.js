@@ -17179,6 +17179,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Formal verification`;
   }
+  function settingsRunbookGameAssetsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيفية العثور على رسوم اللعبة وأصواتها وإنشائها وفحصها ونسبها إلى أصحابها، وذكر السعر قبل أي عمل مدفوع.`;
+      case "cs":
+        return `Jak najít, vytvořit, zkontrolovat a uvést autory grafiky a zvuku hry a říct cenu před placenou prací.`;
+      case "de":
+        return `Wie man Grafik und Ton eines Spiels findet, erstellt, prüft und die Urheber nennt, und den Preis vor einem bezahlten Auftrag nennt.`;
+      case "es":
+        return `Cómo encontrar, crear, revisar y acreditar el arte y el sonido de un juego, y decir el precio antes de un trabajo de pago.`;
+      case "fr":
+        return `Comment trouver, créer, vérifier et créditer les graphismes et les sons d’un jeu, et annoncer le prix avant un travail payant.`;
+      case "ja":
+        return `ゲームのアートとサウンドを探し、作り、確認し、クレジットを付ける方法。有料の作業の前に価格を伝えます。`;
+      case "ko":
+        return `게임의 아트와 사운드를 찾고, 만들고, 확인하고, 출처를 밝히는 방법이에요. 유료 작업 전에 가격을 알려요.`;
+      case "pl":
+        return `Jak znaleźć, stworzyć, sprawdzić i podpisać grafikę i dźwięk gry oraz podać cenę przed płatnym zleceniem.`;
+      case "pt-BR":
+        return `Como encontrar, criar, verificar e creditar a arte e o som de um jogo, e dizer o preço antes de um trabalho pago.`;
+      case "ru":
+        return `Как находить, создавать и проверять графику и звук игры, указывать авторов и называть цену перед платной работой.`;
+      case "vi":
+        return `Cách tìm, tạo, kiểm tra và ghi công hình ảnh, âm thanh của trò chơi, và báo giá trước một việc trả phí.`;
+      case "zh-Hans":
+        return `如何寻找、制作、检查游戏的美术与声音并注明来源，以及在付费制作前说明价格。`;
+      case "zh-Hant":
+        return `如何尋找、製作、檢查遊戲的美術與聲音並註明來源，以及在付費製作前說明價格。`;
+      case "en-XA":
+        return `[Ĥöŵ ţö ƒîñð, ɱáķé, çĥéçķ áñð çŕéðîţ á ĝáɱé'š áŕţ áñð šöûñð, áñð šáý ţĥé þŕîçé ƀéƒöŕé á þáîð ĵöƀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How to find, make, check and credit a game's art and sound, and say the price before a paid job.‬`;
+    }
+    return `How to find, make, check and credit a game's art and sound, and say the price before a paid job.`;
+  }
+  function settingsRunbookGameAssetsName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسوم اللعبة وأصواتها`;
+      case "cs":
+        return `Grafika a zvuk hry`;
+      case "de":
+        return `Spielgrafik und Ton`;
+      case "es":
+        return `Arte y sonido del juego`;
+      case "fr":
+        return `Graphismes et sons du jeu`;
+      case "ja":
+        return `ゲームのアートとサウンド`;
+      case "ko":
+        return `게임 아트와 사운드`;
+      case "pl":
+        return `Grafika i dźwięk gry`;
+      case "pt-BR":
+        return `Arte e som do jogo`;
+      case "ru":
+        return `Графика и звук игры`;
+      case "vi":
+        return `Hình ảnh và âm thanh trò chơi`;
+      case "zh-Hans":
+        return `游戏美术与声音`;
+      case "zh-Hant":
+        return `遊戲美術與聲音`;
+      case "en-XA":
+        return `[Ĝáɱé áŕţ áñð šöûñð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Game art and sound‬`;
+    }
+    return `Game art and sound`;
+  }
   function settingsRunbookGameCraftDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -27689,6 +27759,12 @@ ${events}` : prompt;
        */
       mcpOwnApps: literal(true).optional(),
       /**
+       * The first mate's computer takes a key for an MCP server at an address
+       * (the `mcp-web-key` contract change), so Settings → Integrations offers
+       * the game tools that need one (docs/integrations.md, "Game tools").
+       */
+      mcpWebKeys: literal(true).optional(),
+      /**
        * The first mate's computer knows X's row (the `x-integration` contract
        * change), so Settings → Integrations offers X's setup and a kept app
        * (docs/integrations.md, "X").
@@ -30676,6 +30752,10 @@ ${events}` : prompt;
     "game-craft": {
       name: settingsRunbookGameCraftName,
       description: settingsRunbookGameCraftDescription
+    },
+    "game-assets": {
+      name: settingsRunbookGameAssetsName,
+      description: settingsRunbookGameAssetsDescription
     },
     heartbeat: {
       name: settingsRunbookHeartbeatName,

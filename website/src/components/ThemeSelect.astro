@@ -1,0 +1,69 @@
+---
+// One button that switches between light and dark. Until someone presses it, the page follows their computer.
+import { Icon } from '@astrojs/starlight/components';
+
+const { t } = Astro.locals;
+---
+
+<theme-button data-to-light={t('theme.toLight')} data-to-dark={t('theme.toDark')}>
+	<button type="button" aria-label={t('theme.toLight')} title={t('theme.toLight')}>
+		<Icon name="sun" class="sun" size="1.25rem" />
+		<Icon name="moon" class="moon" size="1.25rem" />
+	</button>
+</theme-button>
+
+<style>
+	button {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--sl-color-gray-1);
+		cursor: pointer;
+	}
+	button:hover {
+		background: var(--sl-color-gray-5);
+		color: var(--sl-color-white);
+	}
+	:global([data-theme='light']) .sun,
+	:global([data-theme='dark']) .moon {
+		display: none;
+	}
+</style>
+
+<script>
+	const root = document.documentElement;
+	// Starlight reads the same name when a page opens, so the choice stays from page to page.
+	const storageKey = 'starlight-theme';
+	const systemLight = matchMedia('(prefers-color-scheme: light)');
+
+	function show(theme: string) {
+		root.dataset.theme = theme;
+		document.querySelectorAll<HTMLElement>('theme-button').forEach((el) => {
+			const label = (theme === 'light' ? el.dataset.toDark : el.dataset.toLight) ?? '';
+			const button = el.querySelector('button');
+			button?.setAttribute('aria-label', label);
+			button?.setAttribute('title', label);
+		});
+	}
+
+	systemLight.addEventListener('change', () => {
+		if (!localStorage.getItem(storageKey)) show(systemLight.matches ? 'light' : 'dark');
+	});
+
+	class ThemeButton extends HTMLElement {
+		connectedCallback() {
+			show(root.dataset.theme ?? 'dark');
+			this.querySelector('button')?.addEventListener('click', () => {
+				const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+				localStorage.setItem(storageKey, next);
+				show(next);
+			});
+		}
+	}
+	customElements.define('theme-button', ThemeButton);
+</script>

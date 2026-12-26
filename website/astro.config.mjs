@@ -21,6 +21,12 @@ export default defineConfig({
 	site,
 	base: base || '/',
 	trailingSlash: 'always',
+	// Old addresses of pages that moved
+	redirects: {
+		'/journey/decide/': '/journey/try/',
+		'/journey/prove/': '/journey/make/',
+		'/journey/finish/': '/journey/release/',
+	},
 	integrations: [
 		starlight({
 			title: name,
@@ -28,14 +34,17 @@ export default defineConfig({
 			locales: languages,
 			favicon: '/favicon.svg',
 			customCss: [
-				'@fontsource-variable/gabarito',
-				'@fontsource-variable/nunito-sans',
-				'./src/styles/overworld.css',
+				'@fontsource-variable/onest',
+				'@fontsource/pixelify-sans/600.css',
+				'./src/look/look.css',
+				'./src/styles/site.css',
 			],
 			components: {
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
 				SocialIcons: './src/components/SiteLinks.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			sidebar: [
 				{
@@ -44,7 +53,7 @@ export default defineConfig({
 				},
 				{
 					...heading('menu.journey'),
-					items: ['journey', 'journey/decide', 'journey/prove', 'journey/finish', 'journey/levels'],
+					items: ['journey', 'journey/try', 'journey/make', 'journey/release', 'journey/levels'],
 				},
 				{
 					...heading('menu.make'),

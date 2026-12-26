@@ -8,6 +8,7 @@ import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
+import { openGamePath } from "../game/gamePathStore";
 import { CoveredCall } from "./CoveredCall";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
@@ -30,6 +31,17 @@ const Ico = {
     <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
       <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
       <circle cx="12" cy="12" r="3" />
+    </svg>
+  ),
+  // The path from an idea to a finished game: Lucide flag.
+  flag: (
+    <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
+    </svg>
+  ),
+  book: (
+    <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
     </svg>
   ),
   back: (
@@ -64,9 +76,10 @@ const Ico = {
 
 export type TopBarProps = {
   view: ShellView;
+  onStory: () => void;
   onSettings: () => void;
   onBack: () => void;
-  /** Ref target for initial focus when settings opens. */
+  /** Ref target for initial focus when Settings or the story opens. */
   backButtonRef?: React.Ref<HTMLButtonElement>;
 };
 
@@ -196,9 +209,10 @@ function WindowControls() {
   );
 }
 
-export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps) {
+export function TopBar({ view, onStory, onSettings, onBack, backButtonRef }: TopBarProps) {
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const settingsKeys = useCommandKeys("settings.open");
+  const storyKeys = useCommandKeys("story.open");
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
@@ -249,7 +263,7 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           maxWidth: startRoom ?? undefined,
         }}
       >
-        {view === "settings" && (
+        {view !== "home" && (
           <IconButton
             label={m.shellTopBarBack()}
             {...fixedKeys("Escape")}
@@ -260,31 +274,50 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
             {Ico.back}
           </IconButton>
         )}
-        {view === "settings" && (
+        {view !== "home" && (
           <span style={{ fontSize: "var(--text-base)", color: "var(--fg-1)", fontWeight: 500 }}>
-            {m.shellTopBarSettings()}
+            {view === "game"
+              ? m.gameTitle()
+              : view === "story"
+                ? m.storyTitle()
+                : m.shellTopBarSettings()}
           </span>
         )}
         {/* Which first mate the window shows, and the switcher while several are kept (docs/view.md). */}
-        {view !== "settings" && <FirstMateLine />}
+        {view === "home" && <FirstMateLine />}
         {/* The work notice put away with Not now, which reopens it (WorkSetupNotice). */}
-        {view !== "settings" && <WorkSetupLine style={noDrag} />}
+        {view === "home" && <WorkSetupLine style={noDrag} />}
       </div>
       {/* The project pill, centred: focus the window on one project (docs/project-focus.md). */}
-      {view !== "settings" && <ProjectFocusControl room={room} />}
+      {view === "home" && <ProjectFocusControl room={room} />}
       <div
         ref={endRef}
         style={{ display: "flex", alignItems: "center", gap: 6 }}
         data-topbar-actions
       >
         {/* In December, Wrapped's door, first in the group (docs/usage.md, "The December door"). */}
-        <WrappedDoor style={noDrag} hidden={view === "settings"} />
+        <WrappedDoor style={noDrag} hidden={view !== "home"} />
         <UpdateIndicator />
-        {view !== "settings" && <ReducedMotionIndicator />}
+        {view === "home" && <ReducedMotionIndicator />}
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
-        <CoveredCall style={noDrag} covered={view === "settings"} />
-        {view !== "settings" && <AmbientSoundControl />}
-        {view !== "settings" && (
+        <CoveredCall style={noDrag} covered={view !== "home"} />
+        {view === "home" && (
+          <IconButton
+            label={m.gameOpenPath()}
+            onClick={openGamePath}
+            style={noDrag}
+            data-open-game-path=""
+          >
+            {Ico.flag}
+          </IconButton>
+        )}
+        {view === "home" && (
+          <IconButton label={m.storyTitle()} onClick={onStory} style={noDrag} {...storyKeys}>
+            {Ico.book}
+          </IconButton>
+        )}
+        {(view === "home" || view === "game") && <AmbientSoundControl />}
+        {(view === "home" || view === "game") && (
           <IconButton
             label={m.shellTopBarSettings()}
             onClick={onSettings}

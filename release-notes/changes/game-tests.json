@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-tests",
+      "kind": "feature",
+      "title": "HeyGM can find your game engines and ask before testing a game",
+      "body": "Settings → General has a new Game tests section. Turn on Look for game engines and HeyGM lists the engines it finds on your computer, with a link to the maker's download page for each one it does not. Before HeyGM plays a game to test it, it asks you first: Not now, Test, or Test and don't ask again for this game. Web games and Linux games are tested out of sight, so your screen and keyboard stay yours. The same section lists the latest results.",
+      "area": "settings",
+      "noPicture": "A release review takes the Game tests section and its question if this becomes a highlight.",
+      "noDocsSite": "The website's pages for game tests come with the feature that starts them from a conversation.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

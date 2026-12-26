@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "id": "story-pages",
+      "kind": "feature",
+      "title": "Write your game's story, and have everyone follow it",
+      "body": "The new Story screen keeps your characters, places, words, lore, secrets, chapters and scripts, all connected to each other. AI can suggest, and only you approve. Your GM and its helpers read the pages you approved before they build.",
+      "area": "tasks",
+      "noPicture": "Recorded on a branch; a release review takes one if this becomes a highlight.",
+      "noDocsSite": "The docs website of this fork is written on its own; docs/story.md describes the story.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "story-word-cards",
+      "kind": "feature",
+      "title": "Point at a story word to see what it is",
+      "body": "Names from your story are underlined as you write. Point at one, or press it in the list beside the page, to see who or what it is, what it is connected to and the scene it first appears in.",
+      "area": "tasks",
+      "noPicture": "Recorded on a branch; a release review takes one if this becomes a highlight.",
+      "noDocsSite": "The docs website of this fork is written on its own; docs/story.md describes the story.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "story-writing-model",
+      "kind": "feature",
+      "title": "Pick the AI model that writes your story",
+      "body": "In Settings → Intelligence, Story writing model lets you choose any model you have connected. Each one has its own voice, so try a few.",
+      "area": "settings",
+      "noPicture": "Recorded on a branch; a release review takes one if this becomes a highlight.",
+      "noDocsSite": "The docs website of this fork is written on its own; docs/story.md describes the story.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

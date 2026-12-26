@@ -973,6 +973,7 @@ cardHeadingBefore
 cardHeadingWhatChanged		
 cardHeadingWhy		
 cardIntegrationAskAccount	account	
+cardIntegrationAskPaid	place	
 cardKnowledgeConceptRef	id,title	
 cardKnowledgeFindingRef	id,title	
 cardKnowledgeRetired		
@@ -1667,6 +1668,8 @@ commandSettingsUsageWords
 commandSizeLarger		
 commandSizeReset		
 commandSizeSmaller		
+commandStoryOpen		
+commandStoryOpenWords		
 commandTaskCloseDone		
 commandTaskCloseDoneWords		
 commandTaskEditTags		
@@ -2632,6 +2635,282 @@ fseventsdTurnedOff	computer
 fseventsdTurnedOffTitle	computer	
 fseventsdTurningOff		
 fseventsdUnconfirmed		
+gameAndroidNote		
+gameArtistFree		
+gameArtistHelpers		
+gameArtistMe		
+gameArtistTitle		
+gameArtistWhy		
+gameAskHelp		
+gameBack		
+gameBuildPart		
+gameBuildTitle		
+gameBuildWhy		
+gameChangeAnswers		
+gameCheckDemo		
+gameCheckEngineChosen		
+gameCheckEngineReady		
+gameCheckEngineRuns		
+gameCheckExplained		
+gameCheckHelpLevel		
+gameCheckKind		
+gameCheckPart		
+gameCheckPictureOwners		
+gameCheckPitch		
+gameCheckPlan		
+gameCheckPlatforms		
+gameCheckRough		
+gameCheckStyle		
+gameConsoleNote		
+gameContinue		
+gameCreate		
+gameDemoTitle		
+gameDemoWhy		
+gameDoneMissing		
+gameDoneOk		
+gameDoneTitle		
+gameDoneUntested		
+gameDraftBuild	folder,name	
+gameDraftDemo	folder,name	
+gameDraftHelp	folder,name,question	
+gameDraftInstall	engine,name	
+gameDraftPlan	folder,name	
+gameDraftPolish	folder,name	
+gameDraftRough	folder,name	
+gameEngineAlso		
+gameEngineChosen		
+gameEngineClose		
+gameEngineNoFit		
+gameEngineNone		
+gameEngineNoneFits		
+gameEngineNoneSub		
+gameEngineOther		
+gameEngineOtherLabel		
+gameEngineOtherSub		
+gameEngineOwnWay		
+gameEnginePick		
+gameEnginePickSub	count	
+gameEngineTitle		
+gameEngineUse	engine	
+gameEngineWhy		
+gameFeatureBigWorld		
+gameFeatureManyUnits		
+gameFeatureMultiplayer		
+gameFeaturePhysics		
+gameFeatureStoryChoices		
+gameFeatureTopGraphics		
+gameFeaturesNone		
+gameFeaturesTitle		
+gameFeaturesWhy		
+gameFeelingCalm		
+gameFeelingCurious		
+gameFeelingMoved		
+gameFeelingPowerful		
+gameFeelingSilly		
+gameFeelingTense		
+gameFeelingsTitle		
+gameFeelingsWhy		
+gameFilesAt	folder	
+gameFolderRefused	path	
+gameGenreAction2d		
+gameGenreAction3d		
+gameGenrePuzzle2d		
+gameGenreRoguelike2d		
+gameGenreRpg2d		
+gameGenreSmall3d		
+gameGenreStory		
+gameGenreStrategy3d		
+gameGenreTitle		
+gameGenreWhy		
+gameGoOn	step	
+gameGoOnAnyway	step	
+gameHoursFew		
+gameHoursMany		
+gameHoursSome		
+gameHoursTitle		
+gameHoursWhy		
+gameIdea1		
+gameIdea2		
+gameIdea3		
+gameIdea4		
+gameIdea5		
+gameIdea6		
+gameIdea7		
+gameIdea8		
+gameIdea9		
+gameIdeasMore		
+gameIdeasShow		
+gameKeepGoing		
+gameLanguageNone		
+gameLanguageTitle		
+gameLanguageWhy		
+gameLevelComfortable		
+gameLevelLittle		
+gameLevelNever		
+gameLevelProfessional		
+gameLevelsAllNew		
+gameLevelsTitle		
+gameLevelsWhy		
+gameLiveWhy		
+gameLoadFailed		
+gameLook2d		
+gameLook3d		
+gameLookRealistic		
+gameLookTitle		
+gameLookWhy		
+gameLoopWhy		
+gameMissingNote		
+gameMultiplayerNote		
+gameMyPick		
+gameNameDefault		
+gameNameHint		
+gameNameLabel		
+gameNewTitle		
+gameNewWhy		
+gameNextPart		
+gameNotKept		
+gameNotSure		
+gameNoteConsole		
+gameNoteExperimental	place	
+gameNoteGenre		
+gameNoteGodotWeb		
+gameNoteHeavy		
+gameNoteLook		
+gameNoteNoTarget	place	
+gameNoteUsed		
+gameNoteWrapper	place	
+gameOpenPath		
+gameOpenPathWords		
+gameOwnPages	pages	
+gamePaletteCandy		
+gamePaletteDusk		
+gamePaletteForest		
+gamePaletteInk		
+gamePaletteTitle		
+gamePaletteWhy		
+gamePartEngine		
+gamePartLook		
+gamePartMood		
+gamePartRough		
+gamePartSize		
+gamePartYou		
+gamePathMissing		
+gamePathNewer		
+gamePathUnreadable		
+gamePickMany		
+gamePictureFailed		
+gamePictureGone		
+gamePictureKindRefused		
+gamePictureMine		
+gamePictureOther		
+gamePictureTooLarge		
+gamePicturesAddMine		
+gamePicturesAddOther		
+gamePicturesElsewhere		
+gamePicturesFull		
+gamePicturesTitle		
+gamePicturesWhy		
+gamePitchHint		
+gamePitchTitle		
+gamePitchWhy		
+gamePlanDemo		
+gamePlanTitle		
+gamePlanWhole		
+gamePlanWhy		
+gamePlatformAndroid		
+gamePlatformConsole		
+gamePlatformWeb		
+gamePlatformsTitle		
+gamePlatformsWhy		
+gamePlayedChange		
+gamePlayedNot		
+gamePlayedYes		
+gamePolishAsk		
+gamePolishTitle		
+gamePolishWhy		
+gameProblemNewer		
+gameProblemUnreadable		
+gameProjectGone		
+gamePurposeFun		
+gamePurposeLearn		
+gamePurposeSell		
+gamePurposeShow		
+gamePurposeTitle		
+gamePurposeWhy		
+gameQuestionOf	number,total	
+gameReadyAgain		
+gameReadyBrowser		
+gameReadyFound		
+gameReadyGet		
+gameReadyHave		
+gameReadyLooking		
+gameReadyMissing		
+gameReadyOther		
+gameReadyTeach		
+gameReadyTitle	engine	
+gameReadyUnknown		
+gameReasonEasy		
+gameReasonGenre	thing	
+gameReasonLevels		
+gameReasonSlow		
+gameReasonTargets	places	
+gameRetryHint		
+gameRetryTitle		
+gameRetryWhy		
+gameRoughBuild		
+gameRoughTitle		
+gameRoughWhy		
+gameRound	number	
+gameSaveFailed		
+gameSizeLarge		
+gameSizeMedium		
+gameSizeSmall		
+gameSizeTiny		
+gameSizeTitle		
+gameSizeWhy		
+gameSkillArt		
+gameSkillCode		
+gameSkillDesign		
+gameSkillRelease		
+gameSkip		
+gameSpeaksFirst	language	
+gameSpeaksMore		
+gameSpeaksPick		
+gameSpeaksTitle		
+gameSpeaksWhy		
+gameStartFailed		
+gameStateDone		
+gameStateLook		
+gameStateSkipped		
+gameStepBuild		
+gameStepDemo		
+gameStepIdea		
+gameStepOf	step,total	
+gameStepPlan		
+gameStepPolish		
+gameStepPrototype		
+gameStepRelease		
+gameStyleClay		
+gameStyleDrawn		
+gameStyleLowpoly		
+gameStylePaper		
+gameStylePixel		
+gameStyleRealistic		
+gameStyleShapes		
+gameStyleTitle		
+gameStyleToon		
+gameStyleWhy		
+gameTitle		
+gameWayExisting		
+gameWayHelp		
+gameWayIdea		
+gameWayPicture		
+gameWhole	step	
+gameWorkAgent		
+gameWorkCode		
+gameWorkTitle		
+gameWorkVisual		
+gameWorkWhy		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	
@@ -2776,6 +3055,11 @@ integrationsForgeSignInUseLabel	name
 integrationsForgeSignInUseReason	name	
 integrationsForgeSignInUseResult		
 integrationsForgeSignedIn	name	
+integrationsGameBlender		
+integrationsGameElevenLabs		
+integrationsGameGodot		
+integrationsGameUnity		
+integrationsGameUnreal		
 integrationsGoogleAccountGone		
 integrationsGoogleAccountTaken	account	
 integrationsGoogleAgentOn		
@@ -2855,11 +3139,19 @@ integrationsMcpGrantStale
 integrationsMcpGrantUpdateView		
 integrationsMcpHeld		
 integrationsMcpHeldDetail		
+integrationsMcpKey		
 integrationsMcpKeyGoneRemove	name	
 integrationsMcpKeyGoneSignIn	name	
+integrationsMcpKeyHint	name	
 integrationsMcpKeyLocked		
+integrationsMcpKeyNoSecrets	name	
 integrationsMcpKeyNotReady		
+integrationsMcpKeyOperation	name	
+integrationsMcpKeyReason	name	
+integrationsMcpKeyRefused	name	
+integrationsMcpKeyResult	name	
 integrationsMcpKeyUnreadable		
+integrationsMcpKeysUnreadable		
 integrationsMcpLoopbackRule		
 integrationsMcpLoopbackSignIn	host	
 integrationsMcpNameTooLong	max	
@@ -4722,6 +5014,36 @@ planStepCardUpNow
 planStepClosed		
 planStepCommand		
 planStepYou		
+playtestAllowed		
+playtestAskAct		
+playtestAskAgain		
+playtestAskAgainLabel	game	
+playtestAskAlways		
+playtestAskTitle	game	
+playtestAskWhat		
+playtestAskWhatText		
+playtestAskWork		
+playtestAskWorkText		
+playtestChooseFolder		
+playtestChooseLabel	engine	
+playtestCouldNotTell		
+playtestError		
+playtestFailed		
+playtestGet		
+playtestGetLabel	engine	
+playtestInstalled		
+playtestLatest		
+playtestLook		
+playtestLookAgain		
+playtestLookNote		
+playtestLooking		
+playtestMissing		
+playtestMissingCount	count	
+playtestNotTested		
+playtestPassed		
+playtestScreen		
+playtestScreenNote		
+playtestSection		
 policyAsksFirst		
 policyCareBound		
 policyHelper		
@@ -7416,13 +7738,16 @@ settingsIntegrationsDirectionYesesNote
 settingsIntegrationsFind		
 settingsIntegrationsFindNone		
 settingsIntegrationsFindPlaceholder		
+settingsIntegrationsGameTools		
 settingsIntegrationsGroupAddedLater	rule	
 settingsIntegrationsGroupAllDestructive		
+settingsIntegrationsGroupAllPaid		
 settingsIntegrationsGroupChanges		
 settingsIntegrationsGroupDestructive	count	count
 settingsIntegrationsGroupMixed	allowed,count	
 settingsIntegrationsGroupNoneOn		
 settingsIntegrationsGroupNote		
+settingsIntegrationsGroupNotePaid		
 settingsIntegrationsGroupNoteSends		
 settingsIntegrationsGroupReads		
 settingsIntegrationsGroupRuleLabel	group,rule	
@@ -7434,6 +7759,8 @@ settingsIntegrationsKeepAccount
 settingsIntegrationsLeaveProjectsWaiting		
 settingsIntegrationsMcpAdd		
 settingsIntegrationsMoveProjects	account	
+settingsIntegrationsPaid		
+settingsIntegrationsPaidNote		
 settingsIntegrationsPauseDetail		
 settingsIntegrationsPaused		
 settingsIntegrationsPlace		
@@ -7829,6 +8156,13 @@ settingsOutsideDataDeleteButton
 settingsOutsideDataDescription	computer,days,what	
 settingsOutsideDataGoogleContent		
 settingsOutsideDataXContent		
+settingsPaidJobLimitAmountLabel		
+settingsPaidJobLimitDescription	limit	
+settingsPaidJobLimitDescriptionOff		
+settingsPaidJobLimitSwitchLabel		
+settingsPaidJobLimitTitle		
+settingsPaidJobModelsDescription		
+settingsPaidJobModelsTitle		
 settingsPanelsAppOnlyHides		
 settingsPanelsBottom		
 settingsPanelsCollapsed		
@@ -7904,6 +8238,7 @@ settingsPlaceWordsDictation
 settingsPlaceWordsInbox		
 settingsPlaceWordsKeyboardPreset		
 settingsPlaceWordsNotifications		
+settingsPlaceWordsPaidJobLimit		
 settingsPlaceWordsPrivateDetails		
 settingsPlaceWordsPurge		
 settingsPlaceWordsReset		
@@ -8307,6 +8642,8 @@ settingsRunbookFeedbackDescription
 settingsRunbookFeedbackName		
 settingsRunbookFormalVerificationDescription		
 settingsRunbookFormalVerificationName		
+settingsRunbookGameAssetsDescription		
+settingsRunbookGameAssetsName		
 settingsRunbookGameCraftDescription		
 settingsRunbookGameCraftName		
 settingsRunbookHeartbeatDescription		
@@ -9577,6 +9914,164 @@ shellVoiceOpenWindowsSettings
 starAskButton		
 starAskLabel		
 starAskWords		
+storyAddChapter		
+storyAddChoice		
+storyAddFact		
+storyAddPage		
+storyAddScene		
+storyAddVariable		
+storyAliases		
+storyAliasesHint		
+storyApprove		
+storyApproved		
+storyAskPlaceholder		
+storyBeats		
+storyBeatsHint		
+storyBelieved		
+storyBody		
+storyCardAlso	names	
+storyCardConnected		
+storyCardEmpty		
+storyCardFirst		
+storyCardFix		
+storyCardHere		
+storyCardHereHint		
+storyCardLess		
+storyCardMeant	name	
+storyCardMore		
+storyCardNowhere		
+storyChanged		
+storyChapterTitle		
+storyChapters		
+storyChaptersHint		
+storyCheck		
+storyCheckAbout		
+storyCheckClean	count	count
+storyCheckNothing		
+storyChoiceEffects		
+storyChoiceLabel		
+storyChoiceNoticed		
+storyChoiceTo		
+storyChoiceWhen		
+storyChoices		
+storyClashOther	page	
+storyClashPurpose		
+storyClashThis		
+storyClues		
+storyCluesHint		
+storyConnect		
+storyConnectHow		
+storyConnections		
+storyDraft		
+storyEffects		
+storyEffectsHint		
+storyEmptyBody		
+storyEmptyTitle		
+storyFactText		
+storyFacts		
+storyFactsHint		
+storyFailedModelGone		
+storyFailedNoModel		
+storyFailedProvider		
+storyFailedTimeout		
+storyFailedUnreadable		
+storyFind		
+storyFromHelper		
+storyFromWriter	model	
+storyHere		
+storyKindCharacter		
+storyKindGroup		
+storyKindItem		
+storyKindLore		
+storyKindNote		
+storyKindPlace		
+storyKindRules		
+storyKindScene		
+storyKindSecret		
+storyKindTerm		
+storyMissing	words	
+storyMoveDown	name	
+storyMoveUp	name	
+storyMoved		
+storyMovedKeep		
+storyMovedTake		
+storyNamedIn		
+storyNewTitle	title	
+storyNo		
+storyNoProject		
+storyNote		
+storyOutline		
+storyPageTitle		
+storyPagesSection		
+storyProblemChoiceOpen	choice	
+storyProblemLinkGone		
+storyProblemMismatch	expression	
+storyProblemMisspelled	name,word	
+storyProblemNeverChanges	name	
+storyProblemNeverUsed	name	
+storyProblemSecretOpen		
+storyProblemTwoNames		
+storyProblemUnknownName	expression,name	
+storyProblemUnreachable		
+storyProblemUnreadable	expression	
+storyProblems		
+storyProject		
+storyRemove		
+storyRemoveNamed	name	
+storyRemoved	name	
+storyRevealedIn		
+storyRevealedNever		
+storySaveFailed		
+storyScenesLoose		
+storyScript		
+storyScriptHint		
+storyStart		
+storyStartChapterBegin		
+storyStartChapterEnd		
+storyStartChapterMiddle		
+storyStartHero		
+storyStartPlace		
+storyStartRules		
+storyStartSceneBegin		
+storyStartSceneEnd		
+storyStartSceneMiddle		
+storyStateApproved		
+storyStateChanged		
+storyStateDraft		
+storySuggestedNow		
+storySuggestion		
+storySuggestionDecline		
+storySuggestionUse		
+storySuggestionUseHint		
+storySuggestions		
+storySynopsis		
+storyTitle		
+storyTrue		
+storyUndo		
+storyUntitled	kind	
+storyUsedOld	task	
+storyVariableAbout		
+storyVariableKindBoolean		
+storyVariableKindEnum		
+storyVariableKindNumber		
+storyVariableName		
+storyVariableStart		
+storyVariableValues		
+storyVariables		
+storyVariablesHint		
+storyWaiting	count	count
+storyWhen		
+storyWhenHint		
+storyWrite		
+storyWriteHelp		
+storyWriterAuto		
+storyWriterAutoNow	model	
+storyWriterDescription		
+storyWriterGone	model	
+storyWriterNow	model	
+storyWriterSaveFailed		
+storyWriterTitle		
+storyYes		
 taskBacklogCrewStopped	until,why	
 taskBacklogReviewStopped	review,until,why	
 taskBacklogStartedOnReason	reason	

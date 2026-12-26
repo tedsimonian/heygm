@@ -25,20 +25,22 @@ import type { TaskService } from "../tasks/taskService";
  *    under Ask first it asks once, for Only this time alone; under
  *    Automatic review the action gate's reviewer reads it first, its block
  *    asks and its `hard-deny` refuses; Full access and every read go on;
- * 4. a typed yes goes: the action's Settings rule, its group's standing
+ * 4. a paid action goes only under the person's limit for paid jobs, and
+ *    otherwise asks, for each call, whatever yes is kept;
+ * 5. a typed yes goes: the action's Settings rule, its group's standing
  *    rule for a tool added since the group press, a place that asks the
  *    captain itself, Always allow here, then Allow for this task;
- * 5. a yes of the captain's in words, which the crewmate names, goes where
+ * 6. a yes of the captain's in words, which the crewmate names, goes where
  *    the write would be kept softly: on the task's own project or through
  *    the github.com sign-in; a yes from the action gate passes none;
- * 6. otherwise it asks, and a task's integration call may still be placed
+ * 7. otherwise it asks, and a task's integration call may still be placed
  *    inside a job by the opt-in decision model (`screenCall`).
  *
  * An API write it would keep becomes a request to the write action of the
  * connection its sign-in serves (`ApiWrite.connection`), which this check
  * then answers as an action call, so one write gets the same typed yeses
  * and the same approval card from either tool. A named yes in words is read
- * first, since the crewmate named it, and passes only where step 5 says.
+ * first, since the crewmate named it, and passes only where step 6 says.
  *
  * The reviewer is asked only when the order reaches it, and at most once:
  * `coverReviewed` asks it then, and `cover` alone, which cannot wait for
@@ -47,13 +49,17 @@ import type { TaskService } from "../tasks/taskService";
 
 /**
  * What let a write go, by the audit stream's approval names
- * (`IntegrationCallAudit.approval`), and the two an API write goes on:
- * its task's own project, and a yes in words the crewmate named.
+ * (`IntegrationCallAudit.approval`), the person's limit for paid jobs
+ * (`limit`, which the stream names `none`, since no yes let it go), and the
+ * two an API write goes on: its task's own project, and a yes in words the
+ * crewmate named.
  */
-export type ActionSource = Extract<
-  IntegrationCallAudit["approval"],
-  "always" | "group" | "place-asks" | "place" | "task" | "reader"
->;
+export type ActionSource =
+  | Extract<
+      IntegrationCallAudit["approval"],
+      "always" | "group" | "place-asks" | "place" | "task" | "reader"
+    >
+  | "limit";
 export type ApiSource = "own-project" | "words";
 export type CoverSource = ActionSource | ApiSource;
 
@@ -92,6 +98,11 @@ export type ActionWrite = {
   effect: IntegrationActionSpec["effect"];
   /** The place receives what the call asks and may pass it on, so a reader's read never runs there. */
   passesOn: boolean;
+  /** The call may cost the person money (`IntegrationActionSpec.paid`). */
+  paid?: {
+    /** Its listed price fits this task's limit for paid jobs (`PaidLimit.under`). */
+    under: (taskId: string) => boolean;
+  };
   yeses: {
     /** The action's Settings rule is Always allow, under its current signature. */
     rule: () => boolean;
@@ -348,6 +359,11 @@ function coverAction(
   if (mode === NEEDS_REVIEW || (mode && "refused" in mode)) return mode;
   // No yes and no model screen passes a write the mode keeps.
   if (mode) return { asks: true, screen: false, ...mode };
+  // Nor does any yes or model screen pass a call that may cost money; only the person's limit does.
+  if (request.paid)
+    return caller.kind === "task" && request.paid.under(caller.taskId)
+      ? { goes: "limit" }
+      : { asks: true, screen: false };
   if (request.yeses.rule()) return { goes: "always" };
   if (request.yeses.group()) return { goes: "group" };
   if (request.yeses.placeAsks()) return { goes: "place-asks" };

@@ -69321,6 +69321,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -70228,6 +70232,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -71074,6 +71082,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -71926,6 +71938,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -73167,6 +73183,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -74001,6 +74021,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -74853,6 +74877,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -75736,6 +75764,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -76599,6 +76631,10 @@
                             "const": true
                           },
                           "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "paid": {
                             "type": "boolean",
                             "const": true
                           }
@@ -77515,6 +77551,10 @@
                           "destructive": {
                             "type": "boolean",
                             "const": true
+                          },
+                          "paid": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -78235,6 +78275,11 @@
                     "additionalProperties": false
                   }
                 ]
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
               }
             },
             "required": [
@@ -78431,6 +78476,10 @@
                             "const": true
                           },
                           "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "paid": {
                             "type": "boolean",
                             "const": true
                           }
@@ -79273,6 +79322,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -80118,6 +80171,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -81014,6 +81071,10 @@
                             "const": true
                           },
                           "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "paid": {
                             "type": "boolean",
                             "const": true
                           }
@@ -81917,6 +81978,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -82744,6 +82809,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -87208,6 +87277,1412 @@
           "models",
           "byName",
           "usingDefaults"
+        ]
+      }
+    },
+    "inf:playtest:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:look": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:place": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "enum": [
+              "godot",
+              "unity",
+              "unreal",
+              "gamemaker",
+              "defold",
+              "gdevelop",
+              "construct",
+              "rpgmaker",
+              "renpy",
+              "twine",
+              "phaser",
+              "babylonjs",
+              "playcanvas",
+              "monogame",
+              "love",
+              "bevy"
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:answer": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "enum": [
+              "once",
+              "always",
+              "no"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:forget": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
         ]
       }
     },
@@ -99736,6 +101211,1951 @@
               "reason"
             ]
           }
+        ]
+      }
+    },
+    "inf:story:shelf": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "books": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "projectName": {
+                  "type": "string"
+                },
+                "pages": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "waiting": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "projectId",
+                "projectName",
+                "pages",
+                "waiting"
+              ]
+            }
+          }
+        },
+        "required": [
+          "books"
+        ]
+      }
+    },
+    "inf:story:book": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "outline": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "chapters": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "scenes": {
+                      "maxItems": 1000,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "scenes"
+                  ]
+                }
+              },
+              "variables": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "number"
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "initial": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id",
+                        "description",
+                        "initial"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "boolean"
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "initial": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id",
+                        "description",
+                        "initial"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "enum"
+                        },
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "values": {
+                          "minItems": 1,
+                          "maxItems": 40,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                          }
+                        },
+                        "initial": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id",
+                        "description",
+                        "values",
+                        "initial"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "chapters",
+              "variables"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "draft": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "rules",
+                        "character",
+                        "place",
+                        "group",
+                        "item",
+                        "term",
+                        "lore",
+                        "secret",
+                        "scene",
+                        "note"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "aliases": {
+                      "maxItems": 30,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 100000
+                    },
+                    "facts": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "maxLength": 1000
+                          },
+                          "truth": {
+                            "type": "string",
+                            "enum": [
+                              "true",
+                              "believed"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "truth"
+                        ]
+                      }
+                    },
+                    "links": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "to": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "label": {
+                            "type": "string",
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "to",
+                          "label"
+                        ]
+                      }
+                    },
+                    "clues": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 1000
+                      }
+                    },
+                    "revealedIn": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "scene": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "synopsis": {
+                              "type": "string",
+                              "maxLength": 100000
+                            },
+                            "beats": {
+                              "maxItems": 60,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 1000
+                              }
+                            },
+                            "condition": {
+                              "type": "string",
+                              "maxLength": 300
+                            },
+                            "effects": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 300
+                              }
+                            },
+                            "choices": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "maxLength": 80
+                                  },
+                                  "condition": {
+                                    "type": "string",
+                                    "maxLength": 300
+                                  },
+                                  "effects": {
+                                    "maxItems": 30,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "maxLength": 300
+                                    }
+                                  },
+                                  "noticed": {
+                                    "type": "string",
+                                    "maxLength": 1000
+                                  }
+                                },
+                                "required": [
+                                  "label",
+                                  "to",
+                                  "condition",
+                                  "effects",
+                                  "noticed"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "synopsis",
+                            "beats",
+                            "condition",
+                            "effects",
+                            "choices"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "title",
+                    "aliases",
+                    "body",
+                    "facts",
+                    "links",
+                    "clues",
+                    "revealedIn",
+                    "scene"
+                  ]
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "updatedAt": {
+                  "type": "number"
+                },
+                "approved": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "at": {
+                      "type": "number"
+                    },
+                    "content": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "rules",
+                            "character",
+                            "place",
+                            "group",
+                            "item",
+                            "term",
+                            "lore",
+                            "secret",
+                            "scene",
+                            "note"
+                          ]
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "aliases": {
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 200
+                          }
+                        },
+                        "body": {
+                          "type": "string",
+                          "maxLength": 100000
+                        },
+                        "facts": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string",
+                                "maxLength": 1000
+                              },
+                              "truth": {
+                                "type": "string",
+                                "enum": [
+                                  "true",
+                                  "believed"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "truth"
+                            ]
+                          }
+                        },
+                        "links": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "to": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "label": {
+                                "type": "string",
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "to",
+                              "label"
+                            ]
+                          }
+                        },
+                        "clues": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 1000
+                          }
+                        },
+                        "revealedIn": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "scene": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "synopsis": {
+                                  "type": "string",
+                                  "maxLength": 100000
+                                },
+                                "beats": {
+                                  "maxItems": 60,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 1000
+                                  }
+                                },
+                                "condition": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "effects": {
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 300
+                                  }
+                                },
+                                "choices": {
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "label": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                      },
+                                      "condition": {
+                                        "type": "string",
+                                        "maxLength": 300
+                                      },
+                                      "effects": {
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "maxLength": 300
+                                        }
+                                      },
+                                      "noticed": {
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      }
+                                    },
+                                    "required": [
+                                      "label",
+                                      "to",
+                                      "condition",
+                                      "effects",
+                                      "noticed"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "synopsis",
+                                "beats",
+                                "condition",
+                                "effects",
+                                "choices"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "title",
+                        "aliases",
+                        "body",
+                        "facts",
+                        "links",
+                        "clues",
+                        "revealedIn",
+                        "scene"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "at",
+                    "content"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "draft",
+                "revision",
+                "updatedAt"
+              ]
+            }
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "change": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "rules",
+                        "character",
+                        "place",
+                        "group",
+                        "item",
+                        "term",
+                        "lore",
+                        "secret",
+                        "scene",
+                        "note"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 100000
+                    },
+                    "synopsis": {
+                      "type": "string",
+                      "maxLength": 100000
+                    },
+                    "beats": {
+                      "maxItems": 60,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 1000
+                      }
+                    },
+                    "addAliases": {
+                      "maxItems": 30,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "addFacts": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "maxLength": 1000
+                          },
+                          "truth": {
+                            "type": "string",
+                            "enum": [
+                              "true",
+                              "believed"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "truth"
+                        ]
+                      }
+                    },
+                    "addLinks": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "to": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "label": {
+                            "type": "string",
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "to",
+                          "label"
+                        ]
+                      }
+                    },
+                    "addClues": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 1000
+                      }
+                    }
+                  }
+                },
+                "note": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string",
+                  "enum": [
+                    "writer",
+                    "helper"
+                  ]
+                },
+                "model": {
+                  "type": "string"
+                },
+                "taskId": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "change",
+                "note",
+                "by",
+                "createdAt"
+              ]
+            }
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "taskId": {
+                  "type": "string"
+                },
+                "taskTitle": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "at": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "pageId",
+                "taskId",
+                "taskTitle",
+                "version",
+                "at"
+              ]
+            }
+          },
+          "onPurpose": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "pageId",
+                "key"
+              ]
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "outline",
+          "revision",
+          "pages",
+          "suggestions",
+          "uses",
+          "onPurpose"
+        ]
+      }
+    },
+    "inf:story:outline:save": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "outline": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "chapters": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "title": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "scenes": {
+                          "maxItems": 1000,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "scenes"
+                      ]
+                    }
+                  },
+                  "variables": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "number"
+                            },
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "initial": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id",
+                            "description",
+                            "initial"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "boolean"
+                            },
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "initial": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id",
+                            "description",
+                            "initial"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "enum"
+                            },
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "values": {
+                              "minItems": 1,
+                              "maxItems": 40,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                              }
+                            },
+                            "initial": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,59}$"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id",
+                            "description",
+                            "values",
+                            "initial"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "chapters",
+                  "variables"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "projectId",
+              "outline",
+              "revision"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": true
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "saved",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": false
+              }
+            },
+            "required": [
+              "saved"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:story:page:save": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "page": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "id",
+                  "revision"
+                ]
+              },
+              "draft": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "rules",
+                      "character",
+                      "place",
+                      "group",
+                      "item",
+                      "term",
+                      "lore",
+                      "secret",
+                      "scene",
+                      "note"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "aliases": {
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "body": {
+                    "type": "string",
+                    "maxLength": 100000
+                  },
+                  "facts": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "truth": {
+                          "type": "string",
+                          "enum": [
+                            "true",
+                            "believed"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "truth"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "to": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "label": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "to",
+                        "label"
+                      ]
+                    }
+                  },
+                  "clues": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "revealedIn": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "scene": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "synopsis": {
+                            "type": "string",
+                            "maxLength": 100000
+                          },
+                          "beats": {
+                            "maxItems": 60,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 1000
+                            }
+                          },
+                          "condition": {
+                            "type": "string",
+                            "maxLength": 300
+                          },
+                          "effects": {
+                            "maxItems": 30,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          },
+                          "choices": {
+                            "maxItems": 30,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string",
+                                  "maxLength": 200
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "maxLength": 80
+                                },
+                                "condition": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "effects": {
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 300
+                                  }
+                                },
+                                "noticed": {
+                                  "type": "string",
+                                  "maxLength": 1000
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "to",
+                                "condition",
+                                "effects",
+                                "noticed"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "synopsis",
+                          "beats",
+                          "condition",
+                          "effects",
+                          "choices"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "title",
+                  "aliases",
+                  "body",
+                  "facts",
+                  "links",
+                  "clues",
+                  "revealedIn",
+                  "scene"
+                ]
+              }
+            },
+            "required": [
+              "projectId",
+              "draft"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": true
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "saved",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": false
+              }
+            },
+            "required": [
+              "saved"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:story:page:approve": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "pageId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "pageId",
+              "revision"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": true
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "saved",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": false
+              }
+            },
+            "required": [
+              "saved"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:story:page:remove": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "pageId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "removed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "pageId",
+              "removed"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:story:suggestion:answer": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "suggestionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "use": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "suggestionId",
+              "use"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "pageId"
+        ]
+      }
+    },
+    "inf:story:write": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "pageId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "rules",
+                  "character",
+                  "place",
+                  "group",
+                  "item",
+                  "term",
+                  "lore",
+                  "secret",
+                  "scene",
+                  "note"
+                ]
+              },
+              "ask": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "projectId",
+              "ask"
+            ]
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "suggestionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "suggestionId"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "failed": {
+                "type": "string",
+                "enum": [
+                  "no-model",
+                  "model-gone",
+                  "timeout",
+                  "provider",
+                  "unreadable"
+                ]
+              }
+            },
+            "required": [
+              "failed"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:story:check": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "clashes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "here": {
+                      "type": "string"
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "there": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "message",
+                    "here",
+                    "pageId",
+                    "there"
+                  ]
+                }
+              },
+              "compared": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "clashes",
+              "compared"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "failed": {
+                "type": "string",
+                "enum": [
+                  "no-model",
+                  "model-gone",
+                  "timeout",
+                  "provider",
+                  "unreadable"
+                ]
+              }
+            },
+            "required": [
+              "failed"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:story:on-purpose": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "said": {
+                "type": "object",
+                "properties": {
+                  "pageId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "pageId",
+                  "key"
+                ]
+              }
+            },
+            "required": [
+              "projectId",
+              "said"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:story:writer:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "picked": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "using": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider",
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "picked",
+          "using",
+          "models"
+        ]
+      }
+    },
+    "inf:story:writer:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "picked": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "using": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider",
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "picked",
+          "using",
+          "models"
         ]
       }
     },
@@ -151756,6 +155176,100 @@
         ]
       }
     },
+    "inf:settings:paid-job-limit:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "usd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "everyModel": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "usd",
+          "everyModel"
+        ]
+      }
+    },
+    "inf:settings:paid-job-limit:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "usd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "everyModel": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usd",
+              "everyModel"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "usd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "everyModel": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "usd",
+          "everyModel"
+        ]
+      }
+    },
     "inf:settings:web-search:add": {
       "effect": "change",
       "reach": "views",
@@ -172999,6 +176513,2521 @@
         ]
       }
     },
+    "inf:game:list": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "repoId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "step": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "plan",
+                    "build",
+                    "demo",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "engine": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "problem": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "unreadable",
+                    "newer"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "repoId",
+            "name",
+            "step",
+            "engine",
+            "problem"
+          ]
+        }
+      }
+    },
+    "inf:game:open": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "plan",
+                  "build",
+                  "demo",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "plan",
+                    "build",
+                    "demo",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "round",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:start": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "way": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "help",
+                  "picture",
+                  "existing"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "way"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "plan",
+                  "build",
+                  "demo",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "plan",
+                    "build",
+                    "demo",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "round",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:change": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "object",
+            "properties": {
+              "set": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "clear": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "way",
+                    "levels",
+                    "purpose",
+                    "hours",
+                    "platforms",
+                    "gameLanguages",
+                    "pitch",
+                    "genre",
+                    "feelings",
+                    "features",
+                    "retry",
+                    "size",
+                    "look",
+                    "style",
+                    "palette",
+                    "artist",
+                    "work",
+                    "language",
+                    "engine",
+                    "engineReady",
+                    "roughGame",
+                    "gamePlan",
+                    "gamePart",
+                    "demoGame"
+                  ]
+                }
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "step": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "prototype",
+                      "plan",
+                      "build",
+                      "demo",
+                      "polish",
+                      "release",
+                      "live"
+                    ]
+                  },
+                  "to": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "passed",
+                      "skipped"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              "again": {
+                "type": "boolean",
+                "const": true
+              },
+              "leave": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "plan",
+                  "build",
+                  "demo",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "plan",
+                    "build",
+                    "demo",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "round",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:add-picture": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "startedAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "idea",
+                  "prototype",
+                  "plan",
+                  "build",
+                  "demo",
+                  "polish",
+                  "release",
+                  "live"
+                ]
+              },
+              "steps": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "idea",
+                    "prototype",
+                    "plan",
+                    "build",
+                    "demo",
+                    "polish",
+                    "release",
+                    "live"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "not-started",
+                        "active",
+                        "passed",
+                        "skipped",
+                        "needs-a-look"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "way": {
+                    "type": "string",
+                    "enum": [
+                      "idea",
+                      "help",
+                      "picture",
+                      "existing"
+                    ]
+                  },
+                  "levels": {
+                    "type": "object",
+                    "properties": {
+                      "design": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      },
+                      "release": {
+                        "type": "string",
+                        "enum": [
+                          "never",
+                          "little",
+                          "comfortable",
+                          "professional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "design",
+                      "code",
+                      "art",
+                      "release"
+                    ]
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "fun",
+                      "learn",
+                      "show",
+                      "sell"
+                    ]
+                  },
+                  "hours": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "some",
+                      "many"
+                    ]
+                  },
+                  "platforms": {
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "windows",
+                        "linux",
+                        "android",
+                        "console"
+                      ]
+                    }
+                  },
+                  "gameLanguages": {
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 35
+                    }
+                  },
+                  "pitch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "genre": {
+                    "type": "string",
+                    "enum": [
+                      "action2d",
+                      "roguelike_survival2d",
+                      "puzzle_strategy2d",
+                      "rpg2d",
+                      "story",
+                      "small3d",
+                      "action3d",
+                      "strategy3d",
+                      "not_sure"
+                    ]
+                  },
+                  "feelings": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "calm",
+                        "tense",
+                        "powerful",
+                        "curious",
+                        "silly",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "features": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "physics",
+                        "big_world",
+                        "multiplayer",
+                        "many_units",
+                        "story_choices",
+                        "top_graphics"
+                      ]
+                    }
+                  },
+                  "retry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "tiny",
+                      "small",
+                      "medium",
+                      "large"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "2d",
+                      "3d",
+                      "realistic3d"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pixel",
+                      "drawn",
+                      "shapes",
+                      "paper",
+                      "lowpoly",
+                      "toon",
+                      "clay",
+                      "realistic"
+                    ]
+                  },
+                  "palette": {
+                    "type": "string",
+                    "enum": [
+                      "dusk",
+                      "forest",
+                      "candy",
+                      "ink"
+                    ]
+                  },
+                  "artist": {
+                    "type": "string",
+                    "enum": [
+                      "helpers",
+                      "me",
+                      "free"
+                    ]
+                  },
+                  "work": {
+                    "type": "string",
+                    "enum": [
+                      "agent",
+                      "visual",
+                      "code"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "javascript",
+                      "csharp",
+                      "cpp",
+                      "python",
+                      "lua",
+                      "rust",
+                      "gdscript"
+                    ]
+                  },
+                  "engine": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "listed"
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "other"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "engineReady": {
+                    "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  }
+                }
+              },
+              "pictures": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "mine": {
+                      "type": "boolean"
+                    },
+                    "at": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "mine",
+                    "at"
+                  ]
+                }
+              },
+              "pages": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "version",
+              "name",
+              "startedAt",
+              "step",
+              "steps",
+              "round",
+              "answers",
+              "pictures",
+              "pages"
+            ]
+          },
+          "ownPages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repoId",
+          "folder",
+          "journey",
+          "ownPages",
+          "kept"
+        ]
+      }
+    },
+    "inf:game:engine-here": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "listed"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "other"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "found",
+              "browser",
+              "missing",
+              "unknown"
+            ]
+          },
+          "where": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      }
+    },
     "inf:work:card": {
       "effect": "change",
       "reach": "work",
@@ -193452,6 +199481,12 @@
         "properties": {}
       }
     },
+    "inf:story:changed": {
+      "payload": {
+        "type": "object",
+        "properties": {}
+      }
+    },
     "inf:event": {
       "payload": {
         "oneOf": [
@@ -200184,6 +206219,267 @@
           "answers",
           "words",
           "notes"
+        ]
+      }
+    },
+    "inf:playtest:changed": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
         ]
       }
     },
@@ -211138,6 +217434,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }

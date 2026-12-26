@@ -1,9 +1,105 @@
 ---
-import Default from '@astrojs/starlight/components/PageTitle.astro';
+// The top of a docs page: its chapter, title, short description, status and picture.
+import { Image } from 'astro:assets';
+import { pagePictures } from '../look';
 import Status from './Status.astro';
 
-const { status } = Astro.locals.starlightRoute.entry.data;
+const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const { title, description, status } = entry.data;
+const chapter = sidebar.find((g) => g.type === 'group' && g.entries.some((e) => e.type === 'link' && e.isCurrent));
+const page = entry.id.replace(/\/index$/, '').replace(/^index$/, '');
+const { images, shape } = pagePictures(page || id);
 ---
 
-<Default />
+<div class:list={['page-title', shape]}>
+	<div>
+		{chapter && <p class="chapter">{chapter.label}</p>}
+		<h1 id="_top" data-page-title>{title}</h1>
+		{description && <p class="about">{description}</p>}
+	</div>
+	<div class="pictures">
+		{images.map((image, i) => <Image src={image} alt="" widths={[180, 360]} sizes="11rem" loading="eager" style={`--i:${i}`} />)}
+	</div>
+</div>
 {status && <p class="status-line"><Status is={status} /> {Astro.locals.t(`status.${status}.note`)}</p>}
+
+<style>
+	.page-title {
+		display: grid;
+		grid-template-columns: 1fr 9.5rem;
+		gap: 1rem 2rem;
+		align-items: center;
+	}
+	.wide {
+		grid-template-columns: 1fr;
+	}
+	.chapter {
+		margin: 0;
+		color: var(--muted);
+		font-weight: 600;
+	}
+	h1 {
+		margin: 0.15rem 0 0;
+		color: var(--ink);
+		font: var(--display-weight) calc(clamp(2.1rem, 4vw, 2.9rem) * var(--type-scale)) / 1.08 var(--display);
+		text-wrap: balance;
+	}
+	.about {
+		margin: 0.7rem 0 0;
+		color: var(--muted);
+		font-size: calc(1.15rem * var(--type-scale));
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--corner);
+	}
+	.wide .pictures {
+		display: flex;
+		gap: 0.6rem;
+	}
+	.wide img {
+		flex: 1;
+		min-width: 0;
+		max-width: 11rem;
+	}
+	/* Many cartridges make one row on a computer and two on a phone. */
+	@media (max-width: 40rem) {
+		.wide .pictures {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+	/* The picture clicks into its place, like a cartridge. */
+	@media (prefers-reduced-motion: no-preference) {
+		.pictures img {
+			animation: click 0.6s calc(var(--i) * 0.08s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+		}
+		.page-title > div:first-child {
+			animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+	}
+	@keyframes click {
+		from {
+			opacity: 0;
+			translate: 0 -2.5rem;
+			rotate: -6deg;
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 0.9rem;
+		}
+	}
+	@media (max-width: 40rem) {
+		.page-title:not(.wide) {
+			grid-template-columns: 1fr 5.5rem;
+			gap: 1rem;
+			align-items: start;
+		}
+	}
+</style>

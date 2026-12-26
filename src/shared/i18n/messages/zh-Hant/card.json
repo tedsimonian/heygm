@@ -361,6 +361,7 @@
   "cardHeadingWhatChanged": "變更內容",
   "cardHeadingWhy": "原因",
   "cardIntegrationAskAccount": "已作為 {account} 登入。",
+  "cardIntegrationAskPaid": "這可能會使用你的 {place} 點數或花費你的錢。",
   "cardKnowledgeConceptRef": "概念 {id}：{title}",
   "cardKnowledgeFindingRef": "發現 {id}：{title}",
   "cardKnowledgeRetired": "已停用",

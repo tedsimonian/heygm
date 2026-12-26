@@ -50,6 +50,7 @@ import type { DeclaredCardInput, SecretUsesElsewhere } from "../session/tools";
 import type { CardStore } from "../storage/cardStore";
 import type { InboxStore } from "../storage/inboxStore";
 import type { ScheduleRecord } from "../storage/scheduleStore";
+import type { StoryService } from "../story/storyService";
 import type { TaskService } from "../tasks/taskService";
 import type { WebReadInput } from "../web/publicPage";
 import type { CommitName } from "../workspace/commitName";
@@ -561,6 +562,8 @@ export type CrewSupervisorOptions = {
    * Optional only for isolated callers that provide no Knowledge service.
    */
   knowledge?: KnowledgeService;
+  /** Each project's story (docs/story.md): a crewmate on this computer reads its approved pages. */
+  story?: StoryService;
   /**
    * The agents' read-only query over the record's views (`sql`,
    * docs/ui-plugins.md, "Agents' queries"). Absent, no crewmate is served it.
@@ -993,6 +996,7 @@ export type CrewSupervisorOptions = {
         files?: TaskFiles;
         stops?: import("../tasks/taskStops").TaskStopsCommand;
         feedback?: import("../feedback/feedbackCommand").TaskFeedback;
+        assets?: import("../axi/assetCommands").TaskAssets;
       },
     ) => TaskShell;
     grantAppTools?: (
@@ -1007,6 +1011,12 @@ export type CrewSupervisorOptions = {
    * Feedback runbook's skill tells it how to use. Absent, none does.
    */
   feedback?: { forTask: (taskId: string) => import("../feedback/feedbackCommand").TaskFeedback };
+  /**
+   * A game's art and sound (docs/game-assets.md): every crewmate on this
+   * computer with a task channel gets `heygm-assets-axi`, which the Game art
+   * and sound runbook's skill tells it how to use. Absent, none does.
+   */
+  assets?: { forTask: (taskId: string) => import("../axi/assetCommands").TaskAssets };
   /**
    * Each task's registered stops (docs/leftover-programs.md): every crewmate
    * on this Mac with a task channel gets `heygm-stops-axi`. Absent, none does.

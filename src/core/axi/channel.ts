@@ -15,6 +15,7 @@ import { FEEDBACK_COMMAND, GITHUB_ISSUE_BODY_MAX } from "@shared/feedback";
 import { FILES_COMMAND, type FilesAnswer } from "@shared/files";
 import { STOPS_COMMAND } from "@shared/leftoverPrograms";
 import { LOAD_COMMAND } from "@shared/load";
+import { ASSETS_COMMAND } from "@shared/paidJobs";
 import { RESOURCE_REFRESH_MS } from "@shared/resources";
 import { HERE } from "../../shared/deviceNames";
 import { browserPolicyRefusal } from "../browser/browserPolicy";
@@ -65,6 +66,7 @@ import { answerAppToolOp } from "./appToolCalls";
 import type { AppToolAnswer, BridgeToolSpec } from "./appToolCommands";
 import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
 import { type AppToolWordsMode, appToolWordsChosen, withAppToolWords } from "./appToolWords";
+import type { AssetsAnswer, TaskAssets } from "./assetCommands";
 import { answerTaskAxiCommand } from "./cli";
 import type { FeedbackOpInput } from "./feedbackCommands";
 import type { FilesOpInput } from "./fileCommands";
@@ -168,6 +170,11 @@ export type TaskTools = {
    */
   feedback?: TaskFeedback;
   /**
+   * A game's art and sound (`heygm-assets-axi`, docs/game-assets.md), for a
+   * task on this computer: where its files are and the limit on paid jobs.
+   */
+  assets?: TaskAssets;
+  /**
    * The Secrets catalog alone, for a task on another computer: its command
    * lists and shows, and every use answers unavailable (docs/secrets.md).
    */
@@ -207,6 +214,7 @@ type OpAnswer =
   | FilesAnswer
   | TaskStopsAnswer
   | FeedbackAnswer
+  | AssetsAnswer
   | AppToolAnswer;
 
 export type AxiChannelOptions = {
@@ -687,6 +695,7 @@ export class AxiChannel {
       (tool === FILES_COMMAND && grant.tools.files !== undefined) ||
       (tool === STOPS_COMMAND && grant.tools.stops !== undefined) ||
       (tool === FEEDBACK_COMMAND && grant.tools.feedback !== undefined) ||
+      (tool === ASSETS_COMMAND && grant.tools.assets !== undefined) ||
       (appSpecs !== undefined && appSpecs.length > 0);
     if (!has) {
       answer(
@@ -886,9 +895,11 @@ export class AxiChannel {
                   ? this.stops(grant, message, command.cwd)
                   : tool === FEEDBACK_COMMAND
                     ? this.feedback(grant, message, command.cwd)
-                    : isAppToolCommand(tool)
-                      ? this.appTool(grant, tool, message)
-                      : this.operate(grant, message, command.cwd),
+                    : tool === ASSETS_COMMAND
+                      ? this.assets(grant, message)
+                      : isAppToolCommand(tool)
+                        ? this.appTool(grant, tool, message)
+                        : this.operate(grant, message, command.cwd),
     );
     // A copy or bridged app-tool verb may outlast the command's process: park it
     // before the 60-second process bound even on shells with no cap (such as
@@ -1084,6 +1095,14 @@ export class AxiChannel {
         refused: "refused",
       };
     }
+  }
+
+  /** Where this task's game files are, and the person's limit on paid jobs. */
+  private async assets(grant: Grant, message: AxiCallMessage): Promise<AssetsAnswer> {
+    const place = message.op === "assets.place" ? grant.tools.assets?.place() : undefined;
+    // i18n-exempt: the assets command's answers are read by a crewmate, in English
+    if (!place) return { text: "This task has no working copy here.", refused: "refused" };
+    return { data: place };
   }
 
   /**
