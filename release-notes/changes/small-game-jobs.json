@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "small-game-jobs",
+      "kind": "improvement",
+      "title": "Small game jobs start right away",
+      "body": "Ask for one fix, one feature or a first rough version of a small game, and one helper builds it from start to finish instead of planning first. It uses fewer tokens and tells you what it chose.",
+      "area": "crewmates",
+      "noPicture": "The change is in how the work is handed out, so no screen of the app changes.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
