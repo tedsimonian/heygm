@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "blank-cards-after-rename",
+      "reason": "Cards and side panels drew blank after the rename to HeyGM, before any HeyGM release, so nobody met it in a published version."
+    }
+  ]
+}
