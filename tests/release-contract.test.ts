@@ -519,6 +519,8 @@ describe("electron-builder configuration", () => {
       "heygm-files-axi",
       // INF-6172's feedback command, which drafts a /feedback report for the captain's click.
       "heygm-feedback-axi",
+      // A game's art and sound (docs/game-assets.md).
+      "heygm-assets-axi",
       // INF-1214's inbox command, now heygm-axi's old name for one release (INF-1894).
       "heygm-inbox-axi",
       "heygm-secrets-axi",
@@ -546,6 +548,7 @@ describe("electron-builder configuration", () => {
     expect(statSync(winLaunch).mode & 0o111, "heygm-win-launch").toBe(0o111);
     const cmdLauncher = readFileSync(join(root, "resources/axi-bin/heygm-load-axi.cmd"));
     for (const name of [
+      "heygm-assets-axi",
       "heygm-browser-axi",
       "heygm-card-axi",
       "heygm-change-axi",

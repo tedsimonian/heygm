@@ -151756,6 +151756,100 @@
         ]
       }
     },
+    "inf:settings:paid-job-limit:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "usd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "everyModel": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "usd",
+          "everyModel"
+        ]
+      }
+    },
+    "inf:settings:paid-job-limit:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "usd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "everyModel": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "usd",
+              "everyModel"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "usd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "everyModel": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "usd",
+          "everyModel"
+        ]
+      }
+    },
     "inf:settings:web-search:add": {
       "effect": "change",
       "reach": "views",

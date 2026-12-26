@@ -8395,6 +8395,13 @@
     <string name="settingsOutsideDataDescription">Thay thế %3$s mà thuyền phó và thủy thủ đoàn đã đọc bằng một ghi chú, trong mọi cuộc trò chuyện đã lưu trên %1$s và trên các máy tính chạy công việc của bạn. Dữ liệu này cũng tự động bị xóa sau %2$s ngày kể từ khi đọc.</string>
     <string name="settingsOutsideDataGoogleContent">nội dung Google</string>
     <string name="settingsOutsideDataXContent">nội dung X</string>
+    <string name="settingsPaidJobLimitAmountLabel">Chi phí tối đa của một việc trả phí trước khi hỏi bạn, tính bằng đô la</string>
+    <string name="settingsPaidJobLimitDescription">Dành cho dịch vụ tính tiền theo từng hình ảnh, âm thanh hoặc giọng nói. Bạn luôn được báo chi phí ước tính và được hỏi trước khi vượt %1$s hoặc khi chưa rõ giá.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Dành cho dịch vụ tính tiền theo từng hình ảnh, âm thanh hoặc giọng nói. Bạn luôn được báo chi phí ước tính, nhưng chỉ được hỏi trước khi chưa rõ giá.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Hỏi trước khi hình ảnh hoặc âm thanh trả phí tốn thêm</string>
+    <string name="settingsPaidJobLimitTitle">Hỏi trước khi hình ảnh hoặc âm thanh trả phí tốn hơn</string>
+    <string name="settingsPaidJobModelsDescription">Kể cả khi tốn ít hơn giới hạn của bạn.</string>
+    <string name="settingsPaidJobModelsTitle">Hỏi trước mỗi mô hình 3D mới</string>
     <string name="settingsPanelsAppOnlyHides">Các bảng sẵn có của ứng dụng chỉ có thể ẩn đi</string>
     <string name="settingsPanelsBottom">Dưới</string>
     <string name="settingsPanelsCollapsed">Thu gọn</string>
@@ -8480,6 +8487,7 @@
     <string name="settingsPlaceWordsInbox">hộp thư đến, ghi chú, dòng lệnh, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, phím tắt, phím</string>
     <string name="settingsPlaceWordsNotifications">thông báo, cảnh báo, biểu ngữ</string>
+    <string name="settingsPlaceWordsPaidJobLimit">hình ảnh, âm thanh, nhạc, giọng nói, mô hình 3D, giá, trả phí, chi tiêu, trò chơi</string>
     <string name="settingsPlaceWordsPrivateDetails">quyền riêng tư, email, địa chỉ IP, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn</string>
     <string name="settingsPlaceWordsPurge">xóa, xóa sạch, dọn dẹp, dung lượng ổ đĩa</string>
     <string name="settingsPlaceWordsReset">bắt đầu lại, xóa, khôi phục gốc</string>
@@ -8909,6 +8917,8 @@
     <string name="settingsRunbookFeedbackName">Phản hồi</string>
     <string name="settingsRunbookFormalVerificationDescription">Kiểm tra tự động bằng máy, qua nhiều trường hợp, từng quy tắc mà một thay đổi đặt ra và phải đúng trong mọi tình huống. Thử nghiệm.</string>
     <string name="settingsRunbookFormalVerificationName">Kiểm chứng hình thức</string>
+    <string name="settingsRunbookGameAssetsDescription">Cách tìm, tạo, kiểm tra và ghi công hình ảnh, âm thanh của trò chơi, và báo giá trước một việc trả phí.</string>
+    <string name="settingsRunbookGameAssetsName">Hình ảnh và âm thanh trò chơi</string>
     <string name="settingsRunbookGameCraftDescription">Cách lên kế hoạch, xây dựng, kiểm thử và trau chuốt một trò chơi, với một skill cho từng phần việc.</string>
     <string name="settingsRunbookGameCraftName">Làm game</string>
     <string name="settingsRunbookHeartbeatDescription">Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, thuyền phó sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.</string>

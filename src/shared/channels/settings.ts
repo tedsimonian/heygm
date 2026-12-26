@@ -20,6 +20,7 @@ import {
   ownListRemovalSchema,
   ownListSchema,
 } from "../ownList";
+import { paidJobLimitSchema } from "../paidJobs";
 import { panelSettingNamesSchema } from "../panelSettingNames";
 import {
   appearanceSchema,
@@ -533,6 +534,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([imageGenerationRowSchema, z.boolean()]),
     response: imageGenerationViewSchema,
+  },
+  /** When a paid art, sound or voice job asks first (docs/game-assets.md, "Paid jobs"). */
+  "inf:settings:paid-job-limit:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: paidJobLimitSchema,
+  },
+  "inf:settings:paid-job-limit:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([paidJobLimitSchema]),
+    response: paidJobLimitSchema,
   },
   /**
    * Adds a search service with the person's key, kept in Secrets and never

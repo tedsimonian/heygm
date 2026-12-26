@@ -8395,6 +8395,13 @@
     <string name="settingsOutsideDataDescription">%1$sと作業を実行するコンピューター上の保存されたすべての会話で、一等航海士と乗組員が読んだ%3$sをメモに置き換えます。読まれてから %2$s 日たつと自動的にも消えます。</string>
     <string name="settingsOutsideDataGoogleContent">Google のコンテンツ</string>
     <string name="settingsOutsideDataXContent">X のコンテンツ</string>
+    <string name="settingsPaidJobLimitAmountLabel">確認なしで使える有料作業の上限（ドル）</string>
+    <string name="settingsPaidJobLimitDescription">画像、音、声ごとに料金がかかるサービスが対象です。費用の目安は毎回お知らせし、%1$sを超えるときや価格が不明なときは先に確認します。</string>
+    <string name="settingsPaidJobLimitDescriptionOff">画像、音、声ごとに料金がかかるサービスが対象です。費用の目安は毎回お知らせしますが、先に確認するのは価格が不明なときだけです。</string>
+    <string name="settingsPaidJobLimitSwitchLabel">有料の画像や音声の費用が増える前に確認</string>
+    <string name="settingsPaidJobLimitTitle">有料の画像や音声がこの金額を超える前に確認</string>
+    <string name="settingsPaidJobModelsDescription">上限より安い場合も確認します。</string>
+    <string name="settingsPaidJobModelsTitle">新しい3Dモデルを作る前に毎回確認</string>
     <string name="settingsPanelsAppOnlyHides">アプリ自身のパネルは非表示にしかできません</string>
     <string name="settingsPanelsBottom">下</string>
     <string name="settingsPanelsCollapsed">折りたたみ</string>
@@ -8480,6 +8487,7 @@
     <string name="settingsPlaceWordsInbox">受信箱, メモ, コマンドライン, ターミナル</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, ショートカット, キー</string>
     <string name="settingsPlaceWordsNotifications">通知, アラート, バナー</string>
+    <string name="settingsPlaceWordsPaidJobLimit">アート, 音, 音楽, 声, 3Dモデル, 価格, 有料, 支出, ゲーム</string>
     <string name="settingsPlaceWordsPrivateDetails">プライバシー, メール, IP アドレス, キー, 画面共有, 配信, 録画, 隠す</string>
     <string name="settingsPlaceWordsPurge">削除, 消去, 片付け, ディスク容量</string>
     <string name="settingsPlaceWordsReset">やり直す, 消去, 初期化</string>
@@ -8909,6 +8917,8 @@
     <string name="settingsRunbookFeedbackName">フィードバック</string>
     <string name="settingsRunbookFormalVerificationDescription">変更が定める、どの場合にも成り立つべき規則を、機械で多くの場合にわたって確かめます。試験的な機能です。</string>
     <string name="settingsRunbookFormalVerificationName">形式検証</string>
+    <string name="settingsRunbookGameAssetsDescription">ゲームのアートとサウンドを探し、作り、確認し、クレジットを付ける方法。有料の作業の前に価格を伝えます。</string>
+    <string name="settingsRunbookGameAssetsName">ゲームのアートとサウンド</string>
     <string name="settingsRunbookGameCraftDescription">ゲームの計画、制作、テスト、仕上げの進め方。作業ごとにスキルがあります。</string>
     <string name="settingsRunbookGameCraftName">ゲーム制作</string>
     <string name="settingsRunbookHeartbeatDescription">作業が待ち状態になり、それを再び取り上げるものがないとき、または静かな状態が55分続いたとき、一等航海士が様子を見て、先に進めるか、あなたに一度尋ねます。</string>

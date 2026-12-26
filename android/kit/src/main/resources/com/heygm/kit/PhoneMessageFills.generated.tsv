@@ -7829,6 +7829,13 @@ settingsOutsideDataDeleteButton
 settingsOutsideDataDescription	computer,days,what	
 settingsOutsideDataGoogleContent		
 settingsOutsideDataXContent		
+settingsPaidJobLimitAmountLabel		
+settingsPaidJobLimitDescription	limit	
+settingsPaidJobLimitDescriptionOff		
+settingsPaidJobLimitSwitchLabel		
+settingsPaidJobLimitTitle		
+settingsPaidJobModelsDescription		
+settingsPaidJobModelsTitle		
 settingsPanelsAppOnlyHides		
 settingsPanelsBottom		
 settingsPanelsCollapsed		
@@ -7904,6 +7911,7 @@ settingsPlaceWordsDictation
 settingsPlaceWordsInbox		
 settingsPlaceWordsKeyboardPreset		
 settingsPlaceWordsNotifications		
+settingsPlaceWordsPaidJobLimit		
 settingsPlaceWordsPrivateDetails		
 settingsPlaceWordsPurge		
 settingsPlaceWordsReset		
@@ -8307,6 +8315,8 @@ settingsRunbookFeedbackDescription
 settingsRunbookFeedbackName		
 settingsRunbookFormalVerificationDescription		
 settingsRunbookFormalVerificationName		
+settingsRunbookGameAssetsDescription		
+settingsRunbookGameAssetsName		
 settingsRunbookGameCraftDescription		
 settingsRunbookGameCraftName		
 settingsRunbookHeartbeatDescription		

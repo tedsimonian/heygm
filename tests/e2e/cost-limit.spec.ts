@@ -14,6 +14,8 @@ import {
   RECENT_COST_DAYS,
   taskCostWords,
 } from "../../src/shared/costLimit";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { DEFAULT_PAID_JOB_LIMIT } from "../../src/shared/paidJobs";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { seedHostedOrigins } from "./projectSeed";
@@ -71,6 +73,52 @@ test("the captain sets the app's cost limit by keys and sees which recent tasks 
     await expect(toggle).not.toBeChecked();
     await expect(amount).toHaveCount(0);
     expect(saved()).toEqual({ none: true });
+  } finally {
+    await launched.close();
+  }
+});
+
+/**
+ * When a paid art, sound or voice job asks first (docs/game-assets.md, "Paid
+ * jobs"; Ted's approved asset plan of 2026-12-26): the rows open at $1 and
+ * every new 3D model, and by keys the person raises the amount, stops the
+ * asking by amount, and stops the asking for models. Each answer is read
+ * back from the saved settings; no paid service is reached.
+ */
+test("the person sets when a paid art or sound job asks, by keys", async () => {
+  const userDataDir = scratchDir("heygm-paid-job-limit-");
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    const saved = () => readSavedData(userDataDir, (db) => new SettingsStore(db).getPaidJobLimit());
+    await pressWindowKey(app, ",", ["meta"]);
+    const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
+    await focusOn(intelligence);
+    await pressKey(intelligence, "Enter");
+    const row = settingRow(page, "paid-job-limit");
+    const toggle = row.getByRole("switch", { name: m.settingsPaidJobLimitSwitchLabel() });
+    const amount = row.getByRole("spinbutton", { name: m.settingsPaidJobLimitAmountLabel() });
+    const models = settingRow(page, "paid-job-models").getByRole("switch");
+    await expect(toggle).toBeChecked();
+    await expect(models).toBeChecked();
+    await expect(amount).toHaveValue(String(DEFAULT_PAID_JOB_LIMIT.usd));
+
+    await focusOn(amount);
+    await pressKey(amount, "ControlOrMeta+a");
+    await typeInto(amount, "5");
+    await pressKey(amount, "Enter");
+    await expect.poll(saved).toEqual({ usd: 5, everyModel: true });
+    await expect(row).toContainText(m.settingsPaidJobLimitDescription({ limit: "$5" }));
+
+    await focusOn(models);
+    await pressKey(models, "Space");
+    await expect.poll(saved).toEqual({ usd: 5, everyModel: false });
+
+    await focusOn(toggle);
+    await pressKey(toggle, "Space");
+    await expect(amount).toHaveCount(0);
+    await expect.poll(saved).toEqual({ usd: null, everyModel: false });
+    await expect(row).toContainText(m.settingsPaidJobLimitDescriptionOff());
   } finally {
     await launched.close();
   }
