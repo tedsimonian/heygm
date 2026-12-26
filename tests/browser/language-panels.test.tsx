@@ -125,7 +125,7 @@ for (const id of ["automation", "knowledge"] as const) {
           host.querySelector(`[data-knowledge-direction="${key}"] .fm-knowledge-panel-tag`)
             ?.textContent;
         await expect.poll(() => tagOf("plain-words")).toBe(knowledgePanelDirectionsEverywhere());
-        if (tag === "es") expect(tagOf("plain-words")).toBe("Solo el primer oficial");
+        if (tag === "es") expect(tagOf("plain-words")).toBe("Solo el GM");
         if (tag === "en")
           expect(
             host

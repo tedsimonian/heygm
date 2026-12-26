@@ -37,7 +37,7 @@ context.setTransform = function (this: CanvasRenderingContext2D, ...args: unknow
   if (canvas.hasAttribute("data-crew-layer")) {
     drew.add("crew");
     drawings.crew += 1;
-  } else if (canvas.getAttribute("aria-label")?.startsWith("First mate - ")) {
+  } else if (canvas.getAttribute("aria-label")?.startsWith("GM - ")) {
     drew.add("firstmate");
     drawings.firstmate += 1;
   }
@@ -202,17 +202,17 @@ test("the figures draw while they can be seen and run no frames while the page i
   bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
   await expect
     .poll(label, { message: "a turn starts behind the stack" })
-    .toBe("First mate - working");
+    .toBe("GM - working");
   bridge.push("inf:events", [{ type: "firstmate_state", busy: false }]);
-  await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("First mate - idle");
+  await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("GM - idle");
   // An emote plays out on its own clock: its name shows, then idle once its time is up.
   bridge.push("inf:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
   await expect
     .poll(label, { message: "an emote starts behind the stack" })
-    .toBe("First mate - celebrate");
+    .toBe("GM - celebrate");
   await expect
     .poll(label, { message: "the emote ends behind the stack", timeout: 10_000 })
-    .toBe("First mate - idle");
+    .toBe("GM - idle");
   await noFrames("after the turn behind the stack");
 
   // Section: Settings and back with the card still up. The figures mount

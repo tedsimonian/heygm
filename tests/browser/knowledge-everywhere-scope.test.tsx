@@ -154,6 +154,6 @@ test("the Project filter lists Everywhere, GM only, then the projects, in the wi
   ]);
   expect((await options("de")).slice(1, 3)).toEqual([
     ["everywhere", "Überall"],
-    ["captain", "Nur erster Offizier"],
+    ["captain", "Nur GM"],
   ]);
 });
