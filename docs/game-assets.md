@@ -103,7 +103,12 @@ It cannot stop a crewmate that reaches a paid service some other way; that stop 
 ## Previews
 
 Before the person approves a change they would see, they are shown a picture of it.
-The runbook's guide gives the order, cheapest first: a figure drawn on the card, a changed copy of a screenshot, one picture from the person's own plan, and a small try-out in the game only when a still cannot answer the question.
+The runbook's guide gives the order,
+cheapest first:
+a figure drawn on the card,
+a changed copy of a screenshot,
+one picture from the person's own plan,
+and a small try-out in the game only when a still cannot answer the question.
 A preview says that it is one, never enters `art/ready`, and so needs no record.
 How to make one is this runbook's; when the first mate offers one belongs to its own guidance.
 
