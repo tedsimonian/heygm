@@ -263,7 +263,7 @@ it("says a stopped cut's other jobs show as cancelled only when the watch's read
         rest: { actions: { listJobsForWorkflowRun: "jobs" } },
         paginate: async () => reading,
       },
-      context: { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: 1 },
+      context: { repo: { owner: "tedsimonian", repo: "heygm" }, runId: 1 },
       core: {
         setOutput: (name: string, value: string) => {
           outputs[name] = value;

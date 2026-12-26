@@ -95,7 +95,7 @@ async function watchCut(run: RecordedJob[], from: string, refused: string[] = []
   };
   await watch({
     github,
-    context: { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: 44899938191 },
+    context: { repo: { owner: "tedsimonian", repo: "heygm" }, runId: 44899938191 },
     core: {
       setOutput: (name: string, value: string) => {
         outputs[name] = value;
@@ -470,7 +470,7 @@ describe("release.yml stops the cut at its first failed job", () => {
     };
     const temp = scratchDir("heygm-cut-watch-");
     const context = {
-      repo: { owner: "tedsimonian", repo: "heygm-apps" },
+      repo: { owner: "tedsimonian", repo: "heygm" },
       runId: 44899938191,
       sha: github_.sha,
     };
@@ -484,7 +484,7 @@ describe("release.yml stops the cut at its first failed job", () => {
     expect(asked).toEqual([
       {
         owner: "tedsimonian",
-        repo: "heygm-apps",
+        repo: "heygm",
         path: "scripts/batch-stop.mjs",
         ref: github_.sha,
         mediaType: { format: "raw" },

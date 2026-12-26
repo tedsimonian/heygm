@@ -10,7 +10,7 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // anyone approves a run of its checks (docs/public-ci.md, "Outside
 // contributors").
 
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const bot = { login: "github-actions[bot]", type: "Bot" };
 
 /** A changed-file list in the shape GitHub's list of a pull request's files returns. */
@@ -139,7 +139,7 @@ function pullRequest({ own = false, labels = [] as string[] } = {}) {
     head: {
       ref: own ? "heygm-batch/3f81080a" : "fix-typo",
       repo: {
-        full_name: own ? "tedsimonian/heygm" : "octo-contributor/heygm-apps",
+        full_name: own ? "tedsimonian/heygm" : "octo-contributor/heygm",
       },
     },
   };

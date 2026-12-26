@@ -10,7 +10,7 @@ import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 // approval of each outside run is the host's gate.
 describe("public CI admission", () => {
   const repository = "tedsimonian/heygm";
-  const contributor = "contributor/heygm-apps";
+  const contributor = "contributor/heygm";
   const paths = [
     ".github/upstream-workflows/ci.yml",
     ".github/upstream-workflows/docs-site.yml",
