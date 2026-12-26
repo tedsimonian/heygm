@@ -1648,4 +1648,28 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
     ),
   },
+  // The game's saved answers and pictures (docs/game-path.md); the answers cross
+  // to the window whole on every read.
+  "src/core/game/gamePaths.ts": {
+    JOURNEY_MAX_BYTES: physical(
+      "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",
+    ),
+    PICTURE_MAX_BYTES: physical(
+      "a picture over 50 MiB is refused in words; the person adds a smaller copy",
+    ),
+  },
+  "src/shared/game/answers.ts": {
+    GAME_LANGUAGES_MAX: physical(
+      "the 61st language is refused; the person names the rest to the GM, who can write them in the game's own pages",
+    ),
+    GAME_PITCH_MAX: physical(
+      "the field stops taking letters; the person writes the longer idea in the game's own pages or tells the GM",
+    ),
+  },
+  "src/shared/game/path.ts": {
+    GAME_PICTURES_MAX: physical(
+      "the 41st picture is refused in words; the person removes one, or keeps the rest in the game's own folder",
+    ),
+    GAME_NAME_MAX: physical("a longer name is refused; the person shortens it"),
+  },
 };

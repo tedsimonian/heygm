@@ -720,6 +720,11 @@ describe("ipc contract", () => {
       "inf:forges:sign-in-cli",
       "inf:forges:sign-in-key",
       "inf:forges:sign-out",
+      "inf:game:change",
+      "inf:game:engine-here",
+      "inf:game:list",
+      "inf:game:open",
+      "inf:game:start",
       // docs/view.md, Settings on a view: the command owns startup, but Dock stays local.
       "inf:home-login:get",
       "inf:home-login:set",
