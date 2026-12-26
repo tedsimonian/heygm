@@ -160,6 +160,7 @@ import type {
 import type { PanelMounts } from "./personal/mounts";
 import type { OffPanel, PanelRemoveAnswer } from "./personal/panelRemoval";
 import type { ComputerDirected } from "./placement";
+import type { PlaytestApi } from "./playtest";
 import type { MediatedFetchCall, MediatedFetchResult } from "./plugins/fetch";
 import type { FrameMountAnswer, FrameMountRequest } from "./plugins/frameDocument";
 import type {
@@ -1325,6 +1326,8 @@ export type FirstmateApi = {
   listings: {
     get: (fresh?: boolean) => Promise<ListingsView>;
   };
+  /** Game tests on the first mate's computer (docs/playtest.md): each answer is the whole view. */
+  playtest: PlaytestApi;
   /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
   star: {
     get: () => Promise<StarView>;

@@ -1,0 +1,169 @@
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
+import type { Playtests } from "../../src/core/playtest/playtests";
+import { PLAYTESTS } from "../../src/main/host/playtestSymbol";
+import * as m from "../../src/shared/i18n/messages.generated";
+import type { PlaytestReport } from "../../src/shared/playtest";
+import { scratchDir } from "../helpers/scratchDirs";
+import { launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { regionShot } from "./pictures";
+import { settingRow, settingsSection } from "./settings";
+import { pressKey } from "./windowKeys";
+
+const fixtures = resolve(import.meta.dirname, "../fixtures/playtest");
+const STEPS = [
+  { forMs: 300, picture: "start" },
+  { key: "ArrowLeft", forMs: 700, picture: "left" },
+  { key: "ArrowRight", forMs: 1_000, picture: "right" },
+  { forMs: 1_500, picture: "end" },
+];
+const moves = (id: string, before: string, after: string, direction: string) => ({
+  kind: "moves",
+  id,
+  before,
+  after,
+  color: [0, 255, 0],
+  direction,
+  atLeastPx: 40,
+});
+const CHECKS = [
+  moves("moves-left", "start", "left", "left"),
+  moves("moves-right", "left", "right", "right"),
+];
+const LIMITS = { firstPictureMs: 10_000, minFps: 20, frozenMs: 1_500, maxMemoryMb: 1_000 };
+
+function webGame(fault: string): string {
+  const folder = join(scratchDir("heygm-playtest-app-"), "Catch the drops");
+  cpSync(join(fixtures, "web"), join(folder, "web"), { recursive: true });
+  const page = join(folder, "web/index.html");
+  writeFileSync(
+    page,
+    readFileSync(page, "utf8").replace(
+      "<canvas",
+      () => `<script>globalThis.FAULT = "${fault}";</script><canvas`,
+    ),
+  );
+  return folder;
+}
+
+const WEB = {
+  name: "Catch",
+  target: "web",
+  start: { folder: "web" },
+  seed: 7,
+  screen: { width: 640, height: 360 },
+  steps: STEPS,
+  checks: CHECKS,
+  limits: LIMITS,
+};
+
+/** Asks for a test as the crew's checks do, straight at the app's own playtester. */
+function runInApp(app: ElectronApplication, gameDir: string, plan: unknown) {
+  return app.evaluate(
+    (_electron, asked) =>
+      (Reflect.get(globalThis, Symbol.for(asked.key)) as Playtests).run({
+        gameDir: asked.gameDir,
+        plan: asked.plan,
+      }),
+    { gameDir, plan, key: PLAYTESTS.description ?? "" },
+  ) as Promise<PlaytestReport>;
+}
+
+const notPassed = (report: PlaytestReport) =>
+  report.checks.filter((check) => check.result === "failed").map((check) => check.id);
+
+const dialogOf = (page: Page, game: string) =>
+  page.getByRole("dialog", { name: m.playtestAskTitle({ game }) });
+
+test("a game is played only after a yes from the keyboard, and each result says what happened", async () => {
+  test.setTimeout(120_000);
+  const evidence = (name: string) => test.info().outputPath("evidence", name);
+  mkdirSync(test.info().outputPath("evidence"), { recursive: true });
+  const { app, page, close } = await launchApp();
+  try {
+    await resizeWindow(app, page, { width: 1280, height: 1000 });
+    const good = webGame("");
+
+    await test.step("Escape refuses, and nothing is played", async () => {
+      const running = runInApp(app, good, WEB);
+      const dialog = dialogOf(page, "Catch the drops");
+      await expect(dialog).toBeVisible();
+      await regionShot(dialog, evidence("question.png"));
+      await page.keyboard.press("Escape");
+      expect(await running).toMatchObject({ result: "not-tested", checks: [] });
+      await expect(dialog).toHaveCount(0);
+    });
+
+    await test.step("a yes for good plays it, and it passes", async () => {
+      const running = runInApp(app, good, WEB);
+      const dialog = dialogOf(page, "Catch the drops");
+      const always = dialog.getByRole("checkbox", { name: m.playtestAskAlways() });
+      await pressKey(always, "Space");
+      await expect(always).toBeChecked();
+      const yes = dialog.getByRole("button", { name: m.playtestAskAct() });
+      await pressKey(yes, "Enter");
+      const report = await running;
+      expect(notPassed(report), report.reason).toEqual([]);
+      expect(report.checks.find((check) => check.id === "moves-left")?.result).toBe("passed");
+      const folder = join(good, ".heygm/playtests", report.id);
+      for (const name of ["report.json", "game.log", ...report.pictures])
+        expect(existsSync(join(folder, name)), name).toBe(true);
+      cpSync(folder, evidence("web-run"), { recursive: true });
+      // The window under test is gone, and was never one of the app's own.
+      expect(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)).toBe(
+        1,
+      );
+    });
+
+    await test.step("a broken build fails for its own reason", async () => {
+      const running = runInApp(app, webGame("throw"), WEB);
+      await dialogOf(page, "Catch the drops")
+        .getByRole("button", { name: m.playtestAskAct() })
+        .click();
+      expect(notPassed(await running)).toEqual(expect.arrayContaining(["no-freeze", "clean-log"]));
+    });
+
+    if (process.platform === "linux")
+      await test.step("a Linux game plays on its own hidden screen", async () => {
+        const folder = join(scratchDir("heygm-playtest-app-"), "Square");
+        mkdirSync(join(folder, "build"), { recursive: true });
+        cpSync(join(fixtures, "x11-game.mjs"), join(folder, "build/game.mjs"));
+        chmodSync(join(folder, "build/game.mjs"), 0o755);
+        const running = runInApp(app, folder, {
+          ...WEB,
+          name: "Square",
+          target: "linux",
+          start: { program: "build/game.mjs" },
+          screen: { width: 640, height: 480 },
+          quitKey: "Escape",
+        });
+        await dialogOf(page, "Square").getByRole("button", { name: m.playtestAskAct() }).click();
+        const report = await running;
+        expect(notPassed(report), report.reason).toEqual([]);
+        expect(report.checks.find((check) => check.id === "closes")?.result).toBe("passed");
+      });
+
+    await test.step("Settings shows the results, finds engines after a yes and takes the yes back", async () => {
+      await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await page.getByRole("tab", { name: "General", exact: true }).click();
+      const general = settingsSection(page, "general");
+      const section = general.getByRole("region", { name: m.playtestSection() });
+      await expect(settingRow(page, "playtest-latest")).toContainText(m.playtestPassed());
+      const look = section.getByRole("switch", { name: m.playtestLook() });
+      await expect(look).not.toBeChecked();
+      await pressKey(look, "Space");
+      await expect(look).toBeChecked();
+      await expect(section.locator("summary")).toBeVisible();
+      await regionShot(section, evidence("settings.png"));
+      const again = section.getByRole("button", {
+        name: m.playtestAskAgainLabel({ game: "Catch the drops" }),
+      });
+      await again.click();
+      await expect(again).toHaveCount(0);
+    });
+  } finally {
+    await close();
+  }
+});

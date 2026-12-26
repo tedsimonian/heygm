@@ -83,7 +83,14 @@ try {
     start: (updates) =>
       run(
         process.execPath,
-        [join(root, "node_modules/electron-vite/bin/electron-vite.js"), "dev", ...extra],
+        [
+          // `pnpm build`'s heap bound, since this bundles the same app first
+          // (docs/architecture.md section 10, "Bundling").
+          "--max-old-space-size=6144",
+          join(root, "node_modules/electron-vite/bin/electron-vite.js"),
+          "dev",
+          ...extra,
+        ],
         updates ? { ...process.env, [DEV_STARTER_VARIABLE]: session } : process.env,
       ),
     say: (line) => console.log(`[pnpm dev] ${line}`),
