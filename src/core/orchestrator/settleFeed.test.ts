@@ -324,10 +324,10 @@ describe("a refused merge's remaining reasons", () => {
       "Zusammenführen nicht möglich: die Bestätigung zum Zusammenführen ist beendet",
     );
     expect(german).toContain(
-      "Notiert: Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: der Kapitän hat das Crewmitglied unterbrochen.",
+      "Notiert: Die vorgemerkte Bestätigung des Nutzers zum Zusammenführen ist beendet: der Nutzer hat das Crewmitglied unterbrochen.",
     );
     expect(german).toContain(
-      `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Kapitän hat das Crewmitglied unterbrochen.`,
+      `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Nutzer hat das Crewmitglied unterbrochen.`,
     );
   });
 });
