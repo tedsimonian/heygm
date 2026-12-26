@@ -8606,8 +8606,6 @@ object PhoneMessages {
     fun `settingsRunbookGameAssetsName`(): String = PhoneWords.format("settingsRunbookGameAssetsName", listOf())
     fun `settingsRunbookGameCraftDescription`(): String = PhoneWords.format("settingsRunbookGameCraftDescription", listOf())
     fun `settingsRunbookGameCraftName`(): String = PhoneWords.format("settingsRunbookGameCraftName", listOf())
-    fun `settingsRunbookGameFunDescription`(): String = PhoneWords.format("settingsRunbookGameFunDescription", listOf())
-    fun `settingsRunbookGameFunName`(): String = PhoneWords.format("settingsRunbookGameFunName", listOf())
     fun `settingsRunbookHeartbeatDescription`(): String = PhoneWords.format("settingsRunbookHeartbeatDescription", listOf())
     fun `settingsRunbookHeartbeatName`(): String = PhoneWords.format("settingsRunbookHeartbeatName", listOf())
     fun `settingsRunbookLessonsDescription`(): String = PhoneWords.format("settingsRunbookLessonsDescription", listOf())

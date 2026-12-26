@@ -10697,8 +10697,6 @@
     <string name="settingsRunbookGameAssetsName">رسوم اللعبة وأصواتها</string>
     <string name="settingsRunbookGameCraftDescription">كيفية تخطيط لعبة وبنائها واختبارها وصقلها، مع مهارة لكل جزء من العمل.</string>
     <string name="settingsRunbookGameCraftName">صناعة الألعاب</string>
-    <string name="settingsRunbookGameFunDescription">يكتشف لماذا لا تكون اللعبة ممتعة أو تبدو غريبة، ويعرض إصلاحات للاختيار.</string>
-    <string name="settingsRunbookGameFunName">عندما لا تبدو اللعبة ممتعة</string>
     <string name="settingsRunbookHeartbeatDescription">حين يبدأ العمل بالانتظار دون ما يعيده إلى الواجهة، أو بعد 55 دقيقة هادئة، يراجعه GM، أو يدفعه إلى الأمام، أو يسألك مرة واحدة.</string>
     <string name="settingsRunbookHeartbeatName">نبض القلب</string>
     <string name="settingsRunbookLessonsDescription">إرشادات وأجزاء بطاقات للتعلم والتمرين.</string>

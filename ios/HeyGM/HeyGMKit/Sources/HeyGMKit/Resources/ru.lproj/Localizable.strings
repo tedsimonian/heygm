@@ -8302,8 +8302,6 @@
 "settingsRunbookGameAssetsName" = "Графика и звук игры";
 "settingsRunbookGameCraftDescription" = "Как спланировать, создать, проверить и отшлифовать игру, с отдельным навыком для каждой части работы.";
 "settingsRunbookGameCraftName" = "Создание игр";
-"settingsRunbookGameFunDescription" = "Выясняет, почему игра не увлекает или кажется странной, и показывает исправления на выбор.";
-"settingsRunbookGameFunName" = "Когда с игрой что-то не так";
 "settingsRunbookHeartbeatDescription" = "Когда работа начинает ждать и ничто о ней не напомнит или после 55 минут затишья, ваш GM просматривает её, продвигает дальше или один раз спрашивает вас.";
 "settingsRunbookHeartbeatName" = "Пульс";
 "settingsRunbookLessonsDescription" = "Рекомендации и части карточек для учёбы и практики.";

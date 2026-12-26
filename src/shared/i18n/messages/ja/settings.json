@@ -2384,8 +2384,6 @@
   "settingsRunbookGameAssetsName": "ゲームのアートとサウンド",
   "settingsRunbookGameCraftDescription": "ゲームの計画、制作、テスト、仕上げの進め方。作業ごとにスキルがあります。",
   "settingsRunbookGameCraftName": "ゲーム制作",
-  "settingsRunbookGameFunDescription": "ゲームが楽しくない、しっくりこない理由を探し、選べる改善案を見せます。",
-  "settingsRunbookGameFunName": "ゲームに違和感があるとき",
   "settingsRunbookHeartbeatDescription": "作業が待ち状態になり、それを再び取り上げるものがないとき、または静かな状態が55分続いたとき、GMが様子を見て、先に進めるか、あなたに一度尋ねます。",
   "settingsRunbookHeartbeatName": "ハートビート",
   "settingsRunbookLessonsDescription": "学習と練習のための指針とカードの部品。",

@@ -8304,8 +8304,6 @@
 "settingsRunbookGameAssetsName" = "게임 아트와 사운드";
 "settingsRunbookGameCraftDescription" = "게임을 계획하고 만들고 테스트하고 다듬는 방법이에요. 작업마다 스킬이 있어요.";
 "settingsRunbookGameCraftName" = "게임 제작";
-"settingsRunbookGameFunDescription" = "게임이 재미없거나 어색한 이유를 찾고, 고를 수 있는 해결책을 보여 줍니다.";
-"settingsRunbookGameFunName" = "게임이 어색하게 느껴질 때";
 "settingsRunbookHeartbeatDescription" = "작업이 기다리기 시작했는데 다시 꺼낼 계기가 없거나 55분 동안 조용하면, GM이 살펴보고 진행시키거나 한 번 물어봐요.";
 "settingsRunbookHeartbeatName" = "하트비트";
 "settingsRunbookLessonsDescription" = "배우고 연습하기 위한 지침과 카드 부품.";

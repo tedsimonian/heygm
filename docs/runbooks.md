@@ -46,7 +46,6 @@ Clean UI,
 Programs,
 Casual projects,
 Game craft,
-When the game feels off,
 Game art and sound,
 Lessons,
 Batched pull requests,
@@ -315,14 +314,7 @@ Programs has its own switch, so turning Common workflows off does not remove the
 Its first-mate guide sends a programs ask to one crewmate nudged to use `start_program`, and its `programs` skill holds the dialect, the shapes and the bound for that crewmate; turning it off serves neither, and no crewmate is served `start_program` (`docs/programs.md`, "Starting a program").
 Casual projects holds the small-project setup guidance.
 Game craft holds the guide that picks a game development skill for each job, and 19 skills copied from gamedev-craft under its MIT license (`resources/runbooks/game-craft/CREDITS.md`).
-Its guide also holds the seven job recipes,
-the pillar each job serves and when to ask for a careful review;
-its crew and review sections and its `game-map` skill hold what a crewmate and a reviewer do with a game's own checks (`docs/game-map.md`),
-and six more skills hold the project's own design lessons.
-When the game feels off holds the guide the first mate reads when a person says a game is not fun or feels wrong:
-the likely cause as a guess,
-two or three small fixes shown as sketches,
-and no crewmate before the person picks.
+Its crew section and its `game-map` skill hold what a crewmate does with a game's own checks (`docs/game-map.md`).
 Game art and sound holds how a game's assets are chosen, made, checked and imported, and its `game-assets` skill names the `heygm-assets-axi` command (`docs/game-assets.md`).
 Lessons holds its first-mate section and the lesson skill with its tested card parts and warm voice.
 Its guide points to the workspace-owned `personal-panel/parts/lesson/` template; executable panel source is not inside the runbook's guidance skill.

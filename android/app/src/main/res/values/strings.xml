@@ -9501,8 +9501,6 @@
     <string name="settingsRunbookGameAssetsName">Game art and sound</string>
     <string name="settingsRunbookGameCraftDescription">How to plan, build, test and polish a game, with a skill for each part of the work.</string>
     <string name="settingsRunbookGameCraftName">Game craft</string>
-    <string name="settingsRunbookGameFunDescription">Finds out why a game is not fun or feels wrong, and shows fixes to choose from.</string>
-    <string name="settingsRunbookGameFunName">When the game feels off</string>
     <string name="settingsRunbookHeartbeatDescription">When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your GM looks it over, moves it on or asks you once.</string>
     <string name="settingsRunbookHeartbeatName">Heartbeat</string>
     <string name="settingsRunbookLessonsDescription">Guidance and card parts for learning and practising.</string>

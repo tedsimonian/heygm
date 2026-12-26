@@ -138,7 +138,6 @@ export const BUILTIN_RUNBOOK_ORDER = [
   "programs",
   "casual-projects",
   "game-craft",
-  "game-fun",
   "game-assets",
   "lessons",
   "batches",

@@ -9800,8 +9800,6 @@
     <string name="settingsRunbookGameAssetsName">Arte e som do jogo</string>
     <string name="settingsRunbookGameCraftDescription">Como planejar, criar, testar e refinar um jogo, com uma skill para cada parte do trabalho.</string>
     <string name="settingsRunbookGameCraftName">Criação de jogos</string>
-    <string name="settingsRunbookGameFunDescription">Descobre por que um jogo não diverte ou parece estranho, e mostra correções para escolher.</string>
-    <string name="settingsRunbookGameFunName">Quando o jogo não agrada</string>
     <string name="settingsRunbookHeartbeatDescription">Quando um trabalho começa a esperar sem nada que o retome, ou depois de 55 minutos sem atividade, seu GM dá uma olhada, faz ele andar ou pergunta a você uma vez.</string>
     <string name="settingsRunbookHeartbeatName">Pulsação</string>
     <string name="settingsRunbookLessonsDescription">Orientações e partes de cartão para aprender e praticar.</string>

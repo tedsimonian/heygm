@@ -9202,8 +9202,6 @@
     <string name="settingsRunbookGameAssetsName">游戏美术与声音</string>
     <string name="settingsRunbookGameCraftDescription">如何规划、制作、测试和打磨游戏，每个环节都有对应的技能。</string>
     <string name="settingsRunbookGameCraftName">游戏制作</string>
-    <string name="settingsRunbookGameFunDescription">找出游戏不好玩或感觉不对的原因，并展示可供选择的改法。</string>
-    <string name="settingsRunbookGameFunName">游戏感觉不对时</string>
     <string name="settingsRunbookHeartbeatDescription">当工作开始等待却没有东西让它重新被注意到，或者安静了 55 分钟后，你的 GM 会查看一遍，推进它，或者问你一次。</string>
     <string name="settingsRunbookHeartbeatName">心跳</string>
     <string name="settingsRunbookLessonsDescription">用于学习和练习的指南与卡片部件。</string>

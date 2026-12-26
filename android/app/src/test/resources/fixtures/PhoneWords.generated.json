@@ -7843,8 +7843,6 @@
   {"said":{"m":"settingsRunbookGameAssetsName"},"words":"Game art and sound"},
   {"said":{"m":"settingsRunbookGameCraftDescription"},"words":"How to plan, build, test and polish a game, with a skill for each part of the work."},
   {"said":{"m":"settingsRunbookGameCraftName"},"words":"Game craft"},
-  {"said":{"m":"settingsRunbookGameFunDescription"},"words":"Finds out why a game is not fun or feels wrong, and shows fixes to choose from."},
-  {"said":{"m":"settingsRunbookGameFunName"},"words":"When the game feels off"},
   {"said":{"m":"settingsRunbookHeartbeatDescription"},"words":"When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your GM looks it over, moves it on or asks you once."},
   {"said":{"m":"settingsRunbookHeartbeatName"},"words":"Heartbeat"},
   {"said":{"m":"settingsRunbookLessonsDescription"},"words":"Guidance and card parts for learning and practising."},

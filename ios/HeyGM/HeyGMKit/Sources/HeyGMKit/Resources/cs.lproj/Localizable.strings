@@ -8302,8 +8302,6 @@
 "settingsRunbookGameAssetsName" = "Grafika a zvuk hry";
 "settingsRunbookGameCraftDescription" = "Jak hru naplánovat, vytvořit, otestovat a vyladit, se skillem pro každou část práce.";
 "settingsRunbookGameCraftName" = "Tvorba her";
-"settingsRunbookGameFunDescription" = "Zjistí, proč hra nebaví nebo působí divně, a ukáže opravy na výběr.";
-"settingsRunbookGameFunName" = "Když hra nesedí";
 "settingsRunbookHeartbeatDescription" = "Když práce začne čekat a nic ji znovu nepřipomene, nebo po 55 minutách klidu ji váš GM projde, posune dál, nebo se vás jednou zeptá.";
 "settingsRunbookHeartbeatName" = "Tep";
 "settingsRunbookLessonsDescription" = "Návody a části karet pro učení a procvičování.";

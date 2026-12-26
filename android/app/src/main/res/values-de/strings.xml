@@ -9501,8 +9501,6 @@
     <string name="settingsRunbookGameAssetsName">Spielgrafik und Ton</string>
     <string name="settingsRunbookGameCraftDescription">Wie man ein Spiel plant, baut, testet und verfeinert, mit einem Skill für jeden Teil der Arbeit.</string>
     <string name="settingsRunbookGameCraftName">Spielentwicklung</string>
-    <string name="settingsRunbookGameFunDescription">Findet heraus, warum ein Spiel keinen Spaß macht oder sich falsch anfühlt, und zeigt Lösungen zur Auswahl.</string>
-    <string name="settingsRunbookGameFunName">Wenn sich das Spiel nicht gut anfühlt</string>
     <string name="settingsRunbookHeartbeatDescription">Wenn Arbeit zu warten beginnt und nichts sie wieder aufbringt, oder nach 55 ruhigen Minuten, sieht dein GM sie durch, bringt sie voran oder fragt dich einmal.</string>
     <string name="settingsRunbookHeartbeatName">Herzschlag</string>
     <string name="settingsRunbookLessonsDescription">Anleitung und Kartenteile zum Lernen und Üben.</string>

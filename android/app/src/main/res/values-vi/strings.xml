@@ -9202,8 +9202,6 @@
     <string name="settingsRunbookGameAssetsName">Hình ảnh và âm thanh trò chơi</string>
     <string name="settingsRunbookGameCraftDescription">Cách lên kế hoạch, xây dựng, kiểm thử và trau chuốt một trò chơi, với một skill cho từng phần việc.</string>
     <string name="settingsRunbookGameCraftName">Làm game</string>
-    <string name="settingsRunbookGameFunDescription">Tìm hiểu vì sao trò chơi không vui hoặc có gì đó không ổn, rồi đưa ra các cách sửa để chọn.</string>
-    <string name="settingsRunbookGameFunName">Khi trò chơi thấy chưa ổn</string>
     <string name="settingsRunbookHeartbeatDescription">Khi công việc bắt đầu chờ mà không có gì thúc đẩy, hoặc sau 55 phút yên ắng, GM sẽ xem lại, thúc đẩy tiếp hoặc hỏi bạn một lần.</string>
     <string name="settingsRunbookHeartbeatName">Nhịp kiểm tra</string>
     <string name="settingsRunbookLessonsDescription">Hướng dẫn và các phần thẻ dành cho việc học và thực hành.</string>

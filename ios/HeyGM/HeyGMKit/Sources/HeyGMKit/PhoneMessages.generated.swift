@@ -8606,8 +8606,6 @@ public enum PhoneMessages {
     public static func `settingsRunbookGameAssetsName`() -> String { PhoneWords.format("settingsRunbookGameAssetsName", []) }
     public static func `settingsRunbookGameCraftDescription`() -> String { PhoneWords.format("settingsRunbookGameCraftDescription", []) }
     public static func `settingsRunbookGameCraftName`() -> String { PhoneWords.format("settingsRunbookGameCraftName", []) }
-    public static func `settingsRunbookGameFunDescription`() -> String { PhoneWords.format("settingsRunbookGameFunDescription", []) }
-    public static func `settingsRunbookGameFunName`() -> String { PhoneWords.format("settingsRunbookGameFunName", []) }
     public static func `settingsRunbookHeartbeatDescription`() -> String { PhoneWords.format("settingsRunbookHeartbeatDescription", []) }
     public static func `settingsRunbookHeartbeatName`() -> String { PhoneWords.format("settingsRunbookHeartbeatName", []) }
     public static func `settingsRunbookLessonsDescription`() -> String { PhoneWords.format("settingsRunbookLessonsDescription", []) }
@@ -19152,8 +19150,6 @@ extension PhoneWords {
         "settingsRunbookGameAssetsName": [],
         "settingsRunbookGameCraftDescription": [],
         "settingsRunbookGameCraftName": [],
-        "settingsRunbookGameFunDescription": [],
-        "settingsRunbookGameFunName": [],
         "settingsRunbookHeartbeatDescription": [],
         "settingsRunbookHeartbeatName": [],
         "settingsRunbookLessonsDescription": [],

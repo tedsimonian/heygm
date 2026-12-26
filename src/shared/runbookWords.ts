@@ -67,10 +67,6 @@ export const BUILTIN_RUNBOOK_WORDS: Readonly<
     name: m.settingsRunbookGameCraftName,
     description: m.settingsRunbookGameCraftDescription,
   },
-  "game-fun": {
-    name: m.settingsRunbookGameFunName,
-    description: m.settingsRunbookGameFunDescription,
-  },
   "game-assets": {
     name: m.settingsRunbookGameAssetsName,
     description: m.settingsRunbookGameAssetsDescription,

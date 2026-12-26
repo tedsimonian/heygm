@@ -8302,8 +8302,6 @@
 "settingsRunbookGameAssetsName" = "遊戲美術與聲音";
 "settingsRunbookGameCraftDescription" = "如何規劃、製作、測試和打磨遊戲，每個環節都有對應的技能。";
 "settingsRunbookGameCraftName" = "遊戲製作";
-"settingsRunbookGameFunDescription" = "找出遊戲不好玩或感覺不對的原因，並展示可供選擇的改法。";
-"settingsRunbookGameFunName" = "遊戲感覺不對時";
 "settingsRunbookHeartbeatDescription" = "當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的 GM 會查看一遍，推進它，或者問你一次。";
 "settingsRunbookHeartbeatName" = "心跳";
 "settingsRunbookLessonsDescription" = "用於學習和練習的指南與卡片元件。";
