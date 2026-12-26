@@ -19,6 +19,7 @@ import { isView } from "../devices/viewWords";
 import { CheckMark } from "./CheckMark";
 import {
   askAbout,
+  buildNextPart,
   finishStep,
   goTo,
   leavePath,
@@ -60,7 +61,7 @@ export function GamePath() {
           {!game ? (
             <Games heading={heading} />
           ) : !isOpenStep(place.step) ? (
-            <PlanReady heading={heading} />
+            <WholeGame heading={heading} />
           ) : place.question === null ? (
             <StepEnd step={place.step} heading={heading} />
           ) : (
@@ -105,6 +106,11 @@ function PartLine({
           total: formatNumber(questions.length),
         })}
       </span>
+      {(step === "build" || step === "demo") && (
+        <span data-game-round={game.journey.round}>
+          {m.gameRound({ number: formatNumber(game.journey.round) })}
+        </span>
+      )}
     </p>
   );
 }
@@ -142,7 +148,7 @@ function StepBar() {
                 data-state={stateOf(journey, id)}
                 aria-current={id === at ? "step" : undefined}
                 aria-label={said(id)}
-                title={said(id)}
+                title={id === "live" ? `${said(id)}. ${m.gameLiveWhy()}` : said(id)}
                 disabled={!open}
                 onClick={() => openGameStep(id)}
               >
@@ -272,6 +278,7 @@ function StepEnd({ step, heading }: { step: OpenStepId; heading: HeadingRef }) {
   if (!game) return null;
   const checks = stepChecks(step, game.journey);
   const missing = checks.some((check) => check.result === "missing");
+  const loops = step === "demo";
   const next = STEP_WORDS[PATH_STEPS[PATH_STEPS.indexOf(step) + 1] ?? "release"]();
   const result = { passed: m.gameDoneOk, missing: m.gameDoneMissing, untested: m.gameDoneUntested };
   return (
@@ -288,37 +295,58 @@ function StepEnd({ step, heading }: { step: OpenStepId; heading: HeadingRef }) {
           </li>
         ))}
       </ul>
-      {missing && <p className="fm-game-why">{m.gameMissingNote()}</p>}
+      {missing && !loops && <p className="fm-game-why">{m.gameMissingNote()}</p>}
+      {loops && <p className="fm-game-why">{m.gameLoopWhy()}</p>}
       <div className="fm-game-foot">
         <Button variant="ghost" size="lg" onClick={() => stepBy(-1)}>
           {m.gameChangeAnswers()}
         </Button>
         <span className="fm-game-grow" />
+        {/* After a demo the usual way is another round; going on is for a whole game. */}
         <Button
+          variant={loops ? "secondary" : undefined}
           size="lg"
           pending={busy}
           data-game-go-on=""
           onClick={() => void finishStep(step, missing ? "skipped" : "passed")}
         >
-          {missing ? m.gameGoOnAnyway({ step: next }) : m.gameGoOn({ step: next })}
+          {loops
+            ? m.gameWhole({ step: next })
+            : missing
+              ? m.gameGoOnAnyway({ step: next })
+              : m.gameGoOn({ step: next })}
         </Button>
+        {loops && (
+          <Button
+            size="lg"
+            pending={busy}
+            data-game-next-part=""
+            onClick={() => void buildNextPart()}
+          >
+            {m.gameNextPart()}
+          </Button>
+        )}
       </div>
     </>
   );
 }
 
-/** After the demo: the plan so far, and the way on with HeyGM. */
-function PlanReady({ heading }: { heading: HeadingRef }) {
+/** After the last demo: the game so far, and the way on with HeyGM. */
+function WholeGame({ heading }: { heading: HeadingRef }) {
   const game = useGamePath((s) => s.game);
   if (!game) return null;
   const { folder, journey, ownPages, kept } = game;
   return (
     <>
       <h1 ref={heading} tabIndex={-1} className="fm-game-title">
-        {m.gamePlanTitle()}
+        {m.gamePolishTitle()}
       </h1>
       {journey.answers.pitch && <p className="fm-game-pitch">{journey.answers.pitch}</p>}
-      <p className="fm-game-why">{m.gamePlanWhy()}</p>
+      <p className="fm-game-why">{m.gamePolishWhy()}</p>
+      <p className="fm-game-part" data-game-last-step="">
+        <span>{STEP_WORDS.live()}</span>
+        <span>{m.gameLiveWhy()}</span>
+      </p>
       <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
       {ownPages.length > 0 && (
         <p className="fm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>
@@ -331,10 +359,10 @@ function PlanReady({ heading }: { heading: HeadingRef }) {
         <span className="fm-game-grow" />
         <Button
           size="lg"
-          data-game-ask="plan"
-          onClick={() => askAbout(m.gameDraftPlan({ name: journey.name, folder }))}
+          data-game-ask="polish"
+          onClick={() => askAbout(m.gameDraftPolish({ name: journey.name, folder }))}
         >
-          {m.gamePlanWhole()}
+          {m.gamePolishAsk()}
         </Button>
       </div>
     </>

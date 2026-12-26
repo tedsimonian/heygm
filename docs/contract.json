@@ -87280,6 +87280,1412 @@
         ]
       }
     },
+    "inf:playtest:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:look": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:place": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "enum": [
+              "godot",
+              "unity",
+              "unreal",
+              "gamemaker",
+              "defold",
+              "gdevelop",
+              "construct",
+              "rpgmaker",
+              "renpy",
+              "twine",
+              "phaser",
+              "babylonjs",
+              "playcanvas",
+              "monogame",
+              "love",
+              "bevy"
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:answer": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "enum": [
+              "once",
+              "always",
+              "no"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:forget": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
     "inf:admin-step:home": {
       "effect": "change",
       "reach": "views",
@@ -173188,9 +174594,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -173265,8 +174671,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -173282,9 +174696,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -173297,9 +174711,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -173327,6 +174741,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -173611,6 +175031,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -173665,6 +175099,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -173742,8 +175177,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -173759,9 +175202,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -173774,9 +175217,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -173804,6 +175247,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -174088,6 +175537,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -174142,6 +175605,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -174467,6 +175931,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -174504,6 +175982,8 @@
                     "engine",
                     "engineReady",
                     "roughGame",
+                    "gamePlan",
+                    "gamePart",
                     "demoGame"
                   ]
                 }
@@ -174521,9 +176001,9 @@
                     "enum": [
                       "idea",
                       "prototype",
-                      "demo",
                       "plan",
                       "build",
+                      "demo",
                       "polish",
                       "release",
                       "live"
@@ -174543,6 +176023,10 @@
                   "to"
                 ],
                 "additionalProperties": false
+              },
+              "again": {
+                "type": "boolean",
+                "const": true
               },
               "leave": {
                 "type": "boolean",
@@ -174569,8 +176053,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -174586,9 +176078,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -174601,9 +176093,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -174631,6 +176123,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -174915,6 +176413,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -174969,6 +176481,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -175030,8 +176543,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -175047,9 +176568,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -175062,9 +176583,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -175092,6 +176613,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -175376,6 +176903,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -175430,6 +176971,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -202726,6 +204268,267 @@
           "answers",
           "words",
           "notes"
+        ]
+      }
+    },
+    "inf:playtest:changed": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "linuxScreen",
+          "asks",
+          "games",
+          "playing",
+          "runs"
         ]
       }
     },

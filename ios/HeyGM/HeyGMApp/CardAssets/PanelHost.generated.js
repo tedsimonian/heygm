@@ -102233,6 +102233,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Back`;
   }
+  function gameBuildPart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بناء هذا الجزء مع GM`;
+      case "cs":
+        return `Postavit tuto část s GM`;
+      case "de":
+        return `Diesen Teil mit dem GM bauen`;
+      case "es":
+        return `Construir esta parte con el GM`;
+      case "fr":
+        return `Construire cette partie avec le GM`;
+      case "ja":
+        return `GM とこの部分を作る`;
+      case "ko":
+        return `GM과 이 부분 만들기`;
+      case "pl":
+        return `Zbuduj tę część z GM`;
+      case "pt-BR":
+        return `Construir esta parte com o GM`;
+      case "ru":
+        return `Сделать эту часть с GM`;
+      case "vi":
+        return `Làm phần này cùng GM`;
+      case "zh-Hans":
+        return `和 GM 一起做这一部分`;
+      case "zh-Hant":
+        return `和 GM 一起做這一部分`;
+      case "en-XA":
+        return `[Ɓûîļð ţĥîš þáŕţ ŵîţĥ ţĥé ĜṀ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build this part with the GM‬`;
+    }
+    return `Build this part with the GM`;
+  }
+  function gameBuildTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل هذا الجزء جاهز للعرض؟`;
+      case "cs":
+        return `Dá se tahle část už ukázat?`;
+      case "de":
+        return `Kann man diesen Teil schon zeigen?`;
+      case "es":
+        return `¿Se puede enseñar ya esta parte?`;
+      case "fr":
+        return `Cette partie est-elle prête à être montrée ?`;
+      case "ja":
+        return `この部分はもう見せられますか？`;
+      case "ko":
+        return `이 부분을 보여 줄 준비가 됐나요?`;
+      case "pl":
+        return `Czy tę część można już pokazać?`;
+      case "pt-BR":
+        return `Esta parte já pode ser mostrada?`;
+      case "ru":
+        return `Можно ли уже показать эту часть?`;
+      case "vi":
+        return `Phần này đã sẵn sàng để cho xem chưa?`;
+      case "zh-Hans":
+        return `这一部分可以拿给别人看了吗？`;
+      case "zh-Hant":
+        return `這一部分可以拿給別人看了嗎？`;
+      case "en-XA":
+        return `[Îš ţĥîš þáŕţ ŕéáðý ţö šĥöŵ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Is this part ready to show?‬`;
+    }
+    return `Is this part ready to show?`;
+  }
+  function gameBuildWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابنِ جزءًا صغيرًا في كل مرة حتى يبدو مكتملًا في شكله وفي لعبه.`;
+      case "cs":
+        return `Stavte vždy jednu malou část, dokud nebude vypadat a hrát se jako hotová.`;
+      case "de":
+        return `Bau immer nur einen kleinen Teil, bis er fertig aussieht und sich fertig anfühlt.`;
+      case "es":
+        return `Construye una parte pequeña cada vez, hasta que se vea y se sienta terminada.`;
+      case "fr":
+        return `Construisez une petite partie à la fois, jusqu’à ce qu’elle ait l’air finie et se joue comme telle.`;
+      case "ja":
+        return `小さな部分を一つずつ、見た目も遊び心地も完成するまで作ります。`;
+      case "ko":
+        return `작은 부분을 하나씩, 보기에도 하기에도 완성된 느낌이 날 때까지 만들어요.`;
+      case "pl":
+        return `Buduj po jednej małej części, aż będzie wyglądać i działać jak gotowa.`;
+      case "pt-BR":
+        return `Construa uma parte pequena por vez, até que ela pareça pronta.`;
+      case "ru":
+        return `Делайте по одной небольшой части, пока она не станет выглядеть и играться как готовая.`;
+      case "vi":
+        return `Mỗi lần làm một phần nhỏ, đến khi nó trông và chơi như đã hoàn thiện.`;
+      case "zh-Hans":
+        return `每次只做一小部分，直到它看起来和玩起来都像成品。`;
+      case "zh-Hant":
+        return `每次只做一小部分，直到它看起來和玩起來都像成品。`;
+      case "en-XA":
+        return `[Ɓûîļð öñé šɱáļļ þáŕţ áţ á ţîɱé, ûñţîļ îţ ļööķš áñð ƒééļš ƒîñîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build one small part at a time, until it looks and feels finished.‬`;
+    }
+    return `Build one small part at a time, until it looks and feels finished.`;
+  }
   function gameChangeAnswers() {
     switch (currentLanguage()) {
       case "ar":
@@ -102513,6 +102618,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `We know what kind of game it is`;
   }
+  function gameCheckPart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الجزء جاهز للعرض`;
+      case "cs":
+        return `Tuto část už lze ukázat`;
+      case "de":
+        return `Dieser Teil kann gezeigt werden`;
+      case "es":
+        return `Esta parte se puede enseñar`;
+      case "fr":
+        return `Cette partie est prête à être montrée`;
+      case "ja":
+        return `この部分は見せられます`;
+      case "ko":
+        return `이 부분은 보여 줄 수 있어요`;
+      case "pl":
+        return `Tę część można już pokazać`;
+      case "pt-BR":
+        return `Esta parte já pode ser mostrada`;
+      case "ru":
+        return `Эту часть можно показать`;
+      case "vi":
+        return `Phần này đã sẵn sàng để cho xem`;
+      case "zh-Hans":
+        return `这一部分可以拿给别人看`;
+      case "zh-Hant":
+        return `這一部分可以拿給別人看`;
+      case "en-XA":
+        return `[Ţĥîš þáŕţ îš ŕéáðý ţö šĥöŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This part is ready to show‬`;
+    }
+    return `This part is ready to show`;
+  }
   function gameCheckPictureOwners() {
     switch (currentLanguage()) {
       case "ar":
@@ -102583,6 +102723,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The idea fits in one sentence`;
   }
+  function gameCheckPlan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطة جاهزة`;
+      case "cs":
+        return `Plán je hotový`;
+      case "de":
+        return `Der Plan ist fertig`;
+      case "es":
+        return `El plan está listo`;
+      case "fr":
+        return `Le plan est prêt`;
+      case "ja":
+        return `計画ができています`;
+      case "ko":
+        return `계획이 준비됐어요`;
+      case "pl":
+        return `Plan jest gotowy`;
+      case "pt-BR":
+        return `O plano está pronto`;
+      case "ru":
+        return `План готов`;
+      case "vi":
+        return `Kế hoạch đã xong`;
+      case "zh-Hans":
+        return `计划准备好了`;
+      case "zh-Hant":
+        return `計畫準備好了`;
+      case "en-XA":
+        return `[Ţĥé þļáñ îš ŕéáðý ~~~~~~]`;
+      case "ar-XB":
+        return `‮The plan is ready‬`;
+    }
+    return `The plan is ready`;
+  }
   function gameCheckPlatforms() {
     switch (currentLanguage()) {
       case "ar":
@@ -102621,37 +102796,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameCheckRough() {
     switch (currentLanguage()) {
       case "ar":
-        return `هناك من يريد أن يلعب اللعبة الأولية مرة أخرى`;
+        return `جوهر اللعبة ممتع`;
       case "cs":
-        return `Někdo si chce hrubou hru zahrát znovu`;
+        return `Jádro hry je zábavné`;
       case "de":
-        return `Jemand will das rohe Spiel noch einmal spielen`;
+        return `Der Kern des Spiels macht Spaß`;
       case "es":
-        return `Alguien quiere volver a jugar al juego en bruto`;
+        return `El núcleo del juego es divertido`;
       case "fr":
-        return `Quelqu’un veut rejouer au jeu brut`;
+        return `Le cœur du jeu est amusant`;
       case "ja":
-        return `ラフ版をもう一度遊びたい人がいます`;
+        return `ゲームの核が楽しいです`;
       case "ko":
-        return `누군가 초벌 게임을 다시 하고 싶어 해요`;
+        return `게임의 핵심이 재미있어요`;
       case "pl":
-        return `Ktoś chce znowu zagrać w surową grę`;
+        return `Sedno gry bawi`;
       case "pt-BR":
-        return `Alguém quer jogar o jogo bruto de novo`;
+        return `O núcleo do jogo é divertido`;
       case "ru":
-        return `Кто-то хочет сыграть в черновую игру ещё раз`;
+        return `В основу игры весело играть`;
       case "vi":
-        return `Có người muốn chơi lại bản thô`;
+        return `Phần cốt lõi của trò chơi vui`;
       case "zh-Hans":
-        return `有人想再玩一次粗略版`;
+        return `游戏的核心好玩`;
       case "zh-Hant":
-        return `有人想再玩一次粗略版`;
+        return `遊戲的核心好玩`;
       case "en-XA":
-        return `[Šöɱéöñé ŵáñţš ţö þļáý ţĥé ŕöûĝĥ ĝáɱé áĝáîñ ~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöŕé öƒ ţĥé ĝáɱé îš ƒûñ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Someone wants to play the rough game again‬`;
+        return `‮The core of the game is fun‬`;
     }
-    return `Someone wants to play the rough game again`;
+    return `The core of the game is fun`;
   }
   function gameCheckStyle() {
     switch (currentLanguage()) {
@@ -102831,37 +103006,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameDemoWhy() {
     switch (currentLanguage()) {
       case "ar":
-        return `العرض التجريبي جزء صغير من لعبتك يبدو مكتملًا في شكله وفي لعبه.`;
+        return `اعرض ما بنيته على أشخاص لم يروه من قبل، وراقبهم وهم يلعبون.`;
       case "cs":
-        return `Demo je malá část hry, která vypadá a hraje se jako hotová.`;
+        return `Ukažte, co jste postavili, lidem, kteří to nikdy neviděli, a sledujte, jak hrají.`;
       case "de":
-        return `Eine Demo ist ein kleiner Teil deines Spiels, der fertig aussieht und sich fertig anfühlt.`;
+        return `Zeig das Gebaute Leuten, die es noch nie gesehen haben, und sieh ihnen beim Spielen zu.`;
       case "es":
-        return `Una demo es una parte pequeña de tu juego que se ve y se siente terminada.`;
+        return `Enseña lo que has construido a gente que nunca lo ha visto y mira cómo juega.`;
       case "fr":
-        return `Une démo est une petite partie de votre jeu, déjà aussi soignée que le jeu fini.`;
+        return `Montrez ce que vous avez construit à des gens qui ne l’ont jamais vu, et regardez-les jouer.`;
       case "ja":
-        return `デモは、見た目も遊び心地も完成しているゲームの小さな一部分です。`;
+        return `作ったものを、まだ見たことのない人に見せて、遊ぶ様子を観察しましょう。`;
       case "ko":
-        return `데모는 보기에도 하기에도 완성된 느낌이 나는 게임의 작은 한 부분이에요.`;
+        return `만든 것을 처음 보는 사람들에게 보여 주고, 어떻게 하는지 지켜보세요.`;
       case "pl":
-        return `Demo to mała część gry, która wygląda i działa jak gotowa.`;
+        return `Pokaż to, co powstało, ludziom, którzy nigdy tego nie widzieli, i patrz, jak grają.`;
       case "pt-BR":
-        return `Uma demo é uma pequena parte do seu jogo que já parece pronta.`;
+        return `Mostre o que você construiu a pessoas que nunca viram o jogo e observe como elas jogam.`;
       case "ru":
-        return `Демо — это маленькая часть игры, которая выглядит и ощущается готовой.`;
+        return `Покажите сделанное людям, которые этого ещё не видели, и смотрите, как они играют.`;
       case "vi":
-        return `Demo là một phần nhỏ của trò chơi, trông và chơi như đã hoàn thiện.`;
+        return `Cho những người chưa từng thấy trò chơi xem phần bạn đã làm, và quan sát họ chơi.`;
       case "zh-Hans":
-        return `演示版是游戏的一小部分，看起来和玩起来都像成品。`;
+        return `把做好的部分给从没见过的人看，并观察他们怎么玩。`;
       case "zh-Hant":
-        return `試玩版是遊戲的一小部分，看起來和玩起來都像成品。`;
+        return `把做好的部分給從沒見過的人看，並觀察他們怎麼玩。`;
       case "en-XA":
-        return `[Å ðéɱö îš öñé šɱáļļ þáŕţ öƒ ýöûŕ ĝáɱé ţĥáţ ļööķš áñð ƒééļš ƒîñîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ ŵĥáţ ýöû ƀûîļţ ţö þéöþļé ŵĥö ĥáṽé ñéṽéŕ šééñ îţ, áñð ŵáţçĥ ţĥéɱ þļáý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A demo is one small part of your game that looks and feels finished.‬`;
+        return `‮Show what you built to people who have never seen it, and watch them play.‬`;
     }
-    return `A demo is one small part of your game that looks and feels finished.`;
+    return `Show what you built to people who have never seen it, and watch them play.`;
   }
   function gameDoneMissing() {
     switch (currentLanguage()) {
@@ -103003,42 +103178,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not tested`;
   }
+  function gameDraftBuild(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابنِ الجزء الصغير التالي من لعبتي ${name} حتى يبدو مكتملًا في شكله وفي لعبه. اقرأ أولًا الصفحات في ${folder}، ثم أخبرني أي جزء ستبني ولماذا.`;
+      case "cs":
+        return `Postav další malou část mé hry ${name}, dokud nebude vypadat a hrát se jako hotová. Nejdřív si přečti stránky ve složce ${folder} a pak mi řekni, kterou část bys postavil a proč.`;
+      case "de":
+        return `Baue den nächsten kleinen Teil meines Spiels ${name}, bis er fertig aussieht und sich fertig anfühlt. Lies zuerst die Seiten in ${folder} und zeig mir dann, welchen Teil du bauen würdest und warum.`;
+      case "es":
+        return `Construye la siguiente parte pequeña de mi juego ${name}, hasta que se vea y se sienta terminada. Lee primero las páginas de ${folder} y dime qué parte construirías y por qué.`;
+      case "fr":
+        return `Construis la prochaine petite partie de mon jeu ${name}, jusqu’à ce qu’elle ait l’air finie et se joue comme telle. Lis d’abord les pages dans ${folder}, puis dis-moi quelle partie tu construirais et pourquoi.`;
+      case "ja":
+        return `私のゲーム「${name}」の次の小さな部分を、見た目も遊び心地も完成するまで作ってください。まず ${folder} のページを読み、どの部分をなぜ作るのか教えてください。`;
+      case "ko":
+        return `제 게임 ${name}의 다음 작은 부분을 보기에도 하기에도 완성된 느낌이 날 때까지 만들어 주세요. 먼저 ${folder}의 페이지를 읽고, 어떤 부분을 왜 만들지 알려 주세요.`;
+      case "pl":
+        return `Zbuduj następną małą część mojej gry ${name}, aż będzie wyglądać i działać jak gotowa. Najpierw przeczytaj strony w ${folder}, a potem powiedz mi, którą część chcesz zbudować i dlaczego.`;
+      case "pt-BR":
+        return `Construa a próxima parte pequena do meu jogo ${name}, até que ela pareça pronta. Leia primeiro as páginas em ${folder} e me diga qual parte você construiria e por quê.`;
+      case "ru":
+        return `Сделай следующую небольшую часть моей игры ${name}, чтобы она выглядела и игралась как готовая. Сначала прочитай страницы в ${folder}, а потом скажи, какую часть ты сделаешь и почему.`;
+      case "vi":
+        return `Hãy làm phần nhỏ tiếp theo của trò chơi ${name} của tôi, đến khi nó trông và chơi như đã hoàn thiện. Đọc các trang trong ${folder} trước, rồi cho tôi biết bạn sẽ làm phần nào và vì sao.`;
+      case "zh-Hans":
+        return `请做我的游戏“${name}”的下一小部分，直到它看起来和玩起来都像成品。先读 ${folder} 里的页面，再告诉我你会做哪一部分，以及为什么。`;
+      case "zh-Hant":
+        return `請做我的遊戲「${name}」的下一小部分，直到它看起來和玩起來都像成品。先讀 ${folder} 裡的頁面，再告訴我你會做哪一部分，以及為什麼。`;
+      case "en-XA":
+        return `[Ɓûîļð ţĥé ñéẋţ šɱáļļ þáŕţ öƒ ɱý ĝáɱé ${name}, ûñţîļ îţ ļööķš áñð ƒééļš ƒîñîšĥéð. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ŵĥîçĥ þáŕţ ýöû ŵöûļð ƀûîļð áñð ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build the next small part of my game ‬${name}‮, until it looks and feels finished. Read the pages in ‬${folder}‮ first, then show me which part you would build and why.‬`;
+    }
+    return `Build the next small part of my game ${name}, until it looks and feels finished. Read the pages in ${folder} first, then show me which part you would build and why.`;
+  }
   function gameDraftDemo(input2) {
     const folder = input2.folder;
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `خطّط لأول عرض تجريبي قابل للعب من لعبتي ${name}. اقرأ أولًا الصفحات في ${folder}، ثم أرني الخطة قبل البناء.`;
+        return `جهّز عرضًا تجريبيًا للعبتي ${name} يمكنني أن أعرضه على أشخاص جدد، وأخبرني بما أراقبه وهم يلعبون. اقرأ أولًا الصفحات في ${folder}، ثم أرني الخطة قبل البناء.`;
       case "cs":
-        return `Naplánuj první hratelné demo mojí hry ${name}. Nejdřív si přečti stránky v ${folder} a pak mi ukaž plán, než začneš stavět.`;
+        return `Připrav demo mé hry ${name}, které můžu ukázat novým lidem, a řekni mi, čeho si všímat, když hrají. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž plán, než začneš stavět.`;
       case "de":
-        return `Plane die erste spielbare Demo meines Spiels ${name}. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
+        return `Bereite eine Demo meines Spiels ${name} vor, die ich neuen Leuten zeigen kann, und sag mir, worauf ich beim Zusehen achten soll. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
       case "es":
-        return `Planifica la primera demo jugable de mi juego ${name}. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
+        return `Prepara una demo de mi juego ${name} para enseñarla a gente nueva y dime en qué fijarme mientras juegan. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
       case "fr":
-        return `Planifie la première démo jouable de mon jeu ${name}. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
+        return `Prépare une démo de mon jeu ${name} que je peux montrer à de nouvelles personnes, et dis-moi quoi observer pendant qu’elles jouent. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
       case "ja":
-        return `私のゲーム「${name}」の最初の遊べるデモを計画してください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
+        return `初めての人に見せられる、私のゲーム「${name}」のデモを準備してください。遊んでいる間に何を見ればよいかも教えてください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
       case "ko":
-        return `제 게임 ${name}의 첫 플레이 가능한 데모를 계획해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
+        return `처음 보는 사람들에게 보여 줄 제 게임 ${name}의 데모를 준비하고, 그들이 하는 동안 무엇을 봐야 하는지 알려 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
       case "pl":
-        return `Zaplanuj pierwsze grywalne demo mojej gry ${name}. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
+        return `Przygotuj demo mojej gry ${name}, które mogę pokazać nowym osobom, i powiedz mi, na co patrzeć, gdy grają. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
       case "pt-BR":
-        return `Planeje a primeira demo jogável do meu jogo ${name}. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
+        return `Prepare uma demo do meu jogo ${name} que eu possa mostrar a pessoas novas e me diga o que observar enquanto elas jogam. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
       case "ru":
-        return `Спланируй первую играбельную демоверсию моей игры ${name}. Сначала прочитай страницы в ${folder}, затем покажи мне план и только потом строй.`;
+        return `Подготовь демо моей игры ${name}, которое я покажу новым людям, и скажи, на что смотреть, пока они играют. Сначала прочитай страницы в ${folder}, а потом покажи мне план, прежде чем делать.`;
       case "vi":
-        return `Lập kế hoạch bản demo chơi được đầu tiên cho trò chơi ${name} của tôi. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi xây dựng.`;
+        return `Chuẩn bị một bản demo của trò chơi ${name} của tôi để cho người mới chơi, và cho tôi biết cần để ý gì khi họ chơi. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi làm.`;
       case "zh-Hans":
-        return `为我的游戏 ${name} 规划第一个可以玩的演示版。请先阅读 ${folder} 里的页面，动手制作之前先把计划给我看。`;
+        return `请为我的游戏“${name}”准备一个可以给新玩家看的演示版，并告诉我他们玩的时候该留意什么。先读 ${folder} 里的页面，动手之前先给我看计划。`;
       case "zh-Hant":
-        return `為我的遊戲 ${name} 規劃第一個可以玩的試玩版。請先閱讀 ${folder} 裡的頁面，動手製作之前先把計畫給我看。`;
+        return `請為我的遊戲「${name}」準備一個可以給新玩家看的試玩版，並告訴我他們玩的時候該留意什麼。先讀 ${folder} 裡的頁面，動手之前先給我看計畫。`;
       case "en-XA":
-        return `[Þļáñ ţĥé ƒîŕšţ þļáýáƀļé ðéɱö öƒ ɱý ĝáɱé ${name}. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéþáŕé á ðéɱö öƒ ɱý ĝáɱé ${name} ţĥáţ Î çáñ šĥöŵ ţö ñéŵ þéöþļé, áñð ţéļļ ɱé ŵĥáţ ţö ŵáţçĥ ŵĥîļé ţĥéý þļáý. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Plan the first playable demo of my game ‬${name}‮. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
+        return `‮Prepare a demo of my game ‬${name}‮ that I can show to new people, and tell me what to watch while they play. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
     }
-    return `Plan the first playable demo of my game ${name}. Read the pages in ${folder} first, then show me the plan before you build.`;
+    return `Prepare a demo of my game ${name} that I can show to new people, and tell me what to watch while they play. Read the pages in ${folder} first, then show me the plan before you build.`;
   }
   function gameDraftHelp(input2) {
     const folder = input2.folder;
@@ -103152,42 +103364,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Plan the whole of my game ${name}: a short list of levels, characters and features, and what to cut first. Read the pages in ${folder} first, then show me the plan before you build.`;
   }
+  function gameDraftPolish(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعدني في صقل لعبتي ${name}: العب اللعبة كلها، واكتب قائمة بالأخطاء، وأصلح أسوأها أولًا. اقرأ أولًا الصفحات في ${folder}، ثم أرني القائمة قبل أن تغيّر أي شيء.`;
+      case "cs":
+        return `Pomoz mi vyladit mou hru ${name}: zahraj si ji celou, sepiš, co je špatně, a nejdřív oprav nejhorší problémy. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž seznam, než něco změníš.`;
+      case "de":
+        return `Hilf mir beim Feinschliff meines Spiels ${name}: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in ${folder} und zeig mir dann die Liste, bevor du etwas änderst.`;
+      case "es":
+        return `Ayúdame a pulir mi juego ${name}: juega el juego entero, haz una lista de lo que falla y arregla primero lo peor. Lee primero las páginas de ${folder} y enséñame la lista antes de cambiar nada.`;
+      case "fr":
+        return `Aide-moi à peaufiner mon jeu ${name} : joue au jeu entier, liste ce qui ne va pas et corrige d’abord le pire. Lis d’abord les pages dans ${folder}, puis montre-moi la liste avant de changer quoi que ce soit.`;
+      case "ja":
+        return `私のゲーム「${name}」を磨くのを手伝ってください。全体を遊んで悪いところを一覧にし、ひどいものから直してください。まず ${folder} のページを読み、変更する前に一覧を見せてください。`;
+      case "ko":
+        return `제 게임 ${name}을 다듬는 걸 도와주세요. 전체를 해 보고, 잘못된 것을 목록으로 만들고, 가장 나쁜 문제부터 고쳐 주세요. 먼저 ${folder}의 페이지를 읽고, 바꾸기 전에 목록을 보여 주세요.`;
+      case "pl":
+        return `Pomóż mi doszlifować moją grę ${name}: przejdź całą grę, wypisz, co jest nie tak, i najpierw napraw najgorsze problemy. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi listę, zanim coś zmienisz.`;
+      case "pt-BR":
+        return `Me ajude a polir meu jogo ${name}: jogue o jogo inteiro, liste o que está errado e conserte primeiro os piores problemas. Leia primeiro as páginas em ${folder} e me mostre a lista antes de mudar qualquer coisa.`;
+      case "ru":
+        return `Помоги довести мою игру ${name}: пройди её целиком, запиши, что не так, и сначала исправь самое плохое. Сначала прочитай страницы в ${folder}, а потом покажи мне список, прежде чем что-то менять.`;
+      case "vi":
+        return `Giúp tôi hoàn thiện trò chơi ${name}: chơi hết cả trò chơi, liệt kê chỗ sai và sửa lỗi nặng nhất trước. Đọc các trang trong ${folder} trước, rồi cho tôi xem danh sách trước khi thay đổi bất cứ thứ gì.`;
+      case "zh-Hans":
+        return `请帮我打磨我的游戏“${name}”：把整个游戏玩一遍，列出有问题的地方，先修最严重的。先读 ${folder} 里的页面，改动之前先给我看清单。`;
+      case "zh-Hant":
+        return `請幫我打磨我的遊戲「${name}」：把整個遊戲玩一遍，列出有問題的地方，先修最嚴重的。先讀 ${folder} 裡的頁面，改動之前先給我看清單。`;
+      case "en-XA":
+        return `[Ĥéļþ ɱé þöļîšĥ ɱý ĝáɱé ${name}: þļáý ţĥé ŵĥöļé ĝáɱé, ļîšţ ŵĥáţ îš ŵŕöñĝ, áñð ƒîẋ ţĥé ŵöŕšţ þŕöƀļéɱš ƒîŕšţ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé ļîšţ ƀéƒöŕé ýöû çĥáñĝé áñýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Help me polish my game ‬${name}‮: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in ‬${folder}‮ first, then show me the list before you change anything.‬`;
+    }
+    return `Help me polish my game ${name}: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in ${folder} first, then show me the list before you change anything.`;
+  }
   function gameDraftRough(input2) {
     const folder = input2.folder;
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `ابنِ نسخة أولية من لعبتي ${name} بأشكال بسيطة لنعرف هل هي ممتعة. اقرأ الصفحات في ${folder} أولًا، ثم أرني الخطة قبل أن تبني.`;
+        return `ابنِ جوهر لعبتي ${name} فقط: ما يفعله اللاعب مرة بعد مرة وما يجعلها مميزة. اجعل الرسوم بسيطة لنعرف هل هي ممتعة. اقرأ أولًا الصفحات في ${folder}، ثم أرني الخطة قبل البناء.`;
       case "cs":
-        return `Postav hrubou verzi mé hry ${name} z jednoduchých tvarů, ať zjistíme, jestli baví. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž plán, než začneš stavět.`;
+        return `Postav jen jádro mé hry ${name}: to, co hráč dělá pořád dokola a čím je hra jiná. Grafiku nech jednoduchou, ať zjistíme, jestli hra baví. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž plán, než začneš stavět.`;
       case "de":
-        return `Baue eine rohe Version meines Spiels ${name} mit einfachen Formen, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
+        return `Baue nur den Kern meines Spiels ${name}: das, was man immer wieder tut und was es besonders macht. Halte die Grafik einfach, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
       case "es":
-        return `Haz una versión en bruto de mi juego ${name} con formas simples, para saber si es divertido. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
+        return `Construye solo el núcleo de mi juego ${name}: lo que el jugador hace una y otra vez y lo que lo hace especial. Usa un arte sencillo, para saber si es divertido. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
       case "fr":
-        return `Construis une version brute de mon jeu ${name} avec des formes simples, pour savoir s’il est amusant. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
+        return `Construis seulement le cœur de mon jeu ${name} : ce que le joueur fait encore et encore, et ce qui le rend unique. Garde des images simples, pour savoir s’il est amusant. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
       case "ja":
-        return `私のゲーム「${name}」のラフ版を単純な図形で作り、楽しいかどうか確かめられるようにしてください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
+        return `私のゲーム「${name}」の核だけを作ってください。プレイヤーが何度もくり返すことと、このゲームならではの部分です。楽しいか確かめられるよう、絵は簡単にしてください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
       case "ko":
-        return `제 게임 ${name}의 초벌 버전을 단순한 도형으로 만들어 재미있는지 알아보게 해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
+        return `제 게임 ${name}의 핵심만 만들어 주세요. 플레이어가 계속 되풀이하는 일과 이 게임을 특별하게 만드는 부분이에요. 재미있는지 알 수 있게 그림은 단순하게 해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
       case "pl":
-        return `Zbuduj surową wersję mojej gry ${name} z prostych kształtów, żebyśmy sprawdzili, czy bawi. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
+        return `Zbuduj tylko sedno mojej gry ${name}: to, co gracz robi raz za razem i co ją wyróżnia. Grafika niech będzie prosta, żebyśmy sprawdzili, czy gra bawi. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
       case "pt-BR":
-        return `Faça uma versão bruta do meu jogo ${name} com formas simples, para sabermos se é divertido. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
+        return `Construa só o núcleo do meu jogo ${name}: o que o jogador faz várias e várias vezes e o que o torna especial. Use uma arte simples, para sabermos se é divertido. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
       case "ru":
-        return `Сделай черновую версию моей игры ${name} из простых фигур, чтобы понять, весело ли в неё играть. Сначала прочитай страницы в ${folder}, а потом покажи мне план, прежде чем делать.`;
+        return `Сделай только основу моей игры ${name}: то, что игрок делает снова и снова, и то, что её отличает. Оставь графику простой, чтобы понять, весело ли играть. Сначала прочитай страницы в ${folder}, а потом покажи мне план, прежде чем делать.`;
       case "vi":
-        return `Hãy làm một bản thô cho trò chơi ${name} của tôi bằng các hình đơn giản để xem nó có vui không. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi làm.`;
+        return `Chỉ làm phần cốt lõi của trò chơi ${name} của tôi: điều người chơi làm đi làm lại và điều khiến nó đặc biệt. Giữ hình ảnh đơn giản để xem nó có vui không. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi làm.`;
       case "zh-Hans":
-        return `请用简单的形状为我的游戏“${name}”做一个粗略版，看看它好不好玩。先读 ${folder} 里的页面，动手之前先给我看计划。`;
+        return `请只做我的游戏“${name}”的核心：玩家反复在做的事，以及它与众不同的地方。画面保持简单，好让我们看看它好不好玩。先读 ${folder} 里的页面，动手之前先给我看计划。`;
       case "zh-Hant":
-        return `請用簡單的形狀為我的遊戲「${name}」做一個粗略版，看看它好不好玩。先讀 ${folder} 裡的頁面，動手之前先給我看計畫。`;
+        return `請只做我的遊戲「${name}」的核心：玩家反覆在做的事，以及它與眾不同的地方。畫面保持簡單，好讓我們看看它好不好玩。先讀 ${folder} 裡的頁面，動手之前先給我看計畫。`;
       case "en-XA":
-        return `[Ɓûîļð á ŕöûĝĥ ṽéŕšîöñ öƒ ɱý ĝáɱé ${name} ŵîţĥ þļáîñ šĥáþéš, šö ŵé çáñ ƒîñð öûţ îƒ îţ îš ƒûñ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓûîļð öñļý ţĥé çöŕé ĝáɱé ļööþ öƒ ɱý ĝáɱé ${name}: ŵĥáţ ţĥé þļáýéŕ ðöéš áĝáîñ áñð áĝáîñ, áñð ŵĥáţ ɱáķéš îţ šþéçîáļ. Ķééþ ţĥé áŕţ šîɱþļé, šö ŵé çáñ ƒîñð öûţ îƒ îţ îš ƒûñ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Build a rough version of my game ‬${name}‮ with plain shapes, so we can find out if it is fun. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
+        return `‮Build only the core game loop of my game ‬${name}‮: what the player does again and again, and what makes it special. Keep the art simple, so we can find out if it is fun. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
     }
-    return `Build a rough version of my game ${name} with plain shapes, so we can find out if it is fun. Read the pages in ${folder} first, then show me the plan before you build.`;
+    return `Build only the core game loop of my game ${name}: what the player does again and again, and what makes it special. Keep the art simple, so we can find out if it is fun. Read the pages in ${folder} first, then show me the plan before you build.`;
   }
   function gameEngineAlso() {
     switch (currentLanguage()) {
@@ -105785,6 +106034,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This sets how much I explain. The quality of your game stays the same.`;
   }
+  function gameLiveWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد الإصدار تستمع إلى اللاعبين وتصلح وتضيف المزيد. في ألعاب كثيرة تعني New Game+ أنك أنهيت اللعبة مرة وتواصل اللعب بكل ما كسبته.`;
+      case "cs":
+        return `Po vydání nasloucháte hráčům, opravujete a přidáváte další věci. V mnoha hrách New Game+ znamená, že jste hru jednou dohráli a pokračujete se vším, co jste získali.`;
+      case "de":
+        return `Nach der Veröffentlichung hörst du den Spielern zu, behebst Fehler und fügst Neues hinzu. In vielen Spielen heißt New Game+: Du bist einmal durch und spielst mit allem weiter, was du dir verdient hast.`;
+      case "es":
+        return `Después del lanzamiento, escuchas a los jugadores, arreglas cosas y añades más. En muchos juegos, New Game+ significa que ya terminaste una vez y sigues con todo lo que ganaste.`;
+      case "fr":
+        return `Après la sortie, vous écoutez les joueurs, vous corrigez et vous ajoutez. Dans beaucoup de jeux, New Game+ veut dire qu’on a déjà fini une fois et qu’on repart avec tout ce qu’on a gagné.`;
+      case "ja":
+        return `公開後は、プレイヤーの声を聞き、直し、新しいものを加えていきます。多くのゲームで New Game+ は、一度クリアしたあと、手に入れたものを持ったまま続けて遊ぶことです。`;
+      case "ko":
+        return `출시한 뒤에는 플레이어의 말을 듣고, 고치고, 새로운 것을 더해요. 많은 게임에서 New Game+는 한 번 끝낸 뒤 얻은 것을 그대로 가지고 이어서 하는 거예요.`;
+      case "pl":
+        return `Po wydaniu słuchasz graczy, naprawiasz i dodajesz nowe rzeczy. W wielu grach New Game+ oznacza, że gra jest już raz ukończona i grasz dalej ze wszystkim, co udało ci się zdobyć.`;
+      case "pt-BR":
+        return `Depois do lançamento, você ouve os jogadores, conserta e adiciona mais. Em muitos jogos, New Game+ quer dizer que você já terminou uma vez e continua com tudo o que ganhou.`;
+      case "ru":
+        return `После выхода вы слушаете игроков, исправляете и добавляете новое. Во многих играх New Game+ значит, что игра уже пройдена один раз и можно продолжать со всем, что заработано.`;
+      case "vi":
+        return `Sau khi phát hành, bạn lắng nghe người chơi, sửa lỗi và thêm cái mới. Trong nhiều trò chơi, New Game+ nghĩa là bạn đã chơi xong một lần và chơi tiếp với mọi thứ đã có được.`;
+      case "zh-Hans":
+        return `发布之后，你倾听玩家的意见，修复问题，并加入新内容。在很多游戏里，New Game+ 指通关一次后，带着已获得的一切继续玩。`;
+      case "zh-Hant":
+        return `發行之後，你傾聽玩家的意見，修正問題，並加入新內容。在很多遊戲裡，New Game+ 指破關一次後，帶著已獲得的一切繼續玩。`;
+      case "en-XA":
+        return `[Åƒţéŕ ŕéļéášé, ýöû ļîšţéñ ţö þļáýéŕš, ƒîẋ ţĥîñĝš áñð áðð ɱöŕé. Îñ ɱáñý ĝáɱéš, Ñéŵ Ĝáɱé+ ɱéáñš ýöû ƒîñîšĥéð öñçé áñð þļáý öñ ŵîţĥ áļļ ýöû ĥáṽé éáŕñéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮After release, you listen to players, fix things and add more. In many games, New Game+ means you finished once and play on with all you have earned.‬`;
+    }
+    return `After release, you listen to players, fix things and add more. In many games, New Game+ means you finished once and play on with all you have earned.`;
+  }
   function gameLoadFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -105994,6 +106278,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Flat games are quicker to draw. Games with depth need models.‬`;
     }
     return `Flat games are quicker to draw. Games with depth need models.`;
+  }
+  function gameLoopWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد كل عرض تجريبي غيّر الخطة إن لزم الأمر، ثم ابنِ الجزء التالي. تابع عندما يكتمل بناء اللعبة كلها.`;
+      case "cs":
+        return `Po každém demu upravte plán, když je potřeba, a postavte další část. Pokračujte, až bude celá hra postavená.`;
+      case "de":
+        return `Ändere nach jeder Demo den Plan, wenn nötig, und bau dann den nächsten Teil. Geh weiter, wenn das ganze Spiel gebaut ist.`;
+      case "es":
+        return `Después de cada demo, cambia el plan si hace falta y construye la siguiente parte. Continúa cuando el juego entero esté construido.`;
+      case "fr":
+        return `Après chaque démo, changez le plan si nécessaire, puis construisez la partie suivante. Continuez quand le jeu entier est construit.`;
+      case "ja":
+        return `デモのたびに、必要なら計画を直して次の部分を作ります。ゲーム全体ができたら先へ進みます。`;
+      case "ko":
+        return `데모가 끝날 때마다 필요하면 계획을 고치고 다음 부분을 만들어요. 게임 전체가 만들어지면 넘어가세요.`;
+      case "pl":
+        return `Po każdym demo zmień plan, jeśli trzeba, i zbuduj następną część. Idź dalej, gdy cała gra jest zbudowana.`;
+      case "pt-BR":
+        return `Depois de cada demo, mude o plano se precisar e construa a próxima parte. Siga em frente quando o jogo inteiro estiver construído.`;
+      case "ru":
+        return `После каждого демо при необходимости меняйте план и делайте следующую часть. Идите дальше, когда вся игра собрана.`;
+      case "vi":
+        return `Sau mỗi bản demo, sửa kế hoạch nếu cần rồi làm phần tiếp theo. Đi tiếp khi cả trò chơi đã làm xong.`;
+      case "zh-Hans":
+        return `每次演示之后，需要的话就修改计划，然后做下一部分。整个游戏做好之后再往前走。`;
+      case "zh-Hant":
+        return `每次試玩之後，需要的話就修改計畫，然後做下一部分。整個遊戲做好之後再往前走。`;
+      case "en-XA":
+        return `[Åƒţéŕ éáçĥ ðéɱö, çĥáñĝé ţĥé þļáñ îƒ ýöû ñééð ţö, ţĥéñ ƀûîļð ţĥé ñéẋţ þáŕţ. Ĝö öñ ŵĥéñ ţĥé ŵĥöļé ĝáɱé îš ƀûîļţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮After each demo, change the plan if you need to, then build the next part. Go on when the whole game is built.‬`;
+    }
+    return `After each demo, change the plan if you need to, then build the next part. Go on when the whole game is built.`;
   }
   function gameMissingNote() {
     switch (currentLanguage()) {
@@ -106274,6 +106593,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮We go one small step at a time. You can change any answer later.‬`;
     }
     return `We go one small step at a time. You can change any answer later.`;
+  }
+  function gameNextPart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بناء الجزء التالي`;
+      case "cs":
+        return `Postavit další část`;
+      case "de":
+        return `Den nächsten Teil bauen`;
+      case "es":
+        return `Construir la siguiente parte`;
+      case "fr":
+        return `Construire la partie suivante`;
+      case "ja":
+        return `次の部分を作る`;
+      case "ko":
+        return `다음 부분 만들기`;
+      case "pl":
+        return `Zbuduj następną część`;
+      case "pt-BR":
+        return `Construir a próxima parte`;
+      case "ru":
+        return `Сделать следующую часть`;
+      case "vi":
+        return `Làm phần tiếp theo`;
+      case "zh-Hans":
+        return `做下一部分`;
+      case "zh-Hant":
+        return `做下一部分`;
+      case "en-XA":
+        return `[Ɓûîļð ţĥé ñéẋţ þáŕţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Build the next part‬`;
+    }
+    return `Build the next part`;
   }
   function gameNotKept() {
     switch (currentLanguage()) {
@@ -107087,37 +107441,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePartRough() {
     switch (currentLanguage()) {
       case "ar":
-        return `اللعبة الأولية`;
+        return `جوهر اللعبة`;
       case "cs":
-        return `Hrubá hra`;
+        return `Jádro hry`;
       case "de":
-        return `Rohes Spiel`;
+        return `Spielkern`;
       case "es":
-        return `Juego en bruto`;
+        return `Núcleo del juego`;
       case "fr":
-        return `Jeu brut`;
+        return `Cœur du jeu`;
       case "ja":
-        return `ラフ版`;
+        return `ゲームの核`;
       case "ko":
-        return `초벌 게임`;
+        return `게임의 핵심`;
       case "pl":
-        return `Surowa gra`;
+        return `Sedno gry`;
       case "pt-BR":
-        return `Jogo bruto`;
+        return `Núcleo do jogo`;
       case "ru":
-        return `Черновая игра`;
+        return `Основа игры`;
       case "vi":
-        return `Bản thô`;
+        return `Phần cốt lõi`;
       case "zh-Hans":
-        return `粗略版`;
+        return `游戏核心`;
       case "zh-Hant":
-        return `粗略版`;
+        return `遊戲核心`;
       case "en-XA":
-        return `[Ŕöûĝĥ ĝáɱé ~~~~]`;
+        return `[Çöŕé ĝáɱé ~~~]`;
       case "ar-XB":
-        return `‮Rough game‬`;
+        return `‮Core game‬`;
     }
-    return `Rough game`;
+    return `Core game`;
   }
   function gamePartSize() {
     switch (currentLanguage()) {
@@ -107857,72 +108211,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePlanDemo() {
     switch (currentLanguage()) {
       case "ar":
-        return `التخطيط للعرض التجريبي مع GM`;
+        return `تجهيز العرض التجريبي مع GM`;
       case "cs":
-        return `Naplánovat demo s GM`;
+        return `Připravit demo s GM`;
       case "de":
-        return `Die Demo mit dem GM planen`;
+        return `Die Demo mit dem GM vorbereiten`;
       case "es":
-        return `Planificar la demo con el GM`;
+        return `Preparar la demo con el GM`;
       case "fr":
-        return `Planifier la démo avec le GM`;
+        return `Préparer la démo avec le GM`;
       case "ja":
-        return `GM とデモを計画する`;
+        return `GM とデモを準備する`;
       case "ko":
-        return `GM과 데모 계획하기`;
+        return `GM과 데모 준비하기`;
       case "pl":
-        return `Zaplanuj demo z GM`;
+        return `Przygotuj demo z GM`;
       case "pt-BR":
-        return `Planejar a demo com o GM`;
+        return `Preparar a demo com o GM`;
       case "ru":
-        return `Спланировать демо с GM`;
+        return `Подготовить демо с GM`;
       case "vi":
-        return `Lập kế hoạch demo cùng GM`;
+        return `Chuẩn bị bản demo cùng GM`;
       case "zh-Hans":
-        return `和 GM 一起规划演示版`;
+        return `和 GM 一起准备演示版`;
       case "zh-Hant":
-        return `和 GM 一起規劃試玩版`;
+        return `和 GM 一起準備試玩版`;
       case "en-XA":
-        return `[Þļáñ ţĥé ðéɱö ŵîţĥ ţĥé ĜṀ ~~~~~~~~~]`;
+        return `[Þŕéþáŕé ţĥé ðéɱö ŵîţĥ ţĥé ĜṀ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Plan the demo with the GM‬`;
+        return `‮Prepare the demo with the GM‬`;
     }
-    return `Plan the demo with the GM`;
+    return `Prepare the demo with the GM`;
   }
   function gamePlanTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `التالي: اللعبة كاملة`;
+        return `هل خطة لعبتك جاهزة؟`;
       case "cs":
-        return `Teď celá hra`;
+        return `Je plán vaší hry hotový?`;
       case "de":
-        return `Als Nächstes das ganze Spiel`;
+        return `Ist der Plan für dein Spiel fertig?`;
       case "es":
-        return `Ahora, el juego completo`;
+        return `¿Está listo el plan de tu juego?`;
       case "fr":
-        return `Ensuite, le jeu entier`;
+        return `Le plan de votre jeu est-il prêt ?`;
       case "ja":
-        return `次はゲーム全体です`;
+        return `ゲームの計画はできましたか？`;
       case "ko":
-        return `다음은 게임 전체예요`;
+        return `게임 계획이 준비됐나요?`;
       case "pl":
-        return `Teraz cała gra`;
+        return `Czy plan twojej gry jest gotowy?`;
       case "pt-BR":
-        return `Agora, o jogo inteiro`;
+        return `O plano do seu jogo está pronto?`;
       case "ru":
-        return `Дальше — вся игра`;
+        return `Готов ли план вашей игры?`;
       case "vi":
-        return `Tiếp theo là cả trò chơi`;
+        return `Kế hoạch cho trò chơi đã xong chưa?`;
       case "zh-Hans":
-        return `接下来是整个游戏`;
+        return `游戏的计划准备好了吗？`;
       case "zh-Hant":
-        return `接下來是整個遊戲`;
+        return `遊戲的計畫準備好了嗎？`;
       case "en-XA":
-        return `[Ñéẋţ, ţĥé ŵĥöļé ĝáɱé ~~~~~~~]`;
+        return `[Îš ţĥé þļáñ ƒöŕ ýöûŕ ĝáɱé ŕéáðý? ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Next, the whole game‬`;
+        return `‮Is the plan for your game ready?‬`;
     }
-    return `Next, the whole game`;
+    return `Is the plan for your game ready?`;
   }
   function gamePlanWhole() {
     switch (currentLanguage()) {
@@ -107962,37 +108316,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePlanWhy() {
     switch (currentLanguage()) {
       case "ar":
-        return `الآن تقرر حجم اللعبة كاملة، وما الذي نحذفه إن ضاق الوقت.`;
+        return `تكفي قائمة قصيرة: المراحل والشخصيات وما نحذفه إن ضاق الوقت.`;
       case "cs":
-        return `Teď rozhodnete, jak velká bude celá hra a co vynechat, když dojde čas.`;
+        return `Stačí krátký seznam: úrovně, postavy a co vynechat, když dojde čas.`;
       case "de":
-        return `Jetzt entscheidest du, wie groß das ganze Spiel wird und was wegfällt, wenn die Zeit knapp wird.`;
+        return `Eine kurze Liste reicht: die Levels, die Figuren und was wegfällt, wenn die Zeit knapp wird.`;
       case "es":
-        return `Ahora decides el tamaño del juego completo y qué quitar si falta tiempo.`;
+        return `Basta una lista corta: los niveles, los personajes y qué quitar si falta tiempo.`;
       case "fr":
-        return `Vous décidez maintenant de la taille du jeu entier et de ce qu’on enlève si le temps manque.`;
+        return `Une courte liste suffit : les niveaux, les personnages et ce qu’on enlève si le temps manque.`;
       case "ja":
-        return `ゲーム全体の大きさと、時間が足りないときに削るものを決めます。`;
+        return `短い一覧で十分です。レベル、キャラクター、時間が足りないときに削るものを書きます。`;
       case "ko":
-        return `이제 게임 전체의 크기와 시간이 모자랄 때 뺄 것을 정해요.`;
+        return `짧은 목록이면 충분해요. 레벨, 캐릭터, 시간이 모자랄 때 뺄 것을 적어요.`;
       case "pl":
-        return `Teraz decydujesz, jak duża będzie cała gra i co odpadnie, gdy zabraknie czasu.`;
+        return `Wystarczy krótka lista: poziomy, postacie i to, co odpadnie, gdy zabraknie czasu.`;
       case "pt-BR":
-        return `Agora você decide o tamanho do jogo inteiro e o que cortar se faltar tempo.`;
+        return `Uma lista curta basta: as fases, os personagens e o que cortar se faltar tempo.`;
       case "ru":
-        return `Теперь вы решаете, какой большой будет вся игра и что убрать, если не хватит времени.`;
+        return `Хватит короткого списка: уровни, персонажи и что убрать, если не хватит времени.`;
       case "vi":
-        return `Giờ bạn quyết định cả trò chơi lớn đến đâu và bỏ gì nếu hết thời gian.`;
+        return `Một danh sách ngắn là đủ: các màn, nhân vật và thứ nên bỏ nếu hết thời gian.`;
       case "zh-Hans":
-        return `现在由你决定整个游戏有多大，时间不够时先去掉什么。`;
+        return `一份简短的清单就够了：关卡、角色，以及时间不够时先去掉什么。`;
       case "zh-Hant":
-        return `現在由你決定整個遊戲有多大，時間不夠時先拿掉什麼。`;
+        return `一份簡短的清單就夠了：關卡、角色，以及時間不夠時先拿掉什麼。`;
       case "en-XA":
-        return `[Ñöŵ ýöû ðéçîðé ĥöŵ ƀîĝ ţĥé ŵĥöļé ĝáɱé îš, áñð ŵĥáţ ţö ļéáṽé öûţ îƒ ţîɱé ŕûñš öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å šĥöŕţ ļîšţ îš éñöûĝĥ: ţĥé ļéṽéļš, ţĥé çĥáŕáçţéŕš, áñð ŵĥáţ ţö ļéáṽé öûţ îƒ ţîɱé ŕûñš öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Now you decide how big the whole game is, and what to leave out if time runs out.‬`;
+        return `‮A short list is enough: the levels, the characters, and what to leave out if time runs out.‬`;
     }
-    return `Now you decide how big the whole game is, and what to leave out if time runs out.`;
+    return `A short list is enough: the levels, the characters, and what to leave out if time runs out.`;
   }
   function gamePlatformAndroid() {
     switch (currentLanguage()) {
@@ -108273,6 +108627,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Yes‬`;
     }
     return `Yes`;
+  }
+  function gamePolishAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صقل اللعبة مع GM`;
+      case "cs":
+        return `Vyladit hru s GM`;
+      case "de":
+        return `Das Spiel mit dem GM verfeinern`;
+      case "es":
+        return `Pulir el juego con el GM`;
+      case "fr":
+        return `Peaufiner le jeu avec le GM`;
+      case "ja":
+        return `GM とゲームを磨く`;
+      case "ko":
+        return `GM과 게임 다듬기`;
+      case "pl":
+        return `Doszlifuj grę z GM`;
+      case "pt-BR":
+        return `Polir o jogo com o GM`;
+      case "ru":
+        return `Довести игру с GM`;
+      case "vi":
+        return `Hoàn thiện trò chơi cùng GM`;
+      case "zh-Hans":
+        return `和 GM 一起打磨游戏`;
+      case "zh-Hant":
+        return `和 GM 一起打磨遊戲`;
+      case "en-XA":
+        return `[Þöļîšĥ ţĥé ĝáɱé ŵîţĥ ţĥé ĜṀ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Polish the game with the GM‬`;
+    }
+    return `Polish the game with the GM`;
+  }
+  function gamePolishTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجعلها تلمع`;
+      case "cs":
+        return `Dejte hře lesk`;
+      case "de":
+        return `Bring es zum Glänzen`;
+      case "es":
+        return `Hazlo brillar`;
+      case "fr":
+        return `Faites-le briller`;
+      case "ja":
+        return `輝くまで磨きましょう`;
+      case "ko":
+        return `빛나게 다듬기`;
+      case "pl":
+        return `Niech gra zabłyśnie`;
+      case "pt-BR":
+        return `Faça brilhar`;
+      case "ru":
+        return `Доведите игру до блеска`;
+      case "vi":
+        return `Làm cho nó tỏa sáng`;
+      case "zh-Hans":
+        return `让它闪闪发光`;
+      case "zh-Hant":
+        return `讓它閃閃發光`;
+      case "en-XA":
+        return `[Ṁáķé îţ šĥîñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Make it shine‬`;
+    }
+    return `Make it shine`;
+  }
+  function gamePolishWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصلح الأخطاء ووازن اللعبة واختبرها. لا تضف شيئًا كبيرًا.`;
+      case "cs":
+        return `Opravte, co nefunguje, vyvažte hru a otestujte ji. Nepřidávejte nic velkého.`;
+      case "de":
+        return `Behebe, was nicht stimmt, gleiche es aus und teste es. Füge nichts Großes mehr hinzu.`;
+      case "es":
+        return `Arregla lo que falla, equilíbralo y pruébalo. No añadas nada grande.`;
+      case "fr":
+        return `Corrigez ce qui ne va pas, équilibrez et testez. N’ajoutez rien de gros.`;
+      case "ja":
+        return `悪いところを直し、バランスを整え、テストします。大きなものは加えません。`;
+      case "ko":
+        return `잘못된 것을 고치고, 균형을 맞추고, 시험해요. 큰 것은 더하지 않아요.`;
+      case "pl":
+        return `Napraw to, co nie działa, wyważ grę i ją przetestuj. Nie dodawaj nic dużego.`;
+      case "pt-BR":
+        return `Conserte o que está errado, equilibre e teste. Não adicione nada grande.`;
+      case "ru":
+        return `Исправьте ошибки, настройте баланс и проверьте игру. Не добавляйте ничего крупного.`;
+      case "vi":
+        return `Sửa chỗ sai, cân bằng và thử lại. Đừng thêm thứ gì lớn.`;
+      case "zh-Hans":
+        return `修好有问题的地方，调整平衡，再测试。不再加大的内容。`;
+      case "zh-Hant":
+        return `修好有問題的地方，調整平衡，再測試。不再加大的內容。`;
+      case "en-XA":
+        return `[Ƒîẋ ŵĥáţ îš ŵŕöñĝ, ƀáļáñçé îţ áñð ţéšţ îţ. Åðð ñöţĥîñĝ ƀîĝ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fix what is wrong, balance it and test it. Add nothing big.‬`;
+    }
+    return `Fix what is wrong, balance it and test it. Add nothing big.`;
   }
   function gameProblemNewer() {
     switch (currentLanguage()) {
@@ -109297,107 +109756,143 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameRoughBuild() {
     switch (currentLanguage()) {
       case "ar":
-        return `بناء اللعبة الأولية مع GM`;
+        return `بناء الجوهر مع GM`;
       case "cs":
-        return `Postavit hrubou hru s GM`;
+        return `Postavit jádro s GM`;
       case "de":
-        return `Das rohe Spiel mit dem GM bauen`;
+        return `Den Kern mit dem GM bauen`;
       case "es":
-        return `Hacer el juego en bruto con el GM`;
+        return `Construir el núcleo con el GM`;
       case "fr":
-        return `Construire le jeu brut avec le GM`;
+        return `Construire le cœur avec le GM`;
       case "ja":
-        return `GM とラフ版を作る`;
+        return `GM と核を作る`;
       case "ko":
-        return `GM과 초벌 게임 만들기`;
+        return `GM과 핵심 만들기`;
       case "pl":
-        return `Zbuduj surową grę z GM`;
+        return `Zbuduj sedno gry z GM`;
       case "pt-BR":
-        return `Fazer o jogo bruto com o GM`;
+        return `Construir o núcleo com o GM`;
       case "ru":
-        return `Сделать черновую игру с GM`;
+        return `Сделать основу с GM`;
       case "vi":
-        return `Làm bản thô cùng GM`;
+        return `Làm phần cốt lõi cùng GM`;
       case "zh-Hans":
-        return `和 GM 一起做粗略版`;
+        return `和 GM 一起做核心`;
       case "zh-Hant":
-        return `和 GM 一起做粗略版`;
+        return `和 GM 一起做核心`;
       case "en-XA":
-        return `[Ɓûîļð ţĥé ŕöûĝĥ ĝáɱé ŵîţĥ ţĥé ĜṀ ~~~~~~~~~~~]`;
+        return `[Ɓûîļð ţĥé çöŕé ŵîţĥ ţĥé ĜṀ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Build the rough game with the GM‬`;
+        return `‮Build the core with the GM‬`;
     }
-    return `Build the rough game with the GM`;
+    return `Build the core with the GM`;
   }
   function gameRoughTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `هل يريد أحد أن يلعب اللعبة الأولية مرة أخرى؟`;
+        return `هل جوهر لعبتك ممتع؟`;
       case "cs":
-        return `Chce si někdo hrubou hru zahrát znovu?`;
+        return `Je jádro vaší hry zábavné?`;
       case "de":
-        return `Will jemand das rohe Spiel noch einmal spielen?`;
+        return `Macht der Kern deines Spiels Spaß?`;
       case "es":
-        return `¿Alguien quiere volver a jugar al juego en bruto?`;
+        return `¿Es divertido el núcleo de tu juego?`;
       case "fr":
-        return `Quelqu’un veut-il rejouer au jeu brut ?`;
+        return `Le cœur de votre jeu est-il amusant ?`;
       case "ja":
-        return `ラフ版をもう一度遊びたい人はいますか？`;
+        return `ゲームの核は楽しいですか？`;
       case "ko":
-        return `초벌 게임을 다시 하고 싶어 하는 사람이 있나요?`;
+        return `게임의 핵심이 재미있나요?`;
       case "pl":
-        return `Czy ktoś chce znowu zagrać w surową grę?`;
+        return `Czy sedno twojej gry bawi?`;
       case "pt-BR":
-        return `Alguém quer jogar o jogo bruto de novo?`;
+        return `O núcleo do seu jogo é divertido?`;
       case "ru":
-        return `Хочет ли кто-то сыграть в черновую игру ещё раз?`;
+        return `Весело ли играть в основу вашей игры?`;
       case "vi":
-        return `Có ai muốn chơi lại bản thô không?`;
+        return `Phần cốt lõi của trò chơi có vui không?`;
       case "zh-Hans":
-        return `有人想再玩一次粗略版吗？`;
+        return `游戏的核心好玩吗？`;
       case "zh-Hant":
-        return `有人想再玩一次粗略版嗎？`;
+        return `遊戲的核心好玩嗎？`;
       case "en-XA":
-        return `[Ðöéš šöɱéöñé ŵáñţ ţö þļáý ţĥé ŕöûĝĥ ĝáɱé áĝáîñ? ~~~~~~~~~~~~~~~~]`;
+        return `[Îš ţĥé çöŕé öƒ ýöûŕ ĝáɱé ƒûñ? ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Does someone want to play the rough game again?‬`;
+        return `‮Is the core of your game fun?‬`;
     }
-    return `Does someone want to play the rough game again?`;
+    return `Is the core of your game fun?`;
   }
   function gameRoughWhy() {
     switch (currentLanguage()) {
       case "ar":
-        return `نبنيها أولًا بأشكال بسيطة. إن كانت ممتعة هكذا، فهي تستحق أن نجعلها جميلة.`;
+        return `الجوهر هو ما يفعله اللاعب مرة بعد مرة، وما يجعل لعبتك مميزة. ابنِ هذا وحده أولًا.`;
       case "cs":
-        return `Nejdřív ji postavíme z jednoduchých tvarů. Když baví už takhle, vyplatí se ji udělat hezkou.`;
+        return `Jádro je to, co hráč dělá pořád dokola a čím je vaše hra jiná. Nejdřív postavte jen to.`;
       case "de":
-        return `Zuerst bauen wir es mit einfachen Formen. Macht es so schon Spaß, lohnt es sich, es schön zu machen.`;
+        return `Der Kern ist das, was man im Spiel immer wieder tut und was es besonders macht. Bau zuerst nur das.`;
       case "es":
-        return `Primero lo hacemos con formas simples. Si así ya es divertido, vale la pena ponerlo bonito.`;
+        return `El núcleo es lo que el jugador hace una y otra vez, y lo que hace especial tu juego. Construye primero solo eso.`;
       case "fr":
-        return `On le construit d’abord avec des formes simples. S’il est déjà amusant ainsi, cela vaut la peine de le rendre beau.`;
+        return `Le cœur, c’est ce que le joueur fait encore et encore, et ce qui rend votre jeu unique. Construisez d’abord seulement cela.`;
       case "ja":
-        return `まず単純な図形で作ります。それでも楽しければ、きれいに仕上げる価値があります。`;
+        return `核とは、プレイヤーが何度もくり返すことと、あなたのゲームならではの部分です。まずそこだけを作りましょう。`;
       case "ko":
-        return `먼저 단순한 도형으로 만들어요. 그래도 재미있다면 예쁘게 만들 가치가 있어요.`;
+        return `핵심은 플레이어가 계속 되풀이하는 일이자 게임을 특별하게 만드는 부분이에요. 먼저 그것만 만드세요.`;
       case "pl":
-        return `Najpierw budujemy ją z prostych kształtów. Jeśli już tak bawi, warto zrobić ją ładną.`;
+        return `Sedno to coś, co gracz robi raz za razem i co wyróżnia twoją grę. Najpierw zbuduj tylko to.`;
       case "pt-BR":
-        return `Primeiro fazemos com formas simples. Se já for divertido assim, vale a pena deixar bonito.`;
+        return `O núcleo é o que o jogador faz várias e várias vezes, e o que torna seu jogo especial. Construa só isso primeiro.`;
       case "ru":
-        return `Сначала собираем её из простых фигур. Если уже так весело, её стоит сделать красивой.`;
+        return `Основа — это то, что игрок делает снова и снова, и то, что отличает вашу игру. Сначала сделайте только её.`;
       case "vi":
-        return `Trước tiên ta làm bằng các hình đơn giản. Nếu như vậy đã vui thì mới đáng làm cho đẹp.`;
+        return `Cốt lõi là điều người chơi làm đi làm lại, và là điều khiến trò chơi của bạn đặc biệt. Hãy chỉ làm phần đó trước.`;
       case "zh-Hans":
-        return `我们先用简单的形状来做。如果这样就很好玩，才值得把它做漂亮。`;
+        return `核心就是玩家反复在做的事，也是你的游戏与众不同的地方。先只做这一部分。`;
       case "zh-Hant":
-        return `我們先用簡單的形狀來做。如果這樣就很好玩，才值得把它做漂亮。`;
+        return `核心就是玩家反覆在做的事，也是你的遊戲與眾不同的地方。先只做這一部分。`;
       case "en-XA":
-        return `[Ƒîŕšţ ŵé ƀûîļð îţ ŵîţĥ þļáîñ šĥáþéš. Îƒ îţ îš ƒûñ ļîķé ţĥáţ, îţ îš ŵöŕţĥ ɱáķîñĝ îţ þŕéţţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöŕé îš ŵĥáţ ţĥé þļáýéŕ ðöéš áĝáîñ áñð áĝáîñ, áñð ŵĥáţ ɱáķéš ýöûŕ ĝáɱé šþéçîáļ. Ɓûîļð öñļý ţĥáţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮First we build it with plain shapes. If it is fun like that, it is worth making it pretty.‬`;
+        return `‮The core is what the player does again and again, and what makes your game special. Build only that first.‬`;
     }
-    return `First we build it with plain shapes. If it is fun like that, it is worth making it pretty.`;
+    return `The core is what the player does again and again, and what makes your game special. Build only that first.`;
+  }
+  function gameRound(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجولة ${number2}`;
+      case "cs":
+        return `Kolo ${number2}`;
+      case "de":
+        return `Runde ${number2}`;
+      case "es":
+        return `Ronda ${number2}`;
+      case "fr":
+        return `Tour ${number2}`;
+      case "ja":
+        return `${number2} 周目`;
+      case "ko":
+        return `${number2}번째 바퀴`;
+      case "pl":
+        return `Runda ${number2}`;
+      case "pt-BR":
+        return `Rodada ${number2}`;
+      case "ru":
+        return `Круг ${number2}`;
+      case "vi":
+        return `Vòng ${number2}`;
+      case "zh-Hans":
+        return `第 ${number2} 轮`;
+      case "zh-Hant":
+        return `第 ${number2} 輪`;
+      case "en-XA":
+        return `[Ŕöûñð ${number2} ~~]`;
+      case "ar-XB":
+        return `‮Round ‬${number2}`;
+    }
+    return `Round ${number2}`;
   }
   function gameSaveFailed() {
     switch (currentLanguage()) {
@@ -110240,41 +110735,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Idea`;
   }
-  function gameStepLive() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `بعد الإصدار`;
-      case "cs":
-        return `Po vydání`;
-      case "de":
-        return `Nach der Veröffentlichung`;
-      case "es":
-        return `Después del lanzamiento`;
-      case "fr":
-        return `Après la sortie`;
-      case "ja":
-        return `公開後`;
-      case "ko":
-        return `출시 후`;
-      case "pl":
-        return `Po wydaniu`;
-      case "pt-BR":
-        return `Depois do lançamento`;
-      case "ru":
-        return `После выхода`;
-      case "vi":
-        return `Sau khi phát hành`;
-      case "zh-Hans":
-        return `发布之后`;
-      case "zh-Hant":
-        return `發行之後`;
-      case "en-XA":
-        return `[Åƒţéŕ ŕéļéášé ~~~~~]`;
-      case "ar-XB":
-        return `‮After release‬`;
-    }
-    return `After release`;
-  }
   function gameStepOf(input2) {
     const step = input2.step;
     const total = input2.total;
@@ -110976,6 +111436,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Start from a picture‬`;
     }
     return `Start from a picture`;
+  }
+  function gameWhole(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل بناء اللعبة كلها. انتقل إلى: ${step}`;
+      case "cs":
+        return `Celá hra je postavená. Pokračovat: ${step}`;
+      case "de":
+        return `Das ganze Spiel ist gebaut. Weiter zu: ${step}`;
+      case "es":
+        return `El juego entero está construido. Continuar con: ${step}`;
+      case "fr":
+        return `Le jeu entier est construit. Passer à : ${step}`;
+      case "ja":
+        return `ゲーム全体ができました。次へ：${step}`;
+      case "ko":
+        return `게임 전체를 다 만들었어요. 다음으로: ${step}`;
+      case "pl":
+        return `Cała gra jest zbudowana. Dalej: ${step}`;
+      case "pt-BR":
+        return `O jogo inteiro está construído. Ir para: ${step}`;
+      case "ru":
+        return `Вся игра собрана. Перейти к шагу: ${step}`;
+      case "vi":
+        return `Cả trò chơi đã làm xong. Đi tiếp đến: ${step}`;
+      case "zh-Hans":
+        return `整个游戏都做好了。前往：${step}`;
+      case "zh-Hant":
+        return `整個遊戲都做好了。前往：${step}`;
+      case "en-XA":
+        return `[Ţĥé ŵĥöļé ĝáɱé îš ƀûîļţ. Ĝö öñ ţö: ${step} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The whole game is built. Go on to: ‬${step}`;
+    }
+    return `The whole game is built. Go on to: ${step}`;
   }
   function gameWorkAgent() {
     switch (currentLanguage()) {
@@ -142902,6 +143398,1061 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You‬`;
     }
     return `You`;
+  }
+  function playtestAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُختبر دون سؤال`;
+      case "cs":
+        return `Testováno bez ptaní`;
+      case "de":
+        return `Ohne Nachfrage getestet`;
+      case "es":
+        return `Se prueban sin preguntar`;
+      case "fr":
+        return `Testés sans demander`;
+      case "ja":
+        return `確認なしでテスト`;
+      case "ko":
+        return `묻지 않고 테스트`;
+      case "pl":
+        return `Testowane bez pytania`;
+      case "pt-BR":
+        return `Testados sem perguntar`;
+      case "ru":
+        return `Проверяются без вопроса`;
+      case "vi":
+        return `Kiểm tra không cần hỏi`;
+      case "zh-Hans":
+        return `无需询问即可测试`;
+      case "zh-Hant":
+        return `不需詢問即可測試`;
+      case "en-XA":
+        return `[Ţéšţéð ŵîţĥöûţ ášķîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tested without asking‬`;
+    }
+    return `Tested without asking`;
+  }
+  function playtestAskAct() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختبار`;
+      case "cs":
+        return `Otestovat`;
+      case "de":
+        return `Testen`;
+      case "es":
+        return `Probar`;
+      case "fr":
+        return `Tester`;
+      case "ja":
+        return `テスト`;
+      case "ko":
+        return `테스트`;
+      case "pl":
+        return `Testuj`;
+      case "pt-BR":
+        return `Testar`;
+      case "ru":
+        return `Проверить`;
+      case "vi":
+        return `Kiểm tra`;
+      case "zh-Hans":
+        return `测试`;
+      case "zh-Hant":
+        return `測試`;
+      case "en-XA":
+        return `[Ţéšţ ~~]`;
+      case "ar-XB":
+        return `‮Test‬`;
+    }
+    return `Test`;
+  }
+  function playtestAskAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال مجددًا`;
+      case "cs":
+        return `Znovu se ptát`;
+      case "de":
+        return `Wieder fragen`;
+      case "es":
+        return `Volver a preguntar`;
+      case "fr":
+        return `Redemander`;
+      case "ja":
+        return `再び確認する`;
+      case "ko":
+        return `다시 묻기`;
+      case "pl":
+        return `Pytaj ponownie`;
+      case "pt-BR":
+        return `Perguntar de novo`;
+      case "ru":
+        return `Спрашивать снова`;
+      case "vi":
+        return `Hỏi lại`;
+      case "zh-Hans":
+        return `恢复询问`;
+      case "zh-Hant":
+        return `恢復詢問`;
+      case "en-XA":
+        return `[Åšķ áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Ask again‬`;
+    }
+    return `Ask again`;
+  }
+  function playtestAskAgainLabel(input2) {
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${game}: السؤال مجددًا قبل الاختبار`;
+      case "cs":
+        return `${game}: před testem se znovu ptát`;
+      case "de":
+        return `${game}: vor dem Testen wieder fragen`;
+      case "es":
+        return `${game}: volver a preguntar antes de probar`;
+      case "fr":
+        return `${game} : redemander avant de tester`;
+      case "ja":
+        return `${game}：テスト前に再び確認する`;
+      case "ko":
+        return `${game}: 테스트 전에 다시 묻기`;
+      case "pl":
+        return `${game}: pytaj ponownie przed testem`;
+      case "pt-BR":
+        return `${game}: perguntar de novo antes de testar`;
+      case "ru":
+        return `${game}: снова спрашивать перед проверкой`;
+      case "vi":
+        return `${game}: hỏi lại trước khi kiểm tra`;
+      case "zh-Hans":
+        return `${game}：测试前恢复询问`;
+      case "zh-Hant":
+        return `${game}：測試前恢復詢問`;
+      case "en-XA":
+        return `[${game}: ášķ áĝáîñ ƀéƒöŕé ţéšţîñĝ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${game}‮: ask again before testing‬`;
+    }
+    return `${game}: ask again before testing`;
+  }
+  function playtestAskAlways() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم السؤال مجددًا عن هذه اللعبة`;
+      case "cs":
+        return `U této hry se už neptat`;
+      case "de":
+        return `Bei diesem Spiel nicht mehr fragen`;
+      case "es":
+        return `No volver a preguntar para este juego`;
+      case "fr":
+        return `Ne plus demander pour ce jeu`;
+      case "ja":
+        return `このゲームでは今後確認しない`;
+      case "ko":
+        return `이 게임은 다시 묻지 않기`;
+      case "pl":
+        return `Nie pytaj ponownie o tę grę`;
+      case "pt-BR":
+        return `Não perguntar de novo para este jogo`;
+      case "ru":
+        return `Больше не спрашивать для этой игры`;
+      case "vi":
+        return `Không hỏi lại cho trò chơi này`;
+      case "zh-Hans":
+        return `这个游戏不再询问`;
+      case "zh-Hant":
+        return `這個遊戲不再詢問`;
+      case "en-XA":
+        return `[Ðöñ'ţ ášķ áĝáîñ ƒöŕ ţĥîš ĝáɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Don't ask again for this game‬`;
+    }
+    return `Don't ask again for this game`;
+  }
+  function playtestAskTitle(input2) {
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد اختبار ${game} على هذا الكمبيوتر؟`;
+      case "cs":
+        return `Otestovat ${game} na tomto počítači?`;
+      case "de":
+        return `${game} auf diesem Computer testen?`;
+      case "es":
+        return `¿Probar ${game} en este ordenador?`;
+      case "fr":
+        return `Tester ${game} sur cet ordinateur ?`;
+      case "ja":
+        return `このコンピュータで${game}をテストしますか？`;
+      case "ko":
+        return `이 컴퓨터에서 ${game}을(를) 테스트할까요?`;
+      case "pl":
+        return `Przetestować ${game} na tym komputerze?`;
+      case "pt-BR":
+        return `Testar ${game} neste computador?`;
+      case "ru":
+        return `Проверить ${game} на этом компьютере?`;
+      case "vi":
+        return `Kiểm tra ${game} trên máy tính này?`;
+      case "zh-Hans":
+        return `在这台电脑上测试 ${game}？`;
+      case "zh-Hant":
+        return `在這部電腦上測試 ${game}？`;
+      case "en-XA":
+        return `[Ţéšţ ${game} öñ ţĥîš çöɱþûţéŕ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Test ‬${game}‮ on this computer?‬`;
+    }
+    return `Test ${game} on this computer?`;
+  }
+  function playtestAskWhat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي يحدث`;
+      case "cs":
+        return `Co se stane`;
+      case "de":
+        return `Was passiert`;
+      case "es":
+        return `Qué ocurre`;
+      case "fr":
+        return `Ce qui se passe`;
+      case "ja":
+        return `行うこと`;
+      case "ko":
+        return `하는 일`;
+      case "pl":
+        return `Co się stanie`;
+      case "pt-BR":
+        return `O que acontece`;
+      case "ru":
+        return `Что произойдёт`;
+      case "vi":
+        return `Điều sẽ diễn ra`;
+      case "zh-Hans":
+        return `会发生什么`;
+      case "zh-Hant":
+        return `會發生什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš ~~~~]`;
+      case "ar-XB":
+        return `‮What happens‬`;
+    }
+    return `What happens`;
+  }
+  function playtestAskWhatText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح HeyGM اللعبة بعيدًا عن الأنظار، ويضغط مفاتيحها، ويلتقط صورًا، ويفحص سرعتها.`;
+      case "cs":
+        return `HeyGM hru otevře skrytě, stiskne její klávesy, pořídí snímky a ověří rychlost.`;
+      case "de":
+        return `HeyGM öffnet das Spiel unsichtbar, drückt seine Tasten, macht Bilder und prüft das Tempo.`;
+      case "es":
+        return `HeyGM abre el juego sin mostrarlo, pulsa sus teclas, toma imágenes y comprueba su velocidad.`;
+      case "fr":
+        return `HeyGM ouvre le jeu hors de vue, appuie sur ses touches, prend des images et vérifie sa vitesse.`;
+      case "ja":
+        return `HeyGMが見えないところでゲームを開き、キーを押し、画像を撮り、速さを確かめます。`;
+      case "ko":
+        return `HeyGM이 보이지 않게 게임을 열고, 키를 누르고, 사진을 찍고, 속도를 확인합니다.`;
+      case "pl":
+        return `HeyGM otworzy grę w ukryciu, naciśnie jej klawisze, zrobi zdjęcia i sprawdzi szybkość.`;
+      case "pt-BR":
+        return `O HeyGM abre o jogo fora da tela, pressiona as teclas, tira fotos e verifica a velocidade.`;
+      case "ru":
+        return `HeyGM откроет игру незаметно, понажимает её клавиши, сделает снимки и проверит скорость.`;
+      case "vi":
+        return `HeyGM mở trò chơi ở chế độ ẩn, nhấn phím, chụp hình và kiểm tra tốc độ.`;
+      case "zh-Hans":
+        return `HeyGM 会在后台打开游戏，按下按键，拍下画面，并检查速度。`;
+      case "zh-Hant":
+        return `HeyGM 會在背景開啟遊戲，按下按鍵，拍下畫面，並檢查速度。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öþéñš ţĥé ĝáɱé öûţ öƒ šîĝĥţ, þŕéššéš îţš ķéýš, ţáķéš þîçţûŕéš áñð çĥéçķš îţš šþééð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM opens the game out of sight, presses its keys, takes pictures and checks its speed.‬`;
+    }
+    return `HeyGM opens the game out of sight, presses its keys, takes pictures and checks its speed.`;
+  }
+  function playtestAskWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عملك`;
+      case "cs":
+        return `Vaše práce`;
+      case "de":
+        return `Ihre Arbeit`;
+      case "es":
+        return `Tu trabajo`;
+      case "fr":
+        return `Votre travail`;
+      case "ja":
+        return `あなたの作業`;
+      case "ko":
+        return `내 작업`;
+      case "pl":
+        return `Twoja praca`;
+      case "pt-BR":
+        return `Seu trabalho`;
+      case "ru":
+        return `Ваша работа`;
+      case "vi":
+        return `Công việc của bạn`;
+      case "zh-Hans":
+        return `你的工作`;
+      case "zh-Hant":
+        return `你的工作`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮Your work‬`;
+    }
+    return `Your work`;
+  }
+  function playtestAskWorkText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبقى شاشتك ولوحة مفاتيحك لك. لا يغلق HeyGM إلا اللعبة التي فتحها.`;
+      case "cs":
+        return `Obrazovka a klávesnice zůstávají vaše. HeyGM zavře jen hru, kterou otevřel.`;
+      case "de":
+        return `Bildschirm und Tastatur bleiben Ihnen. HeyGM schließt nur das Spiel, das es geöffnet hat.`;
+      case "es":
+        return `Tu pantalla y tu teclado siguen siendo tuyos. HeyGM solo cierra el juego que abrió.`;
+      case "fr":
+        return `Votre écran et votre clavier restent à vous. HeyGM ne ferme que le jeu qu’il a ouvert.`;
+      case "ja":
+        return `画面とキーボードはそのまま使えます。HeyGMが閉じるのは自分が開いたゲームだけです。`;
+      case "ko":
+        return `화면과 키보드는 그대로 쓸 수 있습니다. HeyGM은 자신이 연 게임만 닫습니다.`;
+      case "pl":
+        return `Ekran i klawiatura pozostają Twoje. HeyGM zamknie tylko grę, którą otworzył.`;
+      case "pt-BR":
+        return `Sua tela e seu teclado continuam seus. O HeyGM fecha apenas o jogo que abriu.`;
+      case "ru":
+        return `Экран и клавиатура остаются вашими. HeyGM закроет только ту игру, которую открыл.`;
+      case "vi":
+        return `Màn hình và bàn phím vẫn là của bạn. HeyGM chỉ đóng trò chơi mà nó đã mở.`;
+      case "zh-Hans":
+        return `屏幕和键盘仍归你使用。HeyGM 只会关闭它自己打开的游戏。`;
+      case "zh-Hant":
+        return `螢幕和鍵盤仍歸你使用。HeyGM 只會關閉它自己開啟的遊戲。`;
+      case "en-XA":
+        return `[Ýöûŕ šçŕééñ áñð ķéýƀöáŕð šţáý ýöûŕš. ĤéýĜṀ çļöšéš öñļý ţĥé ĝáɱé îţ öþéñéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your screen and keyboard stay yours. HeyGM closes only the game it opened.‬`;
+    }
+    return `Your screen and keyboard stay yours. HeyGM closes only the game it opened.`;
+  }
+  function playtestChooseFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار المجلد`;
+      case "cs":
+        return `Vybrat složku`;
+      case "de":
+        return `Ordner wählen`;
+      case "es":
+        return `Elegir carpeta`;
+      case "fr":
+        return `Choisir le dossier`;
+      case "ja":
+        return `フォルダを選択`;
+      case "ko":
+        return `폴더 선택`;
+      case "pl":
+        return `Wybierz folder`;
+      case "pt-BR":
+        return `Escolher pasta`;
+      case "ru":
+        return `Выбрать папку`;
+      case "vi":
+        return `Chọn thư mục`;
+      case "zh-Hans":
+        return `选择文件夹`;
+      case "zh-Hant":
+        return `選擇檔案夾`;
+      case "en-XA":
+        return `[Çĥööšé ƒöļðéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Choose folder‬`;
+    }
+    return `Choose folder`;
+  }
+  function playtestChooseLabel(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${engine}: اختيار مجلده`;
+      case "cs":
+        return `${engine}: vybrat složku`;
+      case "de":
+        return `${engine}: Ordner wählen`;
+      case "es":
+        return `${engine}: elegir su carpeta`;
+      case "fr":
+        return `${engine} : choisir son dossier`;
+      case "ja":
+        return `${engine}：フォルダを選択`;
+      case "ko":
+        return `${engine}: 폴더 선택`;
+      case "pl":
+        return `${engine}: wybierz folder`;
+      case "pt-BR":
+        return `${engine}: escolher a pasta`;
+      case "ru":
+        return `${engine}: выбрать папку`;
+      case "vi":
+        return `${engine}: chọn thư mục`;
+      case "zh-Hans":
+        return `${engine}：选择文件夹`;
+      case "zh-Hant":
+        return `${engine}：選擇檔案夾`;
+      case "en-XA":
+        return `[${engine}: çĥööšé îţš ƒöļðéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `${engine}‮: choose its folder‬`;
+    }
+    return `${engine}: choose its folder`;
+  }
+  function playtestCouldNotTell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر التحديد`;
+      case "cs":
+        return `Nelze určit`;
+      case "de":
+        return `Nicht feststellbar`;
+      case "es":
+        return `No se pudo saber`;
+      case "fr":
+        return `Impossible à dire`;
+      case "ja":
+        return `判定できません`;
+      case "ko":
+        return `알 수 없음`;
+      case "pl":
+        return `Nie wiadomo`;
+      case "pt-BR":
+        return `Não foi possível saber`;
+      case "ru":
+        return `Не удалось определить`;
+      case "vi":
+        return `Không xác định được`;
+      case "zh-Hans":
+        return `无法判断`;
+      case "zh-Hant":
+        return `無法判斷`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ţéļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Could not tell‬`;
+    }
+    return `Could not tell`;
+  }
+  function playtestError() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم ينجح ذلك. حاول مرة أخرى.`;
+      case "cs":
+        return `To se nepovedlo. Zkuste to znovu.`;
+      case "de":
+        return `Das hat nicht geklappt. Versuchen Sie es erneut.`;
+      case "es":
+        return `No ha funcionado. Inténtalo de nuevo.`;
+      case "fr":
+        return `Cela n’a pas fonctionné. Réessayez.`;
+      case "ja":
+        return `うまくいきませんでした。もう一度お試しください。`;
+      case "ko":
+        return `작동하지 않았습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não funcionou. Tente de novo.`;
+      case "ru":
+        return `Не получилось. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thành công. Hãy thử lại.`;
+      case "zh-Hans":
+        return `没有成功。请重试。`;
+      case "zh-Hant":
+        return `沒有成功。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥáţ ðîð ñöţ ŵöŕķ. Ţŕý áĝáîñ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That did not work. Try again.‬`;
+    }
+    return `That did not work. Try again.`;
+  }
+  function playtestFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل`;
+      case "cs":
+        return `Neprošel`;
+      case "de":
+        return `Fehlgeschlagen`;
+      case "es":
+        return `Fallida`;
+      case "fr":
+        return `Échoué`;
+      case "ja":
+        return `不合格`;
+      case "ko":
+        return `실패`;
+      case "pl":
+        return `Niezaliczony`;
+      case "pt-BR":
+        return `Reprovado`;
+      case "ru":
+        return `Не пройдена`;
+      case "vi":
+        return `Không đạt`;
+      case "zh-Hans":
+        return `未通过`;
+      case "zh-Hant":
+        return `未通過`;
+      case "en-XA":
+        return `[Ƒáîļéð ~~]`;
+      case "ar-XB":
+        return `‮Failed‬`;
+    }
+    return `Failed`;
+  }
+  function playtestGet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحصول عليه`;
+      case "cs":
+        return `Získat`;
+      case "de":
+        return `Herunterladen`;
+      case "es":
+        return `Conseguirlo`;
+      case "fr":
+        return `L’obtenir`;
+      case "ja":
+        return `入手`;
+      case "ko":
+        return `받기`;
+      case "pl":
+        return `Pobierz`;
+      case "pt-BR":
+        return `Obter`;
+      case "ru":
+        return `Скачать`;
+      case "vi":
+        return `Tải về`;
+      case "zh-Hans":
+        return `获取`;
+      case "zh-Hant":
+        return `取得`;
+      case "en-XA":
+        return `[Ĝéţ îţ ~~]`;
+      case "ar-XB":
+        return `‮Get it‬`;
+    }
+    return `Get it`;
+  }
+  function playtestGetLabel(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${engine}: الحصول عليه`;
+      case "cs":
+        return `${engine}: získat`;
+      case "de":
+        return `${engine}: herunterladen`;
+      case "es":
+        return `${engine}: conseguirlo`;
+      case "fr":
+        return `${engine} : l’obtenir`;
+      case "ja":
+        return `${engine}：入手`;
+      case "ko":
+        return `${engine}: 받기`;
+      case "pl":
+        return `${engine}: pobierz`;
+      case "pt-BR":
+        return `${engine}: obter`;
+      case "ru":
+        return `${engine}: скачать`;
+      case "vi":
+        return `${engine}: tải về`;
+      case "zh-Hans":
+        return `${engine}：获取`;
+      case "zh-Hant":
+        return `${engine}：取得`;
+      case "en-XA":
+        return `[${engine}: ĝéţ îţ ~~~]`;
+      case "ar-XB":
+        return `${engine}‮: get it‬`;
+    }
+    return `${engine}: get it`;
+  }
+  function playtestInstalled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مثبّت`;
+      case "cs":
+        return `Nainstalováno`;
+      case "de":
+        return `Installiert`;
+      case "es":
+        return `Instalado`;
+      case "fr":
+        return `Installé`;
+      case "ja":
+        return `インストール済み`;
+      case "ko":
+        return `설치됨`;
+      case "pl":
+        return `Zainstalowany`;
+      case "pt-BR":
+        return `Instalado`;
+      case "ru":
+        return `Установлен`;
+      case "vi":
+        return `Đã cài đặt`;
+      case "zh-Hans":
+        return `已安装`;
+      case "zh-Hant":
+        return `已安裝`;
+      case "en-XA":
+        return `[Îñšţáļļéð ~~~]`;
+      case "ar-XB":
+        return `‮Installed‬`;
+    }
+    return `Installed`;
+  }
+  function playtestLatest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أحدث الاختبارات`;
+      case "cs":
+        return `Poslední testy`;
+      case "de":
+        return `Letzte Tests`;
+      case "es":
+        return `Últimas pruebas`;
+      case "fr":
+        return `Derniers tests`;
+      case "ja":
+        return `最近のテスト`;
+      case "ko":
+        return `최근 테스트`;
+      case "pl":
+        return `Ostatnie testy`;
+      case "pt-BR":
+        return `Últimos testes`;
+      case "ru":
+        return `Последние проверки`;
+      case "vi":
+        return `Lần kiểm tra gần đây`;
+      case "zh-Hans":
+        return `最近的测试`;
+      case "zh-Hant":
+        return `最近的測試`;
+      case "en-XA":
+        return `[Ļáţéšţ ţéšţš ~~~~]`;
+      case "ar-XB":
+        return `‮Latest tests‬`;
+    }
+    return `Latest tests`;
+  }
+  function playtestLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث عن محركات الألعاب`;
+      case "cs":
+        return `Hledat herní enginy`;
+      case "de":
+        return `Nach Spiel-Engines suchen`;
+      case "es":
+        return `Buscar motores de juego`;
+      case "fr":
+        return `Chercher les moteurs de jeu`;
+      case "ja":
+        return `ゲームエンジンを探す`;
+      case "ko":
+        return `게임 엔진 찾기`;
+      case "pl":
+        return `Szukaj silników gier`;
+      case "pt-BR":
+        return `Procurar motores de jogo`;
+      case "ru":
+        return `Искать игровые движки`;
+      case "vi":
+        return `Tìm công cụ làm game`;
+      case "zh-Hans":
+        return `查找游戏引擎`;
+      case "zh-Hant":
+        return `尋找遊戲引擎`;
+      case "en-XA":
+        return `[Ļööķ ƒöŕ ĝáɱé éñĝîñéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Look for game engines‬`;
+    }
+    return `Look for game engines`;
+  }
+  function playtestLookAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث مجددًا`;
+      case "cs":
+        return `Hledat znovu`;
+      case "de":
+        return `Erneut suchen`;
+      case "es":
+        return `Buscar de nuevo`;
+      case "fr":
+        return `Chercher à nouveau`;
+      case "ja":
+        return `もう一度探す`;
+      case "ko":
+        return `다시 찾기`;
+      case "pl":
+        return `Szukaj ponownie`;
+      case "pt-BR":
+        return `Procurar de novo`;
+      case "ru":
+        return `Искать снова`;
+      case "vi":
+        return `Tìm lại`;
+      case "zh-Hans":
+        return `重新查找`;
+      case "zh-Hant":
+        return `重新尋找`;
+      case "en-XA":
+        return `[Ļööķ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Look again‬`;
+    }
+    return `Look again`;
+  }
+  function playtestLookNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبحث HeyGM في الأماكن المعتادة على هذا الكمبيوتر، ولا يثبّت شيئًا.`;
+      case "cs":
+        return `HeyGM hledá na obvyklých místech v tomto počítači. Nic neinstaluje.`;
+      case "de":
+        return `HeyGM sucht an den üblichen Orten auf diesem Computer. Es installiert nichts.`;
+      case "es":
+        return `HeyGM busca en los lugares habituales de este ordenador. No instala nada.`;
+      case "fr":
+        return `HeyGM regarde aux endroits habituels de cet ordinateur. Il n’installe rien.`;
+      case "ja":
+        return `HeyGMがこのコンピュータのいつもの場所を調べます。何もインストールしません。`;
+      case "ko":
+        return `HeyGM이 이 컴퓨터의 일반적인 위치를 살펴봅니다. 아무것도 설치하지 않습니다.`;
+      case "pl":
+        return `HeyGM szuka w typowych miejscach na tym komputerze. Niczego nie instaluje.`;
+      case "pt-BR":
+        return `O HeyGM procura nos lugares habituais deste computador. Ele não instala nada.`;
+      case "ru":
+        return `HeyGM ищет в обычных местах на этом компьютере. Он ничего не устанавливает.`;
+      case "vi":
+        return `HeyGM tìm ở những nơi thường gặp trên máy tính này. Nó không cài đặt gì.`;
+      case "zh-Hans":
+        return `HeyGM 会查看这台电脑上的常见位置，不会安装任何东西。`;
+      case "zh-Hant":
+        return `HeyGM 會查看這部電腦上的常見位置，不會安裝任何東西。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ļööķš îñ ţĥé ûšûáļ þļáçéš öñ ţĥîš çöɱþûţéŕ. Îţ îñšţáļļš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM looks in the usual places on this computer. It installs nothing.‬`;
+    }
+    return `HeyGM looks in the usual places on this computer. It installs nothing.`;
+  }
+  function playtestLooking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ البحث…`;
+      case "cs":
+        return `Hledání…`;
+      case "de":
+        return `Suche läuft…`;
+      case "es":
+        return `Buscando…`;
+      case "fr":
+        return `Recherche…`;
+      case "ja":
+        return `探しています…`;
+      case "ko":
+        return `찾는 중…`;
+      case "pl":
+        return `Szukanie…`;
+      case "pt-BR":
+        return `Procurando…`;
+      case "ru":
+        return `Поиск…`;
+      case "vi":
+        return `Đang tìm…`;
+      case "zh-Hans":
+        return `正在查找…`;
+      case "zh-Hant":
+        return `正在尋找…`;
+      case "en-XA":
+        return `[Ļööķîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Looking…‬`;
+    }
+    return `Looking…`;
+  }
+  function playtestMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير موجود`;
+      case "cs":
+        return `Nenalezeno`;
+      case "de":
+        return `Nicht gefunden`;
+      case "es":
+        return `No encontrado`;
+      case "fr":
+        return `Introuvable`;
+      case "ja":
+        return `見つかりません`;
+      case "ko":
+        return `찾을 수 없음`;
+      case "pl":
+        return `Nie znaleziono`;
+      case "pt-BR":
+        return `Não encontrado`;
+      case "ru":
+        return `Не найден`;
+      case "vi":
+        return `Không tìm thấy`;
+      case "zh-Hans":
+        return `未找到`;
+      case "zh-Hant":
+        return `找不到`;
+      case "en-XA":
+        return `[Ñöţ ƒöûñð ~~~]`;
+      case "ar-XB":
+        return `‮Not found‬`;
+    }
+    return `Not found`;
+  }
+  function playtestMissingCount(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `محركات غير موجودة: ${count}`;
+      case "cs":
+        return `Nenalezené enginy: ${count}`;
+      case "de":
+        return `Nicht gefundene Engines: ${count}`;
+      case "es":
+        return `Motores no encontrados: ${count}`;
+      case "fr":
+        return `Moteurs introuvables : ${count}`;
+      case "ja":
+        return `見つからないエンジン：${count}`;
+      case "ko":
+        return `찾지 못한 엔진: ${count}`;
+      case "pl":
+        return `Nieznalezione silniki: ${count}`;
+      case "pt-BR":
+        return `Motores não encontrados: ${count}`;
+      case "ru":
+        return `Движков не найдено: ${count}`;
+      case "vi":
+        return `Công cụ không tìm thấy: ${count}`;
+      case "zh-Hans":
+        return `未找到的引擎：${count}`;
+      case "zh-Hant":
+        return `找不到的引擎：${count}`;
+      case "en-XA":
+        return `[Éñĝîñéš ñöţ ƒöûñð: ${count} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Engines not found: ‬${count}`;
+    }
+    return `Engines not found: ${count}`;
+  }
+  function playtestNotTested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُختبر`;
+      case "cs":
+        return `Netestováno`;
+      case "de":
+        return `Nicht getestet`;
+      case "es":
+        return `Sin probar`;
+      case "fr":
+        return `Non testé`;
+      case "ja":
+        return `未テスト`;
+      case "ko":
+        return `테스트 안 함`;
+      case "pl":
+        return `Nie testowano`;
+      case "pt-BR":
+        return `Não testado`;
+      case "ru":
+        return `Не проверено`;
+      case "vi":
+        return `Chưa kiểm tra`;
+      case "zh-Hans":
+        return `未测试`;
+      case "zh-Hant":
+        return `未測試`;
+      case "en-XA":
+        return `[Ñöţ ţéšţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Not tested‬`;
+    }
+    return `Not tested`;
+  }
+  function playtestPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح`;
+      case "cs":
+        return `Prošel`;
+      case "de":
+        return `Bestanden`;
+      case "es":
+        return `Superada`;
+      case "fr":
+        return `Réussi`;
+      case "ja":
+        return `合格`;
+      case "ko":
+        return `통과`;
+      case "pl":
+        return `Zaliczony`;
+      case "pt-BR":
+        return `Aprovado`;
+      case "ru":
+        return `Пройдена`;
+      case "vi":
+        return `Đạt`;
+      case "zh-Hans":
+        return `通过`;
+      case "zh-Hant":
+        return `通過`;
+      case "en-XA":
+        return `[Þáššéð ~~]`;
+      case "ar-XB":
+        return `‮Passed‬`;
+    }
+    return `Passed`;
+  }
+  function playtestScreen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاشة مخفية (Xvfb)`;
+      case "cs":
+        return `Skrytá obrazovka (Xvfb)`;
+      case "de":
+        return `Verborgener Bildschirm (Xvfb)`;
+      case "es":
+        return `Pantalla oculta (Xvfb)`;
+      case "fr":
+        return `Écran caché (Xvfb)`;
+      case "ja":
+        return `隠し画面（Xvfb）`;
+      case "ko":
+        return `숨은 화면(Xvfb)`;
+      case "pl":
+        return `Ukryty ekran (Xvfb)`;
+      case "pt-BR":
+        return `Tela oculta (Xvfb)`;
+      case "ru":
+        return `Скрытый экран (Xvfb)`;
+      case "vi":
+        return `Màn hình ẩn (Xvfb)`;
+      case "zh-Hans":
+        return `隐藏屏幕（Xvfb）`;
+      case "zh-Hant":
+        return `隱藏螢幕（Xvfb）`;
+      case "en-XA":
+        return `[Ĥîððéñ šçŕééñ (Ẋṽƒƀ) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden screen (Xvfb)‬`;
+    }
+    return `Hidden screen (Xvfb)`;
+  }
+  function playtestScreenNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُختبر ألعاب Linux على شاشة مخفية. ثبّت Xvfb بأداة البرامج في نظامك، ثم ابحث مجددًا.`;
+      case "cs":
+        return `Hry pro Linux se testují na skryté obrazovce. Nainstalujte Xvfb nástrojem pro software ve svém systému a hledejte znovu.`;
+      case "de":
+        return `Linux-Spiele werden auf einem verborgenen Bildschirm getestet. Installieren Sie Xvfb mit der Softwareverwaltung Ihres Systems und suchen Sie dann erneut.`;
+      case "es":
+        return `Los juegos de Linux se prueban en una pantalla oculta. Instala Xvfb con la herramienta de software de tu sistema y busca de nuevo.`;
+      case "fr":
+        return `Les jeux Linux sont testés sur un écran caché. Installez Xvfb avec l’outil logiciel de votre système, puis cherchez à nouveau.`;
+      case "ja":
+        return `Linuxのゲームは隠し画面でテストします。お使いのシステムのソフトウェアツールでXvfbをインストールしてから、もう一度探してください。`;
+      case "ko":
+        return `Linux 게임은 숨은 화면에서 테스트합니다. 시스템의 소프트웨어 도구로 Xvfb를 설치한 뒤 다시 찾으세요.`;
+      case "pl":
+        return `Gry na Linuksa są testowane na ukrytym ekranie. Zainstaluj Xvfb narzędziem do oprogramowania w swoim systemie, a potem szukaj ponownie.`;
+      case "pt-BR":
+        return `Jogos de Linux são testados em uma tela oculta. Instale o Xvfb com a ferramenta de software do seu sistema e procure de novo.`;
+      case "ru":
+        return `Игры для Linux проверяются на скрытом экране. Установите Xvfb через менеджер программ вашей системы и выполните поиск снова.`;
+      case "vi":
+        return `Trò chơi Linux được kiểm tra trên màn hình ẩn. Hãy cài Xvfb bằng công cụ phần mềm của hệ thống rồi tìm lại.`;
+      case "zh-Hans":
+        return `Linux 游戏在隐藏屏幕上测试。请用系统的软件工具安装 Xvfb，然后重新查找。`;
+      case "zh-Hant":
+        return `Linux 遊戲在隱藏螢幕上測試。請用系統的軟體工具安裝 Xvfb，然後重新尋找。`;
+      case "en-XA":
+        return `[Ļîñûẋ ĝáɱéš áŕé ţéšţéð öñ á ĥîððéñ šçŕééñ. Îñšţáļļ Ẋṽƒƀ ŵîţĥ ýöûŕ šýšţéɱ'š šöƒţŵáŕé ţööļ, ţĥéñ ļööķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Linux games are tested on a hidden screen. Install Xvfb with your system's software tool, then look again.‬`;
+    }
+    return `Linux games are tested on a hidden screen. Install Xvfb with your system's software tool, then look again.`;
+  }
+  function playtestSection() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختبارات الألعاب`;
+      case "cs":
+        return `Testy her`;
+      case "de":
+        return `Spieltests`;
+      case "es":
+        return `Pruebas de juegos`;
+      case "fr":
+        return `Tests de jeu`;
+      case "ja":
+        return `ゲームのテスト`;
+      case "ko":
+        return `게임 테스트`;
+      case "pl":
+        return `Testy gier`;
+      case "pt-BR":
+        return `Testes de jogos`;
+      case "ru":
+        return `Проверка игр`;
+      case "vi":
+        return `Kiểm tra trò chơi`;
+      case "zh-Hans":
+        return `游戏测试`;
+      case "zh-Hant":
+        return `遊戲測試`;
+      case "en-XA":
+        return `[Ĝáɱé ţéšţš ~~~~]`;
+      case "ar-XB":
+        return `‮Game tests‬`;
+    }
+    return `Game tests`;
   }
   function policyAsksFirst() {
     switch (currentLanguage()) {
@@ -359609,6 +361160,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameArtistWhy,
     gameAskHelp,
     gameBack,
+    gameBuildPart,
+    gameBuildTitle,
+    gameBuildWhy,
     gameChangeAnswers,
     gameCheckDemo,
     gameCheckEngineChosen,
@@ -359617,8 +361171,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameCheckExplained,
     gameCheckHelpLevel,
     gameCheckKind,
+    gameCheckPart,
     gameCheckPictureOwners,
     gameCheckPitch,
+    gameCheckPlan,
     gameCheckPlatforms,
     gameCheckRough,
     gameCheckStyle,
@@ -359631,10 +361187,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDoneOk,
     gameDoneTitle,
     gameDoneUntested,
+    gameDraftBuild,
     gameDraftDemo,
     gameDraftHelp,
     gameDraftInstall,
     gameDraftPlan,
+    gameDraftPolish,
     gameDraftRough,
     gameEngineAlso,
     gameEngineChosen,
@@ -359710,12 +361268,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLevelsAllNew,
     gameLevelsTitle,
     gameLevelsWhy,
+    gameLiveWhy,
     gameLoadFailed,
     gameLook2d,
     gameLook3d,
     gameLookRealistic,
     gameLookTitle,
     gameLookWhy,
+    gameLoopWhy,
     gameMissingNote,
     gameMultiplayerNote,
     gameMyPick,
@@ -359724,6 +361284,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNameLabel,
     gameNewTitle,
     gameNewWhy,
+    gameNextPart,
     gameNotKept,
     gameNotSure,
     gameNoteConsole,
@@ -359781,6 +361342,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePlayedChange,
     gamePlayedNot,
     gamePlayedYes,
+    gamePolishAsk,
+    gamePolishTitle,
+    gamePolishWhy,
     gameProblemNewer,
     gameProblemUnreadable,
     gameProjectGone,
@@ -359813,6 +361377,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameRoughBuild,
     gameRoughTitle,
     gameRoughWhy,
+    gameRound,
     gameSaveFailed,
     gameSizeLarge,
     gameSizeMedium,
@@ -359837,7 +361402,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameStepBuild,
     gameStepDemo,
     gameStepIdea,
-    gameStepLive,
     gameStepOf,
     gameStepPlan,
     gameStepPolish,
@@ -359858,6 +361422,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameWayHelp,
     gameWayIdea,
     gameWayPicture,
+    gameWhole,
     gameWorkAgent,
     gameWorkCode,
     gameWorkTitle,
@@ -360734,6 +362299,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planStepClosed,
     planStepCommand,
     planStepYou,
+    playtestAllowed,
+    playtestAskAct,
+    playtestAskAgain,
+    playtestAskAgainLabel,
+    playtestAskAlways,
+    playtestAskTitle,
+    playtestAskWhat,
+    playtestAskWhatText,
+    playtestAskWork,
+    playtestAskWorkText,
+    playtestChooseFolder,
+    playtestChooseLabel,
+    playtestCouldNotTell,
+    playtestError,
+    playtestFailed,
+    playtestGet,
+    playtestGetLabel,
+    playtestInstalled,
+    playtestLatest,
+    playtestLook,
+    playtestLookAgain,
+    playtestLookNote,
+    playtestLooking,
+    playtestMissing,
+    playtestMissingCount,
+    playtestNotTested,
+    playtestPassed,
+    playtestScreen,
+    playtestScreenNote,
+    playtestSection,
     policyAsksFirst,
     policyCareBound,
     policyHelper,
@@ -368726,6 +370321,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameArtistWhy": [],
     "gameAskHelp": [],
     "gameBack": [],
+    "gameBuildPart": [],
+    "gameBuildTitle": [],
+    "gameBuildWhy": [],
     "gameChangeAnswers": [],
     "gameCheckDemo": [],
     "gameCheckEngineChosen": [],
@@ -368734,8 +370332,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameCheckExplained": [],
     "gameCheckHelpLevel": [],
     "gameCheckKind": [],
+    "gameCheckPart": [],
     "gameCheckPictureOwners": [],
     "gameCheckPitch": [],
+    "gameCheckPlan": [],
     "gameCheckPlatforms": [],
     "gameCheckRough": [],
     "gameCheckStyle": [],
@@ -368748,10 +370348,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDoneOk": [],
     "gameDoneTitle": [],
     "gameDoneUntested": [],
+    "gameDraftBuild": ["folder", "name"],
     "gameDraftDemo": ["folder", "name"],
     "gameDraftHelp": ["folder", "name", "question"],
     "gameDraftInstall": ["engine", "name"],
     "gameDraftPlan": ["folder", "name"],
+    "gameDraftPolish": ["folder", "name"],
     "gameDraftRough": ["folder", "name"],
     "gameEngineAlso": [],
     "gameEngineChosen": [],
@@ -368827,12 +370429,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLevelsAllNew": [],
     "gameLevelsTitle": [],
     "gameLevelsWhy": [],
+    "gameLiveWhy": [],
     "gameLoadFailed": [],
     "gameLook2d": [],
     "gameLook3d": [],
     "gameLookRealistic": [],
     "gameLookTitle": [],
     "gameLookWhy": [],
+    "gameLoopWhy": [],
     "gameMissingNote": [],
     "gameMultiplayerNote": [],
     "gameMyPick": [],
@@ -368841,6 +370445,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNameLabel": [],
     "gameNewTitle": [],
     "gameNewWhy": [],
+    "gameNextPart": [],
     "gameNotKept": [],
     "gameNotSure": [],
     "gameNoteConsole": [],
@@ -368898,6 +370503,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePlayedChange": [],
     "gamePlayedNot": [],
     "gamePlayedYes": [],
+    "gamePolishAsk": [],
+    "gamePolishTitle": [],
+    "gamePolishWhy": [],
     "gameProblemNewer": [],
     "gameProblemUnreadable": [],
     "gameProjectGone": [],
@@ -368930,6 +370538,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameRoughBuild": [],
     "gameRoughTitle": [],
     "gameRoughWhy": [],
+    "gameRound": ["number"],
     "gameSaveFailed": [],
     "gameSizeLarge": [],
     "gameSizeMedium": [],
@@ -368954,7 +370563,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameStepBuild": [],
     "gameStepDemo": [],
     "gameStepIdea": [],
-    "gameStepLive": [],
     "gameStepOf": ["step", "total"],
     "gameStepPlan": [],
     "gameStepPolish": [],
@@ -368975,6 +370583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameWayHelp": [],
     "gameWayIdea": [],
     "gameWayPicture": [],
+    "gameWhole": ["step"],
     "gameWorkAgent": [],
     "gameWorkCode": [],
     "gameWorkTitle": [],
@@ -369851,6 +371460,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planStepClosed": [],
     "planStepCommand": [],
     "planStepYou": [],
+    "playtestAllowed": [],
+    "playtestAskAct": [],
+    "playtestAskAgain": [],
+    "playtestAskAgainLabel": ["game"],
+    "playtestAskAlways": [],
+    "playtestAskTitle": ["game"],
+    "playtestAskWhat": [],
+    "playtestAskWhatText": [],
+    "playtestAskWork": [],
+    "playtestAskWorkText": [],
+    "playtestChooseFolder": [],
+    "playtestChooseLabel": ["engine"],
+    "playtestCouldNotTell": [],
+    "playtestError": [],
+    "playtestFailed": [],
+    "playtestGet": [],
+    "playtestGetLabel": ["engine"],
+    "playtestInstalled": [],
+    "playtestLatest": [],
+    "playtestLook": [],
+    "playtestLookAgain": [],
+    "playtestLookNote": [],
+    "playtestLooking": [],
+    "playtestMissing": [],
+    "playtestMissingCount": ["count"],
+    "playtestNotTested": [],
+    "playtestPassed": [],
+    "playtestScreen": [],
+    "playtestScreenNote": [],
+    "playtestSection": [],
     "policyAsksFirst": [],
     "policyCareBound": [],
     "policyHelper": [],

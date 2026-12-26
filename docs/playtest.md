@@ -1,0 +1,86 @@
+# Game tests
+
+HeyGM plays a built game on the person's own computer, checks what it saw and saves the proof beside the game.
+Nothing in a conversation starts a run yet: `Playtests.run` is the door the crew's checks use.
+`src/core/playtest/playtests.ts` owns every run, `src/shared/playtest.ts` the plan and the report, and `src/core/engines/findEngines.ts` the engine check.
+
+## Permission
+
+Nothing is looked for and no game is started before the person says yes.
+Looking for engines is one switch, off at first, in Settings → General → Game tests.
+Playing a game asks at the window each time: Not now, Test, or Test with "Don't ask again for this game".
+A yes for good belongs to the project, so it covers every working copy of it, and Settings takes it back.
+The question waits 5 minutes; without an answer the run is `not-tested`.
+What was allowed is kept in `playtest.json` in the app's own data on that computer, and an unreadable file means asking again.
+
+## The engine check
+
+The app knows 16 engines by name (`src/shared/engines.ts`) and works with any other, because a plan names only the finished game.
+The check looks for program names on the search path and in each engine's usual folders, and takes the newest.
+It asks only command-line programs for their version, so no engine's window opens, and it installs nothing.
+A missing engine shows the maker's own download page, and the person can point to the folder it is in.
+Construct 3 and Twine run in a browser and need nothing.
+
+## The runner
+
+`playtests.run({ gameDir, plan, game?, signal?, withoutInput? })` plays one plan and answers its report.
+It rejects only for a plan that cannot be played; every trouble of the game or the computer is a result.
+One game is played at a time, because two at once make each other slow.
+`withoutInput` plays the same plan with its key presses left out, to see its checks fail.
+
+A result is `passed`, `failed`, `could-not-tell` or `not-tested`.
+Any failure fails the run, then any doubt makes it `could-not-tell`; only all passed is a pass.
+
+Each run has a folder of its own in the game's `.heygm/playtests/`, with `report.json`, its pictures and `game.log`.
+A report is written in English for the crew; Settings shows each run's result in the person's language, and the GM tells them the reason.
+The folder is kept out of git through the repository's own exclude file, never through the project's `.gitignore`.
+The report names the commit, whether the working copy was clean, and a fingerprint of the build, so a proof belongs to one build.
+
+## The checks
+
+Every run checks that the first picture comes,
+the game stays open,
+every step is played,
+the picture never freezes,
+the frame rate and memory stay inside the limits,
+no picture is one color,
+the log names no error,
+a web game uses only its own files,
+and a game with a quit key closes.
+A plan adds its own: `moves`, a color moved far enough one way between two pictures, and `changes`, enough of the picture is different.
+A step's `waitFor` waits until a color shows, such as the player's own, and is a check with its own limit.
+It is how a plan says a world has loaded: the first picture may be a splash screen, and time spent waiting counts neither as play nor as a freeze nor as a leak.
+A plan's `seed` reaches a web game as `?seed=` and a seeded `Math.random`, and a program as `HEYGM_SEED`, so the same plan plays the same game.
+
+## The limits
+
+The first picture comes within 20 seconds, no still picture lasts 2 seconds, the game draws 30 frames a second, and it uses at most 2,000 MB and grows at most 5 MB a second.
+They are starting points and a plan may set its own.
+A slow game on a computer without a graphics card is `could-not-tell`, since the computer may be the reason.
+A plan's own check that fails in such a run is `could-not-tell` too, since a slow game gets less far in the same time.
+
+## Web games
+
+A web game runs in a hidden page of the app with its own in-memory site data, no sound, no permissions, no downloads and no other window (`src/main/host/playtestPage.ts`).
+The page may load only the game's own files; anything else is refused and named in the `own-files` check.
+A frame counts when the game's own step finishes, so a page that still draws while its game is stuck reads as frozen.
+Its memory is what the game's own scripts hold, not the pictures and sounds the browser keeps for it.
+
+## Linux games
+
+A Linux game runs on a hidden screen of its own (Xvfb), so the person's screen and keyboard stay theirs.
+The runner speaks to that screen directly (`src/core/playtest/x11.ts`): it presses keys, counts drawn frames and takes pictures.
+Without Xvfb the run is `not-tested` and Settings says how to get it.
+The runner stops only the game's own process group.
+
+## Not covered
+
+Windows programs are `not-tested`; a web build of the same game can be tested on Windows.
+Android games, controllers, sound, real 3D speed and whether a game is fun are not checked.
+
+## Tests
+
+`playtests.test.ts`, `judge.test.ts` and `findEngines.test.ts` use stand-ins.
+`playtest.integration.test.ts` plays a small web game and a small Linux game, each good and broken in every way the checks name, and skips a part whose Chrome or Xvfb is not on the computer.
+`tests/e2e/playtest.spec.ts` answers the question from the keyboard in the real app and plays both games in it,
+through the playtester a source build keeps for its journeys (`PLAYTESTS` in `src/main/host/playtestSymbol.ts`).

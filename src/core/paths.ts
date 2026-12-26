@@ -54,6 +54,8 @@ export type AppPaths = {
    * `PrivateSites`.
    */
   privateSitesFile: string;
+  /** What the person allowed the playtester here (docs/playtest.md); it stays with this computer. */
+  playtestFile: string;
   /**
    * The freeze recorder's bounded record (docs/freeze-recorder.md): one
    * JSON line per main thread stall, written only by its watchdog thread.
@@ -229,6 +231,7 @@ export function appPathsFor(userData: string): AppPaths {
     devicesDir: join(userData, "devices"),
     webSignInsDir: join(userData, "web-sign-ins"),
     privateSitesFile: join(userData, "private-sites.json"),
+    playtestFile: join(userData, "playtest.json"),
     freezeRecordPath: join(userData, "freezes.jsonl"),
     freezeTallyPath: join(userData, "freeze-tally.json"),
     passRecordPath: join(userData, "minute-passes.jsonl"),

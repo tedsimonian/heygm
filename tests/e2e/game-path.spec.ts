@@ -7,7 +7,7 @@ import { launchApp } from "./launch";
 
 /**
  * The path from an idea to a released game (docs/game-path.md): someone who
- * has never made a game answers the first three steps by mouse and keyboard,
+ * has never made a game answers the first five steps by mouse and keyboard,
  * types an engine the app does not list, and finds everything again after a
  * restart, in files inside the game's own project.
  */
@@ -116,7 +116,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await goOn(page);
       await at(page, "prototype/roughGame");
       await expect(page.locator('[data-game-ask="roughGame"]')).toBeVisible();
-      await picture(page, "10b-rough");
+      await picture(page, "11-core");
       expect(readFileSync(join(folder, "game", "engine.md"), "utf8")).toContain("School Engine");
       await answer(page, "yes").check();
       await goOn(page);
@@ -127,7 +127,11 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator("[data-game-go-on]").click();
     });
     await test.step("choose the look by eye", async () => {
-      await at(page, "demo/style");
+      // The size from the idea is shown again, now that the core is built.
+      await at(page, "plan/size");
+      await expect(answer(page, "small")).toBeChecked();
+      await goOn(page);
+      await at(page, "plan/style");
       await picture(page, "6-style");
       await answer(page, "paper").check();
       await goOn(page);
@@ -136,16 +140,38 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await goOn(page);
       await answer(page, "helpers").check();
       await goOn(page);
-      await at(page, "demo/demoGame");
-      await picture(page, "10c-demo");
-      await page.locator("[data-game-skip]").click();
-      await expect(page.locator('[data-check="demoGame"]')).toHaveAttribute(
-        "data-result",
-        "missing",
-      );
+      await at(page, "plan/gamePlan");
+      await expect(page.locator('[data-game-ask="gamePlan"]')).toBeVisible();
+      await picture(page, "12-plan");
+      await answer(page, "yes").check();
+      await goOn(page);
       await page.locator("[data-game-go-on]").click();
-      await expect(page.locator('[data-game-ask="plan"]')).toBeVisible();
-      await picture(page, "11-plan");
+    });
+    await test.step("build a part, show it, and go round again", async () => {
+      await at(page, "build/gamePart");
+      await expect(page.locator('[data-game-round="1"]')).toBeVisible();
+      await picture(page, "13-build");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await page.locator("[data-game-go-on]").click();
+      await at(page, "demo/demoGame");
+      await picture(page, "14-demo");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await picture(page, "15-loop");
+      await page.locator("[data-game-next-part]").click();
+      await at(page, "build/gamePart");
+      await expect(page.locator('[data-game-round="2"]')).toBeVisible();
+      await expect(answer(page, "yes")).not.toBeChecked();
+      await picture(page, "16-round-2");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await page.locator("[data-game-go-on]").click();
+      await page.locator("[data-game-skip]").click();
+      await page.locator("[data-game-go-on]").click();
+      await expect(page.locator('[data-game-ask="polish"]')).toBeVisible();
+      await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
+      await picture(page, "17-polish");
     });
     await test.step("the plan is in the game's own project and its history", async () => {
       expect(existsSync(folder)).toBe(true);
@@ -162,7 +188,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       expect(git("ls-files")).toContain("game/journey.json");
     });
     await test.step("the GM is asked in the message box, and nothing is sent", async () => {
-      await page.locator('[data-game-ask="plan"]').click();
+      await page.locator('[data-game-ask="polish"]').click();
       await expect(page.getByRole("textbox").first()).toHaveValue(/Moth Post/);
     });
     await launched.close();
@@ -172,7 +198,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       const again = relaunched?.page as Page;
       await again.locator("[data-open-game-path]").click();
       await again.getByRole("button", { name: /Moth Post/ }).click();
-      await expect(again.locator('[data-game-ask="plan"]')).toBeVisible();
+      await expect(again.locator('[data-game-ask="polish"]')).toBeVisible();
       await again.keyboard.press("Escape");
       await expect(again.locator("[data-game-path]")).toBeHidden();
     });

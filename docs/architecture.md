@@ -632,7 +632,7 @@ The app's own release workflows and Homebrew cask distribution carry the release
   `tests/e2e/personal-panels.spec.ts` holds every file the built app seeds into the personal workspace equal to its source text.
   The upgrade to electron-vite 6 removes the patch.
   Node gives a process a heap of a quarter of the computer's memory, at most 4 GB, and the main build alone keeps about 2.8 GB live while Rollup links and renders it, so it fails at 2.5 GB and has little room to grow at 4 GB.
-  So `pnpm build` starts electron-vite with a 6 GB heap (`--max-old-space-size=6144`) on every computer.
+  So `pnpm build` and `pnpm dev` start electron-vite with a 6 GB heap (`--max-old-space-size=6144`) on every computer.
   Rollup holds every module's syntax tree until it has written the chunks, and a function in one costs many times what a string does, so a translation's module holds words with no blank as strings and writes a function only for words to fill (`scripts/generate-messages.ts`).
   Each added language still brings the build closer to the bound.
   The bound may pass a small computer's free memory: a Mac with 7 GB, as GitHub's hosted Apple silicon Mac has, and one with 8 GB compress the rest and finish without swapping, at most about a minute slower than at 4 GB.
