@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const dir = new URL('../src/look/', import.meta.url).pathname;
-const { stops, map, tiles, rows } = JSON.parse(readFileSync(`${dir}look.json`, 'utf8'));
+const { stops, tiles } = JSON.parse(readFileSync(`${dir}look.json`, 'utf8'));
 const source = `${dir}art/map.jpg`;
 const scale = (await sharp(source).metadata()).width / 1440;
 mkdirSync(`${dir}cut`, { recursive: true });
@@ -18,11 +18,9 @@ const cut = (name, { left, top, width, height }) => {
 	return sharp(source).extract(area).jpeg({ quality: 88 }).toFile(`${dir}cut/${name}.jpg`);
 };
 
-await Promise.all([
-	cut('map', map),
-	...stops.map(([x, y], i) => {
+await Promise.all(
+	stops.map(([x, y], i) => {
 		const { size, up } = tiles[Math.floor(i / 4)];
 		return cut(`step-${i + 1}`, { left: x - size / 2, top: y - up, width: size, height: size });
-	}),
-	...rows.map((row, i) => cut(`part-${i + 1}`, { left: map.left, width: map.width, ...row })),
-]);
+	})
+);
