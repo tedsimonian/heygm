@@ -168,7 +168,7 @@ A change to the prompt changes that line too: `node scripts/intake/rule-text.mjs
 > Declare every task you file or start for intake an internal step (internal_step true): each list, read, proposer, picks task, review, send task and issue's waiting task, so its report comes to you and it raises no outcome card.
 > Leave a review that reports waits_on for its accepted reply open without a card. Close other reporting steps as answered after dropping each waiting task and each reproduce step not yet started that its report asks you to drop, and setting each priority it asks you to set.
 > Every other follow-up waits in the backlog for the captain.
-> Rule text baec96cc087b
+> Rule text a7e9eed0fd92
 
 Outside intake thank-yous has a prompt and notes of its own, and its wake lists each release GitHub told in `{{events}}`:
 

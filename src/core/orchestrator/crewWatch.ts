@@ -101,8 +101,8 @@ export class CrewWatch {
   private readonly sweeping = new Set<Promise<void>>();
   /** Serializes inbox sweeps: a resume-heavy pass must not overlap itself. */
   private sweepingInbox = false;
-  /** The lanes whose steer, begun by the inbox sweep, is not answered yet. */
-  private readonly steeringLanes = new Set<string>();
+  /** Each lane's steer that is not answered yet; a lane swept by itself may have two. */
+  private readonly steering = new Set<{ lane: string }>();
   /** Serializes the hand-merge reads: a pass of git reads must not overlap itself. */
   private readingLands = false;
   /** Deliveries a start's job ends wait in until their last page is told (`holdJobDeliveries`). */
@@ -622,15 +622,10 @@ export class CrewWatch {
         // rows; neither those nor registered service work is orphan task guidance.
         if (this.core.options.inbox.isServiceRecipient(recipient)) continue;
         // Its last steer is still unanswered: a newer line sent now would pass that one if it fails.
-        if (this.steeringLanes.has(recipient)) continue;
-        // Not waited for: a computer that sleeps answers a steer only once it is back, and this one
-        // sweep would serve no other task until then. Its rows are settled when the answer comes.
-        const { steering } = await this.sweepLane(recipient, now);
-        if (!steering) continue;
-        this.steeringLanes.add(recipient);
-        void steering
-          .catch((caught: unknown) => console.warn("[crew] could not settle a steer:", caught))
-          .finally(() => this.steeringLanes.delete(recipient));
+        if ([...this.steering].some((steer) => steer.lane === recipient)) continue;
+        // A steer it begins is not waited for: a computer that sleeps answers one only once it is
+        // back, and this one sweep would serve no other task until then.
+        await this.sweepLane(recipient, now);
       }
     } finally {
       this.sweepingInbox = false;
@@ -645,6 +640,8 @@ export class CrewWatch {
     ids: number[],
     images: Parameters<CrewCore["steer"]["steerIntoTurn"]>[4],
   ): Promise<void> {
+    const steer = { lane: task.id };
+    this.steering.add(steer);
     try {
       const text = laneTurnText(this.core.sessions.withStandingNow(task.id, rows));
       await this.core.steer.steerIntoTurn(task, session, text, ids, images);
@@ -654,6 +651,8 @@ export class CrewWatch {
       if (caught instanceof NotOpenThere) this.core.options.inbox.reparkUndelivered(ids);
       else if (caught instanceof OrderTooLongError) this.releaseTooLong(ids, caught);
       else this.core.options.inbox.release(ids);
+    } finally {
+      this.steering.delete(steer);
     }
   }
 
@@ -727,7 +726,12 @@ export class CrewWatch {
       const pictures = this.core.facts.rowPictures(taskId, steered);
       if (pictures.blocked) return;
       const ids = this.core.turns.deliverRows(taskId, steered);
-      sweep.steering = this.steerRows(task, task.session, steered, ids, pictures.images);
+      sweep.steering = this.steerRows(task, task.session, steered, ids, pictures.images).catch(
+        (caught: unknown) => {
+          // The rows stay out, as a stop leaves them, and the next launch gives them back.
+          console.warn("[crew] could not settle a steered message:", caught);
+        },
+      );
       return;
     }
     const record = this.core.options.tasks.get(taskId);
