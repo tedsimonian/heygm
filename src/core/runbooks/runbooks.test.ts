@@ -1115,6 +1115,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "game-languages",
       "game-map",
       "game-multiplayer",
+      "game-techniques",
       "gamedev-craft-audio",
       "gamedev-craft-audit",
       "gamedev-craft-character-animation",

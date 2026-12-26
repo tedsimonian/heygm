@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "game-techniques",
+      "kind": "feature",
+      "title": "See your choices before a game system is built",
+      "body": "When your game needs levels, saving or luck, HeyGM can show you two or three pictures of what each way would give your players and say which one fits your idea. Open the details if you want to know how it works. HeyGM picks the hidden parts, such as file types and databases, and tells you why.",
+      "area": "crewmates",
+      "noPicture": "The pictures are drawn for each person's game, so no screen of the app changes.",
+      "noDocsSite": "The docs site's pages belong to the website's own work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
