@@ -33,7 +33,7 @@
   "refuseNoUpdateIsAvailable": "Není k dispozici žádná aktualizace",
   "refuseNoUpdateIsSavingWorkNow": "Žádná aktualizace teď neukládá práci",
   "refuseNothingIsBeingFound": "V této kartě se nic nehledá",
-  "refuseOnlyOneFirstMate": "Je tu jen jeden první důstojník",
+  "refuseOnlyOneFirstMate": "Je tu jen jeden GM",
   "refuseRunbooksFolderOn": "Vaše složka s postupy je na počítači {computer}",
   "refuseSecretsIsNotInThisBuild": "Tajné údaje v tomto sestavení nejsou",
   "refuseSecretsTab": "Tajné údaje",

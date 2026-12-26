@@ -56,7 +56,7 @@
   "projectFilesRuleDelete": "此自动化来自项目仓库中的 {json} 和 {md}。请从默认分支中移除这些文件来删除它。",
   "projectFilesRuleRefused": "此自动化来自项目仓库中的 {json} 和 {md}。请在默认分支上修改这些文件来更改它。",
   "projectFilesRunbookPartCrew": "船员章节",
-  "projectFilesRunbookPartGuide": "大副指南",
+  "projectFilesRunbookPartGuide": "GM 指南",
   "projectFilesRunbookPartManifest": "清单文件",
   "projectFilesRunbookPartOther": "其他文件",
   "projectFilesRunbookPartSkills": "技能",

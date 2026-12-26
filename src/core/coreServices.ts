@@ -181,6 +181,8 @@ export type CoreServices = {
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;
+  /** Stops HeyGM's own checks of games, with every program they started. */
+  stopGameChecks: () => void;
   /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "Never the crew's"). */
   shellGroups: ShellGroups;
   /** Provider rows across every registered backend, for the Subscriptions tab. */

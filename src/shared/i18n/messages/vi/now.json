@@ -133,7 +133,7 @@
   "nowPanelBoardTileActions": "Thao tác cho {key}",
   "nowPanelBoardTileFoundOn": "phát hiện trên {key}",
   "nowPanelBoardTilePartOf": "một phần của {key}",
-  "nowPanelBoardTileVerdict": "Thuyền phó: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "Đưa lại về đúng trạng thái trong Tác vụ · áp dụng ngay",
   "nowPanelBoardUnqueueLabel": "Đưa về kho chờ",
   "nowPanelBoardViewAsks": "Yêu cầu của bạn",
@@ -166,7 +166,7 @@
     "plural": "count",
     "other": "{count} không khởi chạy được"
   },
-  "nowPanelRowFirstmate": "thuyền phó",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "phát hiện trên {key}",
   "nowPanelRowHeld": "đang tạm giữ",
   "nowPanelRowMaintainers": "người bảo trì",

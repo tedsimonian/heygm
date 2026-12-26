@@ -119,7 +119,7 @@ describe("the first mate's own record, cards and places on a computer that contr
     expect(update?.body).not.toMatch(/this computer/i);
     const mark = update?.changes?.marks[0] ?? -1;
     expect(update?.body.slice(mark)).toMatch(/^<p>Update it sends MacBook Pro/);
-    expect(pause?.title).toBe("Your first mate cannot run on MacBook Pro right now");
+    expect(pause?.title).toBe("Your GM cannot run on MacBook Pro right now");
     expect(soundings).toEqual(cards[2]);
     expect(there("inf:cards:show", cards[0])).toEqual(update);
     expect((there("inf:cards:show-past", pastUpdateCard()) as PastCard).body).toBe(update?.body);
@@ -179,7 +179,7 @@ describe("a card line the first mate's computer recorded, on a computer that con
   };
 
   it("names that computer in its summary in place of the fact, and keeps a fact naming none", () => {
-    const pause = offer(`Your first mate cannot run on ${HERE.this} right now`);
+    const pause = offer(`Your GM cannot run on ${HERE.this} right now`);
     const soundings = offer("Chart the soundings?");
     const record = namedHere(
       "inf:tasks:detail",
@@ -188,13 +188,13 @@ describe("a card line the first mate's computer recorded, on a computer that con
     ) as TaskDetail;
     expect(record.timeline?.[0]).not.toHaveProperty("summarySaid");
     expect(record.timeline?.[0]?.entry.summary).toBe(
-      'Card "Your first mate cannot run on MacBook Pro right now"',
+      'Card "Your GM cannot run on MacBook Pro right now"',
     );
     expect(record.timeline?.[1]).toEqual(soundings);
     // A French window draws the named line as named, and words the other.
     const french = inLanguage("fr", () => wordedActivity(record));
     expect(french.timeline?.map((reading) => [reading.entry.summary, reading.actorLabel])).toEqual([
-      ['Card "Your first mate cannot run on MacBook Pro right now"', "Enregistré par l’app"],
+      ['Card "Your GM cannot run on MacBook Pro right now"', "Enregistré par l’app"],
       ["Carte «\u00a0Chart the soundings?\u00a0»", "Enregistré par l’app"],
     ]);
   });

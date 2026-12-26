@@ -1186,17 +1186,17 @@ describe("a device when the first mate moves to another computer", () => {
     expect(stray.states.map((state) => state.contact)).not.toContain("in-reach");
   });
 
-  it("refuses a view's change while the first mate moves, but lets Start my first mate here again through", async () => {
+  it("refuses a view's change while the first mate moves, but lets Start my GM here again through", async () => {
     const pro = await home();
     const air = follow(await pro.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    const holding = "Your first mate is moving to Mac mini. Try again once it has.";
+    const holding = "Your GM is moving to Mac mini. Try again once it has.";
     pro.connection().hold(holding);
     await expect(air.link.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(holding);
     await expect(air.link.invoke("inf:home-move:start-here", [])).resolves.toEqual({
       ok: true,
-      text: "Your first mate starts here again.",
+      text: "Your GM starts here again.",
     });
     expect(pro.asked.map((asked) => asked.channel)).toContain("inf:home-move:start-here");
     expect(pro.asked.map((asked) => asked.channel)).not.toContain("inf:cards:close");
@@ -1210,7 +1210,7 @@ describe("a device when the first mate moves to another computer", () => {
     link.start();
     await until(() => states.at(-1)?.contact === "in-reach");
 
-    pro.connection().hold("Your first mate is moving to Mac mini. Try again once it has.");
+    pro.connection().hold("Your GM is moving to Mac mini. Try again once it has.");
     const request = [{ task: "t1", callId: "call-1", text: "While it moves." }];
     const answered = link.ask("inf:work:progress", request);
     await pro.connection().moved({ homeNumber: 2, addresses: [mini.at], to: "mini" });

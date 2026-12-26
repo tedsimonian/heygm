@@ -17,7 +17,7 @@
   "localYesCliUpdateAllowed": "Allowed {device} to update HeyGM here from {from} to {to}, this once.",
   "localYesCliUpdateHow": "Run allow --update followed by the device’s name to let that one update run.",
   "localYesCliWhich": "Several devices ask for a yes here: {devices}.",
-  "localYesControl": "Control this computer’s first mate",
+  "localYesControl": "Control this computer’s GM",
   "localYesDevice": "Device",
   "localYesFiles": "Copy files from this computer",
   "localYesFor": "For",

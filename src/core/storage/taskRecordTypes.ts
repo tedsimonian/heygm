@@ -642,6 +642,11 @@ export type TaskDelivery = {
    * no migration adds it.
    */
   planCritique?: PlanCritique;
+  /**
+   * The checks HeyGM ran on the game's newest checked version
+   * (docs/game-map.md); saved with the change evidence, so no migration adds it.
+   */
+  gameCheck?: import("@shared/factory/gameCheck").GameCheck;
   /** This row is a first-mate step a merge filed; saved with the change evidence, so no migration adds it. */
   firstmateStep?: import("@shared/afterMerge").FirstmateStepRow;
   /** Policies frozen with the closed outcome, never a routing/dispatch stamp. */

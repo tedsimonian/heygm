@@ -8,7 +8,7 @@
   "mergedChangeSkippingRules": "Слит {change} на {place} в обход правил веток",
   "mergedChangeWhereItLives": "Слит {change} там, где размещён проект",
   "mergedChangeWithFailedChecks": "Слит {change} на {place} с непройденными проверками",
-  "mergedFiledNoShownStep": "На карточке слияния, которую вы нажали, были шаги на после слияния, но слияние не отложило в бэклог ни одного из них: {steps}. Вашему старпому сообщено.",
+  "mergedFiledNoShownStep": "На карточке слияния, которую вы нажали, были шаги на после слияния, но слияние не отложило в бэклог ни одного из них: {steps}. Вашему GM сообщено.",
   "mergedInCommit": "Слито в коммите {commit}",
   "mergedInPull": "Слито в пул-реквесте {change}",
   "mergedOn": "Слито на {place}",

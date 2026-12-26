@@ -157,7 +157,7 @@ export function home(
       revisions: [prepared],
       receipts: [],
     }));
-  /** The captain's click on the merge card: the approval kept at the version it showed. */
+  /** The user's click on the merge card: the approval kept at the version it showed. */
   const guard = (overrides: Partial<MergeGuard> = {}): MergeGuard => {
     approvals.set(TASK, overrides.head ?? head);
     return { head, unattended: false, beforeDispatch: () => undefined, ...overrides };

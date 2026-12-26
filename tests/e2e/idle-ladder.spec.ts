@@ -431,7 +431,7 @@ test("a standing task's card comes only after the first mate let two wakes go, a
     const title = nextMoveCardTitle("Tidy the export");
     await expect(shownCard(page, title)).toBeVisible();
     await expect(
-      cardBody(page, title).getByText("Your first mate was told twice and did not answer."),
+      cardBody(page, title).getByText("Your GM was told twice and did not answer."),
     ).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: test.info().outputPath("idle-ladder-net-card.png") });

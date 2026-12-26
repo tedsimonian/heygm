@@ -6,9 +6,9 @@
 "phoneShortcutGlanceType" = "Những gì đang chờ bạn";
 "phoneShortcutGlanceWaiting" = "Tác vụ đang chờ";
 "phoneShortcutGlanceWorking" = "Tác vụ đang làm";
-"phoneShortcutMessageAsk" = "Bạn muốn nhắn gì cho thuyền phó của bạn?";
-"phoneShortcutMessageDescription" = "Gửi lời nhắn cho thuyền phó của bạn trên máy tính mà HeyGM đang hiển thị, không cần mở ứng dụng.";
-"phoneShortcutMessageTitle" = "Nhắn cho thuyền phó của bạn";
+"phoneShortcutMessageAsk" = "Bạn muốn nhắn gì cho GM của bạn?";
+"phoneShortcutMessageDescription" = "Gửi lời nhắn cho GM của bạn trên máy tính mà HeyGM đang hiển thị, không cần mở ứng dụng.";
+"phoneShortcutMessageTitle" = "Nhắn cho GM của bạn";
 "phoneShortcutMessageWords" = "Tin nhắn";
 "phoneShortcutOpenCard" = "Thẻ";
 "phoneShortcutOpenDescription" = "Mở HeyGM tại một thẻ đang chờ bạn: thẻ mới nhất hoặc thẻ bạn chọn.";

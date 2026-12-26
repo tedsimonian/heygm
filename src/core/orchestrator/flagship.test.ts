@@ -453,7 +453,7 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
 
   it("says why a withheld account cannot be the Firstmate in its class's words", () => {
     expect(over(account({ withheld: "refused" })).flagship.ineligibilityReason("acct")).toBe(
-      "Codex is not answering your first mate right now.",
+      "Codex is not answering your GM right now.",
     );
     expect(over(account({ withheld: "signed_out" })).flagship.ineligibilityReason("acct")).toBe(
       "Personal needs you to sign in again.",
@@ -586,7 +586,7 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
   it("fails the attach for a Claude model with no account to stand on, rather than a Pi runtime", async () => {
     const { flagship } = flagshipOver([codex]);
     await expect(flagship.resolveBinding("anthropic-claude")).rejects.toThrow(
-      "No signed-in model is available for your first mate: Claude is not connected.",
+      "No signed-in model is available for your GM: Claude is not connected.",
     );
   });
 
@@ -647,7 +647,7 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
     const reason = flagshipOver([claude({ withheld: "refused" })]).flagship.ineligibilityReason(
       "acct_claude",
     );
-    expect(reason).toBe("Claude is not answering your first mate right now.");
+    expect(reason).toBe("Claude is not answering your GM right now.");
     expect(reason).not.toMatch(/harness|agent-sdk|config-dir|backend/i);
   });
 });
@@ -681,7 +681,7 @@ describe("an Antigravity account never seats the Firstmate", () => {
       expect(flagship.isEligible("acct_google")).toBe(false);
       expect(flagship.servesFirstmate("google-antigravity")).toBe(false);
       expect(flagship.ineligibilityReason("acct_google")).toBe(
-        "Antigravity accounts cannot run your first mate.",
+        "Antigravity accounts cannot run your GM.",
       );
     }
   });

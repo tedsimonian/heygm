@@ -26,9 +26,9 @@
   "projectsMoveApply": "Aplicar mudança",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Seu imediato pede para mover este repositório. Nada muda até você clicar em “Aplicar mudança”.",
-    "many": "Seu imediato pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.",
-    "other": "Seu imediato pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”."
+    "one": "Seu GM pede para mover este repositório. Nada muda até você clicar em “Aplicar mudança”.",
+    "many": "Seu GM pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.",
+    "other": "Seu GM pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -106,7 +106,7 @@
   "projectsPickerSelectShown": "Escolher todos os mostrados",
   "projectsPickerSelected": "Projetos escolhidos",
   "projectsSetupBatchAdd": "Adicionar projetos",
-  "projectsSetupBatchLead": "Seu imediato pede para adicionar estes projetos. Desmarque os que quiser pular ou abra uma linha para mudar as configurações. Nada muda até você clicar em “Adicionar projetos”.",
+  "projectsSetupBatchLead": "Seu GM pede para adicionar estes projetos. Desmarque os que quiser pular ou abra uma linha para mudar as configurações. Nada muda até você clicar em “Adicionar projetos”.",
   "projectsSetupBatchListLegend": "Projetos para adicionar",
   "projectsSetupBatchSuggested": "Sugerido",
   "projectsSetupBatchTitle": {
@@ -115,7 +115,7 @@
     "many": "Adicionar {count} projetos?",
     "other": "Adicionar {count} projetos?"
   },
-  "projectsSetupBatchWork": "Assim que forem adicionados, seu imediato inicia este trabalho: {work}",
+  "projectsSetupBatchWork": "Assim que forem adicionados, seu GM inicia este trabalho: {work}",
   "projectsSetupDeliveryDirectPr": "Solicitações de pull",
   "projectsSetupDeliveryLocalOnly": "Mesclagem local",
   "projectsSetupDeliveryQueuePr": "Solicitações de pull em lote",

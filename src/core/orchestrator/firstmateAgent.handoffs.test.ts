@@ -49,7 +49,7 @@ describe("FirstmateAgent", () => {
       .snapshot()
       .find((card) => card.title === "Connect your MacBook Air") as Card;
     expect(connect.body).toBe(
-      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into HeyGM on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
+      "<p>Your GM stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into HeyGM on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
     );
     expect(connect.actions.find((action) => action.default)).toMatchObject({
       label: "Make a link",
@@ -98,7 +98,7 @@ describe("FirstmateAgent", () => {
       asAView(() => supervisor.cardActions.act(card.id, open?.id ?? ""), { view: "air" }),
     ).toThrow(m.viewFromHomeOnlyThere());
     expect(supervisor.cards.snapshot().find((shown) => shown.id === card.id)?.status).toBe("ready");
-    // The captain's click on the first mate's own computer opens it.
+    // The user's click on the first mate's own computer opens it.
     expect(supervisor.cardActions.act(card.id, open?.id ?? "").effect).toMatchObject({
       kind: "open",
       section: "secrets",
@@ -177,7 +177,7 @@ describe("FirstmateAgent", () => {
     expect((await change("device-invite", { how: "another-user" })).text).toMatch(/offered on/);
     const user = card("Run work as another user on this computer");
     expect(user.body).toBe(
-      "<p>Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.</p>\n<p>That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents.</p>\n<p>Make the user in System Settings first. Then make the command here, and run it once as that user.</p>",
+      "<p>Its work then runs as that user, with sign-ins of its own, and cannot control your GM.</p>\n<p>That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents.</p>\n<p>Make the user in System Settings first. Then make the command here, and run it once as that user.</p>",
     );
     expect(user.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",
@@ -246,7 +246,7 @@ describe("FirstmateAgent", () => {
     await appChange.run({ action: "device-ability", value, evidence: "the captain asked" });
     const offered = supervisor.cards
       .snapshot()
-      .find((card) => card.title === "Stop Studio controlling your first mate?") as Card;
+      .find((card) => card.title === "Stop Studio controlling your GM?") as Card;
     const press = offered.actions.find((action) => action.default);
     expect(asked).toEqual([]);
     supervisor.cardActions.act(offered.id, press?.id ?? "");
@@ -264,7 +264,7 @@ describe("FirstmateAgent", () => {
     const ability = { deviceId: "studio-1", ability: "control" as const, on: false };
     supervisor.cards.hostCards.raiseHostCard({
       id: "app-device-ability-studio-1",
-      title: "Stop Studio controlling your first mate?",
+      title: "Stop Studio controlling your GM?",
       meta: FIRSTMATE_CARD_META,
       body: "<p>Settings asks first.</p>",
       actions: [

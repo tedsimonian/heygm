@@ -71,6 +71,6 @@ export function revisionTargetWords(
  */
 export function startedLineWords(key: string, queued: boolean): string {
   return queued
-    ? `Your first mate filed ${key} from your reply here. It starts when its wait ends.`
-    : `Your first mate started ${key} from your reply here.`;
+    ? `Your GM filed ${key} from your reply here. It starts when its wait ends.`
+    : `Your GM started ${key} from your reply here.`;
 }

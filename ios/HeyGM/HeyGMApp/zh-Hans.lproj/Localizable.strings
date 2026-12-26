@@ -6,9 +6,9 @@
 "phoneShortcutGlanceType" = "等你处理的内容";
 "phoneShortcutGlanceWaiting" = "等你处理的任务";
 "phoneShortcutGlanceWorking" = "工作中的任务";
-"phoneShortcutMessageAsk" = "要让大副听到什么？";
-"phoneShortcutMessageDescription" = "无需打开 App，即可把话发给 HeyGM 所显示电脑上的大副。";
-"phoneShortcutMessageTitle" = "给大副发消息";
+"phoneShortcutMessageAsk" = "要让 GM 听到什么？";
+"phoneShortcutMessageDescription" = "无需打开 App，即可把话发给 HeyGM 所显示电脑上的 GM。";
+"phoneShortcutMessageTitle" = "给 GM 发消息";
 "phoneShortcutMessageWords" = "消息";
 "phoneShortcutOpenCard" = "卡片";
 "phoneShortcutOpenDescription" = "在等你处理的卡片上打开 HeyGM：最新的一张，或你选的那张。";

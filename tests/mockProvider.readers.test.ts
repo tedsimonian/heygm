@@ -242,7 +242,7 @@ describe("calledTool reads a first mate's command as a call of the tool it runs"
 
 // Intent: INF-15554's brief: "Make providerToolCalls in tests/e2e/providerRequest.ts read a first
 // mate's command lines as the calls they run, as firstmateToolNames and calledTool do", since a
-// release build now serves a Claude first mate commands (docs/axi-commands.md, "The switch").
+// release build now serves a Claude GM commands (docs/axi-commands.md, "The switch").
 describe("providerToolCalls reads a first mate's command as the call it runs", () => {
   const ask = { role: "user", content: "file the gauge repair" };
   const line = (command: string, id: string) => [

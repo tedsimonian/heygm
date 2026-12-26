@@ -494,12 +494,12 @@ const CASES: WordsCases<OwnBatchWakeKind> = {
           task: { id: "t-4f2a", key: "MTR-14", title: "fix(meter): read the reset date" },
           head: "3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c",
           place: "left-out",
-          why: "the first mate interrupted the crewmate",
+          why: "the GM interrupted the crewmate",
           ended: "ma-7c1e:2",
         },
       },
       words:
-        "The captain's merge approval of your change ended: the first mate interrupted the crewmate. Your change at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c was left out of its batch, and it left the line: no batch carries it, and nothing puts it back on its own. The ended approval does not carry on, even once your checks pass, and a repair declared with check_change conflictRepair keeps nothing. Finish your work, drive the checks green and put up a new merge card with show_merge_card: the captain's click puts the version it approves back in line for the next batch.",
+        "The captain's merge approval of your change ended: the GM interrupted the crewmate. Your change at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c was left out of its batch, and it left the line: no batch carries it, and nothing puts it back on its own. The ended approval does not carry on, even once your checks pass, and a repair declared with check_change conflictRepair keeps nothing. Finish your work, drive the checks green and put up a new merge card with show_merge_card: the captain's click puts the version it approves back in line for the next batch.",
     },
     {
       // INF-7706 piece B: the first mate hears the same end, and never to say it carries on.
@@ -511,12 +511,12 @@ const CASES: WordsCases<OwnBatchWakeKind> = {
           task: { id: "t-4f2a", key: "MTR-14", title: "fix(meter): read the reset date" },
           head: "3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c",
           place: "left-out",
-          why: "the first mate interrupted the crewmate",
+          why: "the GM interrupted the crewmate",
           ended: "ma-7c1e:2",
         },
       },
       words:
-        '[fm-op] The captain\'s kept merge approval of task MTR-14 "fix(meter): read the reset date" ended: the first mate interrupted the crewmate. Its change at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c was left out of its batch, and it left the line: no batch carries it, and nothing puts it back on its own. The ended approval does not carry on, whatever its checks read next: never tell its crewmate that it does, or that its change still waits for a batch. Its crewmate heard this too; only a new merge card the captain clicks puts the change back in line.',
+        '[fm-op] The captain\'s kept merge approval of task MTR-14 "fix(meter): read the reset date" ended: the GM interrupted the crewmate. Its change at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c was left out of its batch, and it left the line: no batch carries it, and nothing puts it back on its own. The ended approval does not carry on, whatever its checks read next: never tell its crewmate that it does, or that its change still waits for a batch. Its crewmate heard this too; only a new merge card the captain clicks puts the change back in line.',
     },
     {
       // INF-7706 piece B: the app's own approval under autonomy ends the same way for a change in line.
@@ -547,13 +547,13 @@ const CASES: WordsCases<OwnBatchWakeKind> = {
           task: { id: "t-4f2a", key: "MTR-14", title: "feat(report): add a total row" },
           head: "3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c",
           place: "left-out",
-          why: "the first mate interrupted the crewmate",
+          why: "the GM interrupted the crewmate",
           ended: "ma-7c1e:2",
           outside: true,
         },
       },
       words:
-        "The captain's merge approval of the outside pull request you review ended: the first mate interrupted the crewmate. Its version at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c was left out of its batch, and it left the line: no batch carries it, and nothing puts it back on its own. The ended approval does not carry on, even once its checks pass, and an update declared with check_change conflictRepair keeps nothing. Read the pull request again with check_change pull and put up a new merge card naming that review: the captain's click puts the version it approves back in line for the next batch.",
+        "The captain's merge approval of the outside pull request you review ended: the GM interrupted the crewmate. Its version at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c was left out of its batch, and it left the line: no batch carries it, and nothing puts it back on its own. The ended approval does not carry on, even once its checks pass, and an update declared with check_change conflictRepair keeps nothing. Read the pull request again with check_change pull and put up a new merge card naming that review: the captain's click puts the version it approves back in line for the next batch.",
     },
   ],
   "batch-clash-merged": [

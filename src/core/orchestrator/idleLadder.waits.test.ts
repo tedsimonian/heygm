@@ -1648,7 +1648,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(crewmate.promptCalls).toHaveLength(prompts);
       const stall = cards().find((entry) => entry.id === `card-stall-${taskId}`);
       expect(stall?.body).toContain(
-        "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your first mate was told twice, and nothing has moved since.</p>",
+        "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your GM was told twice, and nothing has moved since.</p>",
       );
 
       await supervisor.steer.steerCrewmate(taskId, "The captain keeps the old build.");

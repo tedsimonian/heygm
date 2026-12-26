@@ -226,7 +226,7 @@
   "batchesPanelWhoFixRunningFailed": "检查正在带着 {key} 的修复重新运行，部分已失败。",
   "batchesPanelWhoFixing": "{key} 做好了修正。它会加入这批改动，检查会重新运行。",
   "batchesPanelWhoNoWay": "项目的合并设置不允许这种合并方式。",
-  "batchesPanelWhoNone": "目前没人在修这批改动。暂缓时已通知你的大副。",
+  "batchesPanelWhoNone": "目前没人在修这批改动。暂缓时已通知你的 GM。",
   "batchesPanelWhoOwn": "{key} 正在修正自己的改动。不需要你做什么。",
   "batchesPanelWhoPassed": "未通过的检查重跑后已通过。应用下次查看时会自动合并。不需要你做什么。",
   "batchesPanelWhoPassedRunning": {

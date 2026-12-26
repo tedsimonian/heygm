@@ -1071,7 +1071,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
     const card = await handoverCard(page, offer);
     await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
     const row = page.locator(`[data-device-row="${deviceId}"]`);
-    // The captain's own choice is that row's switch, Runs your first mate.
+    // The captain's own choice is that row's switch, Runs your GM.
     await expect(row.locator('[data-ability="runs"]').getByRole("switch")).toHaveAttribute(
       "aria-checked",
       "false",

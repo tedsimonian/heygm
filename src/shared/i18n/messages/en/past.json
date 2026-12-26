@@ -5,7 +5,7 @@
   "pastEndingCrewmateChose": "Its crewmate chose {label}",
   "pastEndingDismissed": "Closed without choosing",
   "pastEndingDuplicate": "Closed as a duplicate",
-  "pastEndingFirstmateChose": "Your first mate chose {label}",
+  "pastEndingFirstmateChose": "Your GM chose {label}",
   "pastEndingHostWithdrawal": "Taken down by the app",
   "pastEndingPutOffByReply": "Put off by your reply",
   "pastEndingSettledByReply": "Settled by your reply",

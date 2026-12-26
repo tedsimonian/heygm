@@ -19,7 +19,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * The Ready list's one choice (the captain's answer to INF-13729's finding
- * 2: "one choice: Start the first mate when Kun's Mac mini signs in, on by
+ * 2: "one choice: Start the GM when Kun's Mac mini signs in, on by
  * default"; docs/devices.md, "The Ready list"): ticked, changed by Space,
  * sent with Move now, and left out for a computer that cannot set it.
  */
@@ -37,7 +37,7 @@ const MINI: DeviceView = {
   abilities: { control: { on: false, fixed: "joined-before" }, work: { on: true } },
 };
 
-test("Start the first mate when that computer signs in is ticked, and the pick goes with Move now", async () => {
+test("Start the GM when that computer signs in is ticked, and the pick goes with Move now", async () => {
   const bridge = fakeBridge(freshHome());
   bridge.answer("inf:devices:list", [AIR, MINI]);
   bridge.answer("inf:devices:addresses", ADDRESSES);
@@ -63,7 +63,7 @@ test("Start the first mate when that computer signs in is ticked, and the pick g
   // Section: ticked as the list opens, with the focus on Not now, so Enter never moves.
   const aside = await openList();
   const choice = aside.querySelector('input[type="checkbox"]') as HTMLInputElement;
-  expect(choice.labels?.[0]?.textContent).toBe(`Start the first mate when ${label} signs in`);
+  expect(choice.labels?.[0]?.textContent).toBe(`Start the GM when ${label} signs in`);
   expect(choice.checked).toBe(true);
   expect((document.activeElement as HTMLElement | null)?.innerText.trim()).toBe(
     m.settingsDevicesMoveNotNow(),

@@ -9530,6 +9530,17 @@ public enum PhoneMessages {
     public static func `settleFollowupDeferred`() -> String { PhoneWords.format("settleFollowupDeferred", []) }
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
+    public static func `settleGameCheckCouldNotTell`() -> String { PhoneWords.format("settleGameCheckCouldNotTell", []) }
+    public static func `settleGameCheckEarlier`() -> String { PhoneWords.format("settleGameCheckEarlier", []) }
+    public static func `settleGameCheckFailed`() -> String { PhoneWords.format("settleGameCheckFailed", []) }
+    public static func `settleGameCheckLabel`() -> String { PhoneWords.format("settleGameCheckLabel", []) }
+    public static func `settleGameCheckNotPlayed`() -> String { PhoneWords.format("settleGameCheckNotPlayed", []) }
+    public static func `settleGameCheckPartlyTested`() -> String { PhoneWords.format("settleGameCheckPartlyTested", []) }
+    public static func `settleGameCheckPassed`() -> String { PhoneWords.format("settleGameCheckPassed", []) }
+    public static func `settleGameCheckRowCouldNotTell`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowCouldNotTell", [`what`]) }
+    public static func `settleGameCheckRowFailed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowFailed", [`what`]) }
+    public static func `settleGameCheckRowNotTested`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowNotTested", [`what`]) }
+    public static func `settleGameCheckRowPassed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowPassed", [`what`]) }
     public static func `settleHoldAllowance`() -> String { PhoneWords.format("settleHoldAllowance", []) }
     public static func `settleHoldAlreadyMerged`() -> String { PhoneWords.format("settleHoldAlreadyMerged", []) }
     public static func `settleHoldAnswerTask`() -> String { PhoneWords.format("settleHoldAnswerTask", []) }
@@ -10155,6 +10166,7 @@ public enum PhoneMessages {
     public static func `taskHoldChecks`() -> String { PhoneWords.format("taskHoldChecks", []) }
     public static func `taskHoldCostLimit`() -> String { PhoneWords.format("taskHoldCostLimit", []) }
     public static func `taskHoldDecisions`() -> String { PhoneWords.format("taskHoldDecisions", []) }
+    public static func `taskHoldGameCheck`() -> String { PhoneWords.format("taskHoldGameCheck", []) }
     public static func `taskHoldLoadLine`() -> String { PhoneWords.format("taskHoldLoadLine", []) }
     public static func `taskHoldParts`() -> String { PhoneWords.format("taskHoldParts", []) }
     public static func `taskHoldProof`() -> String { PhoneWords.format("taskHoldProof", []) }
@@ -20268,6 +20280,17 @@ extension PhoneWords {
         "settleFollowupDeferred": [],
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
+        "settleGameCheckCouldNotTell": [],
+        "settleGameCheckEarlier": [],
+        "settleGameCheckFailed": [],
+        "settleGameCheckLabel": [],
+        "settleGameCheckNotPlayed": [],
+        "settleGameCheckPartlyTested": [],
+        "settleGameCheckPassed": [],
+        "settleGameCheckRowCouldNotTell": ["what"],
+        "settleGameCheckRowFailed": ["what"],
+        "settleGameCheckRowNotTested": ["what"],
+        "settleGameCheckRowPassed": ["what"],
         "settleHoldAllowance": [],
         "settleHoldAlreadyMerged": [],
         "settleHoldAnswerTask": [],
@@ -20893,6 +20916,7 @@ extension PhoneWords {
         "taskHoldChecks": [],
         "taskHoldCostLimit": [],
         "taskHoldDecisions": [],
+        "taskHoldGameCheck": [],
         "taskHoldLoadLine": [],
         "taskHoldParts": [],
         "taskHoldProof": [],

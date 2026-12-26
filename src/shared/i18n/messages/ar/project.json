@@ -61,7 +61,7 @@
   "projectFilesRuleDelete": "تأتي هذه الأتمتة من {json} و{md} في مستودع المشروع. لحذفها، أزل هذين الملفين من فرعه الافتراضي.",
   "projectFilesRuleRefused": "تأتي هذه الأتمتة من {json} و{md} في مستودع المشروع. لتغييرها، غيّر هذين الملفين في فرعه الافتراضي.",
   "projectFilesRunbookPartCrew": "أقسام الطاقم",
-  "projectFilesRunbookPartGuide": "إرشادات نائب القبطان",
+  "projectFilesRunbookPartGuide": "إرشادات GM",
   "projectFilesRunbookPartManifest": "ملف التعريف",
   "projectFilesRunbookPartOther": "ملفات أخرى",
   "projectFilesRunbookPartSkills": "المهارات",

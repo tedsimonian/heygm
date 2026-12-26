@@ -191,8 +191,8 @@ it("keeps a task by a standing direction that says where such work runs, quoting
   });
 });
 
-it("keeps a task by a First mate only direction without quoting its words where the crew reads", async () => {
-  // The Dec 12 direction behind finding 3 is First mate only: docs/knowledge.md
+it("keeps a task by a GM only direction without quoting its words where the crew reads", async () => {
+  // The Dec 12 direction behind finding 3 is GM only: docs/knowledge.md
   // gives that scope to how the first mate runs the work, routing included.
   const { tasks, run, knowledge, key } = await seat();
   knowledge.directions.change({

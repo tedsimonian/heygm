@@ -22,7 +22,7 @@
   "projectsMoveApply": "이동 적용",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "일등항해사가 이 저장소를 옮기자고 해요. \"이동 적용\"을 클릭하기 전에는 아무것도 옮겨지지 않아요."
+    "other": "GM이 이 저장소를 옮기자고 해요. \"이동 적용\"을 클릭하기 전에는 아무것도 옮겨지지 않아요."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,14 +82,14 @@
   "projectsPickerSelectShown": "보이는 항목 모두 선택",
   "projectsPickerSelected": "선택한 프로젝트",
   "projectsSetupBatchAdd": "프로젝트 추가",
-  "projectsSetupBatchLead": "일등항해사가 이 프로젝트들을 추가하자고 해요. 건너뛸 항목은 선택을 해제하거나, 행을 열어 설정을 바꿀 수 있어요. \"프로젝트 추가\"를 클릭하기 전에는 아무것도 바뀌지 않아요.",
+  "projectsSetupBatchLead": "GM이 이 프로젝트들을 추가하자고 해요. 건너뛸 항목은 선택을 해제하거나, 행을 열어 설정을 바꿀 수 있어요. \"프로젝트 추가\"를 클릭하기 전에는 아무것도 바뀌지 않아요.",
   "projectsSetupBatchListLegend": "추가할 프로젝트",
   "projectsSetupBatchSuggested": "제안",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "프로젝트 {count}개를 추가할까요?"
   },
-  "projectsSetupBatchWork": "추가되면 일등항해사가 이 작업을 시작해요: {work}",
+  "projectsSetupBatchWork": "추가되면 GM이 이 작업을 시작해요: {work}",
   "projectsSetupDeliveryDirectPr": "끌어오기 요청",
   "projectsSetupDeliveryLocalOnly": "로컬 병합",
   "projectsSetupDeliveryQueuePr": "일괄 끌어오기 요청",

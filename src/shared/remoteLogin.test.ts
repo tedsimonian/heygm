@@ -170,32 +170,32 @@ describe("what the home says when it adds a Mac that runs work already", () => {
 
   it("names another Firstmate's Mac as another's, and leaves one of its own in reach as it is", () => {
     expect(remoteLoginWords.refused("already-joined", { address })).toEqual([
-      "sam@mini.local already runs work for another first mate.",
-      "Remove it from that first mate, then ask again.",
+      "sam@mini.local already runs work for another GM.",
+      "Remove it from that GM, then ask again.",
     ]);
     expect(remoteLoginWords.refused("in-reach", { address, name: "Mac mini" })).toEqual([
-      "Mac mini already runs work for your first mate, and is in reach.",
+      "Mac mini already runs work for your GM, and is in reach.",
       "Nothing changed there.",
     ]);
   });
 
   it("asks once about another Firstmate's Mac, and says what leaving it did", () => {
     expect(remoteLoginWords.leaveQuestion({ address, name: "Mac mini" })).toEqual([
-      "sam@mini.local runs work for another first mate.",
-      "If that first mate is gone for good, adding Mac mini leaves it: HeyGM removes what it set up there for that one, with its sign-ins.",
-      "Work that never merged stays there. If that first mate still answers, nothing changes.",
+      "sam@mini.local runs work for another GM.",
+      "If that GM is gone for good, adding Mac mini leaves it: HeyGM removes what it set up there for that one, with its sign-ins.",
+      "Work that never merged stays there. If that GM still answers, nothing changes.",
     ]);
     expect(remoteLoginWords.leaveQuestion({ address })[1]).toContain("adding it leaves it");
     expect(remoteLoginWords.leftOther(mini, { kept: 0, unremoved: 0 })).toEqual([
-      "Mac mini left the other first mate it ran work for.",
+      "Mac mini left the other GM it ran work for.",
     ]);
     expect(remoteLoginWords.leftOther(mini, { kept: 2, unremoved: 1 })).toEqual([
-      "Mac mini left the other first mate it ran work for. Its unmerged work stays there.",
+      "Mac mini left the other GM it ran work for. Its unmerged work stays there.",
       "HeyGM could not remove all it set up on Mac mini for the other one.",
     ]);
     expect(remoteLoginWords.refused("still-answers", { address })).toEqual([
-      "sam@mini.local runs work for another first mate, which still answers.",
-      "Remove it from that first mate, then ask again.",
+      "sam@mini.local runs work for another GM, which still answers.",
+      "Remove it from that GM, then ask again.",
     ]);
   });
 

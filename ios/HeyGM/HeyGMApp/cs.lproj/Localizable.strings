@@ -6,9 +6,9 @@
 "phoneShortcutGlanceType" = "Co na vás čeká";
 "phoneShortcutGlanceWaiting" = "Čekající úkoly";
 "phoneShortcutGlanceWorking" = "Rozpracované úkoly";
-"phoneShortcutMessageAsk" = "Co má váš první důstojník slyšet?";
-"phoneShortcutMessageDescription" = "Bez otevření aplikace pošle zprávu vašemu prvnímu důstojníkovi na počítači, který HeyGM právě ukazuje.";
-"phoneShortcutMessageTitle" = "Napsat prvnímu důstojníkovi";
+"phoneShortcutMessageAsk" = "Co má váš GM slyšet?";
+"phoneShortcutMessageDescription" = "Bez otevření aplikace pošle zprávu vašemu GM na počítači, který HeyGM právě ukazuje.";
+"phoneShortcutMessageTitle" = "Napsat GM";
 "phoneShortcutMessageWords" = "Zpráva";
 "phoneShortcutOpenCard" = "Karta";
 "phoneShortcutOpenDescription" = "Otevře aplikaci HeyGM na kartě, která na vás čeká: na nejnovější, nebo na té, kterou vyberete.";

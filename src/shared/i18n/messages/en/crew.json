@@ -1,6 +1,6 @@
 {
   "crewAPart": "A part",
-  "crewFirstmateLabel": "First mate - {state}",
+  "crewFirstmateLabel": "GM - {state}",
   "crewLabelReview": "Review: {name}",
   "crewLabels": "Crew labels",
   "crewNextComputers": "Next computers",
@@ -16,7 +16,7 @@
   "crewStateWorking": "Working",
   "crewSummaryAnotherTask": "another task",
   "crewSummaryBlockedBy": "Blocked by",
-  "crewSummaryFirstmate": "First mate",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "Part of",
   "crewSummaryParts": "Parts",
   "crewSummaryReviewing": "Reviewing",

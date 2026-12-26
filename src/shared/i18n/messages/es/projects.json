@@ -26,9 +26,9 @@
   "projectsMoveApply": "Aplicar traslado",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Tu primer oficial pide mover este repositorio. Nada se mueve hasta que hagas clic en «Aplicar traslado».",
-    "many": "Tu primer oficial pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado».",
-    "other": "Tu primer oficial pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado»."
+    "one": "Tu GM pide mover este repositorio. Nada se mueve hasta que hagas clic en «Aplicar traslado».",
+    "many": "Tu GM pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado».",
+    "other": "Tu GM pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado»."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -106,7 +106,7 @@
   "projectsPickerSelectShown": "Elegir todos los mostrados",
   "projectsPickerSelected": "Proyectos elegidos",
   "projectsSetupBatchAdd": "Añadir proyectos",
-  "projectsSetupBatchLead": "Tu primer oficial pide añadir estos proyectos. Desmarca los que quieras omitir o abre una fila para cambiar sus ajustes. Nada cambia hasta que hagas clic en «Añadir proyectos».",
+  "projectsSetupBatchLead": "Tu GM pide añadir estos proyectos. Desmarca los que quieras omitir o abre una fila para cambiar sus ajustes. Nada cambia hasta que hagas clic en «Añadir proyectos».",
   "projectsSetupBatchListLegend": "Proyectos para añadir",
   "projectsSetupBatchSuggested": "Sugerido",
   "projectsSetupBatchTitle": {
@@ -115,7 +115,7 @@
     "many": "¿Añadir {count} proyectos?",
     "other": "¿Añadir {count} proyectos?"
   },
-  "projectsSetupBatchWork": "En cuanto se añadan, tu primer oficial inicia este trabajo: {work}",
+  "projectsSetupBatchWork": "En cuanto se añadan, tu GM inicia este trabajo: {work}",
   "projectsSetupDeliveryDirectPr": "Solicitudes de incorporación de cambios",
   "projectsSetupDeliveryLocalOnly": "Fusión local",
   "projectsSetupDeliveryQueuePr": "Solicitudes de incorporación de cambios por lotes",

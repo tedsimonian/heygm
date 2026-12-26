@@ -1454,9 +1454,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld more step not started · your first mate keeps running on %1$@</string>
+      <string>%2$ld more step not started · your GM keeps running on %1$@</string>
       <key>other</key>
-      <string>%2$ld more steps not started · your first mate keeps running on %1$@</string>
+      <string>%2$ld more steps not started · your GM keeps running on %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1582,9 +1582,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld repairs did not get the checks to pass - your first mate will ask you what to do</string>
+      <string>%1$ld repairs did not get the checks to pass - your GM will ask you what to do</string>
       <key>other</key>
-      <string>%1$ld repairs did not get the checks to pass - your first mate will ask you what to do</string>
+      <string>%1$ld repairs did not get the checks to pass - your GM will ask you what to do</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2862,9 +2862,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Your first mate asks to move this repository. Nothing moves until you click Apply move.</string>
+      <string>Your GM asks to move this repository. Nothing moves until you click Apply move.</string>
       <key>other</key>
-      <string>Your first mate asks to move these repositories. Nothing moves until you click Apply move.</string>
+      <string>Your GM asks to move these repositories. Nothing moves until you click Apply move.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3950,9 +3950,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Runs about once a day. Each run is a first mate turn, even when nothing changed.</string>
+      <string>Runs about once a day. Each run is a GM turn, even when nothing changed.</string>
       <key>other</key>
-      <string>Runs about %1$ld times a day. Each run is a first mate turn, even when nothing changed.</string>
+      <string>Runs about %1$ld times a day. Each run is a GM turn, even when nothing changed.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3966,9 +3966,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Looks every minute at no cost to your plan. Each change is one first mate turn, at most %2$@ an hour.</string>
+      <string>Looks every minute at no cost to your plan. Each change is one GM turn, at most %2$@ an hour.</string>
       <key>other</key>
-      <string>Looks every %1$ld minutes at no cost to your plan. Each change is one first mate turn, at most %2$@ an hour.</string>
+      <string>Looks every %1$ld minutes at no cost to your plan. Each change is one GM turn, at most %2$@ an hour.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3982,9 +3982,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Runs about once a week. Each run is a first mate turn, even when nothing changed.</string>
+      <string>Runs about once a week. Each run is a GM turn, even when nothing changed.</string>
       <key>other</key>
-      <string>Runs about %1$ld times a week. Each run is a first mate turn, even when nothing changed.</string>
+      <string>Runs about %1$ld times a week. Each run is a GM turn, even when nothing changed.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -4478,9 +4478,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>The first mate’s computer. Your first mate and your crew on every computer reach %2$@ through this sign-in.</string>
+      <string>The GM’s computer. Your GM and your crew on every computer reach %2$@ through this sign-in.</string>
       <key>other</key>
-      <string>The first mate’s computer. Your first mate and your crew on every computer reach %2$@ through these sign-ins.</string>
+      <string>The GM’s computer. Your GM and your crew on every computer reach %2$@ through these sign-ins.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5198,9 +5198,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Your first mate answers from %2$@, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
+      <string>Your GM answers from %2$@, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
       <key>other</key>
-      <string>Your first mate answers from %2$@, and its %1$ld models need one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
+      <string>Your GM answers from %2$@, and its %1$ld models need one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>

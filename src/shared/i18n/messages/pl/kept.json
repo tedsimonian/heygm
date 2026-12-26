@@ -36,7 +36,7 @@
   "keptRepairBuilderBack": "Rozmowa członka załogi tej zmiany została wznowiona ze względu na twoje słowa.",
   "keptRepairOpenedBuilder": "Gdy twoja zatwierdzona zmiana czekała na scalenie, potrzebna była poprawka, więc zaczęła się nad nią nowa rozmowa członka załogi na poziomie, na którym pracował jej członek załogi.",
   "keptRepairOpenedNormal": "Gdy twoja zatwierdzona zmiana czekała na scalenie, potrzebna była poprawka, więc zaczęła się nad nią nowa rozmowa członka załogi na poziomie Zwykłe.",
-  "keptRestingEnded": "Twoja zatwierdzona zmiana czeka na scalenie, więc jej członek załogi na razie przerwał pracę. Zacznie ponownie, gdy potrzebna będzie poprawka albo gdy ty lub pierwszy oficer do niego napiszecie.",
+  "keptRestingEnded": "Twoja zatwierdzona zmiana czeka na scalenie, więc jej członek załogi na razie przerwał pracę. Zacznie ponownie, gdy potrzebna będzie poprawka albo gdy ty lub GM do niego napiszecie.",
   "keptRestingNewsBaseEnded": "zatwierdzenie zmiany, na której się opiera, przestało obowiązywać",
   "keptRestingNewsChecks": "jej kontrole nadal trwają",
   "keptRestingNewsDependencyClosed": "zadanie {task}, na które czekała, zostało zamknięte",

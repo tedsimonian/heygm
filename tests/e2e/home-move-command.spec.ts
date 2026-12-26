@@ -192,7 +192,7 @@ test("a first mate started by a command moves from the window beside it: the com
 
 /**
  * The captain's answer on a destination that never answers: after a long
- * wait, a confirmed Start my first mate here again (docs/devices.md, "A
+ * wait, a confirmed Start my GM here again (docs/devices.md, "A
  * destination that never answers"), here from the window beside a command,
  * whose words pass the move's hold over the local door. Promised result:
  * while the move holds, the window's other changes are refused with the
@@ -208,7 +208,7 @@ test("a first mate started by a command moves from the window beside it: the com
  * Platform prerequisites: none beyond the command's own (Xvfb on Linux).
  * Shared resources: a loopback port for each launch and the work mode, each claimed.
  */
-test("a destination that never answers: Start my first mate here again from the window beside a command starts it here at the next number", async () => {
+test("a destination that never answers: Start my GM here again from the window beside a command starts it here at the next number", async () => {
   test.setTimeout(300_000);
   const startEntry = join(scratchDir("heygm-home-move-entry-"), "start-entry");
   writeFileSync(startEntry, "a stand-in start entry\n");
@@ -244,7 +244,7 @@ test("a destination that never answers: Start my first mate here again from the 
     expect(refused).toContain(HOME_MOVE_WORDS.holding("Mac mini"));
   });
 
-  await test.step("after the wait, the confirmed Start my first mate here again ends the command in words of its own", async () => {
+  await test.step("after the wait, the confirmed Start my GM here again ends the command in words of its own", async () => {
     const offer = ready.getByRole("button", { name: m.settingsDevicesMoveStartHere() });
     await expect(offer).toBeVisible({ timeout: 60_000 });
     await pressKey(offer, "Enter");

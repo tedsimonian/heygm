@@ -10,7 +10,7 @@ import { changeLists } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
 
 /**
- * Turning off a computer's Can control your first mate (docs/devices.md,
+ * Turning off a computer's Can control your GM (docs/devices.md,
  * "What a computer can do"; outside request #341, a computer added to run
  * work only): the first mate's computer cuts that computer's open windows at
  * once, refuses its next window, keeps it on the list, and leaves its work

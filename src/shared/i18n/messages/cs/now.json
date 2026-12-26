@@ -154,7 +154,7 @@
   "nowPanelBoardTileActions": "Akce úkolu {key}",
   "nowPanelBoardTileFoundOn": "nalezeno v úkolu {key}",
   "nowPanelBoardTilePartOf": "část úkolu {key}",
-  "nowPanelBoardTileVerdict": "První důstojník: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "V Úkolech ho znovu řadí podle stavu · okamžitě",
   "nowPanelBoardUnqueueLabel": "Zpět do backlogu",
   "nowPanelBoardViewAsks": "Vaše žádosti",
@@ -190,7 +190,7 @@
     "many": "nespuštěno: {count}",
     "other": "nespuštěno: {count}"
   },
-  "nowPanelRowFirstmate": "první důstojník",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "nalezeno v úkolu {key}",
   "nowPanelRowHeld": "zadrženo",
   "nowPanelRowMaintainers": "správci",

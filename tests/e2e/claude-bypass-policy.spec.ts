@@ -54,7 +54,7 @@ function openCount(page: Page, title: string): Promise<number> {
 
 // INF-10461's approved plan, part action-gate: "retire the bypass note (no bypass and no
 // auto runs ask)": Claude crewmates work in ask-first mode there, so no note goes up.
-test("a Claude first mate under a policy without permission bypass or auto mode answers with no note, and Settings names ask-first mode for the crew", async () => {
+test("a Claude GM under a policy without permission bypass or auto mode answers with no note, and Settings names ask-first mode for the crew", async () => {
   const mockProvider = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {
@@ -81,7 +81,7 @@ test("a Claude first mate under a policy without permission bypass or auto mode 
   }
 });
 
-test("a Claude first mate under a policy without permission bypass answers with no note, and Settings names auto mode for the crew", async () => {
+test("a Claude GM under a policy without permission bypass answers with no note, and Settings names auto mode for the crew", async () => {
   const mockProvider = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {

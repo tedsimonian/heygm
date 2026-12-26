@@ -178,7 +178,7 @@ describe("every vault of up to four accounts", () => {
         if (kind === "codex") {
           activity.record({
             kind: "info",
-            text: `Your first mate is answering again on Team ${place}.`,
+            text: `Your GM is answering again on Team ${place}.`,
           });
           return;
         }
@@ -187,7 +187,7 @@ describe("every vault of up to four accounts", () => {
         if (kind !== "claude-there")
           activity.record({
             kind: "info",
-            text: `Your first mate is answering again on ${emailOf(place)}.`,
+            text: `Your GM is answering again on ${emailOf(place)}.`,
           });
       });
       activity.record({

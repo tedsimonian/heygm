@@ -364,6 +364,7 @@ export type SetupExtras = {
   /** Each computer's copies of task work, as the merge question reads committed file counts there. */
   copiesOf?: CrewSupervisorOptions["copiesOf"];
   reviewGate?: CrewSupervisorOptions["reviewGate"];
+  gameChecks?: CrewSupervisorOptions["gameChecks"];
   readPull?: CrewSupervisorOptions["readPull"];
   mergedStory?: CrewSupervisorOptions["mergedStory"];
   openChange?: (
@@ -383,7 +384,7 @@ export type SetupExtras = {
   webRead?: CrewSupervisorOptions["webRead"];
   githubWrite?: CrewSupervisorOptions["githubWrite"];
   sendTakenIntegrationAsk?: CrewSupervisorOptions["sendTakenIntegrationAsk"];
-  /** The captain's click on a crewmate's kept write sends it once (`GithubGatewayService.sendAsk`). */
+  /** The user's click on a crewmate's kept write sends it once (`GithubGatewayService.sendAsk`). */
   sendWriteAsk?: CrewSupervisorOptions["sendWriteAsk"];
   /** The home's personal instructions switch and the version of its set (docs/personal-resources.md). */
   personal?: {
@@ -792,6 +793,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     ...(extras.mergeDecision ? { mergeDecision: extras.mergeDecision(db) } : {}),
     ...(extras.copiesOf ? { copiesOf: extras.copiesOf } : {}),
     ...(extras.reviewGate ? { reviewGate: extras.reviewGate } : {}),
+    ...(extras.gameChecks ? { gameChecks: extras.gameChecks } : {}),
     ...(extras.closePullRequest ? { closePullRequest: extras.closePullRequest } : {}),
     ...(extras.readPull ? { readPull: extras.readPull } : {}),
     ...(extras.mergedStory ? { mergedStory: extras.mergedStory } : {}),

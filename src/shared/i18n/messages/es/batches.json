@@ -262,7 +262,7 @@
   "batchesPanelWhoFixRunningFailed": "Las comprobaciones se están ejecutando de nuevo con la corrección de {key}, y algunas ya fallaron.",
   "batchesPanelWhoFixing": "{key} hizo una corrección. Se suma a este lote y las comprobaciones se ejecutan de nuevo.",
   "batchesPanelWhoNoWay": "Los ajustes de fusión de tu proyecto rechazan esta forma de fusionar.",
-  "batchesPanelWhoNone": "Nadie está corrigiendo este lote. Se avisó a tu primer oficial cuando se retuvo.",
+  "batchesPanelWhoNone": "Nadie está corrigiendo este lote. Se avisó a tu GM cuando se retuvo.",
   "batchesPanelWhoOwn": "{key} está corrigiendo su propio cambio. No necesitas hacer nada.",
   "batchesPanelWhoPassed": "La comprobación que falló se superó al volver a ejecutarse. Se fusiona en la próxima revisión de la aplicación. No necesitas hacer nada.",
   "batchesPanelWhoPassedRunning": {
