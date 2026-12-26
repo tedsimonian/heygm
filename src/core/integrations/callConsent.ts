@@ -60,6 +60,7 @@ export class CallConsent {
       effect: spec.effect,
       // An MCP server receives what the call asks and may pass it on.
       passesOn: row.binding.kind === "mcp",
+      ...(spec.paid ? { paid: true as const } : {}),
       yeses: {
         rule: () => this.yeses.ruleAllows(row.ref, spec),
         group: () => this.yeses.groupAllows(row.ref, spec),

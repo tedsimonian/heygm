@@ -979,6 +979,7 @@ public enum PhoneMessages {
     public static func `cardHeadingWhatChanged`() -> String { PhoneWords.format("cardHeadingWhatChanged", []) }
     public static func `cardHeadingWhy`() -> String { PhoneWords.format("cardHeadingWhy", []) }
     public static func `cardIntegrationAskAccount`(`account`: String) -> String { PhoneWords.format("cardIntegrationAskAccount", [`account`]) }
+    public static func `cardIntegrationAskPaid`(`place`: String) -> String { PhoneWords.format("cardIntegrationAskPaid", [`place`]) }
     public static func `cardKnowledgeConceptRef`(`id`: String, `title`: String) -> String { PhoneWords.format("cardKnowledgeConceptRef", [`id`, `title`]) }
     public static func `cardKnowledgeFindingRef`(`id`: String, `title`: String) -> String { PhoneWords.format("cardKnowledgeFindingRef", [`id`, `title`]) }
     public static func `cardKnowledgeRetired`() -> String { PhoneWords.format("cardKnowledgeRetired", []) }
@@ -2784,6 +2785,11 @@ public enum PhoneMessages {
     public static func `integrationsForgeSignInUseReason`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInUseReason", [`name`]) }
     public static func `integrationsForgeSignInUseResult`() -> String { PhoneWords.format("integrationsForgeSignInUseResult", []) }
     public static func `integrationsForgeSignedIn`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignedIn", [`name`]) }
+    public static func `integrationsGameBlender`() -> String { PhoneWords.format("integrationsGameBlender", []) }
+    public static func `integrationsGameElevenLabs`() -> String { PhoneWords.format("integrationsGameElevenLabs", []) }
+    public static func `integrationsGameGodot`() -> String { PhoneWords.format("integrationsGameGodot", []) }
+    public static func `integrationsGameUnity`() -> String { PhoneWords.format("integrationsGameUnity", []) }
+    public static func `integrationsGameUnreal`() -> String { PhoneWords.format("integrationsGameUnreal", []) }
     public static func `integrationsGoogleAccountGone`() -> String { PhoneWords.format("integrationsGoogleAccountGone", []) }
     public static func `integrationsGoogleAccountTaken`(`account`: String) -> String { PhoneWords.format("integrationsGoogleAccountTaken", [`account`]) }
     public static func `integrationsGoogleAgentOn`() -> String { PhoneWords.format("integrationsGoogleAgentOn", []) }
@@ -2863,11 +2869,19 @@ public enum PhoneMessages {
     public static func `integrationsMcpGrantUpdateView`() -> String { PhoneWords.format("integrationsMcpGrantUpdateView", []) }
     public static func `integrationsMcpHeld`() -> String { PhoneWords.format("integrationsMcpHeld", []) }
     public static func `integrationsMcpHeldDetail`() -> String { PhoneWords.format("integrationsMcpHeldDetail", []) }
+    public static func `integrationsMcpKey`() -> String { PhoneWords.format("integrationsMcpKey", []) }
     public static func `integrationsMcpKeyGoneRemove`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyGoneRemove", [`name`]) }
     public static func `integrationsMcpKeyGoneSignIn`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyGoneSignIn", [`name`]) }
+    public static func `integrationsMcpKeyHint`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyHint", [`name`]) }
     public static func `integrationsMcpKeyLocked`() -> String { PhoneWords.format("integrationsMcpKeyLocked", []) }
+    public static func `integrationsMcpKeyNoSecrets`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyNoSecrets", [`name`]) }
     public static func `integrationsMcpKeyNotReady`() -> String { PhoneWords.format("integrationsMcpKeyNotReady", []) }
+    public static func `integrationsMcpKeyOperation`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyOperation", [`name`]) }
+    public static func `integrationsMcpKeyReason`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyReason", [`name`]) }
+    public static func `integrationsMcpKeyRefused`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyRefused", [`name`]) }
+    public static func `integrationsMcpKeyResult`(`name`: String) -> String { PhoneWords.format("integrationsMcpKeyResult", [`name`]) }
     public static func `integrationsMcpKeyUnreadable`() -> String { PhoneWords.format("integrationsMcpKeyUnreadable", []) }
+    public static func `integrationsMcpKeysUnreadable`() -> String { PhoneWords.format("integrationsMcpKeysUnreadable", []) }
     public static func `integrationsMcpLoopbackRule`() -> String { PhoneWords.format("integrationsMcpLoopbackRule", []) }
     public static func `integrationsMcpLoopbackSignIn`(`host`: String) -> String { PhoneWords.format("integrationsMcpLoopbackSignIn", [`host`]) }
     public static func `integrationsMcpNameTooLong`(`max`: String) -> String { PhoneWords.format("integrationsMcpNameTooLong", [`max`]) }
@@ -7424,13 +7438,16 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsFind`() -> String { PhoneWords.format("settingsIntegrationsFind", []) }
     public static func `settingsIntegrationsFindNone`() -> String { PhoneWords.format("settingsIntegrationsFindNone", []) }
     public static func `settingsIntegrationsFindPlaceholder`() -> String { PhoneWords.format("settingsIntegrationsFindPlaceholder", []) }
+    public static func `settingsIntegrationsGameTools`() -> String { PhoneWords.format("settingsIntegrationsGameTools", []) }
     public static func `settingsIntegrationsGroupAddedLater`(`rule`: String) -> String { PhoneWords.format("settingsIntegrationsGroupAddedLater", [`rule`]) }
     public static func `settingsIntegrationsGroupAllDestructive`() -> String { PhoneWords.format("settingsIntegrationsGroupAllDestructive", []) }
+    public static func `settingsIntegrationsGroupAllPaid`() -> String { PhoneWords.format("settingsIntegrationsGroupAllPaid", []) }
     public static func `settingsIntegrationsGroupChanges`() -> String { PhoneWords.format("settingsIntegrationsGroupChanges", []) }
     public static func `settingsIntegrationsGroupDestructive`(`count`: Int) -> String { PhoneWords.format("settingsIntegrationsGroupDestructive", [`count`]) }
     public static func `settingsIntegrationsGroupMixed`(`allowed`: String, `count`: String) -> String { PhoneWords.format("settingsIntegrationsGroupMixed", [`allowed`, `count`]) }
     public static func `settingsIntegrationsGroupNoneOn`() -> String { PhoneWords.format("settingsIntegrationsGroupNoneOn", []) }
     public static func `settingsIntegrationsGroupNote`() -> String { PhoneWords.format("settingsIntegrationsGroupNote", []) }
+    public static func `settingsIntegrationsGroupNotePaid`() -> String { PhoneWords.format("settingsIntegrationsGroupNotePaid", []) }
     public static func `settingsIntegrationsGroupNoteSends`() -> String { PhoneWords.format("settingsIntegrationsGroupNoteSends", []) }
     public static func `settingsIntegrationsGroupReads`() -> String { PhoneWords.format("settingsIntegrationsGroupReads", []) }
     public static func `settingsIntegrationsGroupRuleLabel`(`group`: String, `rule`: String) -> String { PhoneWords.format("settingsIntegrationsGroupRuleLabel", [`group`, `rule`]) }
@@ -7442,6 +7459,8 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsLeaveProjectsWaiting`() -> String { PhoneWords.format("settingsIntegrationsLeaveProjectsWaiting", []) }
     public static func `settingsIntegrationsMcpAdd`() -> String { PhoneWords.format("settingsIntegrationsMcpAdd", []) }
     public static func `settingsIntegrationsMoveProjects`(`account`: String) -> String { PhoneWords.format("settingsIntegrationsMoveProjects", [`account`]) }
+    public static func `settingsIntegrationsPaid`() -> String { PhoneWords.format("settingsIntegrationsPaid", []) }
+    public static func `settingsIntegrationsPaidNote`() -> String { PhoneWords.format("settingsIntegrationsPaidNote", []) }
     public static func `settingsIntegrationsPauseDetail`() -> String { PhoneWords.format("settingsIntegrationsPauseDetail", []) }
     public static func `settingsIntegrationsPaused`() -> String { PhoneWords.format("settingsIntegrationsPaused", []) }
     public static func `settingsIntegrationsPlace`() -> String { PhoneWords.format("settingsIntegrationsPlace", []) }
@@ -11369,6 +11388,7 @@ extension PhoneWords {
         "cardHeadingWhatChanged": [],
         "cardHeadingWhy": [],
         "cardIntegrationAskAccount": ["account"],
+        "cardIntegrationAskPaid": ["place"],
         "cardKnowledgeConceptRef": ["id", "title"],
         "cardKnowledgeFindingRef": ["id", "title"],
         "cardKnowledgeRetired": [],
@@ -13174,6 +13194,11 @@ extension PhoneWords {
         "integrationsForgeSignInUseReason": ["name"],
         "integrationsForgeSignInUseResult": [],
         "integrationsForgeSignedIn": ["name"],
+        "integrationsGameBlender": [],
+        "integrationsGameElevenLabs": [],
+        "integrationsGameGodot": [],
+        "integrationsGameUnity": [],
+        "integrationsGameUnreal": [],
         "integrationsGoogleAccountGone": [],
         "integrationsGoogleAccountTaken": ["account"],
         "integrationsGoogleAgentOn": [],
@@ -13253,11 +13278,19 @@ extension PhoneWords {
         "integrationsMcpGrantUpdateView": [],
         "integrationsMcpHeld": [],
         "integrationsMcpHeldDetail": [],
+        "integrationsMcpKey": [],
         "integrationsMcpKeyGoneRemove": ["name"],
         "integrationsMcpKeyGoneSignIn": ["name"],
+        "integrationsMcpKeyHint": ["name"],
         "integrationsMcpKeyLocked": [],
+        "integrationsMcpKeyNoSecrets": ["name"],
         "integrationsMcpKeyNotReady": [],
+        "integrationsMcpKeyOperation": ["name"],
+        "integrationsMcpKeyReason": ["name"],
+        "integrationsMcpKeyRefused": ["name"],
+        "integrationsMcpKeyResult": ["name"],
         "integrationsMcpKeyUnreadable": [],
+        "integrationsMcpKeysUnreadable": [],
         "integrationsMcpLoopbackRule": [],
         "integrationsMcpLoopbackSignIn": ["host"],
         "integrationsMcpNameTooLong": ["max"],
@@ -17814,13 +17847,16 @@ extension PhoneWords {
         "settingsIntegrationsFind": [],
         "settingsIntegrationsFindNone": [],
         "settingsIntegrationsFindPlaceholder": [],
+        "settingsIntegrationsGameTools": [],
         "settingsIntegrationsGroupAddedLater": ["rule"],
         "settingsIntegrationsGroupAllDestructive": [],
+        "settingsIntegrationsGroupAllPaid": [],
         "settingsIntegrationsGroupChanges": [],
         "settingsIntegrationsGroupDestructive": ["count"],
         "settingsIntegrationsGroupMixed": ["allowed", "count"],
         "settingsIntegrationsGroupNoneOn": [],
         "settingsIntegrationsGroupNote": [],
+        "settingsIntegrationsGroupNotePaid": [],
         "settingsIntegrationsGroupNoteSends": [],
         "settingsIntegrationsGroupReads": [],
         "settingsIntegrationsGroupRuleLabel": ["group", "rule"],
@@ -17832,6 +17868,8 @@ extension PhoneWords {
         "settingsIntegrationsLeaveProjectsWaiting": [],
         "settingsIntegrationsMcpAdd": [],
         "settingsIntegrationsMoveProjects": ["account"],
+        "settingsIntegrationsPaid": [],
+        "settingsIntegrationsPaidNote": [],
         "settingsIntegrationsPauseDetail": [],
         "settingsIntegrationsPaused": [],
         "settingsIntegrationsPlace": [],

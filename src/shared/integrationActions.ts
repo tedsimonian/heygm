@@ -432,7 +432,8 @@ export const integrationLines = {
         const row = (view as IntegrationsView).integrations.find((entry) => entry.id === id);
         // Off actions read Never whatever the press set, so the line counts the ones that are on, as the group line does.
         const actions = row?.actions.filter(
-          (action) => action.effect === effect && !action.destructive && action.enabled,
+          (action) =>
+            action.effect === effect && !action.destructive && !action.paid && action.enabled,
         );
         return row && actions ? { row, actions } : undefined;
       };

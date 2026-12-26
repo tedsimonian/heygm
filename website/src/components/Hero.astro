@@ -7,7 +7,6 @@ import jumpBefore from '../assets/jump-before.jpg';
 import sea from '../assets/sea.jpg';
 import { downloads, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
-import Status from './Status.astro';
 
 const { locale } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key, { name });
@@ -43,13 +42,6 @@ const promises = [
 	{ key: 'release', page: 'release/stores/' },
 ];
 const people = ['new', 'learn', 'pro'];
-const progress = [
-	{ key: 'app', is: 'testing' },
-	{ key: 'checks', is: 'testing' },
-	{ key: 'engine', is: 'testing' },
-	{ key: 'gm', is: 'planned' },
-	{ key: 'stores', is: 'planned' },
-] as const;
 const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 ---
 
@@ -74,6 +66,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 
 	<section class="talk">
 		<div>
+			<p class="kicker">{t('talk.kicker')}</p>
 			<h2>{t('talk.title')}</h2>
 			<p>{t('talk.text')}</p>
 			<dl>
@@ -97,6 +90,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 
 	<section class="map">
 		<div class="words">
+			<p class="kicker">{t('map.kicker')}</p>
 			<h2>{t('map.title')}</h2>
 			<p>{t('map.text')}</p>
 		</div>
@@ -113,6 +107,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</section>
 
 	<section>
+		<p class="kicker">{t('you.kicker')}</p>
 		<h2>{t('you.title')}</h2>
 		<ul class="promises">
 			{promises.map((p) => (
@@ -137,17 +132,6 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</section>
 
 	<section class="split">
-		<div>
-			<h2>{t('now.title')}</h2>
-			<p>{t('now.text')}</p>
-			<a class="more" href={to('start/what-works-today/')}>{t('now.more')}</a>
-		</div>
-		<ul class="progress">
-			{progress.map((p) => <li><span>{t(`now.${p.key}`)}</span><Status is={p.is} /></li>)}
-		</ul>
-	</section>
-
-	<section class="split">
 		<h2>{t('ask.title')}</h2>
 		<div class="questions">
 			{questions.map((q) => (
@@ -166,12 +150,22 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<a class="button go" href={to('start/what-it-is/')}>{t('end.docs')}</a>
 			<a class="button soft" href={repoUrl}>{t('home.github')}</a>
 		</div>
-		<p class="links">
+	</section>
+
+	<footer>
+		<nav aria-label={t('foot.learn')}>
+			<h2>{t('foot.learn')}</h2>
+			<a href={to('start/what-it-is/')}>{t('nav.docs')}</a>
 			<a href={to('start/what-works-today/')}>{t('end.status')}</a>
+		</nav>
+		<nav aria-label={t('foot.project')}>
+			<h2>{t('foot.project')}</h2>
+			<a href={repoUrl}>{t('nav.github')}</a>
 			<a href={to('about/help-out/')}>{t('end.help')}</a>
 			<a href={to('about/credits/')}>{t('end.credits')}</a>
-		</p>
-	</section>
+			<a href={`${repoUrl}/blob/main/LICENSE`}>{t('foot.license')}</a>
+		</nav>
+	</footer>
 </div>
 
 <style>
@@ -233,7 +227,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	}
 	.lead p {
 		margin: 1.1rem auto 0;
-		max-width: 40rem;
+		max-width: 33rem;
 		color: #fff8ec;
 		font-size: clamp(1.1rem, 1.5vw, 1.3rem);
 	}
@@ -280,6 +274,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		margin: 0;
 		padding: 1.1rem 1.25rem;
 		list-style: none;
+		text-align: center;
 		background: #14224a;
 		color: #fdf3e4;
 		font: 500 1.1rem / 1.5 var(--ow-display);
@@ -383,6 +378,9 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		.map .words :is(h2, p) {
 			color: #fff8ec;
 		}
+		.map .words .kicker {
+			color: #ffc65c;
+		}
 	}
 	.map img {
 		display: block;
@@ -469,22 +467,6 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		color: var(--sl-color-gray-2);
 		font-size: 1.1rem;
 	}
-	.progress {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.progress li {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1.25rem;
-		padding: 0.9rem 0;
-		border-bottom: 1px solid var(--sl-color-gray-5);
-		color: var(--sl-color-gray-1);
-		font-size: 1.1rem;
-		line-height: 1.4;
-	}
 	details {
 		border-bottom: 1px solid var(--sl-color-gray-5);
 	}
@@ -504,15 +486,35 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	.end > p {
 		margin-inline: auto;
 	}
-	.links {
+	footer {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5rem 2rem;
+		gap: 2rem 6rem;
+		margin-top: 6rem;
+		padding: 2.5rem var(--side) 0;
+		border-top: 1px solid var(--sl-color-gray-5);
 	}
-	.links a {
+	footer nav {
+		display: grid;
+		align-content: start;
+		gap: 0.5rem;
+	}
+	footer h2 {
+		margin-bottom: 0.25rem;
+		font: 600 1rem / 1.4 var(--ow-display);
+	}
+	footer a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	footer a:hover {
 		color: var(--sl-color-text-accent);
-		text-underline-offset: 0.25em;
+		text-decoration: underline;
+	}
+	.kicker {
+		margin: 0 0 0.5rem;
+		color: var(--sl-color-text-accent);
+		font: 600 1.15rem / 1.4 var(--ow-display);
 	}
 	a:focus-visible,
 	summary:focus-visible {

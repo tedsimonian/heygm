@@ -16,6 +16,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
+- **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money always ask first (`docs/integrations.md`, "Game tools" and "Paid actions").
 
 ## Not changed yet
 

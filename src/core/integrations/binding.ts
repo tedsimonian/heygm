@@ -76,6 +76,15 @@ export type IntegrationActionSpec = {
    */
   destructive?: true;
   /**
+   * A call may cost the person money, by this app's own list and never the
+   * place's word (`src/shared/gameTools.ts`): no rule, group press or
+   * standing yes lets one go, so each call asks (docs/integrations.md,
+   * "Paid actions").
+   */
+  paid?: true;
+  /** It is switched off when its connection is added, until the person turns it on. */
+  startsOff?: true;
+  /**
    * What the place offers for this action right now (an MCP server's
    * resource addresses), read by the crew after `description`. No yes binds
    * it (`actionSignature`), so a change in what is on offer keeps them.
@@ -380,6 +389,8 @@ export type IntegrationSignInPage = {
 
 /** A sign-in the person makes in their browser while Settings waits: it ends when `signal` aborts. */
 export type IntegrationSignInHandle = {
+  /** The key the person typed for a server at an address, sent with each request (`webKeys.ts`). */
+  webKey?: string;
   signal: AbortSignal;
   opened: (page: IntegrationSignInPage) => void;
   /**

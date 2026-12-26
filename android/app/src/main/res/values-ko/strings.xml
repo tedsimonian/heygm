@@ -1085,6 +1085,7 @@
     <string name="cardHeadingWhatChanged">바뀐 점</string>
     <string name="cardHeadingWhy">이유</string>
     <string name="cardIntegrationAskAccount">%1$s(으)로 로그인됨.</string>
+    <string name="cardIntegrationAskPaid">%1$s 크레딧을 쓰거나 비용이 들 수 있어서 매번 물어봐요.</string>
     <string name="cardKnowledgeConceptRef">개념 %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">발견 %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">폐기됨</string>
@@ -2990,6 +2991,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM는 %1$s의 프로젝트를 위해 %1$s 로그인을 사용해요.</string>
     <string name="integrationsForgeSignInUseResult">HeyGM 메모리에만 보관되는 토큰</string>
     <string name="integrationsForgeSignedIn">%1$s에 로그인했어요.</string>
+    <string name="integrationsGameBlender">Blender Lab의 MCP 애드온을 설치한 Blender 5.1 이상과 uv 프로그램이 필요해요. &lt;mcp folder&gt; 자리에 서버 사본의 mcp 폴더를 넣으세요. Blender에서 코드를 실행할 수 있으니 파일 사본으로 작업하세요.</string>
+    <string name="integrationsGameElevenLabs">uv 프로그램이 필요해요. 만든 소리는 작업에서 다른 폴더를 지정하지 않으면 바탕화면에 저장돼요.</string>
+    <string name="integrationsGameGodot">Godot 4.7 이상, uv 프로그램, 프로젝트에서 켠 Godot AI 애드온 4.6.4가 필요해요. 프로젝트를 연 다음 연결하세요.</string>
+    <string name="integrationsGameUnity">Unity 6 이상, Unity CLI, 프로젝트의 Pipeline 패키지가 필요해요. &lt;project folder&gt; 자리에 프로젝트 폴더를 넣으세요.</string>
+    <string name="integrationsGameUnreal">Unreal MCP 플러그인을 켠 Unreal Engine 5.8 이상이 필요해요. 프로젝트를 열고 MCP 서버를 시작한 다음 연결하세요.</string>
     <string name="integrationsGoogleAccountGone">해당 Google 계정은 더 이상 연결되어 있지 않습니다.</string>
     <string name="integrationsGoogleAccountTaken">%1$s은(는) 이미 연결되어 있습니다. Google 페이지에서 추가할 계정을 선택하세요.</string>
     <string name="integrationsGoogleAgentOn">이제 Google이 클라이언트를 받아들여요.</string>
@@ -3077,11 +3083,19 @@
     <string name="integrationsMcpGrantUpdateView">로컬 MCP 명령을 승인하기 전에 설정을 표시하는 앱을 업데이트하세요.</string>
     <string name="integrationsMcpHeld">조직이 멈춰 둠</string>
     <string name="integrationsMcpHeldDetail">조직의 정책은 이 컴퓨터의 MCP 서버에 localhost 또는 127.0.0.1, 그리고 1024부터 65535까지의 포트로만 연결해요. 그래서 이 서버는 시작하지 않아요. 제거하거나 그런 주소로 다시 추가하세요.</string>
+    <string name="integrationsMcpKey">키</string>
     <string name="integrationsMcpKeyGoneRemove">필요한 키가 더 이상 비밀 정보에 보관되어 있지 않아요. %1$s을(를) 제거하고 키와 함께 다시 추가하세요.</string>
     <string name="integrationsMcpKeyGoneSignIn">필요한 키가 더 이상 비밀 정보에 보관되어 있지 않아요. %1$s에 다시 로그인하세요.</string>
+    <string name="integrationsMcpKeyHint">%1$s 웹사이트의 계정에서 복사하세요. HeyGM는 키를 비밀 정보에 보관하고 %1$s에만 사용해요.</string>
     <string name="integrationsMcpKeyLocked">비밀 정보가 잠겨 있어요. 설정 → 비밀 정보에서 잠금을 해제하세요.</string>
+    <string name="integrationsMcpKeyNoSecrets">%1$s의 키는 비밀 정보에 보관되는데, 이 컴퓨터에서는 비밀 정보를 쓸 수 없어서 여기서는 연결할 수 없어요.</string>
     <string name="integrationsMcpKeyNotReady">HeyGM가 아직 시작을 마치지 않았어요. 다시 시도하세요.</string>
+    <string name="integrationsMcpKeyOperation">내 키로 %1$s에 요청 1건 보내기</string>
+    <string name="integrationsMcpKeyReason">%1$s이(가) 도구 호출에 응답</string>
+    <string name="integrationsMcpKeyRefused">%1$s에서 그 키를 받아들이지 않았어요. 계정에서 다시 복사한 뒤 한 번 더 시도하세요.</string>
+    <string name="integrationsMcpKeyResult">%1$s의 응답</string>
     <string name="integrationsMcpKeyUnreadable">지금은 비밀 정보를 읽지 못했어요. 다시 시도하고, 계속 이러면 설정 → 비밀 정보를 여세요.</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM가 각 서버가 어떤 키를 쓰는지 읽지 못해서 아무것도 바꾸지 않았어요.</string>
     <string name="integrationsMcpLoopbackRule">조직의 정책은 이 컴퓨터의 MCP 서버에 주소에 1024부터 65535까지의 포트를 적은 localhost 또는 127.0.0.1로만 연결해요.</string>
     <string name="integrationsMcpLoopbackSignIn">%1$s에 있는 서버의 로그인은 이 컴퓨터에 있어요. 조직의 정책은 주소에 1024부터 65535까지의 포트를 적은 localhost 또는 127.0.0.1로만 연결해요.</string>
     <string name="integrationsMcpNameTooLong">이름은 최대 %1$s자까지 입력할 수 있습니다.</string>
@@ -7978,8 +7992,10 @@
     <string name="settingsIntegrationsFind">동작 찾기</string>
     <string name="settingsIntegrationsFindNone">일치하는 동작이 없어요.</string>
     <string name="settingsIntegrationsFindPlaceholder">이름 또는 단어</string>
+    <string name="settingsIntegrationsGameTools">게임 도구</string>
     <string name="settingsIntegrationsGroupAddedLater">나중에 추가됨: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요</string>
+    <string name="settingsIntegrationsGroupAllPaid">유료 동작은 항상 물어봐요</string>
     <string name="settingsIntegrationsGroupChanges">변경</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">파괴적인 동작 %1$s개는 각자의 규칙을 유지해요</item>
@@ -7987,6 +8003,7 @@
     <string name="settingsIntegrationsGroupMixed">혼합: %2$s개 중 %1$s개 허용</string>
     <string name="settingsIntegrationsGroupNoneOn">이 그룹의 승인 방식을 바꾸려면 동작을 켜세요</string>
     <string name="settingsIntegrationsGroupNote">이 그룹의 모든 동작을 설정해요. 파괴적인 동작은 제외해요</string>
+    <string name="settingsIntegrationsGroupNotePaid">이 그룹의 모든 동작을 설정해요. 파괴적인 동작과 유료 동작은 제외해요</string>
     <string name="settingsIntegrationsGroupNoteSends">보내기는 다른 사람에게 닿으므로 모두 “매번 물어봄”으로 설정해요. 허용하려면 각 줄에서 따로 설정하세요</string>
     <string name="settingsIntegrationsGroupReads">읽기</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -8000,6 +8017,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">기다리게 두고 제거</string>
     <string name="settingsIntegrationsMcpAdd">MCP 서버</string>
     <string name="settingsIntegrationsMoveProjects">%1$s 계정으로 옮기고 제거</string>
+    <string name="settingsIntegrationsPaid">크레딧 사용</string>
+    <string name="settingsIntegrationsPaidNote">비용이 들 수 있어서 항상 물어봐요</string>
     <string name="settingsIntegrationsPauseDetail">다시 시작할 때까지 아무도 쓸 수 없어요</string>
     <string name="settingsIntegrationsPaused">일시 정지됨</string>
     <string name="settingsIntegrationsPlace">여기서 항상 허용</string>
