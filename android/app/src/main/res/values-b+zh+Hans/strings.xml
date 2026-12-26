@@ -2766,6 +2766,7 @@
         <item quantity="other">%3$s：已检查 %1$s 个任务的标签；%2$s 个没有得到回答，仍未检查。</item>
     </plurals>
     <string name="feedUndelivered">消息未送达：%1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">任务记录里没有这台电脑上的任何一个工作副本，因此它可能不是这些副本所属的记录。所有副本都已保留，也没有删除任何分支：%1$s</string>
     <string name="feedUnsafeDataReaderReported">不安全数据读取者已汇报；内容在它的记录里。</string>
     <string name="feedUpdated">已更新：%1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s 重新随时接应用自行发给它的工作</string>
@@ -3156,9 +3157,9 @@
     <string name="integrationsAskAddOrChange">添加或更改 %1$s</string>
     <string name="integrationsAskAlways">始终允许</string>
     <string name="integrationsAskAlwaysHere">在这里始终允许</string>
-    <string name="integrationsAskAlwaysHereLine">同样的范围，来自任何任务，直到在设置中移除</string>
-    <string name="integrationsAskAlwaysLine">此操作的每次使用，来自任何任务，直到在设置中移除</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s，来自任何任务，直到在设置中移除</string>
+    <string name="integrationsAskAlwaysHereLine">同样的范围，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问</string>
+    <string name="integrationsAskAlwaysLine">此操作的每次使用，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问</string>
     <string name="integrationsAskChangeProject">更改项目本身的设置</string>
     <string name="integrationsAskChangeTitle">允许在 %1$s 上进行更改吗？</string>
     <string name="integrationsAskDeny">暂不</string>
@@ -3183,7 +3184,7 @@
     <string name="integrationsAskTaskRemovals">此项目中的任何删除</string>
     <string name="integrationsAskTaskWhole">此操作的每次使用</string>
     <string name="integrationsAskWhole">完整请求</string>
-    <string name="integrationsAsksAlwaysHereLine">同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。</string>
+    <string name="integrationsAsksAlwaysHereLine">同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。只负责回答的任务在更改前仍会询问。</string>
     <string name="integrationsClientFileNotTaken">此版本的 HeyGM 中，%1$s 不接受客户端文件。</string>
     <string name="integrationsConfirmKeeps">“始终”类选择由 %1$s 保存，而不是 HeyGM。</string>
     <string name="integrationsConfirmNotNow">暂不</string>
@@ -3902,6 +3903,7 @@
     <string name="mergeStartHoldUnread">决策模型对你的指示 %1$s 没有明确的风险解读，因此此次合并需要询问你。</string>
     <string name="mergeStartSet">由你的大副在此任务开始时依据你的指示 %1$s 设置。</string>
     <string name="mergeStartSetItem">由你的大副在此任务开始时依据你的指示 %1$s 第 %2$s 项设置。</string>
+    <string name="mergeUnsureAsks">HeyGM 无法判断你是否允许了此次合并，因此需要询问你。</string>
     <string name="mergeWaitsForReview">此合并会等你回答审查的问题：</string>
     <string name="mergedAt">已于 %1$s 合并</string>
     <string name="mergedChangeNewerOn">已在 %2$s 上合并 %1$s，其中包含批准版本之后的推送</string>

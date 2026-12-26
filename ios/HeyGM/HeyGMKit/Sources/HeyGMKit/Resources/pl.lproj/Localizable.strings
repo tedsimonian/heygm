@@ -2454,6 +2454,7 @@
 "feedStarted" = "Uruchomione";
 "feedStopped" = "Zatrzymane";
 "feedUndelivered" = "Wiadomość niedostarczona: %1$@";
+"feedUnknownWorkingCopiesKept" = "Rejestr zadań nie zna żadnej z kopii roboczych na tym komputerze, więc może nie być rejestrem, do którego należą. Wszystkie zostały zachowane i nie usunięto żadnej gałęzi: %1$@";
 "feedUnsafeDataReaderReported" = "Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.";
 "feedUpdated" = "Zaktualizowano: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ znów przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "Dodanie lub zmiana %1$@";
 "integrationsAskAlways" = "Zawsze zezwalaj";
 "integrationsAskAlwaysHere" = "Zawsze zezwalaj tutaj";
-"integrationsAskAlwaysHereLine" = "To samo, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
-"integrationsAskAlwaysLine" = "Każde użycie tego działania, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
-"integrationsAskAlwaysPlaceLine" = "%1$@, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
+"integrationsAskAlwaysHereLine" = "To samo, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą";
+"integrationsAskAlwaysLine" = "Każde użycie tego działania, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą";
+"integrationsAskAlwaysPlaceLine" = "%1$@, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą";
 "integrationsAskChangeProject" = "Zmiana ustawień samego projektu";
 "integrationsAskChangeTitle" = "Zezwolić na zmianę w %1$@?";
 "integrationsAskDeny" = "Nie teraz";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Każde usunięcie w tym projekcie";
 "integrationsAskTaskWhole" = "Każde użycie tego działania";
 "integrationsAskWhole" = "Całe żądanie";
-"integrationsAsksAlwaysHereLine" = "To samo, a późniejsze wywołania w tych samych miejscach będą wykonywane z dowolnego zadania bez pytania, dopóki nie usuniesz ich w Ustawieniach.";
+"integrationsAsksAlwaysHereLine" = "To samo, a późniejsze wywołania w tych samych miejscach będą wykonywane z dowolnego zadania bez pytania, dopóki nie usuniesz ich w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą.";
 "integrationsClientFileNotTaken" = "%1$@ nie przyjmuje pliku klienta w tej wersji HeyGM.";
 "integrationsConfirmKeeps" = "Wybór „Zawsze” przechowuje %1$@, a nie HeyGM.";
 "integrationsConfirmNotNow" = "Nie teraz";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej %1$@, więc to scalenie pyta ciebie.";
 "mergeStartSet" = "Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z twoją wytyczną %1$@.";
 "mergeStartSetItem" = "Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z punktem %2$@ twojej wytycznej %1$@.";
+"mergeUnsureAsks" = "HeyGM nie potrafi ustalić, czy to scalenie zostało przez ciebie dozwolone, więc pyta ciebie.";
 "mergeWaitsForReview" = "To scalenie czeka, aż odpowiesz na recenzję:";
 "mergedAt" = "Scalono o %1$@";
 "mergedChangeNewerOn" = "Scalono %1$@ w serwisie %2$@, razem z wypchnięciem wykonanym po zatwierdzonej wersji";

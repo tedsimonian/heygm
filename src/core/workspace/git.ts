@@ -8,6 +8,7 @@ import { cutText } from "@shared/textCut";
 import { RENAMED_FROM_LIMIT, UNPUSHED_LIMIT, type Unpushed } from "@shared/workCopies";
 import { operationRefs } from "../forge/gitEndpoint/appOperation";
 import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv } from "../hostEnv";
+import { hostPlatform } from "../platform";
 import { atUtilityQos } from "../utilityQos";
 import { fetchFailureKind } from "./fetchFailure";
 import {
@@ -474,6 +475,14 @@ function runGit(
   return gitStarts.start(() => startGit(repoDir, args, options));
 }
 
+/**
+ * Where git looks for hooks and finds none. On Windows `NUL`: git-lfs there reads `/dev/null` as a
+ * folder of the project, and writes its hook scripts into a real `dev/null/` inside it.
+ */
+function noHooksPath(): string {
+  return hostPlatform() === "win32" ? "NUL" : "/dev/null";
+}
+
 async function startGit(
   repoDir: string,
   args: string[],
@@ -498,7 +507,7 @@ async function startGit(
   // and a host the app signs in to answers only through its git endpoint (`hostEnv.ts`).
   const parameters = [
     "'commit.gpgsign=false'",
-    "'core.hooksPath=/dev/null'",
+    `'core.hooksPath=${noHooksPath()}'`,
     ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
     ...gitRouteParameters(),
   ].join(" ");

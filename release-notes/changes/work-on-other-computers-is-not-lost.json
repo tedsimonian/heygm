@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "work-on-other-computers-is-not-lost",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Work on your other computers is safer when something goes wrong",
+      "body": "A full disk here no longer loses the end of a turn that ran on another computer. One computer that is asleep no longer holds up messages to every other task. A copy kept on another computer no longer drops a file that could not be read for a moment. A task's conversation keeps its latest steps when it comes back from another computer.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

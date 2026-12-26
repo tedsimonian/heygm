@@ -216,6 +216,24 @@ describe("FirstmateAgent", () => {
     await tick();
   });
 
+  it("serves a wake saved while the computer's clock was ahead at once", async () => {
+    let behind = 0;
+    const { agent, db, session } = setup({ coalesceMs: 10_000, now: () => Date.now() - behind });
+    behind = 6 * 3_600_000;
+    notifyProse(
+      db,
+      agent,
+      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      "crewmate-report",
+      "aa11",
+    );
+    await tick();
+    expect(session.prompts).toHaveLength(1);
+    session.emitTurnEnd("Noted.");
+    session.resolveNextPrompt();
+    await tick();
+  });
+
   it("tells how the captain's Add project came out at once, without waiting out the window", async () => {
     // INF-835: a refused clone's sign-in card arrived after the journey's
     // 5 seconds on a slow Mac, because its wake sat out the 3-second window.

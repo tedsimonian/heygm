@@ -258,6 +258,7 @@
     "other": "{project}: đã kiểm tra nhãn cho {count} tác vụ; {missed} tác vụ không có phản hồi và vẫn chưa được kiểm tra."
   },
   "feedUndelivered": "Không gửi được tin nhắn: {why}",
+  "feedUnknownWorkingCopiesKept": "Bản ghi tác vụ không biết bản sao làm việc nào trên máy tính này, nên có thể đây không phải bản ghi của chúng. Tất cả đều được giữ lại và không nhánh nào bị xóa: {names}",
   "feedUnsafeDataReaderReported": "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.",
   "feedUpdated": "Đã cập nhật: {text}",
   "feedWorkHoursCleared": "{who}{computer} lại nhận công việc ứng dụng tự gửi cho nó vào bất kỳ lúc nào",

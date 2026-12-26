@@ -2972,6 +2972,7 @@
         <item quantity="other">%3$s : %1$s tâches vérifiées pour les étiquettes ; %2$s sans réponse restent à vérifier.</item>
     </plurals>
     <string name="feedUndelivered">Message non remis : %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Le registre des tâches ne connaît aucune des copies de travail de cet ordinateur ; ce n’est peut-être pas celui dont elles dépendent. Toutes sont conservées et aucune branche n’a été supprimée : %1$s</string>
     <string name="feedUnsafeDataReaderReported">Le lecteur de données non sûres a fait son rapport ; ses mots sont sur sa fiche.</string>
     <string name="feedUpdated">Mise à jour : %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s prend de nouveau à toute heure le travail que l’app lui envoie d’elle-même</string>
@@ -3364,9 +3365,9 @@
     <string name="integrationsAskAddOrChange">Ajouter ou modifier %1$s</string>
     <string name="integrationsAskAlways">Toujours autoriser</string>
     <string name="integrationsAskAlwaysHere">Toujours autoriser ici</string>
-    <string name="integrationsAskAlwaysHereLine">La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages</string>
-    <string name="integrationsAskAlwaysLine">Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages</string>
+    <string name="integrationsAskAlwaysHereLine">La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification</string>
+    <string name="integrationsAskAlwaysLine">Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification</string>
     <string name="integrationsAskChangeProject">Modifier les réglages du projet lui-même</string>
     <string name="integrationsAskChangeTitle">Autoriser une modification sur %1$s ?</string>
     <string name="integrationsAskDeny">Pas maintenant</string>
@@ -3391,7 +3392,7 @@
     <string name="integrationsAskTaskRemovals">Toute suppression dans ce projet</string>
     <string name="integrationsAskTaskWhole">Chaque utilisation de cette action</string>
     <string name="integrationsAskWhole">La requête complète</string>
-    <string name="integrationsAsksAlwaysHereLine">La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.</string>
+    <string name="integrationsAsksAlwaysHereLine">La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification.</string>
     <string name="integrationsClientFileNotTaken">%1$s n’accepte pas de fichier de client dans cette version d’HeyGM.</string>
     <string name="integrationsConfirmKeeps">Un choix « toujours » est gardé par %1$s, pas par HeyGM.</string>
     <string name="integrationsConfirmNotNow">Pas maintenant</string>
@@ -4154,6 +4155,7 @@
     <string name="mergeStartHoldUnread">Le modèle de décision n’a pas de lecture claire du risque dans votre directive %1$s : cette fusion vous est donc demandée.</string>
     <string name="mergeStartSet">Défini par votre second au démarrage de cette tâche, selon votre directive %1$s.</string>
     <string name="mergeStartSetItem">Défini par votre second au démarrage de cette tâche, selon le point %2$s de votre directive %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.</string>
     <string name="mergeWaitsForReview">Cette fusion attend que vous répondiez à la revue :</string>
     <string name="mergedAt">Fusionnée à %1$s</string>
     <string name="mergedChangeNewerOn">%1$s fusionnée sur %2$s, avec un envoi fait après la version approuvée</string>

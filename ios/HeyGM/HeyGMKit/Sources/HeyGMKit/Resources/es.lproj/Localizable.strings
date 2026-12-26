@@ -2454,6 +2454,7 @@
 "feedStarted" = "Iniciada";
 "feedStopped" = "Detenida";
 "feedUndelivered" = "Mensaje no entregado: %1$@";
+"feedUnknownWorkingCopiesKept" = "El registro de tareas no conoce ninguna de las copias de trabajo de este ordenador, así que quizá no sea el registro al que pertenecen. Se conservan todas y no se eliminó ninguna rama: %1$@";
 "feedUnsafeDataReaderReported" = "El lector de datos no seguros informó; sus palabras están en su registro.";
 "feedUpdated" = "Actualización: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ vuelve a aceptar en cualquier momento el trabajo que la app le envía por su cuenta";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "Añadir o cambiar %1$@";
 "integrationsAskAlways" = "Permitir siempre";
 "integrationsAskAlwaysHere" = "Permitir siempre aquí";
-"integrationsAskAlwaysHereLine" = "Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes";
-"integrationsAskAlwaysLine" = "Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes";
-"integrationsAskAlwaysPlaceLine" = "%1$@, desde cualquier tarea, hasta que lo quites en Ajustes";
+"integrationsAskAlwaysHereLine" = "Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio";
+"integrationsAskAlwaysLine" = "Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio";
+"integrationsAskAlwaysPlaceLine" = "%1$@, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio";
 "integrationsAskChangeProject" = "Cambiar la configuración del propio proyecto";
 "integrationsAskChangeTitle" = "¿Permitir un cambio en %1$@?";
 "integrationsAskDeny" = "Ahora no";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Cualquier eliminación en este proyecto";
 "integrationsAskTaskWhole" = "Cada uso de esta acción";
 "integrationsAskWhole" = "La solicitud completa";
-"integrationsAsksAlwaysHereLine" = "Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.";
+"integrationsAsksAlwaysHereLine" = "Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio.";
 "integrationsClientFileNotTaken" = "%1$@ no acepta archivos de cliente en esta versión de HeyGM.";
 "integrationsConfirmKeeps" = "Una opción de «siempre» la guarda %1$@, no HeyGM.";
 "integrationsConfirmNotNow" = "Ahora no";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "El modelo de decisión no tiene una lectura de riesgo clara de tu directriz %1$@, así que esta fusión te pregunta.";
 "mergeStartSet" = "Lo configuró tu primer oficial al empezar esta tarea, según tu directriz %1$@.";
 "mergeStartSetItem" = "Lo configuró tu primer oficial al empezar esta tarea, según el punto %2$@ de tu directriz %1$@.";
+"mergeUnsureAsks" = "HeyGM no pudo saber si permitiste esta fusión, así que te pregunta.";
 "mergeWaitsForReview" = "Esta fusión espera a que respondas a la revisión:";
 "mergedAt" = "Se fusionó a las %1$@";
 "mergedChangeNewerOn" = "Se fusionó %1$@ en %2$@, con un envío posterior a la versión aprobada";

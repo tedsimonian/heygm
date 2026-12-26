@@ -285,6 +285,7 @@
     "other": "{project}: zkontrolovány štítky u {count} úkolů; nezkontrolováno kvůli chybějící odpovědi: {missed}."
   },
   "feedUndelivered": "Zpráva nedoručena: {why}",
+  "feedUnknownWorkingCopiesKept": "Záznam úkolů nezná žádnou z pracovních kopií na tomto počítači, takže možná není tím, ke kterému patří. Všechny zůstaly zachovány a žádná větev nebyla smazána: {names}",
   "feedUnsafeDataReaderReported": "Čtenář nebezpečných dat podal hlášení; jeho znění je v záznamu úkolu.",
   "feedUpdated": "Aktualizováno: {text}",
   "feedWorkHoursCleared": "{who}{computer} znovu kdykoli přijímá práci, kterou mu aplikace sama posílá",

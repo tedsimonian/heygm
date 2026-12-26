@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "The decision model has no clear risk reading of your direction {id}, so this merge asks you.",
   "mergeStartSet": "Set by your first mate at the start, from your direction {id}.",
   "mergeStartSetItem": "Set by your first mate at the start, from item {item} of your direction {id}.",
+  "mergeUnsureAsks": "HeyGM could not tell whether you allowed this merge, so it asks you.",
   "mergeWaitsForReview": "This merge waits until you answer the review:"
 }

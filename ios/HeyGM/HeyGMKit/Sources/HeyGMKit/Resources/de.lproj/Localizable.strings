@@ -2454,6 +2454,7 @@
 "feedStarted" = "Gestartet";
 "feedStopped" = "Gestoppt";
 "feedUndelivered" = "Nachricht nicht zugestellt: %1$@";
+"feedUnknownWorkingCopiesKept" = "Der Aufgabendatensatz kennt keine der Arbeitskopien auf diesem Computer und gehört vielleicht nicht zu ihnen. Alle bleiben erhalten und kein Branch wurde gelöscht: %1$@";
 "feedUnsafeDataReaderReported" = "Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.";
 "feedUpdated" = "Aktualisiert: %1$@";
 "feedWorkHoursCleared" = "%2$@Arbeit, die die App %1$@ von sich aus schickt, geht wieder jederzeit";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "%1$@ hinzufügen oder ändern";
 "integrationsAskAlways" = "Immer erlauben";
 "integrationsAskAlwaysHere" = "Hier immer erlauben";
-"integrationsAskAlwaysHereLine" = "Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst";
-"integrationsAskAlwaysLine" = "Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst";
-"integrationsAskAlwaysPlaceLine" = "%1$@, aus jeder Aufgabe, bis du es in den Einstellungen entfernst";
+"integrationsAskAlwaysHereLine" = "Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung";
+"integrationsAskAlwaysLine" = "Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung";
+"integrationsAskAlwaysPlaceLine" = "%1$@, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung";
 "integrationsAskChangeProject" = "Die Einstellungen des Projekts selbst ändern";
 "integrationsAskChangeTitle" = "Eine Änderung auf %1$@ erlauben?";
 "integrationsAskDeny" = "Nicht jetzt";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Jedes Entfernen in diesem Projekt";
 "integrationsAskTaskWhole" = "Jede Nutzung dieser Aktion";
 "integrationsAskWhole" = "Die ganze Anfrage";
-"integrationsAsksAlwaysHereLine" = "Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.";
+"integrationsAsksAlwaysHereLine" = "Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung.";
 "integrationsClientFileNotTaken" = "%1$@ nimmt in dieser Version von HeyGM keine Client-Datei an.";
 "integrationsConfirmKeeps" = "Eine Immer-Auswahl speichert %1$@, nicht HeyGM.";
 "integrationsConfirmNotNow" = "Nicht jetzt";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung %1$@, daher fragt diese Zusammenführung dich.";
 "mergeStartSet" = "Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung %1$@.";
 "mergeStartSetItem" = "Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt %2$@ deiner Anweisung %1$@.";
+"mergeUnsureAsks" = "HeyGM konnte nicht erkennen, ob du diese Zusammenführung erlaubt hast, daher fragt es dich.";
 "mergeWaitsForReview" = "Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:";
 "mergedAt" = "Um %1$@ zusammengeführt";
 "mergedChangeNewerOn" = "%1$@ auf %2$@ zusammengeführt, mit einem Push nach der freigegebenen Version";

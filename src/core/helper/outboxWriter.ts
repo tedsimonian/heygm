@@ -113,8 +113,14 @@ function outboxWriter(fs, post, now, retryMs) {
     } catch (error) {
       // Taken back, so the next try never writes a line twice.
       if (size >= 0) {
+        // Through a handle of its own: Windows refuses to cut a file short on one opened to append.
         try {
-          fs.ftruncateSync(fd, size);
+          const cut = fs.openSync(file, "r+");
+          try {
+            fs.ftruncateSync(cut, size);
+          } finally {
+            fs.closeSync(cut);
+          }
         } catch {}
       }
       throw error;

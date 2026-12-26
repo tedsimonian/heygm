@@ -2766,6 +2766,7 @@
         <item quantity="other">%3$s: %1$s 件のタスクのタグを確認しました。%2$s 件は回答がなく、未確認のままです。</item>
     </plurals>
     <string name="feedUndelivered">メッセージ未送達：%1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">タスクの記録には、このコンピュータにある作業コピーが 1 つも載っていないため、別の記録のものである可能性があります。作業コピーはすべて残し、ブランチも削除していません: %1$s</string>
     <string name="feedUnsafeDataReaderReported">安全でないデータの読み手が報告しました。その内容は記録にあります。</string>
     <string name="feedUpdated">更新：%1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s はアプリが自ら送る作業を再びいつでも引き受けます</string>
@@ -3156,9 +3157,9 @@
     <string name="integrationsAskAddOrChange">%1$s を追加または変更</string>
     <string name="integrationsAskAlways">常に許可</string>
     <string name="integrationsAskAlwaysHere">ここでは常に許可</string>
-    <string name="integrationsAskAlwaysHereLine">同じ範囲を、どのタスクからでも、設定で削除するまで</string>
-    <string name="integrationsAskAlwaysLine">このアクションのすべての使用。どのタスクからでも、設定で削除するまで</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s。どのタスクからでも、設定で削除するまで</string>
+    <string name="integrationsAskAlwaysHereLine">同じ範囲を、どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します</string>
+    <string name="integrationsAskAlwaysLine">このアクションのすべての使用。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します</string>
     <string name="integrationsAskChangeProject">プロジェクト自体の設定を変更</string>
     <string name="integrationsAskChangeTitle">%1$s での変更を許可しますか？</string>
     <string name="integrationsAskDeny">今はしない</string>
@@ -3183,7 +3184,7 @@
     <string name="integrationsAskTaskRemovals">このプロジェクト内の削除すべて</string>
     <string name="integrationsAskTaskWhole">このアクションのすべての使用</string>
     <string name="integrationsAskWhole">リクエスト全体</string>
-    <string name="integrationsAsksAlwaysHereLine">同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。</string>
+    <string name="integrationsAsksAlwaysHereLine">同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。回答だけのタスクは、変更の前に引き続き確認します。</string>
     <string name="integrationsClientFileNotTaken">このバージョンの HeyGM では、%1$s はクライアント ファイルを受け付けません。</string>
     <string name="integrationsConfirmKeeps">「常に」の選択は HeyGM ではなく %1$s が保持します。</string>
     <string name="integrationsConfirmNotNow">今はしない</string>
@@ -3902,6 +3903,7 @@
     <string name="mergeStartHoldUnread">判断モデルが指示 %1$s のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。</string>
     <string name="mergeStartSet">このタスクの開始時に、指示 %1$s に基づいて一等航海士が設定しました。</string>
     <string name="mergeStartSetItem">このタスクの開始時に、指示 %1$s の項目 %2$s に基づいて一等航海士が設定しました。</string>
+    <string name="mergeUnsureAsks">このマージが許可されているか HeyGM には判断できなかったため、あなたに確認します。</string>
     <string name="mergeWaitsForReview">このマージは、レビューへのあなたの回答を待っています：</string>
     <string name="mergedAt">%1$s にマージ</string>
     <string name="mergedChangeNewerOn">%2$s で %1$s をマージしました。承認後のバージョンへのプッシュも含まれています</string>

@@ -2972,6 +2972,7 @@
         <item quantity="other">%3$s: %1$s tarefas verificadas quanto a etiquetas; %2$s ficaram sem resposta e continuam sem verificação.</item>
     </plurals>
     <string name="feedUndelivered">Mensagem não entregue: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">O registro de tarefas não conhece nenhuma das cópias de trabalho deste computador, então talvez não seja o registro ao qual elas pertencem. Todas foram mantidas e nenhum branch foi excluído: %1$s</string>
     <string name="feedUnsafeDataReaderReported">O leitor de dados não seguros relatou; as palavras dele estão no registro.</string>
     <string name="feedUpdated">Atualizada: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s volta a aceitar a qualquer hora o trabalho que o app envia para ele por conta própria</string>
@@ -3364,9 +3365,9 @@
     <string name="integrationsAskAddOrChange">Adicionar ou alterar %1$s</string>
     <string name="integrationsAskAlways">Sempre permitir</string>
     <string name="integrationsAskAlwaysHere">Sempre permitir aqui</string>
-    <string name="integrationsAskAlwaysHereLine">O mesmo, de qualquer tarefa, até ser removido em Ajustes</string>
-    <string name="integrationsAskAlwaysLine">Todo uso desta ação, de qualquer tarefa, até ser removido em Ajustes</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, de qualquer tarefa, até ser removido em Ajustes</string>
+    <string name="integrationsAskAlwaysHereLine">O mesmo, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança</string>
+    <string name="integrationsAskAlwaysLine">Todo uso desta ação, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança</string>
     <string name="integrationsAskChangeProject">Alterar as configurações do próprio projeto</string>
     <string name="integrationsAskChangeTitle">Permitir uma alteração no %1$s?</string>
     <string name="integrationsAskDeny">Agora não</string>
@@ -3391,7 +3392,7 @@
     <string name="integrationsAskTaskRemovals">Qualquer remoção neste projeto</string>
     <string name="integrationsAskTaskWhole">Todo uso desta ação</string>
     <string name="integrationsAskWhole">A solicitação completa</string>
-    <string name="integrationsAsksAlwaysHereLine">O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes.</string>
+    <string name="integrationsAsksAlwaysHereLine">O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança.</string>
     <string name="integrationsClientFileNotTaken">%1$s não aceita arquivo de cliente nesta versão do HeyGM.</string>
     <string name="integrationsConfirmKeeps">Uma escolha “sempre” é guardada pelo %1$s, não pelo HeyGM.</string>
     <string name="integrationsConfirmNotNow">Agora não</string>
@@ -4154,6 +4155,7 @@
     <string name="mergeStartHoldUnread">O modelo de decisão não tem uma leitura de risco clara da sua diretriz %1$s, então esta mesclagem pergunta a você.</string>
     <string name="mergeStartSet">Definido pelo seu imediato ao iniciar esta tarefa, conforme sua diretriz %1$s.</string>
     <string name="mergeStartSetItem">Definido pelo seu imediato ao iniciar esta tarefa, conforme o item %2$s da sua diretriz %1$s.</string>
+    <string name="mergeUnsureAsks">O HeyGM não conseguiu saber se você permitiu esta mesclagem, então pergunta a você.</string>
     <string name="mergeWaitsForReview">Esta mesclagem espera você responder à revisão:</string>
     <string name="mergedAt">Mesclada às %1$s</string>
     <string name="mergedChangeNewerOn">%1$s mesclada no %2$s, com um envio feito depois da versão aprovada</string>
