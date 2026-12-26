@@ -1672,4 +1672,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     GAME_NAME_MAX: physical("a longer name is refused; the person shortens it"),
   },
+  // A game prints as much as it likes; its log is held in memory while it is played.
+  "src/core/playtest/logLines.ts": {
+    LINE_MAX: physical(
+      "a longer line keeps its first 2,000 characters in game.log; the crew has the game print the rest on lines of its own",
+    ),
+  },
+  // One game is played at a time on a computer, and a run holds its pictures in
+  // memory until it ends (docs/playtest.md, "The runner").
+  "src/shared/playtest.ts": {
+    PLAY_MAX_MS: physical(
+      "a plan whose steps and waits last longer is refused, saying so; the crew splits it into several plans",
+    ),
+  },
 };

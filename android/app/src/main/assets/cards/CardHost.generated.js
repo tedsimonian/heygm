@@ -142633,6 +142633,1061 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You`;
   }
+  function playtestAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُختبر دون سؤال`;
+      case "cs":
+        return `Testováno bez ptaní`;
+      case "de":
+        return `Ohne Nachfrage getestet`;
+      case "es":
+        return `Se prueban sin preguntar`;
+      case "fr":
+        return `Testés sans demander`;
+      case "ja":
+        return `確認なしでテスト`;
+      case "ko":
+        return `묻지 않고 테스트`;
+      case "pl":
+        return `Testowane bez pytania`;
+      case "pt-BR":
+        return `Testados sem perguntar`;
+      case "ru":
+        return `Проверяются без вопроса`;
+      case "vi":
+        return `Kiểm tra không cần hỏi`;
+      case "zh-Hans":
+        return `无需询问即可测试`;
+      case "zh-Hant":
+        return `不需詢問即可測試`;
+      case "en-XA":
+        return `[Ţéšţéð ŵîţĥöûţ ášķîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tested without asking‬`;
+    }
+    return `Tested without asking`;
+  }
+  function playtestAskAct() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختبار`;
+      case "cs":
+        return `Otestovat`;
+      case "de":
+        return `Testen`;
+      case "es":
+        return `Probar`;
+      case "fr":
+        return `Tester`;
+      case "ja":
+        return `テスト`;
+      case "ko":
+        return `테스트`;
+      case "pl":
+        return `Testuj`;
+      case "pt-BR":
+        return `Testar`;
+      case "ru":
+        return `Проверить`;
+      case "vi":
+        return `Kiểm tra`;
+      case "zh-Hans":
+        return `测试`;
+      case "zh-Hant":
+        return `測試`;
+      case "en-XA":
+        return `[Ţéšţ ~~]`;
+      case "ar-XB":
+        return `‮Test‬`;
+    }
+    return `Test`;
+  }
+  function playtestAskAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال مجددًا`;
+      case "cs":
+        return `Znovu se ptát`;
+      case "de":
+        return `Wieder fragen`;
+      case "es":
+        return `Volver a preguntar`;
+      case "fr":
+        return `Redemander`;
+      case "ja":
+        return `再び確認する`;
+      case "ko":
+        return `다시 묻기`;
+      case "pl":
+        return `Pytaj ponownie`;
+      case "pt-BR":
+        return `Perguntar de novo`;
+      case "ru":
+        return `Спрашивать снова`;
+      case "vi":
+        return `Hỏi lại`;
+      case "zh-Hans":
+        return `恢复询问`;
+      case "zh-Hant":
+        return `恢復詢問`;
+      case "en-XA":
+        return `[Åšķ áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Ask again‬`;
+    }
+    return `Ask again`;
+  }
+  function playtestAskAgainLabel(input2) {
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${game}: السؤال مجددًا قبل الاختبار`;
+      case "cs":
+        return `${game}: před testem se znovu ptát`;
+      case "de":
+        return `${game}: vor dem Testen wieder fragen`;
+      case "es":
+        return `${game}: volver a preguntar antes de probar`;
+      case "fr":
+        return `${game} : redemander avant de tester`;
+      case "ja":
+        return `${game}：テスト前に再び確認する`;
+      case "ko":
+        return `${game}: 테스트 전에 다시 묻기`;
+      case "pl":
+        return `${game}: pytaj ponownie przed testem`;
+      case "pt-BR":
+        return `${game}: perguntar de novo antes de testar`;
+      case "ru":
+        return `${game}: снова спрашивать перед проверкой`;
+      case "vi":
+        return `${game}: hỏi lại trước khi kiểm tra`;
+      case "zh-Hans":
+        return `${game}：测试前恢复询问`;
+      case "zh-Hant":
+        return `${game}：測試前恢復詢問`;
+      case "en-XA":
+        return `[${game}: ášķ áĝáîñ ƀéƒöŕé ţéšţîñĝ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${game}‮: ask again before testing‬`;
+    }
+    return `${game}: ask again before testing`;
+  }
+  function playtestAskAlways() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم السؤال مجددًا عن هذه اللعبة`;
+      case "cs":
+        return `U této hry se už neptat`;
+      case "de":
+        return `Bei diesem Spiel nicht mehr fragen`;
+      case "es":
+        return `No volver a preguntar para este juego`;
+      case "fr":
+        return `Ne plus demander pour ce jeu`;
+      case "ja":
+        return `このゲームでは今後確認しない`;
+      case "ko":
+        return `이 게임은 다시 묻지 않기`;
+      case "pl":
+        return `Nie pytaj ponownie o tę grę`;
+      case "pt-BR":
+        return `Não perguntar de novo para este jogo`;
+      case "ru":
+        return `Больше не спрашивать для этой игры`;
+      case "vi":
+        return `Không hỏi lại cho trò chơi này`;
+      case "zh-Hans":
+        return `这个游戏不再询问`;
+      case "zh-Hant":
+        return `這個遊戲不再詢問`;
+      case "en-XA":
+        return `[Ðöñ'ţ ášķ áĝáîñ ƒöŕ ţĥîš ĝáɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Don't ask again for this game‬`;
+    }
+    return `Don't ask again for this game`;
+  }
+  function playtestAskTitle(input2) {
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد اختبار ${game} على هذا الكمبيوتر؟`;
+      case "cs":
+        return `Otestovat ${game} na tomto počítači?`;
+      case "de":
+        return `${game} auf diesem Computer testen?`;
+      case "es":
+        return `¿Probar ${game} en este ordenador?`;
+      case "fr":
+        return `Tester ${game} sur cet ordinateur ?`;
+      case "ja":
+        return `このコンピュータで${game}をテストしますか？`;
+      case "ko":
+        return `이 컴퓨터에서 ${game}을(를) 테스트할까요?`;
+      case "pl":
+        return `Przetestować ${game} na tym komputerze?`;
+      case "pt-BR":
+        return `Testar ${game} neste computador?`;
+      case "ru":
+        return `Проверить ${game} на этом компьютере?`;
+      case "vi":
+        return `Kiểm tra ${game} trên máy tính này?`;
+      case "zh-Hans":
+        return `在这台电脑上测试 ${game}？`;
+      case "zh-Hant":
+        return `在這部電腦上測試 ${game}？`;
+      case "en-XA":
+        return `[Ţéšţ ${game} öñ ţĥîš çöɱþûţéŕ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Test ‬${game}‮ on this computer?‬`;
+    }
+    return `Test ${game} on this computer?`;
+  }
+  function playtestAskWhat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي يحدث`;
+      case "cs":
+        return `Co se stane`;
+      case "de":
+        return `Was passiert`;
+      case "es":
+        return `Qué ocurre`;
+      case "fr":
+        return `Ce qui se passe`;
+      case "ja":
+        return `行うこと`;
+      case "ko":
+        return `하는 일`;
+      case "pl":
+        return `Co się stanie`;
+      case "pt-BR":
+        return `O que acontece`;
+      case "ru":
+        return `Что произойдёт`;
+      case "vi":
+        return `Điều sẽ diễn ra`;
+      case "zh-Hans":
+        return `会发生什么`;
+      case "zh-Hant":
+        return `會發生什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš ~~~~]`;
+      case "ar-XB":
+        return `‮What happens‬`;
+    }
+    return `What happens`;
+  }
+  function playtestAskWhatText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح HeyGM اللعبة بعيدًا عن الأنظار، ويضغط مفاتيحها، ويلتقط صورًا، ويفحص سرعتها.`;
+      case "cs":
+        return `HeyGM hru otevře skrytě, stiskne její klávesy, pořídí snímky a ověří rychlost.`;
+      case "de":
+        return `HeyGM öffnet das Spiel unsichtbar, drückt seine Tasten, macht Bilder und prüft das Tempo.`;
+      case "es":
+        return `HeyGM abre el juego sin mostrarlo, pulsa sus teclas, toma imágenes y comprueba su velocidad.`;
+      case "fr":
+        return `HeyGM ouvre le jeu hors de vue, appuie sur ses touches, prend des images et vérifie sa vitesse.`;
+      case "ja":
+        return `HeyGMが見えないところでゲームを開き、キーを押し、画像を撮り、速さを確かめます。`;
+      case "ko":
+        return `HeyGM이 보이지 않게 게임을 열고, 키를 누르고, 사진을 찍고, 속도를 확인합니다.`;
+      case "pl":
+        return `HeyGM otworzy grę w ukryciu, naciśnie jej klawisze, zrobi zdjęcia i sprawdzi szybkość.`;
+      case "pt-BR":
+        return `O HeyGM abre o jogo fora da tela, pressiona as teclas, tira fotos e verifica a velocidade.`;
+      case "ru":
+        return `HeyGM откроет игру незаметно, понажимает её клавиши, сделает снимки и проверит скорость.`;
+      case "vi":
+        return `HeyGM mở trò chơi ở chế độ ẩn, nhấn phím, chụp hình và kiểm tra tốc độ.`;
+      case "zh-Hans":
+        return `HeyGM 会在后台打开游戏，按下按键，拍下画面，并检查速度。`;
+      case "zh-Hant":
+        return `HeyGM 會在背景開啟遊戲，按下按鍵，拍下畫面，並檢查速度。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öþéñš ţĥé ĝáɱé öûţ öƒ šîĝĥţ, þŕéššéš îţš ķéýš, ţáķéš þîçţûŕéš áñð çĥéçķš îţš šþééð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM opens the game out of sight, presses its keys, takes pictures and checks its speed.‬`;
+    }
+    return `HeyGM opens the game out of sight, presses its keys, takes pictures and checks its speed.`;
+  }
+  function playtestAskWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عملك`;
+      case "cs":
+        return `Vaše práce`;
+      case "de":
+        return `Ihre Arbeit`;
+      case "es":
+        return `Tu trabajo`;
+      case "fr":
+        return `Votre travail`;
+      case "ja":
+        return `あなたの作業`;
+      case "ko":
+        return `내 작업`;
+      case "pl":
+        return `Twoja praca`;
+      case "pt-BR":
+        return `Seu trabalho`;
+      case "ru":
+        return `Ваша работа`;
+      case "vi":
+        return `Công việc của bạn`;
+      case "zh-Hans":
+        return `你的工作`;
+      case "zh-Hant":
+        return `你的工作`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮Your work‬`;
+    }
+    return `Your work`;
+  }
+  function playtestAskWorkText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبقى شاشتك ولوحة مفاتيحك لك. لا يغلق HeyGM إلا اللعبة التي فتحها.`;
+      case "cs":
+        return `Obrazovka a klávesnice zůstávají vaše. HeyGM zavře jen hru, kterou otevřel.`;
+      case "de":
+        return `Bildschirm und Tastatur bleiben Ihnen. HeyGM schließt nur das Spiel, das es geöffnet hat.`;
+      case "es":
+        return `Tu pantalla y tu teclado siguen siendo tuyos. HeyGM solo cierra el juego que abrió.`;
+      case "fr":
+        return `Votre écran et votre clavier restent à vous. HeyGM ne ferme que le jeu qu’il a ouvert.`;
+      case "ja":
+        return `画面とキーボードはそのまま使えます。HeyGMが閉じるのは自分が開いたゲームだけです。`;
+      case "ko":
+        return `화면과 키보드는 그대로 쓸 수 있습니다. HeyGM은 자신이 연 게임만 닫습니다.`;
+      case "pl":
+        return `Ekran i klawiatura pozostają Twoje. HeyGM zamknie tylko grę, którą otworzył.`;
+      case "pt-BR":
+        return `Sua tela e seu teclado continuam seus. O HeyGM fecha apenas o jogo que abriu.`;
+      case "ru":
+        return `Экран и клавиатура остаются вашими. HeyGM закроет только ту игру, которую открыл.`;
+      case "vi":
+        return `Màn hình và bàn phím vẫn là của bạn. HeyGM chỉ đóng trò chơi mà nó đã mở.`;
+      case "zh-Hans":
+        return `屏幕和键盘仍归你使用。HeyGM 只会关闭它自己打开的游戏。`;
+      case "zh-Hant":
+        return `螢幕和鍵盤仍歸你使用。HeyGM 只會關閉它自己開啟的遊戲。`;
+      case "en-XA":
+        return `[Ýöûŕ šçŕééñ áñð ķéýƀöáŕð šţáý ýöûŕš. ĤéýĜṀ çļöšéš öñļý ţĥé ĝáɱé îţ öþéñéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your screen and keyboard stay yours. HeyGM closes only the game it opened.‬`;
+    }
+    return `Your screen and keyboard stay yours. HeyGM closes only the game it opened.`;
+  }
+  function playtestChooseFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار المجلد`;
+      case "cs":
+        return `Vybrat složku`;
+      case "de":
+        return `Ordner wählen`;
+      case "es":
+        return `Elegir carpeta`;
+      case "fr":
+        return `Choisir le dossier`;
+      case "ja":
+        return `フォルダを選択`;
+      case "ko":
+        return `폴더 선택`;
+      case "pl":
+        return `Wybierz folder`;
+      case "pt-BR":
+        return `Escolher pasta`;
+      case "ru":
+        return `Выбрать папку`;
+      case "vi":
+        return `Chọn thư mục`;
+      case "zh-Hans":
+        return `选择文件夹`;
+      case "zh-Hant":
+        return `選擇檔案夾`;
+      case "en-XA":
+        return `[Çĥööšé ƒöļðéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Choose folder‬`;
+    }
+    return `Choose folder`;
+  }
+  function playtestChooseLabel(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${engine}: اختيار مجلده`;
+      case "cs":
+        return `${engine}: vybrat složku`;
+      case "de":
+        return `${engine}: Ordner wählen`;
+      case "es":
+        return `${engine}: elegir su carpeta`;
+      case "fr":
+        return `${engine} : choisir son dossier`;
+      case "ja":
+        return `${engine}：フォルダを選択`;
+      case "ko":
+        return `${engine}: 폴더 선택`;
+      case "pl":
+        return `${engine}: wybierz folder`;
+      case "pt-BR":
+        return `${engine}: escolher a pasta`;
+      case "ru":
+        return `${engine}: выбрать папку`;
+      case "vi":
+        return `${engine}: chọn thư mục`;
+      case "zh-Hans":
+        return `${engine}：选择文件夹`;
+      case "zh-Hant":
+        return `${engine}：選擇檔案夾`;
+      case "en-XA":
+        return `[${engine}: çĥööšé îţš ƒöļðéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `${engine}‮: choose its folder‬`;
+    }
+    return `${engine}: choose its folder`;
+  }
+  function playtestCouldNotTell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر التحديد`;
+      case "cs":
+        return `Nelze určit`;
+      case "de":
+        return `Nicht feststellbar`;
+      case "es":
+        return `No se pudo saber`;
+      case "fr":
+        return `Impossible à dire`;
+      case "ja":
+        return `判定できません`;
+      case "ko":
+        return `알 수 없음`;
+      case "pl":
+        return `Nie wiadomo`;
+      case "pt-BR":
+        return `Não foi possível saber`;
+      case "ru":
+        return `Не удалось определить`;
+      case "vi":
+        return `Không xác định được`;
+      case "zh-Hans":
+        return `无法判断`;
+      case "zh-Hant":
+        return `無法判斷`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ţéļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Could not tell‬`;
+    }
+    return `Could not tell`;
+  }
+  function playtestError() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم ينجح ذلك. حاول مرة أخرى.`;
+      case "cs":
+        return `To se nepovedlo. Zkuste to znovu.`;
+      case "de":
+        return `Das hat nicht geklappt. Versuchen Sie es erneut.`;
+      case "es":
+        return `No ha funcionado. Inténtalo de nuevo.`;
+      case "fr":
+        return `Cela n’a pas fonctionné. Réessayez.`;
+      case "ja":
+        return `うまくいきませんでした。もう一度お試しください。`;
+      case "ko":
+        return `작동하지 않았습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não funcionou. Tente de novo.`;
+      case "ru":
+        return `Не получилось. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thành công. Hãy thử lại.`;
+      case "zh-Hans":
+        return `没有成功。请重试。`;
+      case "zh-Hant":
+        return `沒有成功。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥáţ ðîð ñöţ ŵöŕķ. Ţŕý áĝáîñ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That did not work. Try again.‬`;
+    }
+    return `That did not work. Try again.`;
+  }
+  function playtestFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل`;
+      case "cs":
+        return `Neprošel`;
+      case "de":
+        return `Fehlgeschlagen`;
+      case "es":
+        return `Fallida`;
+      case "fr":
+        return `Échoué`;
+      case "ja":
+        return `不合格`;
+      case "ko":
+        return `실패`;
+      case "pl":
+        return `Niezaliczony`;
+      case "pt-BR":
+        return `Reprovado`;
+      case "ru":
+        return `Не пройдена`;
+      case "vi":
+        return `Không đạt`;
+      case "zh-Hans":
+        return `未通过`;
+      case "zh-Hant":
+        return `未通過`;
+      case "en-XA":
+        return `[Ƒáîļéð ~~]`;
+      case "ar-XB":
+        return `‮Failed‬`;
+    }
+    return `Failed`;
+  }
+  function playtestGet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحصول عليه`;
+      case "cs":
+        return `Získat`;
+      case "de":
+        return `Herunterladen`;
+      case "es":
+        return `Conseguirlo`;
+      case "fr":
+        return `L’obtenir`;
+      case "ja":
+        return `入手`;
+      case "ko":
+        return `받기`;
+      case "pl":
+        return `Pobierz`;
+      case "pt-BR":
+        return `Obter`;
+      case "ru":
+        return `Скачать`;
+      case "vi":
+        return `Tải về`;
+      case "zh-Hans":
+        return `获取`;
+      case "zh-Hant":
+        return `取得`;
+      case "en-XA":
+        return `[Ĝéţ îţ ~~]`;
+      case "ar-XB":
+        return `‮Get it‬`;
+    }
+    return `Get it`;
+  }
+  function playtestGetLabel(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${engine}: الحصول عليه`;
+      case "cs":
+        return `${engine}: získat`;
+      case "de":
+        return `${engine}: herunterladen`;
+      case "es":
+        return `${engine}: conseguirlo`;
+      case "fr":
+        return `${engine} : l’obtenir`;
+      case "ja":
+        return `${engine}：入手`;
+      case "ko":
+        return `${engine}: 받기`;
+      case "pl":
+        return `${engine}: pobierz`;
+      case "pt-BR":
+        return `${engine}: obter`;
+      case "ru":
+        return `${engine}: скачать`;
+      case "vi":
+        return `${engine}: tải về`;
+      case "zh-Hans":
+        return `${engine}：获取`;
+      case "zh-Hant":
+        return `${engine}：取得`;
+      case "en-XA":
+        return `[${engine}: ĝéţ îţ ~~~]`;
+      case "ar-XB":
+        return `${engine}‮: get it‬`;
+    }
+    return `${engine}: get it`;
+  }
+  function playtestInstalled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مثبّت`;
+      case "cs":
+        return `Nainstalováno`;
+      case "de":
+        return `Installiert`;
+      case "es":
+        return `Instalado`;
+      case "fr":
+        return `Installé`;
+      case "ja":
+        return `インストール済み`;
+      case "ko":
+        return `설치됨`;
+      case "pl":
+        return `Zainstalowany`;
+      case "pt-BR":
+        return `Instalado`;
+      case "ru":
+        return `Установлен`;
+      case "vi":
+        return `Đã cài đặt`;
+      case "zh-Hans":
+        return `已安装`;
+      case "zh-Hant":
+        return `已安裝`;
+      case "en-XA":
+        return `[Îñšţáļļéð ~~~]`;
+      case "ar-XB":
+        return `‮Installed‬`;
+    }
+    return `Installed`;
+  }
+  function playtestLatest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أحدث الاختبارات`;
+      case "cs":
+        return `Poslední testy`;
+      case "de":
+        return `Letzte Tests`;
+      case "es":
+        return `Últimas pruebas`;
+      case "fr":
+        return `Derniers tests`;
+      case "ja":
+        return `最近のテスト`;
+      case "ko":
+        return `최근 테스트`;
+      case "pl":
+        return `Ostatnie testy`;
+      case "pt-BR":
+        return `Últimos testes`;
+      case "ru":
+        return `Последние проверки`;
+      case "vi":
+        return `Lần kiểm tra gần đây`;
+      case "zh-Hans":
+        return `最近的测试`;
+      case "zh-Hant":
+        return `最近的測試`;
+      case "en-XA":
+        return `[Ļáţéšţ ţéšţš ~~~~]`;
+      case "ar-XB":
+        return `‮Latest tests‬`;
+    }
+    return `Latest tests`;
+  }
+  function playtestLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث عن محركات الألعاب`;
+      case "cs":
+        return `Hledat herní enginy`;
+      case "de":
+        return `Nach Spiel-Engines suchen`;
+      case "es":
+        return `Buscar motores de juego`;
+      case "fr":
+        return `Chercher les moteurs de jeu`;
+      case "ja":
+        return `ゲームエンジンを探す`;
+      case "ko":
+        return `게임 엔진 찾기`;
+      case "pl":
+        return `Szukaj silników gier`;
+      case "pt-BR":
+        return `Procurar motores de jogo`;
+      case "ru":
+        return `Искать игровые движки`;
+      case "vi":
+        return `Tìm công cụ làm game`;
+      case "zh-Hans":
+        return `查找游戏引擎`;
+      case "zh-Hant":
+        return `尋找遊戲引擎`;
+      case "en-XA":
+        return `[Ļööķ ƒöŕ ĝáɱé éñĝîñéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Look for game engines‬`;
+    }
+    return `Look for game engines`;
+  }
+  function playtestLookAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث مجددًا`;
+      case "cs":
+        return `Hledat znovu`;
+      case "de":
+        return `Erneut suchen`;
+      case "es":
+        return `Buscar de nuevo`;
+      case "fr":
+        return `Chercher à nouveau`;
+      case "ja":
+        return `もう一度探す`;
+      case "ko":
+        return `다시 찾기`;
+      case "pl":
+        return `Szukaj ponownie`;
+      case "pt-BR":
+        return `Procurar de novo`;
+      case "ru":
+        return `Искать снова`;
+      case "vi":
+        return `Tìm lại`;
+      case "zh-Hans":
+        return `重新查找`;
+      case "zh-Hant":
+        return `重新尋找`;
+      case "en-XA":
+        return `[Ļööķ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Look again‬`;
+    }
+    return `Look again`;
+  }
+  function playtestLookNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبحث HeyGM في الأماكن المعتادة على هذا الكمبيوتر، ولا يثبّت شيئًا.`;
+      case "cs":
+        return `HeyGM hledá na obvyklých místech v tomto počítači. Nic neinstaluje.`;
+      case "de":
+        return `HeyGM sucht an den üblichen Orten auf diesem Computer. Es installiert nichts.`;
+      case "es":
+        return `HeyGM busca en los lugares habituales de este ordenador. No instala nada.`;
+      case "fr":
+        return `HeyGM regarde aux endroits habituels de cet ordinateur. Il n’installe rien.`;
+      case "ja":
+        return `HeyGMがこのコンピュータのいつもの場所を調べます。何もインストールしません。`;
+      case "ko":
+        return `HeyGM이 이 컴퓨터의 일반적인 위치를 살펴봅니다. 아무것도 설치하지 않습니다.`;
+      case "pl":
+        return `HeyGM szuka w typowych miejscach na tym komputerze. Niczego nie instaluje.`;
+      case "pt-BR":
+        return `O HeyGM procura nos lugares habituais deste computador. Ele não instala nada.`;
+      case "ru":
+        return `HeyGM ищет в обычных местах на этом компьютере. Он ничего не устанавливает.`;
+      case "vi":
+        return `HeyGM tìm ở những nơi thường gặp trên máy tính này. Nó không cài đặt gì.`;
+      case "zh-Hans":
+        return `HeyGM 会查看这台电脑上的常见位置，不会安装任何东西。`;
+      case "zh-Hant":
+        return `HeyGM 會查看這部電腦上的常見位置，不會安裝任何東西。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ļööķš îñ ţĥé ûšûáļ þļáçéš öñ ţĥîš çöɱþûţéŕ. Îţ îñšţáļļš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM looks in the usual places on this computer. It installs nothing.‬`;
+    }
+    return `HeyGM looks in the usual places on this computer. It installs nothing.`;
+  }
+  function playtestLooking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ البحث…`;
+      case "cs":
+        return `Hledání…`;
+      case "de":
+        return `Suche läuft…`;
+      case "es":
+        return `Buscando…`;
+      case "fr":
+        return `Recherche…`;
+      case "ja":
+        return `探しています…`;
+      case "ko":
+        return `찾는 중…`;
+      case "pl":
+        return `Szukanie…`;
+      case "pt-BR":
+        return `Procurando…`;
+      case "ru":
+        return `Поиск…`;
+      case "vi":
+        return `Đang tìm…`;
+      case "zh-Hans":
+        return `正在查找…`;
+      case "zh-Hant":
+        return `正在尋找…`;
+      case "en-XA":
+        return `[Ļööķîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Looking…‬`;
+    }
+    return `Looking…`;
+  }
+  function playtestMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير موجود`;
+      case "cs":
+        return `Nenalezeno`;
+      case "de":
+        return `Nicht gefunden`;
+      case "es":
+        return `No encontrado`;
+      case "fr":
+        return `Introuvable`;
+      case "ja":
+        return `見つかりません`;
+      case "ko":
+        return `찾을 수 없음`;
+      case "pl":
+        return `Nie znaleziono`;
+      case "pt-BR":
+        return `Não encontrado`;
+      case "ru":
+        return `Не найден`;
+      case "vi":
+        return `Không tìm thấy`;
+      case "zh-Hans":
+        return `未找到`;
+      case "zh-Hant":
+        return `找不到`;
+      case "en-XA":
+        return `[Ñöţ ƒöûñð ~~~]`;
+      case "ar-XB":
+        return `‮Not found‬`;
+    }
+    return `Not found`;
+  }
+  function playtestMissingCount(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `محركات غير موجودة: ${count}`;
+      case "cs":
+        return `Nenalezené enginy: ${count}`;
+      case "de":
+        return `Nicht gefundene Engines: ${count}`;
+      case "es":
+        return `Motores no encontrados: ${count}`;
+      case "fr":
+        return `Moteurs introuvables : ${count}`;
+      case "ja":
+        return `見つからないエンジン：${count}`;
+      case "ko":
+        return `찾지 못한 엔진: ${count}`;
+      case "pl":
+        return `Nieznalezione silniki: ${count}`;
+      case "pt-BR":
+        return `Motores não encontrados: ${count}`;
+      case "ru":
+        return `Движков не найдено: ${count}`;
+      case "vi":
+        return `Công cụ không tìm thấy: ${count}`;
+      case "zh-Hans":
+        return `未找到的引擎：${count}`;
+      case "zh-Hant":
+        return `找不到的引擎：${count}`;
+      case "en-XA":
+        return `[Éñĝîñéš ñöţ ƒöûñð: ${count} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Engines not found: ‬${count}`;
+    }
+    return `Engines not found: ${count}`;
+  }
+  function playtestNotTested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُختبر`;
+      case "cs":
+        return `Netestováno`;
+      case "de":
+        return `Nicht getestet`;
+      case "es":
+        return `Sin probar`;
+      case "fr":
+        return `Non testé`;
+      case "ja":
+        return `未テスト`;
+      case "ko":
+        return `테스트 안 함`;
+      case "pl":
+        return `Nie testowano`;
+      case "pt-BR":
+        return `Não testado`;
+      case "ru":
+        return `Не проверено`;
+      case "vi":
+        return `Chưa kiểm tra`;
+      case "zh-Hans":
+        return `未测试`;
+      case "zh-Hant":
+        return `未測試`;
+      case "en-XA":
+        return `[Ñöţ ţéšţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Not tested‬`;
+    }
+    return `Not tested`;
+  }
+  function playtestPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح`;
+      case "cs":
+        return `Prošel`;
+      case "de":
+        return `Bestanden`;
+      case "es":
+        return `Superada`;
+      case "fr":
+        return `Réussi`;
+      case "ja":
+        return `合格`;
+      case "ko":
+        return `통과`;
+      case "pl":
+        return `Zaliczony`;
+      case "pt-BR":
+        return `Aprovado`;
+      case "ru":
+        return `Пройдена`;
+      case "vi":
+        return `Đạt`;
+      case "zh-Hans":
+        return `通过`;
+      case "zh-Hant":
+        return `通過`;
+      case "en-XA":
+        return `[Þáššéð ~~]`;
+      case "ar-XB":
+        return `‮Passed‬`;
+    }
+    return `Passed`;
+  }
+  function playtestScreen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاشة مخفية (Xvfb)`;
+      case "cs":
+        return `Skrytá obrazovka (Xvfb)`;
+      case "de":
+        return `Verborgener Bildschirm (Xvfb)`;
+      case "es":
+        return `Pantalla oculta (Xvfb)`;
+      case "fr":
+        return `Écran caché (Xvfb)`;
+      case "ja":
+        return `隠し画面（Xvfb）`;
+      case "ko":
+        return `숨은 화면(Xvfb)`;
+      case "pl":
+        return `Ukryty ekran (Xvfb)`;
+      case "pt-BR":
+        return `Tela oculta (Xvfb)`;
+      case "ru":
+        return `Скрытый экран (Xvfb)`;
+      case "vi":
+        return `Màn hình ẩn (Xvfb)`;
+      case "zh-Hans":
+        return `隐藏屏幕（Xvfb）`;
+      case "zh-Hant":
+        return `隱藏螢幕（Xvfb）`;
+      case "en-XA":
+        return `[Ĥîððéñ šçŕééñ (Ẋṽƒƀ) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden screen (Xvfb)‬`;
+    }
+    return `Hidden screen (Xvfb)`;
+  }
+  function playtestScreenNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُختبر ألعاب Linux على شاشة مخفية. ثبّت Xvfb بأداة البرامج في نظامك، ثم ابحث مجددًا.`;
+      case "cs":
+        return `Hry pro Linux se testují na skryté obrazovce. Nainstalujte Xvfb nástrojem pro software ve svém systému a hledejte znovu.`;
+      case "de":
+        return `Linux-Spiele werden auf einem verborgenen Bildschirm getestet. Installieren Sie Xvfb mit der Softwareverwaltung Ihres Systems und suchen Sie dann erneut.`;
+      case "es":
+        return `Los juegos de Linux se prueban en una pantalla oculta. Instala Xvfb con la herramienta de software de tu sistema y busca de nuevo.`;
+      case "fr":
+        return `Les jeux Linux sont testés sur un écran caché. Installez Xvfb avec l’outil logiciel de votre système, puis cherchez à nouveau.`;
+      case "ja":
+        return `Linuxのゲームは隠し画面でテストします。お使いのシステムのソフトウェアツールでXvfbをインストールしてから、もう一度探してください。`;
+      case "ko":
+        return `Linux 게임은 숨은 화면에서 테스트합니다. 시스템의 소프트웨어 도구로 Xvfb를 설치한 뒤 다시 찾으세요.`;
+      case "pl":
+        return `Gry na Linuksa są testowane na ukrytym ekranie. Zainstaluj Xvfb narzędziem do oprogramowania w swoim systemie, a potem szukaj ponownie.`;
+      case "pt-BR":
+        return `Jogos de Linux são testados em uma tela oculta. Instale o Xvfb com a ferramenta de software do seu sistema e procure de novo.`;
+      case "ru":
+        return `Игры для Linux проверяются на скрытом экране. Установите Xvfb через менеджер программ вашей системы и выполните поиск снова.`;
+      case "vi":
+        return `Trò chơi Linux được kiểm tra trên màn hình ẩn. Hãy cài Xvfb bằng công cụ phần mềm của hệ thống rồi tìm lại.`;
+      case "zh-Hans":
+        return `Linux 游戏在隐藏屏幕上测试。请用系统的软件工具安装 Xvfb，然后重新查找。`;
+      case "zh-Hant":
+        return `Linux 遊戲在隱藏螢幕上測試。請用系統的軟體工具安裝 Xvfb，然後重新尋找。`;
+      case "en-XA":
+        return `[Ļîñûẋ ĝáɱéš áŕé ţéšţéð öñ á ĥîððéñ šçŕééñ. Îñšţáļļ Ẋṽƒƀ ŵîţĥ ýöûŕ šýšţéɱ'š šöƒţŵáŕé ţööļ, ţĥéñ ļööķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Linux games are tested on a hidden screen. Install Xvfb with your system's software tool, then look again.‬`;
+    }
+    return `Linux games are tested on a hidden screen. Install Xvfb with your system's software tool, then look again.`;
+  }
+  function playtestSection() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختبارات الألعاب`;
+      case "cs":
+        return `Testy her`;
+      case "de":
+        return `Spieltests`;
+      case "es":
+        return `Pruebas de juegos`;
+      case "fr":
+        return `Tests de jeu`;
+      case "ja":
+        return `ゲームのテスト`;
+      case "ko":
+        return `게임 테스트`;
+      case "pl":
+        return `Testy gier`;
+      case "pt-BR":
+        return `Testes de jogos`;
+      case "ru":
+        return `Проверка игр`;
+      case "vi":
+        return `Kiểm tra trò chơi`;
+      case "zh-Hans":
+        return `游戏测试`;
+      case "zh-Hant":
+        return `遊戲測試`;
+      case "en-XA":
+        return `[Ĝáɱé ţéšţš ~~~~]`;
+      case "ar-XB":
+        return `‮Game tests‬`;
+    }
+    return `Game tests`;
+  }
   function policyAsksFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -360888,6 +361943,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planStepClosed,
     planStepCommand,
     planStepYou,
+    playtestAllowed,
+    playtestAskAct,
+    playtestAskAgain,
+    playtestAskAgainLabel,
+    playtestAskAlways,
+    playtestAskTitle,
+    playtestAskWhat,
+    playtestAskWhatText,
+    playtestAskWork,
+    playtestAskWorkText,
+    playtestChooseFolder,
+    playtestChooseLabel,
+    playtestCouldNotTell,
+    playtestError,
+    playtestFailed,
+    playtestGet,
+    playtestGetLabel,
+    playtestInstalled,
+    playtestLatest,
+    playtestLook,
+    playtestLookAgain,
+    playtestLookNote,
+    playtestLooking,
+    playtestMissing,
+    playtestMissingCount,
+    playtestNotTested,
+    playtestPassed,
+    playtestScreen,
+    playtestScreenNote,
+    playtestSection,
     policyAsksFirst,
     policyCareBound,
     policyHelper,
@@ -370017,6 +371102,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planStepClosed": [],
     "planStepCommand": [],
     "planStepYou": [],
+    "playtestAllowed": [],
+    "playtestAskAct": [],
+    "playtestAskAgain": [],
+    "playtestAskAgainLabel": ["game"],
+    "playtestAskAlways": [],
+    "playtestAskTitle": ["game"],
+    "playtestAskWhat": [],
+    "playtestAskWhatText": [],
+    "playtestAskWork": [],
+    "playtestAskWorkText": [],
+    "playtestChooseFolder": [],
+    "playtestChooseLabel": ["engine"],
+    "playtestCouldNotTell": [],
+    "playtestError": [],
+    "playtestFailed": [],
+    "playtestGet": [],
+    "playtestGetLabel": ["engine"],
+    "playtestInstalled": [],
+    "playtestLatest": [],
+    "playtestLook": [],
+    "playtestLookAgain": [],
+    "playtestLookNote": [],
+    "playtestLooking": [],
+    "playtestMissing": [],
+    "playtestMissingCount": ["count"],
+    "playtestNotTested": [],
+    "playtestPassed": [],
+    "playtestScreen": [],
+    "playtestScreenNote": [],
+    "playtestSection": [],
     "policyAsksFirst": [],
     "policyCareBound": [],
     "policyHelper": [],
