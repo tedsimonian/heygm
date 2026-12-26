@@ -13,7 +13,7 @@ const jobs = {
   method: "GET",
   url: "/repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
   owner: "tedsimonian",
-  repo: "heygm-apps",
+  repo: "heygm",
   run_id: 47237761277,
   filter: "latest",
   per_page: 100,
@@ -134,7 +134,7 @@ describe("a release step's GitHub reads wait out GitHub not answering", () => {
       method: "POST",
       url: "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
       owner: "tedsimonian",
-      repo: "heygm-apps",
+      repo: "heygm",
       workflow_id: "release.yml",
       ref: "main",
     });

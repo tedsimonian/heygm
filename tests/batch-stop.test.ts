@@ -692,7 +692,7 @@ describe("batch-checks.yml stops at a failed code check", () => {
         },
         paginate: async () => watchedAt(run1790, "2026-11-19T05:40:00Z"),
       },
-      { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: 1 },
+      { repo: { owner: "tedsimonian", repo: "heygm" }, runId: 1 },
       {
         setOutput: (name: string, value: string) => {
           steps[name] = value;

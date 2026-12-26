@@ -9,7 +9,7 @@
     "head_sha": "6bdb729dca2d697f384ec110f6ff61db1768810d",
     "id": 46892538067,
     "name": "Alpha from main run 107",
-    "path": ".github/workflows/release.yml",
+    "path": ".github/upstream-workflows/release.yml",
     "repository": {
       "full_name": "tedsimonian/heygm"
     },

@@ -51,7 +51,7 @@ import { OUTSIDE_RUN, OWN_RUN } from "./helpers/intakeArtifacts";
 
 const CREWMATE = readMethodTemplates().crewmateLine;
 const STRATEGY = join(process.cwd(), "STRATEGY.md");
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const FILED = Date.parse("2026-12-20T10:00:00Z");

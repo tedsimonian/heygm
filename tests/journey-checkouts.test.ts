@@ -14,7 +14,7 @@ describe("narrow journey checkouts", () => {
   // The accepted velocity review keeps the source, main, batches, release tags and named base, not other branches.
   it("checks out the requested version with only the refs the journey job reads", () => {
     const dir = scratchDir("heygm-journey-refs-");
-    const repo = join(dir, "heygm-apps");
+    const repo = join(dir, "heygm");
     const env = {
       ...hostEnv(),
       GIT_CONFIG_GLOBAL: "/dev/null",
@@ -127,7 +127,7 @@ describe("narrow journey checkouts", () => {
           ...stepEnv,
           GITHUB_WORKSPACE: workspace,
           GITHUB_SERVER_URL: `file://${dir}`,
-          GITHUB_REPOSITORY: "heygm-apps",
+          GITHUB_REPOSITORY: "heygm",
         },
         encoding: "utf8",
       });

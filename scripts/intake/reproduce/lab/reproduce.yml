@@ -26,7 +26,7 @@ on:
         type: string
         default: ""
       scripts:
-        description: The version of heygm-apps whose scripts run; empty is main
+        description: The version of heygm whose scripts run; empty is main
         type: string
         default: ""
 

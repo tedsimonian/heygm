@@ -158,11 +158,11 @@ describe(".github/actions/electron-download", () => {
    */
   const RUNNERS = {
     "GitHub's Mac": {
-      workspace: "Users/runner/work/heygm-apps/heygm-apps",
+      workspace: "Users/runner/work/heygm/heygm",
       temp: "Users/runner/work/_temp",
     },
     "a virtual Mac": {
-      workspace: "Users/admin/actions-runner/_work/heygm-apps/heygm-apps",
+      workspace: "Users/admin/actions-runner/_work/heygm/heygm",
       temp: "Users/admin/actions-runner/_work/_temp",
     },
   } as const;

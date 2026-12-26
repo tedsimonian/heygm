@@ -642,7 +642,7 @@ describe("main's sort waiting out GitHub not answering", () => {
     const context = {
       eventName: "push",
       sha: "d20501875f7fe1b4f3439e20e1453fae4cd3a74c",
-      repo: { owner: "tedsimonian", repo: "heygm-apps" },
+      repo: { owner: "tedsimonian", repo: "heygm" },
     };
     const run = githubScript(script, ["require", "github", "context", "core", "process"])(
       createRequire(import.meta.url),
@@ -758,7 +758,7 @@ describe("main's check of a push a batch partly covered", () => {
     const context = {
       eventName: "push",
       sha: batch.main.sha,
-      repo: { owner: "tedsimonian", repo: "heygm-apps" },
+      repo: { owner: "tedsimonian", repo: "heygm" },
     };
     await githubScript(script, ["require", "github", "context", "core", "process"])(
       createRequire(import.meta.url),

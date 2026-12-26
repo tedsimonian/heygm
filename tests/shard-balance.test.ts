@@ -72,7 +72,7 @@ describe("timingsFromReports", () => {
   // check's own checkout alike; the record names it from this repository's
   // root, and drops a file the repository no longer has.
   it("names a downloaded report's files from the repository root", () => {
-    const checkout = "/home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate";
+    const checkout = "/home/runner/work/heygm/heygm/Application Support/firstmate";
     const result = timingsFromReports([
       {
         testResults: [

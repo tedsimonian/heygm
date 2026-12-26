@@ -117,7 +117,7 @@ export type AssetRules = z.infer<typeof assetRulesSchema>;
 
 export const STARTING_RULES: AssetRules = { max_picture_px: 4096, max_triangles: 100_000 };
 
-/** The sound style page a new asset folder starts with, for the person and the Director to fill in. */
+/** The sound style page a new asset folder starts with, for the person and the GM to fill in. */
 // i18n-exempt: a file of the game's own, whose language the project chooses
 export const SOUND_STYLE_START = `# Sound style
 
