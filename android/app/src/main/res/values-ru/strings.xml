@@ -1247,6 +1247,7 @@
     <string name="cardHeadingWhatChanged">Что изменилось</string>
     <string name="cardHeadingWhy">Зачем</string>
     <string name="cardIntegrationAskAccount">Выполнен вход как %1$s.</string>
+    <string name="cardIntegrationAskPaid">Это может потратить ваши кредиты %1$s или стоить денег, поэтому спрашивает каждый раз.</string>
     <string name="cardKnowledgeConceptRef">Понятие %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Вывод %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Отозвано</string>
@@ -3543,6 +3544,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM использует ваш вход в %1$s для ваших проектов там.</string>
     <string name="integrationsForgeSignInUseResult">Токен, который хранится только в памяти HeyGM</string>
     <string name="integrationsForgeSignedIn">Вход в %1$s выполнен.</string>
+    <string name="integrationsGameBlender">Нужны Blender 5.1 или новее с дополнением MCP от Blender Lab и программа uv. Укажите папку mcp из вашей копии сервера вместо &lt;mcp folder&gt;. Он может выполнять код в Blender, поэтому работайте с копией файла.</string>
+    <string name="integrationsGameElevenLabs">Нужна программа uv. Созданные звуки сохраняются на рабочем столе, если задача не указывает другую папку.</string>
+    <string name="integrationsGameGodot">Нужны Godot 4.7 или новее, программа uv и дополнение Godot AI 4.6.4, включённое в вашем проекте. Откройте проект, затем подключите.</string>
+    <string name="integrationsGameUnity">Нужны Unity 6 или новее, Unity CLI и пакет Pipeline в вашем проекте. Укажите папку проекта вместо &lt;project folder&gt;.</string>
+    <string name="integrationsGameUnreal">Нужен Unreal Engine 5.8 или новее с включённым плагином Unreal MCP. Откройте проект, запустите его сервер MCP, затем подключите.</string>
     <string name="integrationsGoogleAccountGone">Этот аккаунт Google больше не подключён.</string>
     <string name="integrationsGoogleAccountTaken">%1$s уже подключён. На странице Google выберите аккаунт, который хотите добавить.</string>
     <string name="integrationsGoogleAgentOn">Теперь Google принимает ваш клиент.</string>
@@ -3642,11 +3648,19 @@
     <string name="integrationsMcpGrantUpdateView">Обновите приложение, в котором открыты Настройки, прежде чем одобрять локальную команду MCP.</string>
     <string name="integrationsMcpHeld">Остановлен вашей организацией</string>
     <string name="integrationsMcpHeldDetail">Политика вашей организации разрешает обращаться к MCP-серверу на этом компьютере только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, поэтому этот сервер не запускается. Удалите его или добавьте заново по такому адресу.</string>
+    <string name="integrationsMcpKey">Ключ</string>
     <string name="integrationsMcpKeyGoneRemove">Нужный ему ключ больше не хранится в Секретах. Удалите %1$s и добавьте снова вместе с ключами.</string>
     <string name="integrationsMcpKeyGoneSignIn">Нужный ему ключ больше не хранится в Секретах. Войдите в %1$s снова.</string>
+    <string name="integrationsMcpKeyHint">Скопируйте его из своего аккаунта на сайте %1$s. HeyGM хранит его в Секретах и использует только для %1$s.</string>
     <string name="integrationsMcpKeyLocked">Секреты заблокированы. Разблокируйте их в Настройки → Секреты.</string>
+    <string name="integrationsMcpKeyNoSecrets">Ключ для %1$s хранится в Секретах, которых нет на этом компьютере, поэтому подключиться здесь нельзя.</string>
     <string name="integrationsMcpKeyNotReady">HeyGM ещё не закончил запуск. Попробуйте снова.</string>
+    <string name="integrationsMcpKeyOperation">Отправить один запрос в %1$s с вашим ключом</string>
+    <string name="integrationsMcpKeyReason">%1$s отвечает на вызов инструмента</string>
+    <string name="integrationsMcpKeyRefused">%1$s не принимает этот ключ. Скопируйте его из своего аккаунта ещё раз и повторите попытку.</string>
+    <string name="integrationsMcpKeyResult">Ответ %1$s</string>
     <string name="integrationsMcpKeyUnreadable">Сейчас не удалось прочитать Секреты. Попробуйте снова, а если это повторяется, откройте Настройки → Секреты.</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM не смог прочитать, какой ключ использует каждый сервер, поэтому ничего не изменил.</string>
     <string name="integrationsMcpLoopbackRule">Политика вашей организации разрешает обращаться к MCP-серверу на этом компьютере только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.</string>
     <string name="integrationsMcpLoopbackSignIn">Вход для сервера по адресу %1$s находится на этом компьютере, а политика вашей организации разрешает обращаться к нему только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.</string>
     <string name="integrationsMcpNameTooLong">Название может содержать не более %1$s символов.</string>
@@ -9053,8 +9067,10 @@
     <string name="settingsIntegrationsFind">Найти действие</string>
     <string name="settingsIntegrationsFindNone">Ни одно действие не подходит.</string>
     <string name="settingsIntegrationsFindPlaceholder">Название или слова</string>
+    <string name="settingsIntegrationsGameTools">Инструменты для игр</string>
     <string name="settingsIntegrationsGroupAddedLater">Добавленные позже: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке</string>
+    <string name="settingsIntegrationsGroupAllPaid">Платные действия всегда спрашивают вас</string>
     <string name="settingsIntegrationsGroupChanges">Изменения</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s разрушительное сохраняет своё правило</item>
@@ -9065,6 +9081,7 @@
     <string name="settingsIntegrationsGroupMixed">Смешанно: разрешено %1$s из %2$s</string>
     <string name="settingsIntegrationsGroupNoneOn">Включите действие, чтобы изменить одобрение этой группы</string>
     <string name="settingsIntegrationsGroupNote">Задаёт каждое действие этой группы, кроме разрушительных</string>
+    <string name="settingsIntegrationsGroupNotePaid">Задаёт каждое действие этой группы, кроме разрушительных и платных</string>
     <string name="settingsIntegrationsGroupNoteSends">Отправка доходит до других людей, поэтому это ставит всем «Спрашивает вас»; разрешите одно в его собственной строке</string>
     <string name="settingsIntegrationsGroupReads">Чтение</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -9081,6 +9098,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">Оставить ждать и удалить</string>
     <string name="settingsIntegrationsMcpAdd">Сервер MCP</string>
     <string name="settingsIntegrationsMoveProjects">Перенести на аккаунт %1$s и удалить</string>
+    <string name="settingsIntegrationsPaid">Тратит кредиты</string>
+    <string name="settingsIntegrationsPaidNote">Это может стоить денег, поэтому всегда спрашивает вас</string>
     <string name="settingsIntegrationsPauseDetail">Никто не обращается к ней, пока вы её не возобновите</string>
     <string name="settingsIntegrationsPaused">на паузе</string>
     <string name="settingsIntegrationsPlace">Всегда разрешено здесь</string>

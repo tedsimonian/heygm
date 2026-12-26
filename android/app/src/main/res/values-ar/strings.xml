@@ -1355,6 +1355,7 @@
     <string name="cardHeadingWhatChanged">ما الذي تغيّر</string>
     <string name="cardHeadingWhy">السبب</string>
     <string name="cardIntegrationAskAccount">تم تسجيل الدخول باسم %1$s.</string>
+    <string name="cardIntegrationAskPaid">قد يستخدم هذا اعتماداتك في %1$s أو يكلّفك مالًا، لذا يسألك في كل مرة.</string>
     <string name="cardKnowledgeConceptRef">مفهوم %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">نتيجة %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">مُستبعَد</string>
@@ -3751,6 +3752,11 @@
     <string name="integrationsForgeSignInUseReason">يستخدم HeyGM تسجيل دخولك إلى %1$s لمشاريعك هناك.</string>
     <string name="integrationsForgeSignInUseResult">رمز يبقى في ذاكرة HeyGM فقط</string>
     <string name="integrationsForgeSignedIn">تم تسجيل الدخول إلى %1$s.</string>
+    <string name="integrationsGameBlender">يحتاج إلى Blender 5.1 أو أحدث مع إضافة MCP من Blender Lab، وبرنامج uv. ضع مجلد mcp من نسختك من خادمها مكان &lt;mcp folder&gt;. يمكنه تشغيل تعليمات برمجية في Blender، لذا اعمل على نسخة من ملفك.</string>
+    <string name="integrationsGameElevenLabs">يحتاج إلى برنامج uv. تُحفظ الأصوات التي ينشئها على سطح المكتب ما لم تحدد المهمة مجلدًا آخر.</string>
+    <string name="integrationsGameGodot">يحتاج إلى Godot 4.7 أو أحدث، وبرنامج uv، وإضافة Godot AI 4.6.4 مشغّلة في مشروعك. افتح مشروعك، ثم اتصل.</string>
+    <string name="integrationsGameUnity">يحتاج إلى Unity 6 أو أحدث، وUnity CLI، وحزمة Pipeline في مشروعك. ضع مجلد مشروعك مكان &lt;project folder&gt;.</string>
+    <string name="integrationsGameUnreal">يحتاج إلى Unreal Engine 5.8 أو أحدث مع تشغيل إضافة Unreal MCP. افتح مشروعك وشغّل خادم MCP فيه، ثم اتصل.</string>
     <string name="integrationsGoogleAccountGone">لم يعد حساب Google هذا متصلًا.</string>
     <string name="integrationsGoogleAccountTaken">%1$s متصل بالفعل. في صفحة Google، اختر الحساب الذي تريد إضافته.</string>
     <string name="integrationsGoogleAgentOn">صارت Google تقبل عميلك.</string>
@@ -3858,11 +3864,19 @@
     <string name="integrationsMcpGrantUpdateView">حدّث التطبيق الذي يعرض الإعدادات قبل منح الموافقة على أمر MCP محلي.</string>
     <string name="integrationsMcpHeld">أوقفته مؤسستك</string>
     <string name="integrationsMcpHeldDetail">لا تصل سياسة مؤسستك إلى خادم MCP على هذا الحاسوب إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535، لذا لا يبدأ هذا الخادم. أزله، أو أضفه من جديد بعنوان كهذا.</string>
+    <string name="integrationsMcpKey">المفتاح</string>
     <string name="integrationsMcpKeyGoneRemove">لم يعد مفتاح يحتاجه محفوظًا في الأسرار. أزل %1$s وأضفه مرة أخرى مع مفاتيحه.</string>
     <string name="integrationsMcpKeyGoneSignIn">لم يعد مفتاح يحتاجه محفوظًا في الأسرار. سجّل الدخول إلى %1$s مرة أخرى.</string>
+    <string name="integrationsMcpKeyHint">انسخه من حسابك على موقع %1$s. يحفظه HeyGM في الأسرار ولا يستخدمه إلا مع %1$s.</string>
     <string name="integrationsMcpKeyLocked">الأسرار مقفلة. افتح قفلها من الإعدادات ← الأسرار.</string>
+    <string name="integrationsMcpKeyNoSecrets">يُحفظ مفتاح %1$s في الأسرار، وهي غير متاحة على هذا الكمبيوتر، لذا لا يمكنه الاتصال هنا.</string>
     <string name="integrationsMcpKeyNotReady">لم يكن HeyGM قد أنهى بدء التشغيل. حاول مرة أخرى.</string>
+    <string name="integrationsMcpKeyOperation">إرسال طلب واحد إلى %1$s بمفتاحك</string>
+    <string name="integrationsMcpKeyReason">يجيب %1$s عن استدعاء أداة</string>
+    <string name="integrationsMcpKeyRefused">لم يقبل %1$s هذا المفتاح. انسخه من جديد من حسابك هناك، ثم أعد المحاولة.</string>
+    <string name="integrationsMcpKeyResult">إجابة %1$s</string>
     <string name="integrationsMcpKeyUnreadable">تعذّرت قراءة الأسرار الآن. حاول مرة أخرى، وإذا تكرر ذلك فافتح الإعدادات ← الأسرار.</string>
+    <string name="integrationsMcpKeysUnreadable">تعذّر على HeyGM قراءة المفتاح الذي يستخدمه كل خادم، لذا لم يغيّر شيئًا.</string>
     <string name="integrationsMcpLoopbackRule">لا تصل سياسة مؤسستك إلى خادم MCP على هذا الحاسوب إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535 مكتوب في العنوان.</string>
     <string name="integrationsMcpLoopbackSignIn">تسجيل دخول الخادم في %1$s موجود على هذا الحاسوب، ولا تصل إليه سياسة مؤسستك إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535 مكتوب في العنوان.</string>
     <string name="integrationsMcpNameTooLong">يمكن أن يصل طول الاسم إلى %1$s حرفًا على الأكثر.</string>
@@ -9609,8 +9623,10 @@
     <string name="settingsIntegrationsFind">ابحث عن إجراء</string>
     <string name="settingsIntegrationsFindNone">لا يطابق أي إجراء.</string>
     <string name="settingsIntegrationsFindPlaceholder">اسم أو كلمات</string>
+    <string name="settingsIntegrationsGameTools">أدوات الألعاب</string>
     <string name="settingsIntegrationsGroupAddedLater">ما يُضاف لاحقًا: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص</string>
+    <string name="settingsIntegrationsGroupAllPaid">الإجراءات المدفوعة تسألك دائمًا</string>
     <string name="settingsIntegrationsGroupChanges">التغييرات</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="zero">لا إجراء مدمّر</item>
@@ -9623,6 +9639,7 @@
     <string name="settingsIntegrationsGroupMixed">مختلط: %1$s من %2$s مسموح</string>
     <string name="settingsIntegrationsGroupNoneOn">شغّل إجراءً لتغيير موافقة هذه المجموعة</string>
     <string name="settingsIntegrationsGroupNote">يضبط كل إجراء في هذه المجموعة، عدا الإجراءات المدمّرة</string>
+    <string name="settingsIntegrationsGroupNotePaid">يضبط كل إجراء في هذه المجموعة، عدا الإجراءات المدمّرة والمدفوعة</string>
     <string name="settingsIntegrationsGroupNoteSends">الإرسال يصل إلى أشخاص آخرين، لذا يضبطها هذا كلها على «يسألك»؛ اسمح بواحد في سطره الخاص</string>
     <string name="settingsIntegrationsGroupReads">القراءة</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -9641,6 +9658,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">تركها في الانتظار والإزالة</string>
     <string name="settingsIntegrationsMcpAdd">خادم MCP</string>
     <string name="settingsIntegrationsMoveProjects">نقلها إلى %1$s والإزالة</string>
+    <string name="settingsIntegrationsPaid">يستهلك الاعتمادات</string>
+    <string name="settingsIntegrationsPaidNote">قد يكلّفك هذا مالًا، لذا يسألك دائمًا</string>
     <string name="settingsIntegrationsPauseDetail">لا يصل إليه أحد حتى تستأنفه</string>
     <string name="settingsIntegrationsPaused">متوقف مؤقتًا</string>
     <string name="settingsIntegrationsPlace">مسموح دائمًا هنا</string>

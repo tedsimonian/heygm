@@ -973,6 +973,7 @@ cardHeadingBefore
 cardHeadingWhatChanged		
 cardHeadingWhy		
 cardIntegrationAskAccount	account	
+cardIntegrationAskPaid	place	
 cardKnowledgeConceptRef	id,title	
 cardKnowledgeFindingRef	id,title	
 cardKnowledgeRetired		
@@ -3019,6 +3020,11 @@ integrationsForgeSignInUseLabel	name
 integrationsForgeSignInUseReason	name	
 integrationsForgeSignInUseResult		
 integrationsForgeSignedIn	name	
+integrationsGameBlender		
+integrationsGameElevenLabs		
+integrationsGameGodot		
+integrationsGameUnity		
+integrationsGameUnreal		
 integrationsGoogleAccountGone		
 integrationsGoogleAccountTaken	account	
 integrationsGoogleAgentOn		
@@ -3098,11 +3104,19 @@ integrationsMcpGrantStale
 integrationsMcpGrantUpdateView		
 integrationsMcpHeld		
 integrationsMcpHeldDetail		
+integrationsMcpKey		
 integrationsMcpKeyGoneRemove	name	
 integrationsMcpKeyGoneSignIn	name	
+integrationsMcpKeyHint	name	
 integrationsMcpKeyLocked		
+integrationsMcpKeyNoSecrets	name	
 integrationsMcpKeyNotReady		
+integrationsMcpKeyOperation	name	
+integrationsMcpKeyReason	name	
+integrationsMcpKeyRefused	name	
+integrationsMcpKeyResult	name	
 integrationsMcpKeyUnreadable		
+integrationsMcpKeysUnreadable		
 integrationsMcpLoopbackRule		
 integrationsMcpLoopbackSignIn	host	
 integrationsMcpNameTooLong	max	
@@ -7659,13 +7673,16 @@ settingsIntegrationsDirectionYesesNote
 settingsIntegrationsFind		
 settingsIntegrationsFindNone		
 settingsIntegrationsFindPlaceholder		
+settingsIntegrationsGameTools		
 settingsIntegrationsGroupAddedLater	rule	
 settingsIntegrationsGroupAllDestructive		
+settingsIntegrationsGroupAllPaid		
 settingsIntegrationsGroupChanges		
 settingsIntegrationsGroupDestructive	count	count
 settingsIntegrationsGroupMixed	allowed,count	
 settingsIntegrationsGroupNoneOn		
 settingsIntegrationsGroupNote		
+settingsIntegrationsGroupNotePaid		
 settingsIntegrationsGroupNoteSends		
 settingsIntegrationsGroupReads		
 settingsIntegrationsGroupRuleLabel	group,rule	
@@ -7677,6 +7694,8 @@ settingsIntegrationsKeepAccount
 settingsIntegrationsLeaveProjectsWaiting		
 settingsIntegrationsMcpAdd		
 settingsIntegrationsMoveProjects	account	
+settingsIntegrationsPaid		
+settingsIntegrationsPaidNote		
 settingsIntegrationsPauseDetail		
 settingsIntegrationsPaused		
 settingsIntegrationsPlace		

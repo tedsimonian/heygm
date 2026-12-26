@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "game-tool-connectors",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Connect your game tools",
+      "body": "Settings → Integrations has a button for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. You use your own installed programs and your own accounts. An action that may cost credits, such as making a 3D model or a voice line, asks you first every time and says it may cost money.",
+      "picture": {
+        "dark": "game-tool-connectors-dark.webp",
+        "light": "game-tool-connectors-light.webp",
+        "alt": "The Game tools row in Settings → Integrations with eight buttons, and the PixelLab form open with its Key field and a Connect button"
+      },
+      "noDocsSite": "docs-site/ is the original project's site, which this fork does not publish.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

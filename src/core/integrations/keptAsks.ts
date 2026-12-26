@@ -162,6 +162,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     label: spec.label,
     description: spec.description,
     effect: spec.effect,
+    ...(spec.paid ? { paid: true as const } : {}),
     signature: call.signature,
     ...(call.reason !== undefined ? { reason: call.reason } : {}),
     ...(call.standing !== undefined ? { standing: call.standing } : {}),
