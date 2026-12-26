@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   installClaudePlugin,
   linkOutsidePlugin,
@@ -25,6 +25,25 @@ import {
   personalSetFiles,
 } from "../session/personalSet";
 import { PersonalCopy, type PersonalKeep } from "./personalCopy";
+
+/** The folder links removed as links, and `rmSync` refusing one as it does a junction on Windows. */
+const removed = vi.hoisted(() => ({ unlinked: [] as string[] }));
+vi.mock("node:fs", async (importOriginal) => {
+  const real = await importOriginal<typeof import("node:fs")>();
+  const rmSync: typeof real.rmSync = (path, options) => {
+    if (process.platform === "win32" && !options?.recursive && real.existsSync(path))
+      if (real.statSync(path).isDirectory())
+        throw Object.assign(new Error(`Path is a directory: ${path}`), {
+          code: "ERR_FS_EISDIR",
+        });
+    real.rmSync(path, options);
+  };
+  const unlinkSync: typeof real.unlinkSync = (path) => {
+    real.unlinkSync(path);
+    removed.unlinked.push(String(path));
+  };
+  return { ...real, rmSync, unlinkSync, default: { ...real, rmSync, unlinkSync } };
+});
 
 /**
  * The home's set as a computer that runs work keeps it
@@ -81,6 +100,24 @@ describe("the personal set a computer keeps", () => {
     expect(readdirSync(dir).sort()).toEqual(
       ["current", `v-${second.version}`, `v-${second.version}.json`].sort(),
     );
+  });
+
+  // Removing a folder's junction as a file fails on Windows, so the first set stayed for good.
+  it("replaces the version before it on Windows, where the current folder is a junction", () => {
+    const platform = vi.spyOn(process, "platform", "get").mockReturnValue("win32");
+    try {
+      const dir = scratchDir("heygm-personal-junction-");
+      const copy = new PersonalCopy(dir);
+      copy.keep(set(skill("Rule one.\n")));
+      expect(removed.unlinked).toEqual([]);
+      const second = set(skill("Rule two.\n"), 2);
+      copy.keep(second);
+      expect(removed.unlinked).toEqual([copy.root()]);
+      expect(copy.held()?.version).toBe(second.version);
+      expect(readFileSync(join(copy.root(), "AGENTS.md"), "utf8")).toBe("Rule two.\n");
+    } finally {
+      platform.mockRestore();
+    }
   });
 
   it("refuses a set whose files do not have the fingerprint the home named, and keeps the one before", () => {

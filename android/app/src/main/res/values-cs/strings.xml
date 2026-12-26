@@ -3075,6 +3075,7 @@
         <item quantity="other">%3$s: zkontrolovány štítky u %1$s úkolů; nezkontrolováno kvůli chybějící odpovědi: %2$s.</item>
     </plurals>
     <string name="feedUndelivered">Zpráva nedoručena: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Záznam úkolů nezná žádnou z pracovních kopií na tomto počítači, takže možná není tím, ke kterému patří. Všechny zůstaly zachovány a žádná větev nebyla smazána: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Čtenář nebezpečných dat podal hlášení; jeho znění je v záznamu úkolu.</string>
     <string name="feedUpdated">Aktualizováno: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s znovu kdykoli přijímá práci, kterou mu aplikace sama posílá</string>
@@ -3468,9 +3469,9 @@
     <string name="integrationsAskAddOrChange">Přidat nebo změnit %1$s</string>
     <string name="integrationsAskAlways">Vždy povolit</string>
     <string name="integrationsAskAlwaysHere">Vždy povolit tady</string>
-    <string name="integrationsAskAlwaysHereLine">Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení</string>
-    <string name="integrationsAskAlwaysLine">Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, z jakéhokoli úkolu, dokud to neodeberete v Nastavení</string>
+    <string name="integrationsAskAlwaysHereLine">Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá</string>
+    <string name="integrationsAskAlwaysLine">Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá</string>
     <string name="integrationsAskChangeProject">Změnit vlastní nastavení projektu</string>
     <string name="integrationsAskChangeTitle">Povolit změnu ve službě %1$s?</string>
     <string name="integrationsAskDeny">Teď ne</string>
@@ -3495,7 +3496,7 @@
     <string name="integrationsAskTaskRemovals">Jakékoli odebrání v tomto projektu</string>
     <string name="integrationsAskTaskWhole">Každé použití této akce</string>
     <string name="integrationsAskWhole">Celý požadavek</string>
-    <string name="integrationsAsksAlwaysHereLine">Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.</string>
+    <string name="integrationsAsksAlwaysHereLine">Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá.</string>
     <string name="integrationsClientFileNotTaken">%1$s v této verzi aplikace HeyGM nepřijímá soubor klienta.</string>
     <string name="integrationsConfirmKeeps">Volbu „Vždy“ si pamatuje %1$s, ne aplikace HeyGM.</string>
     <string name="integrationsConfirmNotNow">Teď ne</string>
@@ -4280,6 +4281,7 @@
     <string name="mergeStartHoldUnread">Model pro rozhodování nemá z vaší zásady %1$s jasné hodnocení rizik, takže se vás toto sloučení zeptá.</string>
     <string name="mergeStartSet">Nastavil váš první důstojník na začátku podle vaší zásady %1$s.</string>
     <string name="mergeStartSetItem">Nastavil váš první důstojník na začátku podle bodu %2$s vaší zásady %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.</string>
     <string name="mergeWaitsForReview">Toto sloučení čeká na vaše odpovědi k posouzení:</string>
     <string name="mergedAt">Sloučeno v %1$s</string>
     <string name="mergedChangeNewerOn">Sloučeno %1$s ve službě %2$s, včetně pushe provedeného po schválené verzi</string>

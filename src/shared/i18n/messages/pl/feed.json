@@ -285,6 +285,7 @@
     "other": "{project}: sprawdzono {count} zadania pod kątem etykiet; bez odpowiedzi i nadal niesprawdzone: {missed}."
   },
   "feedUndelivered": "Wiadomość niedostarczona: {why}",
+  "feedUnknownWorkingCopiesKept": "Rejestr zadań nie zna żadnej z kopii roboczych na tym komputerze, więc może nie być rejestrem, do którego należą. Wszystkie zostały zachowane i nie usunięto żadnej gałęzi: {names}",
   "feedUnsafeDataReaderReported": "Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.",
   "feedUpdated": "Zaktualizowano: {text}",
   "feedWorkHoursCleared": "{who}{computer} znów przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła",

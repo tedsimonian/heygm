@@ -8,6 +8,7 @@ import {
   renameSync,
   rmSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join, posix } from "node:path";
@@ -178,7 +179,12 @@ export class PersonalCopy {
       // the link before it goes first (`folderLinkType`).
       if (folderLinkType() === "junction") {
         symlinkSync(join(this.dir, name), link, "junction");
-        rmSync(this.root(), { force: true });
+        // Unlinked, never `rmSync`, which reads through the junction and refuses it as a folder.
+        try {
+          unlinkSync(this.root());
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        }
       } else symlinkSync(name, link);
       renameSync(link, this.root());
       this.prune(name);

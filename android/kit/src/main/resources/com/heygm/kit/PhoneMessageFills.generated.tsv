@@ -2556,6 +2556,7 @@ feedStopped
 feedTagCheckFinished	count,project	count
 feedTagCheckFinishedMissed	count,missed,project	count
 feedUndelivered	why	
+feedUnknownWorkingCopiesKept	names	
 feedUnsafeDataReaderReported		
 feedUpdated	text	
 feedWorkHoursCleared	computer,who	
@@ -3646,6 +3647,7 @@ mergeStartHoldRisk	id
 mergeStartHoldUnread	id	
 mergeStartSet	id	
 mergeStartSetItem	id,item	
+mergeUnsureAsks		
 mergeWaitsForReview		
 mergedAt	at	
 mergedChangeNewerOn	change,place	

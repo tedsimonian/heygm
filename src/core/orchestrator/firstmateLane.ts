@@ -159,7 +159,8 @@ export class FirstmateLane {
         (row.facts?.kind === "captain-start" && row.facts.move === "start") ||
         (row.facts?.kind === "firstmate-task-handed" && row.facts.by === "captain"),
     );
-    if (waited < this.coalesceMs && !waiting) {
+    // A row saved while this computer's clock was ahead seems to come later than now: it has waited enough.
+    if (waited >= 0 && waited < this.coalesceMs && !waiting) {
       this.scheduleCoalesceDrain(this.coalesceMs - waited);
       return;
     }

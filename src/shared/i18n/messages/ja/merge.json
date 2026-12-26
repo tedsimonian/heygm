@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "判断モデルが指示 {id} のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。",
   "mergeStartSet": "このタスクの開始時に、指示 {id} に基づいて一等航海士が設定しました。",
   "mergeStartSetItem": "このタスクの開始時に、指示 {id} の項目 {item} に基づいて一等航海士が設定しました。",
+  "mergeUnsureAsks": "このマージが許可されているか HeyGM には判断できなかったため、あなたに確認します。",
   "mergeWaitsForReview": "このマージは、レビューへのあなたの回答を待っています："
 }

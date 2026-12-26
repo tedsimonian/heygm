@@ -6,6 +6,7 @@ import {
   existsSync,
   mkdirSync,
   type PathLike,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -480,12 +481,15 @@ describe("keeping a copy on other computers", () => {
     s.start();
     s.name("one", true);
     await until(() => state("one")?.state === "in-sync", "in sync");
-    chmodSync(join(stagingDir, "log"), 0o500);
+    // The folder this run's copies are in.
+    const [run] = readdirSync(stagingDir);
+    const log = join(stagingDir, run ?? "", "log");
+    chmodSync(log, 0o500);
     try {
       seedTask(at.tasks, { id: "unkept", title: "Unkept", status: "queued" });
       s.flush();
     } finally {
-      chmodSync(join(stagingDir, "log"), 0o700);
+      chmodSync(log, 0o700);
     }
     seedTask(at.tasks, { id: "kept", title: "Kept", status: "queued" });
     s.flush();

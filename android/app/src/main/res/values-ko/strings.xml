@@ -2766,6 +2766,7 @@
         <item quantity="other">%3$s: 작업 %1$s개의 태그를 확인했습니다. %2$s개는 답을 받지 못해 확인되지 않은 채로 남았습니다.</item>
     </plurals>
     <string name="feedUndelivered">메시지 전달 안 됨: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">작업 기록에 이 컴퓨터의 작업 사본이 하나도 없어, 다른 기록에 속한 사본일 수 있습니다. 모두 그대로 두었고 분기도 삭제하지 않았습니다: %1$s</string>
     <string name="feedUnsafeDataReaderReported">안전하지 않은 데이터 읽기 작업이 보고했습니다. 그 내용은 기록에 있습니다.</string>
     <string name="feedUpdated">업데이트: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s이(가) 앱이 알아서 보내는 작업을 다시 언제든 맡아요</string>
@@ -3156,9 +3157,9 @@
     <string name="integrationsAskAddOrChange">%1$s 추가 또는 변경</string>
     <string name="integrationsAskAlways">항상 허용</string>
     <string name="integrationsAskAlwaysHere">여기서 항상 허용</string>
-    <string name="integrationsAskAlwaysHereLine">같은 범위를, 어느 작업에서든, 설정에서 제거할 때까지</string>
-    <string name="integrationsAskAlwaysLine">이 작업의 모든 사용. 어느 작업에서든, 설정에서 제거할 때까지</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s. 어느 작업에서든, 설정에서 제거할 때까지</string>
+    <string name="integrationsAskAlwaysHereLine">같은 범위를, 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다</string>
+    <string name="integrationsAskAlwaysLine">이 작업의 모든 사용. 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s. 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다</string>
     <string name="integrationsAskChangeProject">프로젝트 자체의 설정 변경</string>
     <string name="integrationsAskChangeTitle">%1$s에서 변경을 허용할까요?</string>
     <string name="integrationsAskDeny">나중에</string>
@@ -3183,7 +3184,7 @@
     <string name="integrationsAskTaskRemovals">이 프로젝트의 모든 삭제</string>
     <string name="integrationsAskTaskWhole">이 작업의 모든 사용</string>
     <string name="integrationsAskWhole">요청 전체</string>
-    <string name="integrationsAsksAlwaysHereLine">같은 내용에 더해, 이 같은 위치에 대한 이후 호출은 설정에서 제거할 때까지 어느 작업에서든 묻지 않고 실행됩니다.</string>
+    <string name="integrationsAsksAlwaysHereLine">같은 내용에 더해, 이 같은 위치에 대한 이후 호출은 설정에서 제거할 때까지 어느 작업에서든 묻지 않고 실행됩니다. 답변만 하는 작업은 변경하기 전에 계속 묻습니다.</string>
     <string name="integrationsClientFileNotTaken">이 버전의 HeyGM에서는 %1$s이(가) 클라이언트 파일을 받지 않습니다.</string>
     <string name="integrationsConfirmKeeps">‘항상’ 선택은 HeyGM가 아니라 %1$s에서 보관해요.</string>
     <string name="integrationsConfirmNotNow">나중에</string>
@@ -3902,6 +3903,7 @@
     <string name="mergeStartHoldUnread">결정 모델이 지침 %1$s의 위험도 기준을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.</string>
     <string name="mergeStartSet">이 작업이 시작될 때 지침 %1$s에 따라 일등항해사가 정했어요.</string>
     <string name="mergeStartSetItem">이 작업이 시작될 때 지침 %1$s의 %2$s번 항목에 따라 일등항해사가 정했어요.</string>
+    <string name="mergeUnsureAsks">HeyGM이 이 병합이 허용되었는지 판단하지 못해 직접 확인을 요청합니다.</string>
     <string name="mergeWaitsForReview">이 병합은 검토에 대한 답을 기다려요:</string>
     <string name="mergedAt">%1$s에 병합됨</string>
     <string name="mergedChangeNewerOn">%2$s에서 %1$s 병합됨, 승인된 버전 이후의 푸시가 포함됨</string>

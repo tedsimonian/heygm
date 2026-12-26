@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "决策模型对你的指示 {id} 没有明确的风险解读，因此此次合并需要询问你。",
   "mergeStartSet": "由你的大副在此任务开始时依据你的指示 {id} 设置。",
   "mergeStartSetItem": "由你的大副在此任务开始时依据你的指示 {id} 第 {item} 项设置。",
+  "mergeUnsureAsks": "HeyGM 无法判断你是否允许了此次合并，因此需要询问你。",
   "mergeWaitsForReview": "此合并会等你回答审查的问题："
 }

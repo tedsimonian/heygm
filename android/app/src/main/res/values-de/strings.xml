@@ -2869,6 +2869,7 @@
         <item quantity="other">%3$s: %1$s Aufgaben auf Tags geprüft; %2$s bekamen keine Antwort und bleiben ungeprüft.</item>
     </plurals>
     <string name="feedUndelivered">Nachricht nicht zugestellt: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Der Aufgabendatensatz kennt keine der Arbeitskopien auf diesem Computer und gehört vielleicht nicht zu ihnen. Alle bleiben erhalten und kein Branch wurde gelöscht: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.</string>
     <string name="feedUpdated">Aktualisiert: %1$s</string>
     <string name="feedWorkHoursCleared">%2$sArbeit, die die App %1$s von sich aus schickt, geht wieder jederzeit</string>
@@ -3260,9 +3261,9 @@
     <string name="integrationsAskAddOrChange">%1$s hinzufügen oder ändern</string>
     <string name="integrationsAskAlways">Immer erlauben</string>
     <string name="integrationsAskAlwaysHere">Hier immer erlauben</string>
-    <string name="integrationsAskAlwaysHereLine">Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst</string>
-    <string name="integrationsAskAlwaysLine">Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, aus jeder Aufgabe, bis du es in den Einstellungen entfernst</string>
+    <string name="integrationsAskAlwaysHereLine">Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung</string>
+    <string name="integrationsAskAlwaysLine">Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung</string>
     <string name="integrationsAskChangeProject">Die Einstellungen des Projekts selbst ändern</string>
     <string name="integrationsAskChangeTitle">Eine Änderung auf %1$s erlauben?</string>
     <string name="integrationsAskDeny">Nicht jetzt</string>
@@ -3287,7 +3288,7 @@
     <string name="integrationsAskTaskRemovals">Jedes Entfernen in diesem Projekt</string>
     <string name="integrationsAskTaskWhole">Jede Nutzung dieser Aktion</string>
     <string name="integrationsAskWhole">Die ganze Anfrage</string>
-    <string name="integrationsAsksAlwaysHereLine">Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.</string>
+    <string name="integrationsAsksAlwaysHereLine">Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung.</string>
     <string name="integrationsClientFileNotTaken">%1$s nimmt in dieser Version von HeyGM keine Client-Datei an.</string>
     <string name="integrationsConfirmKeeps">Eine Immer-Auswahl speichert %1$s, nicht HeyGM.</string>
     <string name="integrationsConfirmNotNow">Nicht jetzt</string>
@@ -4028,6 +4029,7 @@
     <string name="mergeStartHoldUnread">Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung %1$s, daher fragt diese Zusammenführung dich.</string>
     <string name="mergeStartSet">Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung %1$s.</string>
     <string name="mergeStartSetItem">Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt %2$s deiner Anweisung %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM konnte nicht erkennen, ob du diese Zusammenführung erlaubt hast, daher fragt es dich.</string>
     <string name="mergeWaitsForReview">Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:</string>
     <string name="mergedAt">Um %1$s zusammengeführt</string>
     <string name="mergedChangeNewerOn">%1$s auf %2$s zusammengeführt, mit einem Push nach der freigegebenen Version</string>

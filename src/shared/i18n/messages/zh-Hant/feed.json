@@ -258,6 +258,7 @@
     "other": "{project}：已檢查 {count} 個任務的標籤；{missed} 個沒有得到回答，仍未檢查。"
   },
   "feedUndelivered": "訊息未送達：{why}",
+  "feedUnknownWorkingCopiesKept": "任務記錄裡沒有這台電腦上的任何一個工作副本，因此它可能不是這些副本所屬的記錄。所有副本都已保留，也沒有刪除任何分支：{names}",
   "feedUnsafeDataReaderReported": "不安全資料讀取者已回報；內容在它的紀錄裡。",
   "feedUpdated": "已更新：{text}",
   "feedWorkHoursCleared": "{who}{computer} 重新隨時接應用程式自行傳給它的工作",

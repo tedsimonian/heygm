@@ -2454,6 +2454,7 @@
 "feedStarted" = "Started";
 "feedStopped" = "Stopped";
 "feedUndelivered" = "Message undelivered: %1$@";
+"feedUnknownWorkingCopiesKept" = "The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: %1$@";
 "feedUnsafeDataReaderReported" = "The unsafe data reader reported; its words are on its record.";
 "feedUpdated" = "Updated: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ takes work the app sends it on its own at any time again";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "Add or change %1$@";
 "integrationsAskAlways" = "Always allow";
 "integrationsAskAlwaysHere" = "Always allow here";
-"integrationsAskAlwaysHereLine" = "The same, from any task, until removed in Settings";
-"integrationsAskAlwaysLine" = "Every use of this action, from any task, until removed in Settings";
-"integrationsAskAlwaysPlaceLine" = "%1$@, from any task, until removed in Settings";
+"integrationsAskAlwaysHereLine" = "The same, from any task, until removed in Settings. A task that only answers still asks before a change";
+"integrationsAskAlwaysLine" = "Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change";
+"integrationsAskAlwaysPlaceLine" = "%1$@, from any task, until removed in Settings. A task that only answers still asks before a change";
 "integrationsAskChangeProject" = "Change the project’s own settings";
 "integrationsAskChangeTitle" = "Allow a change on %1$@?";
 "integrationsAskDeny" = "Not now";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Any removal in this project";
 "integrationsAskTaskWhole" = "Every use of this action";
 "integrationsAskWhole" = "The whole request";
-"integrationsAsksAlwaysHereLine" = "The same, and later calls in these same places run from any task without asking until you remove them in Settings.";
+"integrationsAsksAlwaysHereLine" = "The same, and later calls in these same places run from any task without asking until you remove them in Settings. A task that only answers still asks before a change.";
 "integrationsClientFileNotTaken" = "%1$@ takes no client file in this version of HeyGM.";
 "integrationsConfirmKeeps" = "An Always choice is kept by %1$@, not by HeyGM.";
 "integrationsConfirmNotNow" = "Not now";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "The decision model has no clear risk reading of your direction %1$@, so this merge asks you.";
 "mergeStartSet" = "Set by your first mate at the start, from your direction %1$@.";
 "mergeStartSetItem" = "Set by your first mate at the start, from item %2$@ of your direction %1$@.";
+"mergeUnsureAsks" = "HeyGM could not tell whether you allowed this merge, so it asks you.";
 "mergeWaitsForReview" = "This merge waits until you answer the review:";
 "mergedAt" = "Merged at %1$@";
 "mergedChangeNewerOn" = "Merged %1$@ on %2$@, with a push made after the approved version";

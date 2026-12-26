@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "O modelo de decisão não tem uma leitura de risco clara da sua diretriz {id}, então esta mesclagem pergunta a você.",
   "mergeStartSet": "Definido pelo seu imediato ao iniciar esta tarefa, conforme sua diretriz {id}.",
   "mergeStartSetItem": "Definido pelo seu imediato ao iniciar esta tarefa, conforme o item {item} da sua diretriz {id}.",
+  "mergeUnsureAsks": "O HeyGM não conseguiu saber se você permitiu esta mesclagem, então pergunta a você.",
   "mergeWaitsForReview": "Esta mesclagem espera você responder à revisão:"
 }

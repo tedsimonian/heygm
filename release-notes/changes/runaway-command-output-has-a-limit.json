@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "runaway-command-output-has-a-limit",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A command that prints without end no longer fills your disk",
+      "body": "The full output of a command is now kept up to 64 MB, with its start, its end and a line saying how much was left out. Letters outside English also no longer break when they arrive in two parts.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

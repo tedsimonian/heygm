@@ -2454,6 +2454,7 @@
 "feedStarted" = "Đã khởi chạy";
 "feedStopped" = "Đã dừng";
 "feedUndelivered" = "Không gửi được tin nhắn: %1$@";
+"feedUnknownWorkingCopiesKept" = "Bản ghi tác vụ không biết bản sao làm việc nào trên máy tính này, nên có thể đây không phải bản ghi của chúng. Tất cả đều được giữ lại và không nhánh nào bị xóa: %1$@";
 "feedUnsafeDataReaderReported" = "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.";
 "feedUpdated" = "Đã cập nhật: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ lại nhận công việc ứng dụng tự gửi cho nó vào bất kỳ lúc nào";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "Thêm hoặc thay đổi %1$@";
 "integrationsAskAlways" = "Luôn cho phép";
 "integrationsAskAlwaysHere" = "Luôn cho phép tại đây";
-"integrationsAskAlwaysHereLine" = "Tương tự, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";
-"integrationsAskAlwaysLine" = "Mọi lần dùng hành động này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";
-"integrationsAskAlwaysPlaceLine" = "%1$@, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";
+"integrationsAskAlwaysHereLine" = "Tương tự, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi";
+"integrationsAskAlwaysLine" = "Mọi lần dùng hành động này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi";
+"integrationsAskAlwaysPlaceLine" = "%1$@, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi";
 "integrationsAskChangeProject" = "Thay đổi cài đặt riêng của dự án";
 "integrationsAskChangeTitle" = "Cho phép thay đổi trên %1$@?";
 "integrationsAskDeny" = "Để sau";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "Mọi thao tác xóa trong dự án này";
 "integrationsAskTaskWhole" = "Mọi lần dùng hành động này";
 "integrationsAskWhole" = "Toàn bộ yêu cầu";
-"integrationsAsksAlwaysHereLine" = "Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt.";
+"integrationsAsksAlwaysHereLine" = "Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi.";
 "integrationsClientFileNotTaken" = "%1$@ không nhận tệp ứng dụng khách trong phiên bản HeyGM này.";
 "integrationsConfirmKeeps" = "Lựa chọn Luôn cho phép do %1$@ lưu giữ, không phải HeyGM.";
 "integrationsConfirmNotNow" = "Để sau";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn %1$@ của bạn, nên lần hợp nhất này hỏi bạn.";
 "mergeStartSet" = "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo chỉ dẫn %1$@ của bạn.";
 "mergeStartSetItem" = "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo mục %2$@ trong chỉ dẫn %1$@ của bạn.";
+"mergeUnsureAsks" = "HeyGM không xác định được bạn đã cho phép lần hợp nhất này hay chưa, nên hỏi bạn.";
 "mergeWaitsForReview" = "Lần gộp này đang chờ bạn trả lời lượt rà soát:";
 "mergedAt" = "Đã gộp lúc %1$@";
 "mergedChangeNewerOn" = "Đã gộp %1$@ trên %2$@, kèm một lần đẩy lên sau phiên bản đã phê duyệt";

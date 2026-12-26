@@ -2454,6 +2454,7 @@
 "feedStarted" = "بدأت";
 "feedStopped" = "توقفت";
 "feedUndelivered" = "لم تُسلَّم الرسالة: %1$@";
+"feedUnknownWorkingCopiesKept" = "لا يعرف سجل المهام أيًا من نسخ العمل على هذا الحاسوب، لذلك قد لا يكون السجل الذي تنتمي إليه. بقيت كلها محفوظة ولم يُحذف أي فرع: %1$@";
 "feedUnsafeDataReaderReported" = "أرسل قارئ البيانات غير الآمنة تقريره؛ كلامه في سجله.";
 "feedUpdated" = "تحديث: %1$@";
 "feedWorkHoursCleared" = "%2$@يأخذ %1$@ مجددًا في أي وقت العمل الذي يرسله التطبيق إليه من تلقاء نفسه";
@@ -2841,9 +2842,9 @@
 "integrationsAskAddOrChange" = "إضافة %1$@ أو تغييره";
 "integrationsAskAlways" = "السماح دائمًا";
 "integrationsAskAlwaysHere" = "السماح دائمًا هنا";
-"integrationsAskAlwaysHereLine" = "الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات";
-"integrationsAskAlwaysLine" = "كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات";
-"integrationsAskAlwaysPlaceLine" = "%1$@، من أي مهمة، حتى تزيله من الإعدادات";
+"integrationsAskAlwaysHereLine" = "الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير";
+"integrationsAskAlwaysLine" = "كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير";
+"integrationsAskAlwaysPlaceLine" = "%1$@، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير";
 "integrationsAskChangeProject" = "تغيير إعدادات المشروع نفسه";
 "integrationsAskChangeTitle" = "هل تسمح بتغيير على %1$@؟";
 "integrationsAskDeny" = "ليس الآن";
@@ -2868,7 +2869,7 @@
 "integrationsAskTaskRemovals" = "أي حذف في هذا المشروع";
 "integrationsAskTaskWhole" = "كل استخدام لهذا الإجراء";
 "integrationsAskWhole" = "الطلب كاملًا";
-"integrationsAsksAlwaysHereLine" = "الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.";
+"integrationsAsksAlwaysHereLine" = "الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير.";
 "integrationsClientFileNotTaken" = "لا يقبل %1$@ ملف عميل في هذا الإصدار من HeyGM.";
 "integrationsConfirmKeeps" = "يحتفظ %1$@ بأي خيار «دائمًا»، لا HeyGM.";
 "integrationsConfirmNotNow" = "ليس الآن";
@@ -3521,6 +3522,7 @@
 "mergeStartHoldUnread" = "ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك %1$@، لذلك يسألك هذا الدمج.";
 "mergeStartSet" = "ضبطه نائب القبطان عند بدء هذه المهمة وفق توجيهك %1$@.";
 "mergeStartSetItem" = "ضبطه نائب القبطان عند بدء هذه المهمة وفق البند %2$@ من توجيهك %1$@.";
+"mergeUnsureAsks" = "لم يتمكن HeyGM من معرفة ما إذا كنت قد سمحت بهذا الدمج، لذلك يسألك.";
 "mergeWaitsForReview" = "ينتظر هذا الدمج إجابتك عن المراجعة:";
 "mergedAt" = "دُمج في %1$@";
 "mergedChangeNewerOn" = "دُمج %1$@ على %2$@ مع دفع أُجري بعد النسخة المعتمدة";

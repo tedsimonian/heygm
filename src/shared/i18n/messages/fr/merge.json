@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "Le modèle de décision n’a pas de lecture claire du risque dans votre directive {id} : cette fusion vous est donc demandée.",
   "mergeStartSet": "Défini par votre second au démarrage de cette tâche, selon votre directive {id}.",
   "mergeStartSetItem": "Défini par votre second au démarrage de cette tâche, selon le point {item} de votre directive {id}.",
+  "mergeUnsureAsks": "HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.",
   "mergeWaitsForReview": "Cette fusion attend que vous répondiez à la revue :"
 }

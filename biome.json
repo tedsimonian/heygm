@@ -773,6 +773,7 @@
         "!tests/helpers/axiChannelFixture.ts",
         "!tests/helpers/axiProcessBundle.test.ts",
         "!src/core/axi/windowsLauncher.integration.test.ts",
+        "!src/core/axi/windowsPaths.integration.test.ts",
         "!src/core/axi/secretTaskFolder.test.ts",
         "!src/core/axi/secretAskStatus.test.ts",
         "!src/core/axi/captainCommands.test.ts",
