@@ -127,12 +127,6 @@ export function stepFace(c: Ctx, t: number, step: number, since: number) {
 		smile();
 		rect(c, '#ff8a9c', 50, 52, 8, 6 + bob);
 	} else if (step === 2) {
-		// Demo: stars in its eyes
-		const s = mod(t, 1) < 0.5 ? 0 : 1;
-		sprite(c, STAR, 23, 18 + s, 3);
-		sprite(c, STAR, 53, 18 + s, 3);
-		smile(18, 52);
-	} else if (step === 3) {
 		// Plan: glasses on, reading from left to right
 		const read = Math.round(mod(t * 5, 8));
 		for (const x of [20, 52]) {
@@ -143,7 +137,7 @@ export function stepFace(c: Ctx, t: number, step: number, since: number) {
 		}
 		rect(c, '#4585e8', 44, 25, 8, 3);
 		rect(c, gold, 40, 49, 16, 4);
-	} else if (step === 4) {
+	} else if (step === 3) {
 		// Build: a helmet and a firm look
 		rect(c, gold, 28, 4 + bob, 40, 12);
 		rect(c, gold, 33, 1 + bob, 30, 4);
@@ -152,6 +146,12 @@ export function stepFace(c: Ctx, t: number, step: number, since: number) {
 		eye(26, 26, 14, 10);
 		eye(56, 26, 14, 10);
 		smile(20, 50);
+	} else if (step === 4) {
+		// Demo: stars in its eyes
+		const s = mod(t, 1) < 0.5 ? 0 : 1;
+		sprite(c, STAR, 23, 18 + s, 3);
+		sprite(c, STAR, 53, 18 + s, 3);
+		smile(18, 52);
 	} else if (step === 5) {
 		// Polish: happy, and everything shines
 		arch(26);
