@@ -433,6 +433,14 @@ and `src/core/orchestrator/crewTurns.test.ts` ("a crewmate's turn after its conv
 `src/core/orchestrator/crewTurns.folds.test.ts` and `src/core/orchestrator/crewFolds.test.ts` hold the crewmate's;
 `latestContext` in `tests/e2e/providerRequest.ts` folds a request's contexts in order the way the model reads them.
 
+## A small job's short instructions
+
+A crewmate whose work is a small job is served about 3,000 tokens in place of its whole instructions, about 18,000 (`src/core/pi/smallJobPrompt.ts`).
+Closed facts alone decide it (`isSmallJob`): the plan was skipped with a reason, the work merges on this computer, its rigor is not Careful, and it is no review and no effect outside.
+`CrewSession` also asks for a crewmate on this computer that runs the app's tools as commands and needs no approval for each, and for no runbook but the app's own.
+The whole instructions still hold: the session writes them to `whole-instructions.md` beside the evidence folder, and the short text says which moments send the crewmate there.
+A rule every small job meets goes in both texts.
+
 ## What the served text may name
 
 The app serves one text to every user's first mate and crewmates: the two personas' prompts, each tool's name, description and parameters, the briefs, the wakes, the kind classifier's instruction and the personal workspace's seed.

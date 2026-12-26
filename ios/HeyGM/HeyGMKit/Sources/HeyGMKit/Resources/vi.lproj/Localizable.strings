@@ -2574,7 +2574,6 @@
 "gameDraftInstall" = "Chỉ tôi từng bước cách cài %1$@ cho trò chơi %2$@ của tôi và cách kiểm tra xem nó có chạy không.";
 "gameDraftPlan" = "Hãy lên kế hoạch cho cả trò chơi %2$@ của tôi: danh sách ngắn các màn, nhân vật, tính năng và thứ nên bỏ trước. Đọc các trang trong %1$@ trước, rồi cho tôi xem kế hoạch trước khi làm.";
 "gameDraftPolish" = "Giúp tôi hoàn thiện trò chơi %2$@: chơi hết cả trò chơi, liệt kê chỗ sai và sửa lỗi nặng nhất trước. Đọc các trang trong %1$@ trước, rồi cho tôi xem danh sách trước khi thay đổi bất cứ thứ gì.";
-"gameDraftRough" = "Chỉ làm phần cốt lõi của trò chơi %2$@ của tôi: điều người chơi làm đi làm lại và điều khiến nó đặc biệt. Giữ hình ảnh đơn giản để xem nó có vui không. Đọc các trang trong %1$@ trước, rồi cho tôi xem kế hoạch trước khi làm.";
 "gameEngineAlso" = "Cũng rất phù hợp:";
 "gameEngineChosen" = "Lựa chọn của bạn";
 "gameEngineClose" = "Hai engine này hợp với trò chơi của bạn gần như nhau.";
@@ -2609,6 +2608,7 @@
 "gameFeelingsTitle" = "Người chơi nên cảm thấy thế nào?";
 "gameFeelingsWhy" = "Khi hai lựa chọn có vẻ ngang nhau, cảm xúc này quyết định.";
 "gameFilesAt" = "Câu trả lời của bạn được lưu trong %1$@";
+"gameFirstVersionTask" = "Phiên bản đầu tiên của %1$@";
 "gameFolderRefused" = "Tôi không thể ghi vào %1$@ vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.";
 "gameGenreAction2d" = "Hành động hoặc nhảy 2D";
 "gameGenreAction3d" = "Hành động hoặc phiêu lưu 3D lớn";

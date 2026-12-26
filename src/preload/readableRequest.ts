@@ -61,6 +61,7 @@ export const REQUEST_COPY = {
   "inf:game:open": { fallback: m.gameLoadFailed(), prefix: "" },
   "inf:game:start": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:change": { fallback: m.gameSaveFailed(), prefix: "" },
+  "inf:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:add-picture": { fallback: m.gamePictureFailed(), prefix: "" },
   "inf:repos:remove": { fallback: "Could not remove this project. Please try again.", prefix: "" },
   "inf:repos:move": { fallback: "Could not move this repository. Please try again.", prefix: "" },

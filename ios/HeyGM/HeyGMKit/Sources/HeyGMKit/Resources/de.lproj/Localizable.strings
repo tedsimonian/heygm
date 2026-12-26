@@ -2574,7 +2574,6 @@
 "gameDraftInstall" = "Zeig mir Schritt für Schritt, wie ich %1$@ für mein Spiel %2$@ installiere und wie ich prüfe, ob es läuft.";
 "gameDraftPlan" = "Plane mein ganzes Spiel %2$@: eine kurze Liste mit Levels, Figuren und Funktionen und was zuerst wegfallen soll. Lies zuerst die Seiten in %1$@ und zeig mir dann den Plan, bevor du baust.";
 "gameDraftPolish" = "Hilf mir beim Feinschliff meines Spiels %2$@: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in %1$@ und zeig mir dann die Liste, bevor du etwas änderst.";
-"gameDraftRough" = "Baue nur den Kern meines Spiels %2$@: das, was man immer wieder tut und was es besonders macht. Halte die Grafik einfach, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in %1$@ und zeig mir dann den Plan, bevor du baust.";
 "gameEngineAlso" = "Passt auch sehr gut:";
 "gameEngineChosen" = "Deine Wahl";
 "gameEngineClose" = "Diese beiden passen fast gleich gut zu deinem Spiel.";
@@ -2609,6 +2608,7 @@
 "gameFeelingsTitle" = "Wie soll man sich beim Spielen fühlen?";
 "gameFeelingsWhy" = "Wenn zwei Möglichkeiten gleich gut wirken, entscheidet dieses Gefühl.";
 "gameFilesAt" = "Deine Antworten sind in %1$@ gespeichert";
+"gameFirstVersionTask" = "Erste Version von %1$@";
 "gameFolderRefused" = "Ich kann nicht in %1$@ schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.";
 "gameGenreAction2d" = "2D-Action oder Springen";
 "gameGenreAction3d" = "Große 3D-Action oder Abenteuer";

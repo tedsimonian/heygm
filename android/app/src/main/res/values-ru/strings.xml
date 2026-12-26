@@ -3201,7 +3201,6 @@
     <string name="gameDraftInstall">Покажи мне шаг за шагом, как установить %1$s для моей игры %2$s и как проверить, что всё работает.</string>
     <string name="gameDraftPlan">Спланируй всю мою игру %2$s: короткий список уровней, персонажей и функций и что убрать первым. Сначала прочитай страницы в %1$s, а потом покажи мне план, прежде чем делать.</string>
     <string name="gameDraftPolish">Помоги довести мою игру %2$s: пройди её целиком, запиши, что не так, и сначала исправь самое плохое. Сначала прочитай страницы в %1$s, а потом покажи мне список, прежде чем что-то менять.</string>
-    <string name="gameDraftRough">Сделай только основу моей игры %2$s: то, что игрок делает снова и снова, и то, что её отличает. Оставь графику простой, чтобы понять, весело ли играть. Сначала прочитай страницы в %1$s, а потом покажи мне план, прежде чем делать.</string>
     <string name="gameEngineAlso">Тоже хорошо подходит:</string>
     <string name="gameEngineChosen">Ваш выбор</string>
     <string name="gameEngineClose">Эти два подходят вашей игре почти одинаково.</string>
@@ -3236,6 +3235,7 @@
     <string name="gameFeelingsTitle">Что должен чувствовать игрок?</string>
     <string name="gameFeelingsWhy">Когда два варианта кажутся равными, решает это чувство.</string>
     <string name="gameFilesAt">Ваши ответы сохранены в %1$s</string>
+    <string name="gameFirstVersionTask">Первая версия игры %1$s</string>
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
     <string name="gameGenreAction2d">2D-экшен или платформер</string>
     <string name="gameGenreAction3d">Большой 3D-экшен или приключение</string>

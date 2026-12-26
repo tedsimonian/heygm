@@ -2993,7 +2993,6 @@
     <string name="gameDraftInstall">Zeig mir Schritt für Schritt, wie ich %1$s für mein Spiel %2$s installiere und wie ich prüfe, ob es läuft.</string>
     <string name="gameDraftPlan">Plane mein ganzes Spiel %2$s: eine kurze Liste mit Levels, Figuren und Funktionen und was zuerst wegfallen soll. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
     <string name="gameDraftPolish">Hilf mir beim Feinschliff meines Spiels %2$s: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in %1$s und zeig mir dann die Liste, bevor du etwas änderst.</string>
-    <string name="gameDraftRough">Baue nur den Kern meines Spiels %2$s: das, was man immer wieder tut und was es besonders macht. Halte die Grafik einfach, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
     <string name="gameEngineAlso">Passt auch sehr gut:</string>
     <string name="gameEngineChosen">Deine Wahl</string>
     <string name="gameEngineClose">Diese beiden passen fast gleich gut zu deinem Spiel.</string>
@@ -3028,6 +3027,7 @@
     <string name="gameFeelingsTitle">Wie soll man sich beim Spielen fühlen?</string>
     <string name="gameFeelingsWhy">Wenn zwei Möglichkeiten gleich gut wirken, entscheidet dieses Gefühl.</string>
     <string name="gameFilesAt">Deine Antworten sind in %1$s gespeichert</string>
+    <string name="gameFirstVersionTask">Erste Version von %1$s</string>
     <string name="gameFolderRefused">Ich kann nicht in %1$s schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.</string>
     <string name="gameGenreAction2d">2D-Action oder Springen</string>
     <string name="gameGenreAction3d">Große 3D-Action oder Abenteuer</string>

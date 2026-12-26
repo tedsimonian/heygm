@@ -3409,7 +3409,6 @@
     <string name="gameDraftInstall">أرني خطوة بخطوة كيف أثبّت %1$s من أجل لعبتي %2$s، وكيف أتأكد من أنه يعمل.</string>
     <string name="gameDraftPlan">خطط للعبتي %2$s كاملة: قائمة قصيرة بالمراحل والشخصيات والميزات، وما الذي نحذفه أولًا. اقرأ الصفحات في %1$s أولًا، ثم أرني الخطة قبل أن تبني.</string>
     <string name="gameDraftPolish">ساعدني في صقل لعبتي %2$s: العب اللعبة كلها، واكتب قائمة بالأخطاء، وأصلح أسوأها أولًا. اقرأ أولًا الصفحات في %1$s، ثم أرني القائمة قبل أن تغيّر أي شيء.</string>
-    <string name="gameDraftRough">ابنِ جوهر لعبتي %2$s فقط: ما يفعله اللاعب مرة بعد مرة وما يجعلها مميزة. اجعل الرسوم بسيطة لنعرف هل هي ممتعة. اقرأ أولًا الصفحات في %1$s، ثم أرني الخطة قبل البناء.</string>
     <string name="gameEngineAlso">مناسب جدًا أيضًا:</string>
     <string name="gameEngineChosen">اختيارك</string>
     <string name="gameEngineClose">هذان يناسبان لعبتك بالقدر نفسه تقريبًا.</string>
@@ -3444,6 +3443,7 @@
     <string name="gameFeelingsTitle">بماذا يجب أن يشعر اللاعب؟</string>
     <string name="gameFeelingsWhy">عندما يتساوى خياران، يحسم هذا الشعور القرار.</string>
     <string name="gameFilesAt">إجاباتك محفوظة في %1$s</string>
+    <string name="gameFirstVersionTask">النسخة الأولى من %1$s</string>
     <string name="gameFolderRefused">لا يمكنني الكتابة في %1$s لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.</string>
     <string name="gameGenreAction2d">حركة أو قفز ثنائي الأبعاد</string>
     <string name="gameGenreAction3d">حركة أو مغامرة كبيرة ثلاثية الأبعاد</string>

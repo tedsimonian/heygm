@@ -41,6 +41,8 @@ Each job in `jobs/` has the person's words (`ask.txt`) and the game they start f
 3. **Checks:** `node scripts/bench/race/check.cjs fix|save|new <game-dir> [pictures-dir]` plays the game in a browser and prints what passed. It needs the `playwright` package on `NODE_PATH`. Neither side is told about it.
 4. **Votes:** two judges who do not know who made what, each with the order swapped. A tie is allowed. Position changes votes most when two answers are close (https://arxiv.org/abs/2406.07791).
 
+For `people/`, one AI gets `ask.txt` alone, the HeyGM side gets the wizard's `answers.json` too, and the judge gets `judge.md` and `person.md`.
+
 Use the same model on both sides. On a signed-in computer, a live attempt (no `--mock`) writes exact tokens and price to `row.json`.
 
 ## Results
@@ -60,3 +62,28 @@ Votes, plain AI against HeyGM with the small job rule: plain 4, HeyGM 1, tie 1. 
 **HeyGM lost all three.** The small job rule stays because it finishes the job for less than the old way spent before starting it.
 
 What this does not show: long or hard games, where plain AI has more room to fail; other models; and more than one try, so a one-point gap can be luck. The "before" column was stopped after its first helper, because it could no longer win. The GM's reading of the helper's report is not in the last column.
+
+### 2026-12-26, small jobs with the short instructions, one run a side
+
+`smallJobPrompt.ts` serves about 3,000 tokens in place of 18,000. The same jobs then took 78 (12 of 12), 72 (11 of 12) and 79: about a fifth less, still 3 to 5 times plain AI for the same result. **Still a loss.**
+On a bigger game, one new feature and four hidden bugs, both sides got full marks (18 of 18) and plain AI took 21 and 22 against 87 and 79. **Loss.**
+
+### 2026-12-26, a first game for a beginner
+
+Six invented people (`people/`) each ask for a game in one or two vague sentences. `person.md` holds ten hopes that only come out when somebody asks. One judge, Claude Opus, plays both games without knowing the sides and gives 0 to 2 points a hope. "Asked first" is `FIRST_VERSION_PAGE` in `src/core/game/firstVersion.ts`, started without a GM turn; a second AI answered the eight questions as the person, by `people/answering.md`.
+
+| Person | Plain AI | Built from the wizard's answers, nothing asked | Asked first |
+|---|---|---|---|
+| Walter, signal puzzle | 25 | 45, lost, clear | won, large, 20 to 13 |
+| Priya, radio story | 53 | 51, lost, small | won, small, 16 to 13 |
+| Jun, hamster | 25 | 60, won, clear | won, large, 20 to 12 |
+| Odile, word game | 27 | | 48, won, large, 19 to 9 |
+| Tomasz, beetles | 25 | | 61, won, large, 18 to 8 |
+| Bashir, lorry trading | 31 | | 54, won, clear, 19 to 10 |
+
+The page was frozen before Odile, Tomasz and Bashir were written, by an AI that had not seen it. The first three were known, so weigh the last three most.
+
+**Asking first gives about twice the points for about twice the tokens.** It does not meet the win mark above, which allows 10% more tokens. Keeping it is a choice for the owner, not a pass.
+The older way, where the GM hands out a rough game in plain shapes, lost both its votes by a large margin and is gone.
+
+What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.

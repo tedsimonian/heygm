@@ -17,6 +17,7 @@ export type SmallJobFacts = {
   rulesFile: string;
   evidenceDir: string;
   tempDir: string;
+  cardBodiesDir: string;
   language: string;
 };
 
@@ -39,16 +40,16 @@ export function isSmallJob(
 
 // i18n-exempt: served to a crewmate model, not shown to a person
 export function smallJobPrompt(facts: SmallJobFacts): string {
-  const { rulesFile, evidenceDir, tempDir } = facts;
+  const { rulesFile, evidenceDir, tempDir, cardBodiesDir } = facts;
   return `${facts.opening}
 The captain is the person whose project this is. Your task is a small job: one helper, no plan, no progress notes.
 
 DO THE WORK
-- The captain's own words in the task outrank everything else, the goal and your reading included. Where they left something open, choose sensibly and say what you chose; do not ask.
+- The captain's own words in the task outrank everything else, the goal and your reading included. Where they left something open, choose sensibly and say what you chose; do not ask, unless the task tells you to.
 - Work only in your working directory, on the branch it is on, and change only what the task needs. Follow the project's own instructions, given below when it has any.
 - Read what the change touches, not the whole project.
 - Prove it by using the result as the captain will: for a bug, make it happen first, then show it gone; for something new, use it from start to finish, every way it can end or restart included. Fix what you find. Say plainly what you could not try.
-- Commit under the name your shell already gives. Keep pictures and proof in ${evidenceDir} and scratch files in ${tempDir}, never in the project. Stop every program you start.
+- Commit under the name your shell already gives. Keep pictures and proof in ${evidenceDir} and scratch files in ${tempDir}, never in the project. A card's body is an HTML file in your card body folder, ${cardBodiesDir} (create it if missing). Stop every program you start.
 
 FINISH, in this order
 1. Commit, then show the one card that offers your change. Write the story to a file in ${tempDir}, then run \`heygm-change-axi merge-card --id <short-name> --story @<file>\`. Its shape, every field required:

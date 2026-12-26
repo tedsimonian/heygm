@@ -2574,7 +2574,6 @@
 "gameDraftInstall" = "Ukaž mi krok za krokem, jak nainstalovat %1$@ pro moji hru %2$@ a jak ověřit, že funguje.";
 "gameDraftPlan" = "Naplánuj celou moji hru %2$@: krátký seznam úrovní, postav a funkcí a co vyškrtnout jako první. Nejdřív si přečti stránky ve složce %1$@ a pak mi ukaž plán, než začneš stavět.";
 "gameDraftPolish" = "Pomoz mi vyladit mou hru %2$@: zahraj si ji celou, sepiš, co je špatně, a nejdřív oprav nejhorší problémy. Nejdřív si přečti stránky ve složce %1$@ a pak mi ukaž seznam, než něco změníš.";
-"gameDraftRough" = "Postav jen jádro mé hry %2$@: to, co hráč dělá pořád dokola a čím je hra jiná. Grafiku nech jednoduchou, ať zjistíme, jestli hra baví. Nejdřív si přečti stránky ve složce %1$@ a pak mi ukaž plán, než začneš stavět.";
 "gameEngineAlso" = "Také se velmi hodí:";
 "gameEngineChosen" = "Vaše volba";
 "gameEngineClose" = "Tyto dva se k vaší hře hodí skoro stejně.";
@@ -2609,6 +2608,7 @@
 "gameFeelingsTitle" = "Co má hráč cítit?";
 "gameFeelingsWhy" = "Když dvě možnosti vypadají stejně dobře, rozhodne tento pocit.";
 "gameFilesAt" = "Vaše odpovědi jsou uložené v %1$@";
+"gameFirstVersionTask" = "První verze hry %1$@";
 "gameFolderRefused" = "Do %1$@ nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.";
 "gameGenreAction2d" = "2D akce nebo skákačka";
 "gameGenreAction3d" = "Velká 3D akce nebo dobrodružství";

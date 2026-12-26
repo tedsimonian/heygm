@@ -30,7 +30,14 @@ import { isView } from "../devices/viewWords";
 import { EngineQuestion } from "./EngineQuestion";
 import { EngineReady } from "./EngineReady";
 import type { HeadingRef } from "./GamePath";
-import { addPicture, askAbout, changeGame, step as stepBy, useGamePath } from "./gamePathStore";
+import {
+  addPicture,
+  askAbout,
+  buildFirstVersion,
+  changeGame,
+  step as stepBy,
+  useGamePath,
+} from "./gamePathStore";
 import {
   ARTIST_WORDS,
   ASKS,
@@ -187,6 +194,25 @@ function AskFirst({
   );
 }
 
+/** Once it was played, what to change goes to the GM in the person's own words. */
+function BuildFirst({ played }: { played: PathAnswers["roughGame"] }) {
+  const busy = useGamePath((state) => state.busy);
+  if (played === "yes" || played === "change") return null;
+  return (
+    <div>
+      <Button
+        type="button"
+        size="lg"
+        pending={busy}
+        data-game-ask="roughGame"
+        onClick={() => void buildFirstVersion()}
+      >
+        {m.gameRoughBuild()}
+      </Button>
+    </div>
+  );
+}
+
 type BodyProps = {
   question: Exclude<QuestionId, "engine" | "engineReady">;
   game: GameView;
@@ -324,7 +350,11 @@ function Body({ question, game, value, onReady }: BodyProps) {
     case "demoGame":
       return (
         <>
-          <AskFirst question={question} game={game} done={value[question] === "yes"} />
+          {question === "demoGame" ? (
+            <AskFirst question={question} game={game} done={value[question] === "yes"} />
+          ) : (
+            <BuildFirst played={value.roughGame} />
+          )}
           <Choices
             name={question}
             columns={3}

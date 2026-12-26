@@ -1,0 +1,21 @@
+{
+  "name": "Signal Box",
+  "answers": {
+    "way": "idea",
+    "levels": { "design": "never", "code": "never", "art": "never", "release": "never" },
+    "purpose": "fun",
+    "hours": "some",
+    "platforms": ["web"],
+    "gameLanguages": ["en"],
+    "pitch": "A puzzle where you set the points and signals in a small signal box so each train gets to its right siding without a collision.",
+    "genre": "puzzle_strategy2d",
+    "feelings": ["curious", "calm"],
+    "features": [],
+    "retry": "The trains stop where it went wrong and you have another go at that puzzle.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": { "kind": "none" }
+  }
+}

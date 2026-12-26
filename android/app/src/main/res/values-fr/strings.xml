@@ -3097,7 +3097,6 @@
     <string name="gameDraftInstall">Montre-moi étape par étape comment installer %1$s pour mon jeu %2$s, et comment vérifier que tout fonctionne.</string>
     <string name="gameDraftPlan">Planifie tout mon jeu %2$s : une courte liste des niveaux, des personnages et des fonctions, et ce qu’il faut enlever en premier. Lis d’abord les pages dans %1$s, puis montre-moi le plan avant de construire.</string>
     <string name="gameDraftPolish">Aide-moi à peaufiner mon jeu %2$s : joue au jeu entier, liste ce qui ne va pas et corrige d’abord le pire. Lis d’abord les pages dans %1$s, puis montre-moi la liste avant de changer quoi que ce soit.</string>
-    <string name="gameDraftRough">Construis seulement le cœur de mon jeu %2$s : ce que le joueur fait encore et encore, et ce qui le rend unique. Garde des images simples, pour savoir s’il est amusant. Lis d’abord les pages dans %1$s, puis montre-moi le plan avant de construire.</string>
     <string name="gameEngineAlso">Convient aussi très bien :</string>
     <string name="gameEngineChosen">Votre choix</string>
     <string name="gameEngineClose">Ces deux moteurs conviennent presque aussi bien à votre jeu.</string>
@@ -3132,6 +3131,7 @@
     <string name="gameFeelingsTitle">Que doit ressentir la personne qui joue ?</string>
     <string name="gameFeelingsWhy">Quand deux choix se valent, c’est ce ressenti qui décide.</string>
     <string name="gameFilesAt">Vos réponses sont enregistrées dans %1$s</string>
+    <string name="gameFirstVersionTask">Première version de %1$s</string>
     <string name="gameFolderRefused">Je ne peux pas écrire dans %1$s, car c’est un lien ou un fichier. Renommez-le, puis réessayez.</string>
     <string name="gameGenreAction2d">Action ou plateforme 2D</string>
     <string name="gameGenreAction3d">Grande action ou aventure 3D</string>

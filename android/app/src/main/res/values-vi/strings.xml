@@ -2889,7 +2889,6 @@
     <string name="gameDraftInstall">Chỉ tôi từng bước cách cài %1$s cho trò chơi %2$s của tôi và cách kiểm tra xem nó có chạy không.</string>
     <string name="gameDraftPlan">Hãy lên kế hoạch cho cả trò chơi %2$s của tôi: danh sách ngắn các màn, nhân vật, tính năng và thứ nên bỏ trước. Đọc các trang trong %1$s trước, rồi cho tôi xem kế hoạch trước khi làm.</string>
     <string name="gameDraftPolish">Giúp tôi hoàn thiện trò chơi %2$s: chơi hết cả trò chơi, liệt kê chỗ sai và sửa lỗi nặng nhất trước. Đọc các trang trong %1$s trước, rồi cho tôi xem danh sách trước khi thay đổi bất cứ thứ gì.</string>
-    <string name="gameDraftRough">Chỉ làm phần cốt lõi của trò chơi %2$s của tôi: điều người chơi làm đi làm lại và điều khiến nó đặc biệt. Giữ hình ảnh đơn giản để xem nó có vui không. Đọc các trang trong %1$s trước, rồi cho tôi xem kế hoạch trước khi làm.</string>
     <string name="gameEngineAlso">Cũng rất phù hợp:</string>
     <string name="gameEngineChosen">Lựa chọn của bạn</string>
     <string name="gameEngineClose">Hai engine này hợp với trò chơi của bạn gần như nhau.</string>
@@ -2924,6 +2923,7 @@
     <string name="gameFeelingsTitle">Người chơi nên cảm thấy thế nào?</string>
     <string name="gameFeelingsWhy">Khi hai lựa chọn có vẻ ngang nhau, cảm xúc này quyết định.</string>
     <string name="gameFilesAt">Câu trả lời của bạn được lưu trong %1$s</string>
+    <string name="gameFirstVersionTask">Phiên bản đầu tiên của %1$s</string>
     <string name="gameFolderRefused">Tôi không thể ghi vào %1$s vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.</string>
     <string name="gameGenreAction2d">Hành động hoặc nhảy 2D</string>
     <string name="gameGenreAction3d">Hành động hoặc phiêu lưu 3D lớn</string>

@@ -559,8 +559,8 @@ function smallJobInstructions(
   commands: boolean,
   whole: string,
 ): string | undefined {
-  const { evidenceDir, tempDir } = spec;
-  if (!spec.smallJob || !commands || spec.fenced || spec.appCommandTool || !evidenceDir || !tempDir)
+  const { evidenceDir, tempDir, cardBodiesDir } = spec;
+  if (!spec.smallJob || !commands || spec.fenced || spec.appCommandTool || !evidenceDir || !tempDir || !cardBodiesDir)
     return undefined;
   if (spec.machineId !== LOCAL_MACHINE_ID || (spec.approvalMode ?? "full") !== "full")
     return undefined;
@@ -572,6 +572,7 @@ function smallJobInstructions(
     rulesFile,
     evidenceDir,
     tempDir,
+    cardBodiesDir,
     language: crewmateLanguage().name,
   });
 }

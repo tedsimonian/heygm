@@ -2683,7 +2683,6 @@ public enum PhoneMessages {
     public static func `gameDraftInstall`(`engine`: String, `name`: String) -> String { PhoneWords.format("gameDraftInstall", [`engine`, `name`]) }
     public static func `gameDraftPlan`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftPlan", [`folder`, `name`]) }
     public static func `gameDraftPolish`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftPolish", [`folder`, `name`]) }
-    public static func `gameDraftRough`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftRough", [`folder`, `name`]) }
     public static func `gameEngineAlso`() -> String { PhoneWords.format("gameEngineAlso", []) }
     public static func `gameEngineChosen`() -> String { PhoneWords.format("gameEngineChosen", []) }
     public static func `gameEngineClose`() -> String { PhoneWords.format("gameEngineClose", []) }
@@ -2718,6 +2717,7 @@ public enum PhoneMessages {
     public static func `gameFeelingsTitle`() -> String { PhoneWords.format("gameFeelingsTitle", []) }
     public static func `gameFeelingsWhy`() -> String { PhoneWords.format("gameFeelingsWhy", []) }
     public static func `gameFilesAt`(`folder`: String) -> String { PhoneWords.format("gameFilesAt", [`folder`]) }
+    public static func `gameFirstVersionTask`(`name`: String) -> String { PhoneWords.format("gameFirstVersionTask", [`name`]) }
     public static func `gameFolderRefused`(`path`: String) -> String { PhoneWords.format("gameFolderRefused", [`path`]) }
     public static func `gameGenreAction2d`() -> String { PhoneWords.format("gameGenreAction2d", []) }
     public static func `gameGenreAction3d`() -> String { PhoneWords.format("gameGenreAction3d", []) }
@@ -13433,7 +13433,6 @@ extension PhoneWords {
         "gameDraftInstall": ["engine", "name"],
         "gameDraftPlan": ["folder", "name"],
         "gameDraftPolish": ["folder", "name"],
-        "gameDraftRough": ["folder", "name"],
         "gameEngineAlso": [],
         "gameEngineChosen": [],
         "gameEngineClose": [],
@@ -13468,6 +13467,7 @@ extension PhoneWords {
         "gameFeelingsTitle": [],
         "gameFeelingsWhy": [],
         "gameFilesAt": ["folder"],
+        "gameFirstVersionTask": ["name"],
         "gameFolderRefused": ["path"],
         "gameGenreAction2d": [],
         "gameGenreAction3d": [],

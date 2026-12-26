@@ -2889,7 +2889,6 @@
     <string name="gameDraftInstall">一步一步教我怎样为我的游戏 %2$s 安装 %1$s，以及怎样检查它能否正常运行。</string>
     <string name="gameDraftPlan">请规划我的整个游戏“%2$s”：简短列出关卡、角色和功能，以及先去掉什么。先读 %1$s 里的页面，动手之前先给我看计划。</string>
     <string name="gameDraftPolish">请帮我打磨我的游戏“%2$s”：把整个游戏玩一遍，列出有问题的地方，先修最严重的。先读 %1$s 里的页面，改动之前先给我看清单。</string>
-    <string name="gameDraftRough">请只做我的游戏“%2$s”的核心：玩家反复在做的事，以及它与众不同的地方。画面保持简单，好让我们看看它好不好玩。先读 %1$s 里的页面，动手之前先给我看计划。</string>
     <string name="gameEngineAlso">同样很合适：</string>
     <string name="gameEngineChosen">你的选择</string>
     <string name="gameEngineClose">这两个对你的游戏来说几乎同样合适。</string>
@@ -2924,6 +2923,7 @@
     <string name="gameFeelingsTitle">玩家应该有什么感觉？</string>
     <string name="gameFeelingsWhy">当两个选择看起来差不多时，就由这种感觉来决定。</string>
     <string name="gameFilesAt">你的答案保存在 %1$s</string>
+    <string name="gameFirstVersionTask">%1$s 的第一个版本</string>
     <string name="gameFolderRefused">我无法写入 %1$s，因为它是链接或文件。请给它改名，然后重试。</string>
     <string name="gameGenreAction2d">2D 动作或跳跃</string>
     <string name="gameGenreAction3d">大型 3D 动作或冒险</string>

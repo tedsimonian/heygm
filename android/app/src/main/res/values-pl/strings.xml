@@ -3201,7 +3201,6 @@
     <string name="gameDraftInstall">Pokaż mi krok po kroku, jak zainstalować %1$s do mojej gry %2$s i jak sprawdzić, czy działa.</string>
     <string name="gameDraftPlan">Zaplanuj całą moją grę %2$s: krótka lista poziomów, postaci i funkcji oraz co wyciąć najpierw. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan, zanim zaczniesz budować.</string>
     <string name="gameDraftPolish">Pomóż mi doszlifować moją grę %2$s: przejdź całą grę, wypisz, co jest nie tak, i najpierw napraw najgorsze problemy. Najpierw przeczytaj strony w %1$s, a potem pokaż mi listę, zanim coś zmienisz.</string>
-    <string name="gameDraftRough">Zbuduj tylko sedno mojej gry %2$s: to, co gracz robi raz za razem i co ją wyróżnia. Grafika niech będzie prosta, żebyśmy sprawdzili, czy gra bawi. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan, zanim zaczniesz budować.</string>
     <string name="gameEngineAlso">Też bardzo pasuje:</string>
     <string name="gameEngineChosen">Twój wybór</string>
     <string name="gameEngineClose">Te dwa pasują do twojej gry prawie tak samo.</string>
@@ -3236,6 +3235,7 @@
     <string name="gameFeelingsTitle">Co ma czuć gracz?</string>
     <string name="gameFeelingsWhy">Gdy dwie opcje wyglądają tak samo dobrze, decyduje to uczucie.</string>
     <string name="gameFilesAt">Twoje odpowiedzi są zapisane w %1$s</string>
+    <string name="gameFirstVersionTask">Pierwsza wersja gry %1$s</string>
     <string name="gameFolderRefused">Nie mogę zapisać w %1$s, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.</string>
     <string name="gameGenreAction2d">Akcja lub skakanie 2D</string>
     <string name="gameGenreAction3d">Duża akcja lub przygoda 3D</string>

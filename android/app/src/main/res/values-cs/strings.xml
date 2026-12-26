@@ -3201,7 +3201,6 @@
     <string name="gameDraftInstall">Ukaž mi krok za krokem, jak nainstalovat %1$s pro moji hru %2$s a jak ověřit, že funguje.</string>
     <string name="gameDraftPlan">Naplánuj celou moji hru %2$s: krátký seznam úrovní, postav a funkcí a co vyškrtnout jako první. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán, než začneš stavět.</string>
     <string name="gameDraftPolish">Pomoz mi vyladit mou hru %2$s: zahraj si ji celou, sepiš, co je špatně, a nejdřív oprav nejhorší problémy. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž seznam, než něco změníš.</string>
-    <string name="gameDraftRough">Postav jen jádro mé hry %2$s: to, co hráč dělá pořád dokola a čím je hra jiná. Grafiku nech jednoduchou, ať zjistíme, jestli hra baví. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán, než začneš stavět.</string>
     <string name="gameEngineAlso">Také se velmi hodí:</string>
     <string name="gameEngineChosen">Vaše volba</string>
     <string name="gameEngineClose">Tyto dva se k vaší hře hodí skoro stejně.</string>
@@ -3236,6 +3235,7 @@
     <string name="gameFeelingsTitle">Co má hráč cítit?</string>
     <string name="gameFeelingsWhy">Když dvě možnosti vypadají stejně dobře, rozhodne tento pocit.</string>
     <string name="gameFilesAt">Vaše odpovědi jsou uložené v %1$s</string>
+    <string name="gameFirstVersionTask">První verze hry %1$s</string>
     <string name="gameFolderRefused">Do %1$s nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.</string>
     <string name="gameGenreAction2d">2D akce nebo skákačka</string>
     <string name="gameGenreAction3d">Velká 3D akce nebo dobrodružství</string>

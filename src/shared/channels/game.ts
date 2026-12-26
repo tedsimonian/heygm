@@ -41,6 +41,14 @@ export const gameChannels = {
     request: z.tuple([repoId, pathChangeSchema]),
     response: gameViewSchema,
   },
+  // Starts work on the first mate's computer, so every window of the home may ask.
+  "inf:game:first-version": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId]),
+    response: z.strictObject({ taskId: z.string() }),
+  },
   // The path is on the first mate's own computer, so only its own window asks.
   "inf:game:add-picture": {
     effect: "change",

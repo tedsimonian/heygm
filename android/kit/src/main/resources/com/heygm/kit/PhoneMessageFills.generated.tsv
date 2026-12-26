@@ -2677,7 +2677,6 @@ gameDraftHelp	folder,name,question
 gameDraftInstall	engine,name	
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
-gameDraftRough	folder,name	
 gameEngineAlso		
 gameEngineChosen		
 gameEngineClose		
@@ -2712,6 +2711,7 @@ gameFeelingTense
 gameFeelingsTitle		
 gameFeelingsWhy		
 gameFilesAt	folder	
+gameFirstVersionTask	name	
 gameFolderRefused	path	
 gameGenreAction2d		
 gameGenreAction3d		
