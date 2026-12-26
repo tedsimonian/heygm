@@ -17,6 +17,12 @@
   gap: 8px;
 }
 
+/* What a row of chips holds, before its first chip. */
+.fm-connect-chips-name {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
 .fm-connect-chip {
   display: inline-flex;
   align-items: center;

@@ -651,6 +651,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
       "credential",
       "The ID and secret of an app the captain registered at the server, typed into the MCP form for a browser sign-in; the first mate's add never passes it, and integration-add hands the captain the form",
     ],
+    key: [
+      "credential",
+      "The key of the captain's own account at the server, typed into a game tool's form; the first mate's add never passes it, and integration-add hands the captain the form",
+    ],
   },
   "inf:settings:appearance:set": {
     usageWrapped: [

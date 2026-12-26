@@ -134,6 +134,8 @@ export const GOOGLE_ACCOUNTS_UNREAD = "googleAccounts";
 const FIRST_GOOGLE = "google";
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
 export const MCP_OWN_APPS = contractChange("mcp-own-app");
+/** A home that takes a key for an MCP server at an address (`mcp-web-key.md`). */
+export const MCP_WEB_KEYS = contractChange("mcp-web-key");
 /**
  * A view that reads the host an own app's code and secret go to in the
  * integrations view's `signingIn`, which an older view reads strictly.

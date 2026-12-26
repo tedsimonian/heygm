@@ -670,6 +670,7 @@ export class IntegrationsService {
         const { row, view, spec, parsed } = checked;
         const instead = await this.consent.insteadOfAsking(caller, row, spec, parsed);
         if (instead) return { refused: instead };
+        if (spec.paid) return { refused: { text: AHEAD_WORDS.paid, refused: "refused" } };
         const covered = this.consent.ahead(caller, row, spec, parsed);
         if ("goes" in covered) return { covered: scopeOf(spec, parsed).words };
         // Under Ask first no yes lets a change or send go, so none is kept ahead.
@@ -1003,6 +1004,8 @@ Do not repeat this call; read ${name} to check what happened first.`
   private offered(caller: IntegrationCaller, spec: IntegrationActionSpec, input: unknown) {
     const scope = scopeOf(spec, input);
     const always = lastingYes(spec, scope);
+    // No scope, so the card offers no Allow for the rest of this task either.
+    if (spec.paid) return { always };
     return {
       ...(caller.kind === "task" || always ? { scope } : {}),
       ...(always ? { always } : {}),
@@ -1157,6 +1160,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     app?: IntegrationAppChoice,
     /** A kept secret handed to the program as it is added (`KeyHandOver`). */
     key?: IntegrationKeyGiven,
+    /** The key the person typed for a server at an address (`IntegrationSignInHandle.webKey`). */
+    webKey?: string,
   ) {
     const binding = this.options.bindings.find((entry) => entry.kind === kind);
     if (!binding?.add)
@@ -1185,7 +1190,11 @@ Do not repeat this call; read ${name} to check what happened first.`
           this.names.claim(candidate, kind, by);
           return true;
         },
-        waiting && app ? { ...waiting.handle, app } : waiting?.handle,
+        waiting && {
+          ...waiting.handle,
+          ...(app ? { app } : {}),
+          ...(webKey ? { webKey } : {}),
+        },
         key,
       );
     } catch (error) {
@@ -1195,6 +1204,14 @@ Do not repeat this call; read ${name} to check what happened first.`
     } finally {
       this.names.release(by);
       waiting?.done();
+    }
+    const off = this.byId(id).connection.actions.filter((spec) => spec.startsOff);
+    if (off.length > 0) {
+      const all = this.options.store.read();
+      this.options.store.write({
+        ...all,
+        [id]: { ...all[id], off: off.map((spec) => spec.name).sort() },
+      });
     }
     return { id, view: this.changed() };
   }
@@ -1587,6 +1604,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           label: spec.label,
           effect: spec.effect,
           ...(spec.destructive ? { destructive: true as const } : {}),
+          ...(spec.paid ? { paid: true as const } : {}),
           enabled,
           rule: integrationRule(this.allowed(row, spec, reads), enabled),
           ...(kept ? { placeKept: { asker: kept.asker, label: kept.label, at: kept.at } } : {}),
