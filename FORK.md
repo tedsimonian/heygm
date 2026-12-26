@@ -30,12 +30,14 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 Some tests make a file or folder unreadable, then check what the app does. The root user can read everything, so these fail when tests run as root, here and in the original. Run tests as an ordinary user to avoid this. Files with such tests include:
 
-- `src/core/crewReportFiles.test.ts`
-- `src/core/homeMove/outsideWordsSetAside.test.ts`
+- `src/core/claude/claudeFolderMove.test.ts` and `claudeRollingSession.test.ts`
+- `src/core/crewReportFiles.test.ts` and `overflow.test.ts`
+- `src/core/homeMove/handOverJournal.test.ts` and `outsideWordsSetAside.test.ts`
 - `src/core/placed/loadLine.test.ts`, `loadLine.stopped.test.ts` and `schedulerSwitches.test.ts`
 - `src/core/runbooks/runbooks.test.ts`
+- `src/core/secrets/taskUsesElsewhere.test.ts`
 - `src/core/session/stagedPlugins.test.ts`
-- `src/main/linkCommand.test.ts` and `startAtBoot.test.ts`
+- `src/main/linkCommand.test.ts`, `runCommand.test.ts` and `startAtBoot.test.ts`
 
 `src/core/pi/modelRuntime.test.ts` has one test that also fails on the original in our Linux container.
 
