@@ -980,7 +980,7 @@ describe("RepoRegistry chosen task key", () => {
     const folder = scratchDir("heygm-adopt-");
 
     const derived = await registry.setup({ kind: "init", name: "heygm" });
-    expect(keyOf(derived.repo.id)).toBe("INFI");
+    expect(keyOf(derived.repo.id)).toBe("HEYG");
     const created = await registry.setup({ kind: "init", name: "heygm-app", key: " inf " });
     const cloned = await registry.setup({ kind: "clone", origin, key: "web" });
     const adopted = await registry.setup({ kind: "adopt", path: folder, key: "N0TE" });

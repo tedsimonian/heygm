@@ -31,7 +31,7 @@ jobs:
     # Main dispatches use their own commit. The protected release workflow may also
     # pass the merged source verified by its read-only resolver. Build the
     # caller's ref from components: it identifies the caller, not a file this job reads.
-    if: ${{ inputs.reuse == '' && (github.repository == 'tedsimonian/heygm' || (github.ref == 'refs/heads/main' && (inputs.ref == github.sha || github.workflow_ref == format('{0}/{1}/workflows/release.yml@refs/heads/main', github.repository, '.github')))) }}
+    if: ${{ inputs.reuse == '' && (github.repository == 'tedsimonian/heygm-archive' || (github.ref == 'refs/heads/main' && (inputs.ref == github.sha || github.workflow_ref == format('{0}/{1}/workflows/release.yml@refs/heads/main', github.repository, '.github')))) }}
     name: ${{ format('{0} · Build signed test copies (Mac)', inputs.trigger) }}
     # DOP-42: request a disposable guest, with the kernel guard still required below;
     # the caller's queue (a publishing release's release_build kind, started

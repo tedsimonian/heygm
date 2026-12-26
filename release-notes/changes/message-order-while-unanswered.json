@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "message-order-while-unanswered",
+      "reason": "A newer message to a busy helper waits for an older one whose answer is still out; this restores the order an unreleased change of the same day broke, so no released behavior changes."
+    }
+  ]
+}

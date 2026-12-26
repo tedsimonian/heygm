@@ -76,6 +76,9 @@ const WATCHDOG_TICK_MS = 60 * 1000;
 /** How many working copies no record knows it takes to doubt the record rather than the copies. */
 const UNKNOWN_COPIES_MIN = 3;
 
+/** What a lane's sweep began: a steer into its running turn, until it is answered and settled. */
+type LaneSweep = { steering?: Promise<void> };
+
 function listSome(items: string[], limit = 5): string {
   const shown = items.slice(0, limit).join(", ");
   return items.length > limit ? `${shown}, and ${items.length - limit} more` : shown;
@@ -98,6 +101,8 @@ export class CrewWatch {
   private readonly sweeping = new Set<Promise<void>>();
   /** Serializes inbox sweeps: a resume-heavy pass must not overlap itself. */
   private sweepingInbox = false;
+  /** Each lane's steer that is not answered yet; a lane swept by itself may have two. */
+  private readonly steering = new Set<{ lane: string }>();
   /** Serializes the hand-merge reads: a pass of git reads must not overlap itself. */
   private readingLands = false;
   /** Deliveries a start's job ends wait in until their last page is told (`holdJobDeliveries`). */
@@ -616,7 +621,11 @@ export class CrewWatch {
         // firstmate tick drains its lane, and boot reassigns retired supervision
         // rows; neither those nor registered service work is orphan task guidance.
         if (this.core.options.inbox.isServiceRecipient(recipient)) continue;
-        await this.sweepTaskLane(recipient, now);
+        // Its last steer is still unanswered: a newer line sent now would pass that one if it fails.
+        if ([...this.steering].some((steer) => steer.lane === recipient)) continue;
+        // A steer it begins is not waited for: a computer that sleeps answers one only once it is
+        // back, and this one sweep would serve no other task until then.
+        await this.sweepLane(recipient, now);
       }
     } finally {
       this.sweepingInbox = false;
@@ -631,6 +640,8 @@ export class CrewWatch {
     ids: number[],
     images: Parameters<CrewCore["steer"]["steerIntoTurn"]>[4],
   ): Promise<void> {
+    const steer = { lane: task.id };
+    this.steering.add(steer);
     try {
       const text = laneTurnText(this.core.sessions.withStandingNow(task.id, rows));
       await this.core.steer.steerIntoTurn(task, session, text, ids, images);
@@ -640,15 +651,26 @@ export class CrewWatch {
       if (caught instanceof NotOpenThere) this.core.options.inbox.reparkUndelivered(ids);
       else if (caught instanceof OrderTooLongError) this.releaseTooLong(ids, caught);
       else this.core.options.inbox.release(ids);
+    } finally {
+      this.steering.delete(steer);
     }
   }
 
-  /** Its lane's rows are served in the words its conversation names the app's tools in. */
-  sweepTaskLane(taskId: string, now: number): Promise<void> {
-    return inTaskWords(this.core.tasks.get(taskId), () => this.sweepLaneInWords(taskId, now));
+  /** One lane's sweep, over once a steer it began is answered and its rows settled. */
+  async sweepTaskLane(taskId: string, now: number): Promise<void> {
+    await (await this.sweepLane(taskId, now)).steering;
   }
 
-  private async sweepLaneInWords(taskId: string, now: number): Promise<void> {
+  /** Its lane's rows are served in the words its conversation names the app's tools in. */
+  private sweepLane(taskId: string, now: number): Promise<LaneSweep> {
+    return inTaskWords(this.core.tasks.get(taskId), async () => {
+      const sweep: LaneSweep = {};
+      await this.sweepLaneInWords(taskId, now, sweep);
+      return sweep;
+    });
+  }
+
+  private async sweepLaneInWords(taskId: string, now: number, sweep: LaneSweep): Promise<void> {
     if (this.core.options.inbox.isServiceRecipient(taskId)) return;
     // A steer's copies a quit cut off cross again before its lane is read, once its computer is back.
     this.core.steer.resumeOwed(taskId);
@@ -704,9 +726,12 @@ export class CrewWatch {
       const pictures = this.core.facts.rowPictures(taskId, steered);
       if (pictures.blocked) return;
       const ids = this.core.turns.deliverRows(taskId, steered);
-      // Not waited for: a computer that sleeps answers a steer only once it is back, and the one
-      // sweep would serve no other task until then. Its rows are settled when the answer comes.
-      void this.steerRows(task, task.session, steered, ids, pictures.images);
+      sweep.steering = this.steerRows(task, task.session, steered, ids, pictures.images).catch(
+        (caught: unknown) => {
+          // The rows stay out, as a stop leaves them, and the next launch gives them back.
+          console.warn("[crew] could not settle a steered message:", caught);
+        },
+      );
       return;
     }
     const record = this.core.options.tasks.get(taskId);
