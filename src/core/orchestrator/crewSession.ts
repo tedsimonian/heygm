@@ -560,7 +560,15 @@ function smallJobInstructions(
   whole: string,
 ): string | undefined {
   const { evidenceDir, tempDir, cardBodiesDir } = spec;
-  if (!spec.smallJob || !commands || spec.fenced || spec.appCommandTool || !evidenceDir || !tempDir || !cardBodiesDir)
+  if (
+    !spec.smallJob ||
+    !commands ||
+    spec.fenced ||
+    spec.appCommandTool ||
+    !evidenceDir ||
+    !tempDir ||
+    !cardBodiesDir
+  )
     return undefined;
   if (spec.machineId !== LOCAL_MACHINE_ID || (spec.approvalMode ?? "full") !== "full")
     return undefined;

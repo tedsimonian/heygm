@@ -20,11 +20,11 @@ import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { crewmateSessionsDir } from "../paths";
+import { isSmallJob } from "../pi/smallJobPrompt";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
 import { runbooksUnder, sessionPolicy } from "../policy/sessionPolicy";
-import { isSmallJob } from "../pi/smallJobPrompt";
 import { crewRunbookText, crewServing } from "../runbooks/runbooks";
 import { compactionNow, SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
 import {

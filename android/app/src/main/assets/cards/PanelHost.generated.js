@@ -103507,43 +103507,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Help me polish my game ${name}: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in ${folder} first, then show me the list before you change anything.`;
   }
-  function gameDraftRough(input2) {
-    const folder = input2.folder;
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ابنِ جوهر لعبتي ${name} فقط: ما يفعله اللاعب مرة بعد مرة وما يجعلها مميزة. اجعل الرسوم بسيطة لنعرف هل هي ممتعة. اقرأ أولًا الصفحات في ${folder}، ثم أرني الخطة قبل البناء.`;
-      case "cs":
-        return `Postav jen jádro mé hry ${name}: to, co hráč dělá pořád dokola a čím je hra jiná. Grafiku nech jednoduchou, ať zjistíme, jestli hra baví. Nejdřív si přečti stránky ve složce ${folder} a pak mi ukaž plán, než začneš stavět.`;
-      case "de":
-        return `Baue nur den Kern meines Spiels ${name}: das, was man immer wieder tut und was es besonders macht. Halte die Grafik einfach, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in ${folder} und zeig mir dann den Plan, bevor du baust.`;
-      case "es":
-        return `Construye solo el núcleo de mi juego ${name}: lo que el jugador hace una y otra vez y lo que lo hace especial. Usa un arte sencillo, para saber si es divertido. Lee primero las páginas de ${folder} y enséñame el plan antes de construir.`;
-      case "fr":
-        return `Construis seulement le cœur de mon jeu ${name} : ce que le joueur fait encore et encore, et ce qui le rend unique. Garde des images simples, pour savoir s’il est amusant. Lis d’abord les pages dans ${folder}, puis montre-moi le plan avant de construire.`;
-      case "ja":
-        return `私のゲーム「${name}」の核だけを作ってください。プレイヤーが何度もくり返すことと、このゲームならではの部分です。楽しいか確かめられるよう、絵は簡単にしてください。まず ${folder} のページを読み、作り始める前に計画を見せてください。`;
-      case "ko":
-        return `제 게임 ${name}의 핵심만 만들어 주세요. 플레이어가 계속 되풀이하는 일과 이 게임을 특별하게 만드는 부분이에요. 재미있는지 알 수 있게 그림은 단순하게 해 주세요. 먼저 ${folder}의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.`;
-      case "pl":
-        return `Zbuduj tylko sedno mojej gry ${name}: to, co gracz robi raz za razem i co ją wyróżnia. Grafika niech będzie prosta, żebyśmy sprawdzili, czy gra bawi. Najpierw przeczytaj strony w ${folder}, a potem pokaż mi plan, zanim zaczniesz budować.`;
-      case "pt-BR":
-        return `Construa só o núcleo do meu jogo ${name}: o que o jogador faz várias e várias vezes e o que o torna especial. Use uma arte simples, para sabermos se é divertido. Leia primeiro as páginas em ${folder} e me mostre o plano antes de construir.`;
-      case "ru":
-        return `Сделай только основу моей игры ${name}: то, что игрок делает снова и снова, и то, что её отличает. Оставь графику простой, чтобы понять, весело ли играть. Сначала прочитай страницы в ${folder}, а потом покажи мне план, прежде чем делать.`;
-      case "vi":
-        return `Chỉ làm phần cốt lõi của trò chơi ${name} của tôi: điều người chơi làm đi làm lại và điều khiến nó đặc biệt. Giữ hình ảnh đơn giản để xem nó có vui không. Đọc các trang trong ${folder} trước, rồi cho tôi xem kế hoạch trước khi làm.`;
-      case "zh-Hans":
-        return `请只做我的游戏“${name}”的核心：玩家反复在做的事，以及它与众不同的地方。画面保持简单，好让我们看看它好不好玩。先读 ${folder} 里的页面，动手之前先给我看计划。`;
-      case "zh-Hant":
-        return `請只做我的遊戲「${name}」的核心：玩家反覆在做的事，以及它與眾不同的地方。畫面保持簡單，好讓我們看看它好不好玩。先讀 ${folder} 裡的頁面，動手之前先給我看計畫。`;
-      case "en-XA":
-        return `[Ɓûîļð öñļý ţĥé çöŕé ĝáɱé ļööþ öƒ ɱý ĝáɱé ${name}: ŵĥáţ ţĥé þļáýéŕ ðöéš áĝáîñ áñð áĝáîñ, áñð ŵĥáţ ɱáķéš îţ šþéçîáļ. Ķééþ ţĥé áŕţ šîɱþļé, šö ŵé çáñ ƒîñð öûţ îƒ îţ îš ƒûñ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ šĥöŵ ɱé ţĥé þļáñ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Build only the core game loop of my game ‬${name}‮: what the player does again and again, and what makes it special. Keep the art simple, so we can find out if it is fun. Read the pages in ‬${folder}‮ first, then show me the plan before you build.‬`;
-    }
-    return `Build only the core game loop of my game ${name}: what the player does again and again, and what makes it special. Keep the art simple, so we can find out if it is fun. Read the pages in ${folder} first, then show me the plan before you build.`;
-  }
   function gameEngineAlso() {
     switch (currentLanguage()) {
       case "ar":
@@ -104736,6 +104699,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your answers are saved in ‬${folder}`;
     }
     return `Your answers are saved in ${folder}`;
+  }
+  function gameFirstVersionTask(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة الأولى من ${name}`;
+      case "cs":
+        return `První verze hry ${name}`;
+      case "de":
+        return `Erste Version von ${name}`;
+      case "es":
+        return `Primera versión de ${name}`;
+      case "fr":
+        return `Première version de ${name}`;
+      case "ja":
+        return `${name} の最初のバージョン`;
+      case "ko":
+        return `${name}의 첫 버전`;
+      case "pl":
+        return `Pierwsza wersja gry ${name}`;
+      case "pt-BR":
+        return `Primeira versão de ${name}`;
+      case "ru":
+        return `Первая версия игры ${name}`;
+      case "vi":
+        return `Phiên bản đầu tiên của ${name}`;
+      case "zh-Hans":
+        return `${name} 的第一个版本`;
+      case "zh-Hant":
+        return `${name} 的第一個版本`;
+      case "en-XA":
+        return `[Ƒîŕšţ ṽéŕšîöñ öƒ ${name} ~~~~~~]`;
+      case "ar-XB":
+        return `‮First version of ‬${name}`;
+    }
+    return `First version of ${name}`;
   }
   function gameFolderRefused(input2) {
     const path = input2.path;
@@ -367616,7 +367615,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDraftInstall,
     gameDraftPlan,
     gameDraftPolish,
-    gameDraftRough,
     gameEngineAlso,
     gameEngineChosen,
     gameEngineClose,
@@ -367651,6 +367649,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameFeelingsTitle,
     gameFeelingsWhy,
     gameFilesAt,
+    gameFirstVersionTask,
     gameFolderRefused,
     gameGenreAction2d,
     gameGenreAction3d,
@@ -376954,7 +376953,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDraftInstall": ["engine", "name"],
     "gameDraftPlan": ["folder", "name"],
     "gameDraftPolish": ["folder", "name"],
-    "gameDraftRough": ["folder", "name"],
     "gameEngineAlso": [],
     "gameEngineChosen": [],
     "gameEngineClose": [],
@@ -376989,6 +376987,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameFeelingsTitle": [],
     "gameFeelingsWhy": [],
     "gameFilesAt": ["folder"],
+    "gameFirstVersionTask": ["name"],
     "gameFolderRefused": ["path"],
     "gameGenreAction2d": [],
     "gameGenreAction3d": [],
