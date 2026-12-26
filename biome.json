@@ -612,6 +612,7 @@
         "!src/core/orchestrator/mergeReviews.forkUpdate.bounded.test.ts",
         "!src/core/orchestrator/mergeReviews.outside.test.ts",
         "!src/core/orchestrator/mergeRefreshRace.test.ts",
+        "!tests/game-languages-check.test.ts",
         "!tests/gitlabMergeReview.test.ts",
         "!tests/gitlabFastForwardApproval.git.test.ts",
         "!tests/mergeCardWay.test.ts",
