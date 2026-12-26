@@ -30,6 +30,8 @@ To pick or change a language, open [languages.md](languages.md). Before the firs
 | Reusing objects, packed data, or an entity component system (ECS) | A measurement shows this exact cost. An engine built on ECS, such as Bevy, is the exception |
 | Separate modules or assemblies | Waiting for builds hurts, or separate teams need a wall. Unity says its single default works for small projects ([Unity](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/script-compilation/assembly-definition-files/assembly-definitions-intro)) |
 
+When you do add many of one kind, such as weapons, cards or enemies, give each fact one home. Everything about one item sits in its own entry, and its text on screen is built from its numbers. A boss or other special one is an entry too: the rules never ask for it by name.
+
 One large, clear class can be right. Celeste shipped with a player class of about 5,400 lines ([80 Level](https://80.lv/articles/celestes-movement-code-available-on-github)). Length alone is no reason to split.
 
 When a need does arrive, change the structure in its own step, with the game playing the same before and after. Then add the feature.
@@ -49,10 +51,11 @@ Code that answers one question may be rough. Keep it on its own branch and throw
 | Others | The maker's own sample project and style page | Copying Unity habits into an engine that works another way |
 
 ## Ready for other developers
-A studio should be able to open the game and find nothing surprising. That takes five things and no more:
+A studio should be able to open the game and find nothing surprising. That takes six things and no more:
 - The engine version is fixed in the project, and generated files stay out of Git.
 - Files sit where that engine's developers look first.
-- The usual formatter for that language runs as a `build` check in `.heygm/game-map.json`. Do not write a new tool for style.
+- The code passes the usual formatter for that language. Do not write a new tool for style. If the game already has `.heygm/game-map.json`, add the formatter there as the game-map skill says. If it has none, do not make one for this.
+- Tests check the amount, not only that something changed. "Health went down" still passes when a weapon does almost no damage. Then play the finished build once, through every menu: rule tests cannot see a menu that never closes.
 - Names say what a thing is in the game. Comments say why, not what.
 - One short `README.md`: how to open, run, test and export; where things live; which language and why; anything odd on purpose.
 
