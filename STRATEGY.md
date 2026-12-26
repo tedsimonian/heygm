@@ -2,7 +2,7 @@
 
 ## Vision
 
-<!-- vision: draft 2026-12-26, waiting for the maintainer's approval -->
+<!-- vision: maintainer-approved 2026-12-26 -->
 
 HeyGM exists so that anyone can make a game and finish it, from the first idea to a release people can play.
 It serves one person with a game in mind, whether they have never opened a game engine or have shipped ten games.
