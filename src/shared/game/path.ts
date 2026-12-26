@@ -56,7 +56,7 @@ export const gameNameSchema = z.string().trim().min(1).max(GAME_NAME_MAX);
 
 /** `game/journey.json`. The first mate's computer alone writes it. */
 export const journeySchema = z.strictObject({
-  version: z.union([z.literal(1), z.literal(JOURNEY_VERSION)]).transform(() => JOURNEY_VERSION),
+  version: z.union([z.literal(1), z.literal(JOURNEY_VERSION)]),
   name: gameNameSchema,
   startedAt: z.string().max(40),
   /** The step the person is on. */
@@ -70,6 +70,12 @@ export const journeySchema = z.strictObject({
   pages: z.record(z.string().max(40), z.string().max(80)),
 });
 export type Journey = z.infer<typeof journeySchema>;
+
+/** A saved path at this version, or null for a file that is not one. */
+export function readJourney(raw: unknown): Journey | null {
+  const parsed = journeySchema.safeParse(raw);
+  return parsed.success ? { ...parsed.data, version: JOURNEY_VERSION } : null;
+}
 
 /** A game as a window reads it. */
 export const gameViewSchema = z.object({

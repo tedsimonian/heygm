@@ -9,6 +9,7 @@ import {
   PATH_STEPS,
   partsOf,
   questionsOf,
+  readJourney,
   stateOf,
   stepChecks,
   stylesFor,
@@ -153,7 +154,7 @@ describe("the path", () => {
       },
       answers: { style: "paper", roughGame: "yes", demoGame: "change" },
     };
-    const opened = journeySchema.parse(saved);
+    const opened = readJourney(saved) as Journey;
     expect(opened).toMatchObject({ version: 2, round: 1, step: "plan", answers: saved.answers });
     const next = finish(opened, "plan", "build");
     expect(next.step).toBe("demo");
