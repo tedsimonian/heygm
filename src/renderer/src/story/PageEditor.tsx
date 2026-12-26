@@ -7,9 +7,10 @@ import {
   storyPageState,
 } from "@shared/story/types";
 import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
-import { Badge, Button, Input, TextArea } from "../design";
+import { Badge, Button, Input } from "../design";
 import { Field, GlyphButton, LinesField, PickSelect } from "./fields";
 import { SceneFields } from "./SceneFields";
+import { NamedTextArea, PageButton } from "./StoryNames";
 import { kindWord, stateWord } from "./storyWords";
 import { useAutosave } from "./useAutosave";
 
@@ -21,14 +22,12 @@ export function PageEditor({
   book,
   page,
   onRemove,
-  onOpen,
   handle,
   children,
 }: {
   book: StoryBook;
   page: StoryPage;
   onRemove: () => void;
-  onOpen: (pageId: string) => void;
   handle: Ref<PageEditorHandle>;
   children: ReactNode;
 }) {
@@ -166,12 +165,12 @@ export function PageEditor({
           {...(value.kind === "scene" ? { hint: m.storyScriptHint() } : {})}
         >
           {(ids) => (
-            <TextArea
+            <NamedTextArea
               {...ids}
               data-story-body=""
               rows={value.kind === "scene" ? 14 : 7}
               value={value.body}
-              onChange={(event) => set({ body: event.target.value })}
+              onWords={(body) => set({ body })}
             />
           )}
         </Field>
@@ -183,9 +182,7 @@ export function PageEditor({
             )}
           </Field>
         ) : null}
-        {isNote ? null : (
-          <Links book={book} pageId={page.id} value={value} set={set} onOpen={onOpen} />
-        )}
+        {isNote ? null : <Links book={book} pageId={page.id} value={value} set={set} />}
       </div>
       {children}
     </article>
@@ -248,8 +245,7 @@ function Links({
   pageId,
   value: { links },
   set,
-  onOpen,
-}: Part & { book: StoryBook; pageId: string; onOpen: (pageId: string) => void }) {
+}: Part & { book: StoryBook; pageId: string }) {
   const titles = new Map(book.pages.map((page) => [page.id, page.draft.title]));
   const free = book.pages.filter(
     (page) =>
@@ -281,9 +277,7 @@ function Links({
                 {held === undefined ? (
                   <span data-story-hint="">{name}</span>
                 ) : (
-                  <Button size="sm" variant="secondary" onClick={() => onOpen(link.to)}>
-                    {name}
-                  </Button>
+                  <PageButton id={link.to} title={name} />
                 )}
                 <GlyphButton
                   glyph="remove"

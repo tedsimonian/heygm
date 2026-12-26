@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "1行に1つの場面を書きます。";
 "storyBelieved" = "信じられているが事実ではない";
 "storyBody" = "このページについて";
+"storyCardAlso" = "別名：%1$@";
+"storyCardConnected" = "つながり";
+"storyCardEmpty" = "このページにはまだ文章がありません。";
+"storyCardFirst" = "最初に登場する場面";
+"storyCardFix" = "つづりを直す";
+"storyCardHere" = "ここに出てくる物語の言葉";
+"storyCardHereHint" = "下線の付いた言葉にポインタを合わせるか、名前を押すと、その内容が表示されます。";
+"storyCardLess" = "表示を減らす";
+"storyCardMeant" = "「%1$@」のことですか？";
+"storyCardMore" = "もっと見る";
+"storyCardNowhere" = "章の中の場面には、まだ登場していません。";
 "storyChanged" = "このページは変更されています。ヘルパーは前回承認された版に従います。";
 "storyChapterTitle" = "章の名前";
 "storyChapters" = "章";

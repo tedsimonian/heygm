@@ -321704,6 +321704,393 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `About this page`;
   }
+  function storyCardAlso(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُعرف أيضًا باسم ${names}`;
+      case "cs":
+        return `Další jména: ${names}`;
+      case "de":
+        return `Auch genannt: ${names}`;
+      case "es":
+        return `También se llama ${names}`;
+      case "fr":
+        return `Aussi appelé ${names}`;
+      case "ja":
+        return `別名：${names}`;
+      case "ko":
+        return `다른 이름: ${names}`;
+      case "pl":
+        return `Inne nazwy: ${names}`;
+      case "pt-BR":
+        return `Também chamado de ${names}`;
+      case "ru":
+        return `Другие имена: ${names}`;
+      case "vi":
+        return `Còn gọi là ${names}`;
+      case "zh-Hans":
+        return `又名 ${names}`;
+      case "zh-Hant":
+        return `又名 ${names}`;
+      case "en-XA":
+        return `[Åļšö çáļļéð ${names} ~~~~]`;
+      case "ar-XB":
+        return `‮Also called ‬${names}`;
+    }
+    return `Also called ${names}`;
+  }
+  function storyCardConnected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متصل بـ`;
+      case "cs":
+        return `Propojeno s`;
+      case "de":
+        return `Verbunden mit`;
+      case "es":
+        return `Conectado con`;
+      case "fr":
+        return `Lié à`;
+      case "ja":
+        return `つながり`;
+      case "ko":
+        return `연결된 페이지`;
+      case "pl":
+        return `Połączone z`;
+      case "pt-BR":
+        return `Conectado a`;
+      case "ru":
+        return `Связано с`;
+      case "vi":
+        return `Kết nối với`;
+      case "zh-Hans":
+        return `相关页面`;
+      case "zh-Hant":
+        return `相關頁面`;
+      case "en-XA":
+        return `[Çöññéçţéð ţö ~~~~]`;
+      case "ar-XB":
+        return `‮Connected to‬`;
+    }
+    return `Connected to`;
+  }
+  function storyCardEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد نص في هذه الصفحة بعد.`;
+      case "cs":
+        return `Tato stránka zatím nemá žádný text.`;
+      case "de":
+        return `Diese Seite hat noch keinen Text.`;
+      case "es":
+        return `Esta página todavía no tiene texto.`;
+      case "fr":
+        return `Cette page est encore vide.`;
+      case "ja":
+        return `このページにはまだ文章がありません。`;
+      case "ko":
+        return `이 페이지에는 아직 글이 없습니다.`;
+      case "pl":
+        return `Ta strona nie ma jeszcze tekstu.`;
+      case "pt-BR":
+        return `Esta página ainda não tem texto.`;
+      case "ru":
+        return `На этой странице пока нет текста.`;
+      case "vi":
+        return `Trang này chưa có nội dung.`;
+      case "zh-Hans":
+        return `此页面还没有内容。`;
+      case "zh-Hant":
+        return `此頁面還沒有內容。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé ĥáš ñö ŵöŕðš ýéţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page has no words yet.‬`;
+    }
+    return `This page has no words yet.`;
+  }
+  function storyCardFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يظهر أولًا في`;
+      case "cs":
+        return `Poprvé se objeví v`;
+      case "de":
+        return `Kommt zuerst vor in`;
+      case "es":
+        return `Aparece por primera vez en`;
+      case "fr":
+        return `Apparaît d’abord dans`;
+      case "ja":
+        return `最初に登場する場面`;
+      case "ko":
+        return `처음 나오는 곳`;
+      case "pl":
+        return `Pojawia się najpierw w`;
+      case "pt-BR":
+        return `Aparece primeiro em`;
+      case "ru":
+        return `Впервые появляется в`;
+      case "vi":
+        return `Xuất hiện lần đầu trong`;
+      case "zh-Hans":
+        return `首次出现于`;
+      case "zh-Hant":
+        return `首次出現於`;
+      case "en-XA":
+        return `[Ƒîŕšţ áþþéáŕš îñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮First appears in‬`;
+    }
+    return `First appears in`;
+  }
+  function storyCardFix() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصحيح الإملاء`;
+      case "cs":
+        return `Opravit pravopis`;
+      case "de":
+        return `Schreibweise korrigieren`;
+      case "es":
+        return `Corregir la ortografía`;
+      case "fr":
+        return `Corriger l’orthographe`;
+      case "ja":
+        return `つづりを直す`;
+      case "ko":
+        return `맞춤법 고치기`;
+      case "pl":
+        return `Popraw pisownię`;
+      case "pt-BR":
+        return `Corrigir a grafia`;
+      case "ru":
+        return `Исправить написание`;
+      case "vi":
+        return `Sửa chính tả`;
+      case "zh-Hans":
+        return `更正拼写`;
+      case "zh-Hant":
+        return `更正拼字`;
+      case "en-XA":
+        return `[Ƒîẋ ţĥé šþéļļîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Fix the spelling‬`;
+    }
+    return `Fix the spelling`;
+  }
+  function storyCardHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمات القصة هنا`;
+      case "cs":
+        return `Slova příběhu zde`;
+      case "de":
+        return `Wörter der Geschichte hier`;
+      case "es":
+        return `Palabras de la historia aquí`;
+      case "fr":
+        return `Mots de l’histoire ici`;
+      case "ja":
+        return `ここに出てくる物語の言葉`;
+      case "ko":
+        return `여기 나오는 이야기 속 단어`;
+      case "pl":
+        return `Słowa z historii tutaj`;
+      case "pt-BR":
+        return `Palavras da história aqui`;
+      case "ru":
+        return `Слова истории здесь`;
+      case "vi":
+        return `Từ ngữ của câu chuyện ở đây`;
+      case "zh-Hans":
+        return `此处的故事词语`;
+      case "zh-Hant":
+        return `此處的故事詞語`;
+      case "en-XA":
+        return `[Šţöŕý ŵöŕðš ĥéŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Story words here‬`;
+    }
+    return `Story words here`;
+  }
+  function storyCardHereHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أشِر إلى كلمة تحتها خط، أو اضغط على اسم، لترى ما هو.`;
+      case "cs":
+        return `Ukažte na podtržené slovo nebo stiskněte jméno a uvidíte, co to je.`;
+      case "de":
+        return `Zeige auf ein unterstrichenes Wort oder drücke auf einen Namen, um zu sehen, was es ist.`;
+      case "es":
+        return `Pasa el cursor por una palabra subrayada, o pulsa un nombre, para ver qué es.`;
+      case "fr":
+        return `Pointez un mot souligné, ou appuyez sur un nom, pour voir de quoi il s’agit.`;
+      case "ja":
+        return `下線の付いた言葉にポインタを合わせるか、名前を押すと、その内容が表示されます。`;
+      case "ko":
+        return `밑줄 친 단어를 가리키거나 이름을 누르면 무엇인지 볼 수 있습니다.`;
+      case "pl":
+        return `Wskaż podkreślone słowo albo naciśnij nazwę, aby zobaczyć, co to jest.`;
+      case "pt-BR":
+        return `Aponte para uma palavra sublinhada, ou pressione um nome, para ver o que é.`;
+      case "ru":
+        return `Наведите указатель на подчёркнутое слово или нажмите на имя, чтобы узнать, что это.`;
+      case "vi":
+        return `Trỏ vào từ được gạch chân, hoặc nhấn một tên, để xem đó là gì.`;
+      case "zh-Hans":
+        return `指向带下划线的词，或按下名称，即可查看它是什么。`;
+      case "zh-Hant":
+        return `指向有底線的詞，或按下名稱，即可查看它是什麼。`;
+      case "en-XA":
+        return `[Þöîñţ áţ áñ ûñðéŕļîñéð ŵöŕð, öŕ þŕéšš á ñáɱé, ţö šéé ŵĥáţ îţ îš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Point at an underlined word, or press a name, to see what it is.‬`;
+    }
+    return `Point at an underlined word, or press a name, to see what it is.`;
+  }
+  function storyCardLess() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أقل`;
+      case "cs":
+        return `Zobrazit méně`;
+      case "de":
+        return `Weniger anzeigen`;
+      case "es":
+        return `Mostrar menos`;
+      case "fr":
+        return `Afficher moins`;
+      case "ja":
+        return `表示を減らす`;
+      case "ko":
+        return `간단히 보기`;
+      case "pl":
+        return `Pokaż mniej`;
+      case "pt-BR":
+        return `Mostrar menos`;
+      case "ru":
+        return `Показать меньше`;
+      case "vi":
+        return `Ẩn bớt`;
+      case "zh-Hans":
+        return `收起`;
+      case "zh-Hant":
+        return `收合`;
+      case "en-XA":
+        return `[Šĥöŵ ļéšš ~~~]`;
+      case "ar-XB":
+        return `‮Show less‬`;
+    }
+    return `Show less`;
+  }
+  function storyCardMeant(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تقصد ${name}؟`;
+      case "cs":
+        return `Mysleli jste ${name}?`;
+      case "de":
+        return `Meintest du ${name}?`;
+      case "es":
+        return `¿Querías decir ${name}?`;
+      case "fr":
+        return `Vouliez-vous dire ${name} ?`;
+      case "ja":
+        return `「${name}」のことですか？`;
+      case "ko":
+        return `${name}을(를) 말씀하신 건가요?`;
+      case "pl":
+        return `Czy chodziło o: ${name}?`;
+      case "pt-BR":
+        return `Você quis dizer ${name}?`;
+      case "ru":
+        return `Вы имели в виду «${name}»?`;
+      case "vi":
+        return `Ý bạn là ${name}?`;
+      case "zh-Hans":
+        return `你是指“${name}”吗？`;
+      case "zh-Hant":
+        return `你是指「${name}」嗎？`;
+      case "en-XA":
+        return `[Ðîð ýöû ɱéáñ ${name}? ~~~~~]`;
+      case "ar-XB":
+        return `‮Did you mean ‬${name}‮?‬`;
+    }
+    return `Did you mean ${name}?`;
+  }
+  function storyCardMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض المزيد`;
+      case "cs":
+        return `Zobrazit více`;
+      case "de":
+        return `Mehr anzeigen`;
+      case "es":
+        return `Mostrar más`;
+      case "fr":
+        return `Afficher plus`;
+      case "ja":
+        return `もっと見る`;
+      case "ko":
+        return `더 보기`;
+      case "pl":
+        return `Pokaż więcej`;
+      case "pt-BR":
+        return `Mostrar mais`;
+      case "ru":
+        return `Показать больше`;
+      case "vi":
+        return `Xem thêm`;
+      case "zh-Hans":
+        return `显示更多`;
+      case "zh-Hant":
+        return `顯示更多`;
+      case "en-XA":
+        return `[Šĥöŵ ɱöŕé ~~~]`;
+      case "ar-XB":
+        return `‮Show more‬`;
+    }
+    return `Show more`;
+  }
+  function storyCardNowhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يذكره أي مشهد في فصولك بعد.`;
+      case "cs":
+        return `Žádná scéna v kapitolách to zatím nezmiňuje.`;
+      case "de":
+        return `Noch keine Szene in deinen Kapiteln nennt es.`;
+      case "es":
+        return `Ninguna escena de tus capítulos lo nombra todavía.`;
+      case "fr":
+        return `Aucune scène de vos chapitres ne le cite encore.`;
+      case "ja":
+        return `章の中の場面には、まだ登場していません。`;
+      case "ko":
+        return `아직 챕터의 어떤 장면에도 나오지 않습니다.`;
+      case "pl":
+        return `Żadna scena w rozdziałach jeszcze o tym nie wspomina.`;
+      case "pt-BR":
+        return `Nenhuma cena dos seus capítulos cita isso ainda.`;
+      case "ru":
+        return `Ни одна сцена в главах пока это не упоминает.`;
+      case "vi":
+        return `Chưa có cảnh nào trong các chương nhắc đến.`;
+      case "zh-Hans":
+        return `章节中还没有场景提到它。`;
+      case "zh-Hant":
+        return `章節中還沒有場景提到它。`;
+      case "en-XA":
+        return `[Ñö šçéñé îñ ýöûŕ çĥáþţéŕš ñáɱéš îţ ýéţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No scene in your chapters names it yet.‬`;
+    }
+    return `No scene in your chapters names it yet.`;
+  }
   function storyChanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -361321,6 +361708,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyBeatsHint,
     storyBelieved,
     storyBody,
+    storyCardAlso,
+    storyCardConnected,
+    storyCardEmpty,
+    storyCardFirst,
+    storyCardFix,
+    storyCardHere,
+    storyCardHereHint,
+    storyCardLess,
+    storyCardMeant,
+    storyCardMore,
+    storyCardNowhere,
     storyChanged,
     storyChapterTitle,
     storyChapters,
@@ -370325,6 +370723,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyBeatsHint": [],
     "storyBelieved": [],
     "storyBody": [],
+    "storyCardAlso": ["names"],
+    "storyCardConnected": [],
+    "storyCardEmpty": [],
+    "storyCardFirst": [],
+    "storyCardFix": [],
+    "storyCardHere": [],
+    "storyCardHereHint": [],
+    "storyCardLess": [],
+    "storyCardMeant": ["name"],
+    "storyCardMore": [],
+    "storyCardNowhere": [],
     "storyChanged": [],
     "storyChapterTitle": [],
     "storyChapters": [],

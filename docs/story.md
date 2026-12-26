@@ -15,6 +15,18 @@ A note is the person's alone: no model and no helper ever reads it.
 
 The outline holds the chapters, their scenes in order, and what the game remembers: numbers, yes-or-no values and one-of-a-list values that conditions read and effects change.
 
+## Story words
+
+Text on a page is searched for the names and other names of the other pages (`findMentions`, `src/shared/story/mentions.ts`), and each one found is underlined where it stands.
+Pointing at one opens its card: what the page is, its opening words, the first scene that names it, and the pages it is connected to, from both ends.
+Show more adds the whole text, the facts and every page that names it.
+Every name on the card goes to its page, and so does Ctrl+click, or ⌘click, on the word.
+The first scene is the first in the order of the chapters, never in the order pages were made; a secret names the scene that tells it instead (`storyCards`, `src/shared/story/card.ts`).
+A word one or two letters off gets a dotted line, and its card offers to fix the spelling.
+"Story words here", beside the page, lists the same names as buttons that open the cards, so the keyboard reaches each one; Escape closes the card and gives focus back.
+Cards read the drafts, since only the person sees them.
+`NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, so typing, selecting and undo stay the field's own.
+
 ## Approving
 
 A page has a draft and, once approved, numbered versions.

@@ -1,6 +1,7 @@
 import type React from "react";
 import { useId, useState } from "react";
 import { IconButton, TextArea } from "../design";
+import { NamedTextArea } from "./StoryNames";
 
 /** A titled part of the Story screen's page. */
 export function Field({
@@ -42,22 +43,27 @@ export function LinesField({
   "aria-describedby"?: string;
 }) {
   const [text, setText] = useState(lines.join("\n"));
-  return (
+  const rows = Math.min(10, Math.max(2, text.split("\n").length));
+  const type = (typed: string) => {
+    setText(typed);
+    onLines(
+      typed
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line !== ""),
+    );
+  };
+  // Lines the game reads, such as "trust = 1", hold no story words.
+  return mono ? (
     <TextArea
       {...labels}
-      {...(mono ? { mono } : {})}
+      mono
       value={text}
-      rows={Math.min(10, Math.max(2, text.split("\n").length))}
-      onChange={(event) => {
-        setText(event.target.value);
-        onLines(
-          event.target.value
-            .split("\n")
-            .map((line) => line.trim())
-            .filter((line) => line !== ""),
-        );
-      }}
+      rows={rows}
+      onChange={(event) => type(event.target.value)}
     />
+  ) : (
+    <NamedTextArea {...labels} value={text} rows={rows} onWords={type} />
   );
 }
 

@@ -10281,6 +10281,17 @@
     <string name="storyBeatsHint">한 줄에 한 순간씩 써요.</string>
     <string name="storyBelieved">믿지만 사실이 아님</string>
     <string name="storyBody">이 페이지 설명</string>
+    <string name="storyCardAlso">다른 이름: %1$s</string>
+    <string name="storyCardConnected">연결된 페이지</string>
+    <string name="storyCardEmpty">이 페이지에는 아직 글이 없습니다.</string>
+    <string name="storyCardFirst">처음 나오는 곳</string>
+    <string name="storyCardFix">맞춤법 고치기</string>
+    <string name="storyCardHere">여기 나오는 이야기 속 단어</string>
+    <string name="storyCardHereHint">밑줄 친 단어를 가리키거나 이름을 누르면 무엇인지 볼 수 있습니다.</string>
+    <string name="storyCardLess">간단히 보기</string>
+    <string name="storyCardMeant">%1$s을(를) 말씀하신 건가요?</string>
+    <string name="storyCardMore">더 보기</string>
+    <string name="storyCardNowhere">아직 챕터의 어떤 장면에도 나오지 않습니다.</string>
     <string name="storyChanged">이 페이지가 바뀌었어요. 도우미들은 아직 지난번에 승인한 버전을 따라요.</string>
     <string name="storyChapterTitle">장 이름</string>
     <string name="storyChapters">장</string>

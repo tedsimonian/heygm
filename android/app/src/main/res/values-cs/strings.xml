@@ -11262,6 +11262,17 @@
     <string name="storyBeatsHint">Na každý řádek jeden okamžik.</string>
     <string name="storyBelieved">Věří se tomu, není to pravda</string>
     <string name="storyBody">O této stránce</string>
+    <string name="storyCardAlso">Další jména: %1$s</string>
+    <string name="storyCardConnected">Propojeno s</string>
+    <string name="storyCardEmpty">Tato stránka zatím nemá žádný text.</string>
+    <string name="storyCardFirst">Poprvé se objeví v</string>
+    <string name="storyCardFix">Opravit pravopis</string>
+    <string name="storyCardHere">Slova příběhu zde</string>
+    <string name="storyCardHereHint">Ukažte na podtržené slovo nebo stiskněte jméno a uvidíte, co to je.</string>
+    <string name="storyCardLess">Zobrazit méně</string>
+    <string name="storyCardMeant">Mysleli jste %1$s?</string>
+    <string name="storyCardMore">Zobrazit více</string>
+    <string name="storyCardNowhere">Žádná scéna v kapitolách to zatím nezmiňuje.</string>
     <string name="storyChanged">Tato stránka je změněná. Pomocníci se stále řídí naposledy schválenou verzí.</string>
     <string name="storyChapterTitle">Název kapitoly</string>
     <string name="storyChapters">Kapitoly</string>

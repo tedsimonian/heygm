@@ -10608,6 +10608,17 @@
     <string name="storyBeatsHint">Ein Moment pro Zeile.</string>
     <string name="storyBelieved">Geglaubt, nicht wahr</string>
     <string name="storyBody">Über diese Seite</string>
+    <string name="storyCardAlso">Auch genannt: %1$s</string>
+    <string name="storyCardConnected">Verbunden mit</string>
+    <string name="storyCardEmpty">Diese Seite hat noch keinen Text.</string>
+    <string name="storyCardFirst">Kommt zuerst vor in</string>
+    <string name="storyCardFix">Schreibweise korrigieren</string>
+    <string name="storyCardHere">Wörter der Geschichte hier</string>
+    <string name="storyCardHereHint">Zeige auf ein unterstrichenes Wort oder drücke auf einen Namen, um zu sehen, was es ist.</string>
+    <string name="storyCardLess">Weniger anzeigen</string>
+    <string name="storyCardMeant">Meintest du %1$s?</string>
+    <string name="storyCardMore">Mehr anzeigen</string>
+    <string name="storyCardNowhere">Noch keine Szene in deinen Kapiteln nennt es.</string>
     <string name="storyChanged">Du hast diese Seite geändert. Die Helfer halten sich noch an die Fassung, die du zuletzt freigegeben hast.</string>
     <string name="storyChapterTitle">Name des Kapitels</string>
     <string name="storyChapters">Kapitel</string>

@@ -10281,6 +10281,17 @@
     <string name="storyBeatsHint">每行寫一個瞬間。</string>
     <string name="storyBelieved">大家相信，但不是真的</string>
     <string name="storyBody">關於這一頁</string>
+    <string name="storyCardAlso">又名 %1$s</string>
+    <string name="storyCardConnected">相關頁面</string>
+    <string name="storyCardEmpty">此頁面還沒有內容。</string>
+    <string name="storyCardFirst">首次出現於</string>
+    <string name="storyCardFix">更正拼字</string>
+    <string name="storyCardHere">此處的故事詞語</string>
+    <string name="storyCardHereHint">指向有底線的詞，或按下名稱，即可查看它是什麼。</string>
+    <string name="storyCardLess">收合</string>
+    <string name="storyCardMeant">你是指「%1$s」嗎？</string>
+    <string name="storyCardMore">顯示更多</string>
+    <string name="storyCardNowhere">章節中還沒有場景提到它。</string>
     <string name="storyChanged">你改了這一頁。幫手仍然遵循你上次核准的版本。</string>
     <string name="storyChapterTitle">章節名稱</string>
     <string name="storyChapters">章節</string>

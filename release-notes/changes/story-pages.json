@@ -8,7 +8,21 @@
       "area": "tasks",
       "noPicture": "Recorded on a branch; a release review takes one if this becomes a highlight.",
       "noDocsSite": "The docs website of this fork is written on its own; docs/story.md describes the story.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "story-word-cards",
+      "kind": "feature",
+      "title": "Point at a story word to see what it is",
+      "body": "Names from your story are underlined as you write. Point at one, or press it in the list beside the page, to see who or what it is, what it is connected to and the scene it first appears in.",
+      "area": "tasks",
+      "noPicture": "Recorded on a branch; a release review takes one if this becomes a highlight.",
+      "noDocsSite": "The docs website of this fork is written on its own; docs/story.md describes the story.",
+      "provenance": {
+        "origin": "change"
+      }
     },
     {
       "id": "story-writing-model",
@@ -18,7 +32,9 @@
       "area": "settings",
       "noPicture": "Recorded on a branch; a release review takes one if this becomes a highlight.",
       "noDocsSite": "The docs website of this fork is written on its own; docs/story.md describes the story.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ]
 }

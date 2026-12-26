@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "每行写一个瞬间。";
 "storyBelieved" = "人们相信，但不属实";
 "storyBody" = "关于这一页";
+"storyCardAlso" = "又名 %1$@";
+"storyCardConnected" = "相关页面";
+"storyCardEmpty" = "此页面还没有内容。";
+"storyCardFirst" = "首次出现于";
+"storyCardFix" = "更正拼写";
+"storyCardHere" = "此处的故事词语";
+"storyCardHereHint" = "指向带下划线的词，或按下名称，即可查看它是什么。";
+"storyCardLess" = "收起";
+"storyCardMeant" = "你是指“%1$@”吗？";
+"storyCardMore" = "显示更多";
+"storyCardNowhere" = "章节中还没有场景提到它。";
 "storyChanged" = "你修改了这一页。助手仍然遵循你上次批准的版本。";
 "storyChapterTitle" = "章节名称";
 "storyChapters" = "章节";

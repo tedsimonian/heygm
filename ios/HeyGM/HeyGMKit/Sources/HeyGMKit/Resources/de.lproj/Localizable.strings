@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "Ein Moment pro Zeile.";
 "storyBelieved" = "Geglaubt, nicht wahr";
 "storyBody" = "Über diese Seite";
+"storyCardAlso" = "Auch genannt: %1$@";
+"storyCardConnected" = "Verbunden mit";
+"storyCardEmpty" = "Diese Seite hat noch keinen Text.";
+"storyCardFirst" = "Kommt zuerst vor in";
+"storyCardFix" = "Schreibweise korrigieren";
+"storyCardHere" = "Wörter der Geschichte hier";
+"storyCardHereHint" = "Zeige auf ein unterstrichenes Wort oder drücke auf einen Namen, um zu sehen, was es ist.";
+"storyCardLess" = "Weniger anzeigen";
+"storyCardMeant" = "Meintest du %1$@?";
+"storyCardMore" = "Mehr anzeigen";
+"storyCardNowhere" = "Noch keine Szene in deinen Kapiteln nennt es.";
 "storyChanged" = "Du hast diese Seite geändert. Die Helfer halten sich noch an die Fassung, die du zuletzt freigegeben hast.";
 "storyChapterTitle" = "Name des Kapitels";
 "storyChapters" = "Kapitel";

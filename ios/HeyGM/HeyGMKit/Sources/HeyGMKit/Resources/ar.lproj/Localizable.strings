@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "لحظة واحدة في كل سطر.";
 "storyBelieved" = "يصدقونه وليس صحيحًا";
 "storyBody" = "عن هذه الصفحة";
+"storyCardAlso" = "يُعرف أيضًا باسم %1$@";
+"storyCardConnected" = "متصل بـ";
+"storyCardEmpty" = "لا يوجد نص في هذه الصفحة بعد.";
+"storyCardFirst" = "يظهر أولًا في";
+"storyCardFix" = "تصحيح الإملاء";
+"storyCardHere" = "كلمات القصة هنا";
+"storyCardHereHint" = "أشِر إلى كلمة تحتها خط، أو اضغط على اسم، لترى ما هو.";
+"storyCardLess" = "عرض أقل";
+"storyCardMeant" = "هل تقصد %1$@؟";
+"storyCardMore" = "عرض المزيد";
+"storyCardNowhere" = "لم يذكره أي مشهد في فصولك بعد.";
 "storyChanged" = "تغيرت هذه الصفحة. ما زال المساعدون يلتزمون بآخر نسخة معتمدة.";
 "storyChapterTitle" = "اسم الفصل";
 "storyChapters" = "الفصول";

@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "Jedna chwila w każdym wierszu.";
 "storyBelieved" = "Wierzą w to, ale to nieprawda";
 "storyBody" = "O tej stronie";
+"storyCardAlso" = "Inne nazwy: %1$@";
+"storyCardConnected" = "Połączone z";
+"storyCardEmpty" = "Ta strona nie ma jeszcze tekstu.";
+"storyCardFirst" = "Pojawia się najpierw w";
+"storyCardFix" = "Popraw pisownię";
+"storyCardHere" = "Słowa z historii tutaj";
+"storyCardHereHint" = "Wskaż podkreślone słowo albo naciśnij nazwę, aby zobaczyć, co to jest.";
+"storyCardLess" = "Pokaż mniej";
+"storyCardMeant" = "Czy chodziło o: %1$@?";
+"storyCardMore" = "Pokaż więcej";
+"storyCardNowhere" = "Żadna scena w rozdziałach jeszcze o tym nie wspomina.";
 "storyChanged" = "Ta strona ma zmiany. Pomocnicy nadal trzymają się ostatniej zatwierdzonej wersji.";
 "storyChapterTitle" = "Nazwa rozdziału";
 "storyChapters" = "Rozdziały";

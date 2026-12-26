@@ -1,8 +1,15 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryProblem } from "@shared/story/checks";
-import type { StoryBook, StoryChecked, StoryPage, StoryWriterView } from "@shared/story/types";
+import {
+  pageText,
+  type StoryBook,
+  type StoryChecked,
+  type StoryPage,
+  type StoryWriterView,
+} from "@shared/story/types";
 import { useState } from "react";
 import { Button, TextArea } from "../design";
+import { NamesHere, PageButton } from "./StoryNames";
 import { SuggestionCard } from "./SuggestionCard";
 import { failureWords, problemWords } from "./storyWords";
 
@@ -14,7 +21,6 @@ export function PageHelp({
   namedIn,
   writer,
   saveFirst,
-  onOpen,
 }: {
   book: StoryBook;
   page: StoryPage;
@@ -23,7 +29,6 @@ export function PageHelp({
   writer: StoryWriterView | null;
   /** Saves what is typed, so what is asked about is what is on the screen. */
   saveFirst: () => Promise<number | null>;
-  onOpen: (pageId: string) => void;
 }) {
   const { story } = window.heygm;
   const [ask, setAsk] = useState("");
@@ -178,14 +183,13 @@ export function PageHelp({
           </ul>
         </section>
       ) : null}
+      <NamesHere text={pageText(page.draft)} />
       {namedIn.length ? (
         <section>
           <h3>{m.storyNamedIn()}</h3>
           <div data-story-row="wrap">
             {namedIn.map((id) => (
-              <Button key={id} size="sm" variant="secondary" onClick={() => onOpen(id)}>
-                {titles.get(id)}
-              </Button>
+              <PageButton key={id} id={id} title={titles.get(id) ?? ""} />
             ))}
           </div>
         </section>

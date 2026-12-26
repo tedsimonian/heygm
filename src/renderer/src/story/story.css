@@ -233,6 +233,94 @@
   font-weight: 500;
   color: var(--fg-1);
 }
+/* Story words: a clear copy of a field's words over it, with only the underlines showing. */
+[data-story-named] {
+  position: relative;
+}
+[data-story-layer] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-story-layer] > div {
+  position: absolute;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: transparent;
+}
+[data-story-layer] mark {
+  background: none;
+  color: transparent;
+  text-decoration: underline 1.5px var(--accent);
+  text-underline-offset: 3px;
+}
+[data-story-layer] mark[data-story-sure="false"] {
+  text-decoration: underline dotted 2px var(--warn);
+}
+[data-story-card] {
+  position: fixed;
+  z-index: 4;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 16px));
+  max-height: min(480px, calc(100vh - 16px));
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+[data-story-card] section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+[data-story-card] section + section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-1);
+}
+[data-story-card] strong {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+[data-story-card] p,
+[data-story-card] ul {
+  margin: 0;
+}
+[data-story-card] ul {
+  padding-inline-start: var(--space-4);
+}
+[data-story-card-words] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[data-story-card-part] {
+  display: flex;
+  flex-direction: column;
+}
+[data-story-go] {
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+[data-story-go]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
 @container (max-width: 980px) {
   [data-story-page] {
     grid-template-columns: minmax(0, 1fr);

@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "Na každý řádek jeden okamžik.";
 "storyBelieved" = "Věří se tomu, není to pravda";
 "storyBody" = "O této stránce";
+"storyCardAlso" = "Další jména: %1$@";
+"storyCardConnected" = "Propojeno s";
+"storyCardEmpty" = "Tato stránka zatím nemá žádný text.";
+"storyCardFirst" = "Poprvé se objeví v";
+"storyCardFix" = "Opravit pravopis";
+"storyCardHere" = "Slova příběhu zde";
+"storyCardHereHint" = "Ukažte na podtržené slovo nebo stiskněte jméno a uvidíte, co to je.";
+"storyCardLess" = "Zobrazit méně";
+"storyCardMeant" = "Mysleli jste %1$@?";
+"storyCardMore" = "Zobrazit více";
+"storyCardNowhere" = "Žádná scéna v kapitolách to zatím nezmiňuje.";
 "storyChanged" = "Tato stránka je změněná. Pomocníci se stále řídí naposledy schválenou verzí.";
 "storyChapterTitle" = "Název kapitoly";
 "storyChapters" = "Kapitoly";

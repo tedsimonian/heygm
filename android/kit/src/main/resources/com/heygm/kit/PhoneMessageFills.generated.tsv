@@ -9623,6 +9623,17 @@ storyBeats
 storyBeatsHint		
 storyBelieved		
 storyBody		
+storyCardAlso	names	
+storyCardConnected		
+storyCardEmpty		
+storyCardFirst		
+storyCardFix		
+storyCardHere		
+storyCardHereHint		
+storyCardLess		
+storyCardMeant	name	
+storyCardMore		
+storyCardNowhere		
 storyChanged		
 storyChapterTitle		
 storyChapters		

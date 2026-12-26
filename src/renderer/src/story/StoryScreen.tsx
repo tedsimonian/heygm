@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
+import { storyCards } from "@shared/story/card";
 import { storyProblems } from "@shared/story/checks";
-import { namedBy } from "@shared/story/mentions";
 import {
   emptyContent,
   type StoryBook,
@@ -15,6 +15,7 @@ import { OutlineEditor } from "./OutlineEditor";
 import { PageEditor, type PageEditorHandle } from "./PageEditor";
 import { PageHelp } from "./PageHelp";
 import { PageList, type StoryPlace } from "./PageList";
+import { StoryNames } from "./StoryNames";
 import { SuggestionCard } from "./SuggestionCard";
 import { startStory } from "./startStory";
 import { kindWord } from "./storyWords";
@@ -69,10 +70,7 @@ export function StoryScreen() {
         : [],
     [shown],
   );
-  const names = useMemo(
-    () => namedBy((shown?.pages ?? []).map(({ id, draft }) => ({ id, content: draft }))),
-    [shown],
-  );
+  const cards = useMemo(() => (shown ? storyCards(shown) : null), [shown]);
   const page = place?.at === "page" ? shown?.pages.find(({ id }) => id === place.id) : undefined;
   const suggestion =
     place?.at === "suggestion" ? shown?.suggestions.find(({ id }) => id === place.id) : undefined;
@@ -170,30 +168,30 @@ export function StoryScreen() {
             onAdd={(kind) => void add(kind)}
           />
           <div data-story-main="" ref={main}>
-            {page ? (
-              <PageEditor
-                key={page.id}
-                handle={editor}
-                book={shown}
-                page={page}
-                onRemove={() => {
-                  void window.heygm.story.remove({ pageId: page.id, removed: true });
-                  setRemoved({ id: page.id, title: page.draft.title });
-                  setPlace(null);
-                }}
-                onOpen={(id) => open({ at: "page", id })}
-              >
-                <PageHelp
+            {page && cards ? (
+              <StoryNames cards={cards} pageId={page.id} onOpen={(id) => open({ at: "page", id })}>
+                <PageEditor
                   key={page.id}
+                  handle={editor}
                   book={shown}
                   page={page}
-                  writer={writer}
-                  problems={problems.filter(({ pageId }) => pageId === page.id)}
-                  namedIn={[...(names.get(page.id) ?? [])]}
-                  saveFirst={async () => (await editor.current?.flush()) ?? null}
-                  onOpen={(id) => open({ at: "page", id })}
-                />
-              </PageEditor>
+                  onRemove={() => {
+                    void window.heygm.story.remove({ pageId: page.id, removed: true });
+                    setRemoved({ id: page.id, title: page.draft.title });
+                    setPlace(null);
+                  }}
+                >
+                  <PageHelp
+                    key={page.id}
+                    book={shown}
+                    page={page}
+                    writer={writer}
+                    problems={problems.filter(({ pageId }) => pageId === page.id)}
+                    namedIn={[...(cards.names.get(page.id) ?? [])]}
+                    saveFirst={async () => (await editor.current?.flush()) ?? null}
+                  />
+                </PageEditor>
+              </StoryNames>
             ) : suggestion ? (
               <SuggestionCard
                 key={suggestion.id}

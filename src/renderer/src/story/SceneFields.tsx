@@ -1,7 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryBook, StoryChoice, StoryScene } from "@shared/story/types";
-import { Button, Input, TextArea } from "../design";
+import { Button, Input } from "../design";
 import { Field, GlyphButton, LinesField } from "./fields";
+import { NamedTextArea } from "./StoryNames";
 
 /** What only a scene has: what happens, step by step, when it plays, what it changes and the player's choices. */
 export function SceneFields({
@@ -27,11 +28,11 @@ export function SceneFields({
     <>
       <Field title={m.storySynopsis()}>
         {(ids) => (
-          <TextArea
+          <NamedTextArea
             {...ids}
             rows={3}
             value={scene.synopsis}
-            onChange={(event) => set({ synopsis: event.target.value })}
+            onWords={(synopsis) => set({ synopsis })}
           />
         )}
       </Field>

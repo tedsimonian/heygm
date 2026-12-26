@@ -11916,6 +11916,17 @@
     <string name="storyBeatsHint">لحظة واحدة في كل سطر.</string>
     <string name="storyBelieved">يصدقونه وليس صحيحًا</string>
     <string name="storyBody">عن هذه الصفحة</string>
+    <string name="storyCardAlso">يُعرف أيضًا باسم %1$s</string>
+    <string name="storyCardConnected">متصل بـ</string>
+    <string name="storyCardEmpty">لا يوجد نص في هذه الصفحة بعد.</string>
+    <string name="storyCardFirst">يظهر أولًا في</string>
+    <string name="storyCardFix">تصحيح الإملاء</string>
+    <string name="storyCardHere">كلمات القصة هنا</string>
+    <string name="storyCardHereHint">أشِر إلى كلمة تحتها خط، أو اضغط على اسم، لترى ما هو.</string>
+    <string name="storyCardLess">عرض أقل</string>
+    <string name="storyCardMeant">هل تقصد %1$s؟</string>
+    <string name="storyCardMore">عرض المزيد</string>
+    <string name="storyCardNowhere">لم يذكره أي مشهد في فصولك بعد.</string>
     <string name="storyChanged">تغيرت هذه الصفحة. ما زال المساعدون يلتزمون بآخر نسخة معتمدة.</string>
     <string name="storyChapterTitle">اسم الفصل</string>
     <string name="storyChapters">الفصول</string>

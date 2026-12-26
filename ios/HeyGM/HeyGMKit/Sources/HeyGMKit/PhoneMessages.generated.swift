@@ -9629,6 +9629,17 @@ public enum PhoneMessages {
     public static func `storyBeatsHint`() -> String { PhoneWords.format("storyBeatsHint", []) }
     public static func `storyBelieved`() -> String { PhoneWords.format("storyBelieved", []) }
     public static func `storyBody`() -> String { PhoneWords.format("storyBody", []) }
+    public static func `storyCardAlso`(`names`: String) -> String { PhoneWords.format("storyCardAlso", [`names`]) }
+    public static func `storyCardConnected`() -> String { PhoneWords.format("storyCardConnected", []) }
+    public static func `storyCardEmpty`() -> String { PhoneWords.format("storyCardEmpty", []) }
+    public static func `storyCardFirst`() -> String { PhoneWords.format("storyCardFirst", []) }
+    public static func `storyCardFix`() -> String { PhoneWords.format("storyCardFix", []) }
+    public static func `storyCardHere`() -> String { PhoneWords.format("storyCardHere", []) }
+    public static func `storyCardHereHint`() -> String { PhoneWords.format("storyCardHereHint", []) }
+    public static func `storyCardLess`() -> String { PhoneWords.format("storyCardLess", []) }
+    public static func `storyCardMeant`(`name`: String) -> String { PhoneWords.format("storyCardMeant", [`name`]) }
+    public static func `storyCardMore`() -> String { PhoneWords.format("storyCardMore", []) }
+    public static func `storyCardNowhere`() -> String { PhoneWords.format("storyCardNowhere", []) }
     public static func `storyChanged`() -> String { PhoneWords.format("storyChanged", []) }
     public static func `storyChapterTitle`() -> String { PhoneWords.format("storyChapterTitle", []) }
     public static func `storyChapters`() -> String { PhoneWords.format("storyChapters", []) }
@@ -20048,6 +20059,17 @@ extension PhoneWords {
         "storyBeatsHint": [],
         "storyBelieved": [],
         "storyBody": [],
+        "storyCardAlso": ["names"],
+        "storyCardConnected": [],
+        "storyCardEmpty": [],
+        "storyCardFirst": [],
+        "storyCardFix": [],
+        "storyCardHere": [],
+        "storyCardHereHint": [],
+        "storyCardLess": [],
+        "storyCardMeant": ["name"],
+        "storyCardMore": [],
+        "storyCardNowhere": [],
         "storyChanged": [],
         "storyChapterTitle": [],
         "storyChapters": [],

@@ -10281,6 +10281,17 @@
     <string name="storyBeatsHint">每行写一个瞬间。</string>
     <string name="storyBelieved">人们相信，但不属实</string>
     <string name="storyBody">关于这一页</string>
+    <string name="storyCardAlso">又名 %1$s</string>
+    <string name="storyCardConnected">相关页面</string>
+    <string name="storyCardEmpty">此页面还没有内容。</string>
+    <string name="storyCardFirst">首次出现于</string>
+    <string name="storyCardFix">更正拼写</string>
+    <string name="storyCardHere">此处的故事词语</string>
+    <string name="storyCardHereHint">指向带下划线的词，或按下名称，即可查看它是什么。</string>
+    <string name="storyCardLess">收起</string>
+    <string name="storyCardMeant">你是指“%1$s”吗？</string>
+    <string name="storyCardMore">显示更多</string>
+    <string name="storyCardNowhere">章节中还没有场景提到它。</string>
     <string name="storyChanged">你修改了这一页。助手仍然遵循你上次批准的版本。</string>
     <string name="storyChapterTitle">章节名称</string>
     <string name="storyChapters">章节</string>

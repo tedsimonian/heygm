@@ -10281,6 +10281,17 @@
     <string name="storyBeatsHint">1行に1つの場面を書きます。</string>
     <string name="storyBelieved">信じられているが事実ではない</string>
     <string name="storyBody">このページについて</string>
+    <string name="storyCardAlso">別名：%1$s</string>
+    <string name="storyCardConnected">つながり</string>
+    <string name="storyCardEmpty">このページにはまだ文章がありません。</string>
+    <string name="storyCardFirst">最初に登場する場面</string>
+    <string name="storyCardFix">つづりを直す</string>
+    <string name="storyCardHere">ここに出てくる物語の言葉</string>
+    <string name="storyCardHereHint">下線の付いた言葉にポインタを合わせるか、名前を押すと、その内容が表示されます。</string>
+    <string name="storyCardLess">表示を減らす</string>
+    <string name="storyCardMeant">「%1$s」のことですか？</string>
+    <string name="storyCardMore">もっと見る</string>
+    <string name="storyCardNowhere">章の中の場面には、まだ登場していません。</string>
     <string name="storyChanged">このページは変更されています。ヘルパーは前回承認された版に従います。</string>
     <string name="storyChapterTitle">章の名前</string>
     <string name="storyChapters">章</string>

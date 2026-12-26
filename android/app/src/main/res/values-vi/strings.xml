@@ -10281,6 +10281,17 @@
     <string name="storyBeatsHint">Mỗi dòng một khoảnh khắc.</string>
     <string name="storyBelieved">Người ta tin, nhưng sai</string>
     <string name="storyBody">Về trang này</string>
+    <string name="storyCardAlso">Còn gọi là %1$s</string>
+    <string name="storyCardConnected">Kết nối với</string>
+    <string name="storyCardEmpty">Trang này chưa có nội dung.</string>
+    <string name="storyCardFirst">Xuất hiện lần đầu trong</string>
+    <string name="storyCardFix">Sửa chính tả</string>
+    <string name="storyCardHere">Từ ngữ của câu chuyện ở đây</string>
+    <string name="storyCardHereHint">Trỏ vào từ được gạch chân, hoặc nhấn một tên, để xem đó là gì.</string>
+    <string name="storyCardLess">Ẩn bớt</string>
+    <string name="storyCardMeant">Ý bạn là %1$s?</string>
+    <string name="storyCardMore">Xem thêm</string>
+    <string name="storyCardNowhere">Chưa có cảnh nào trong các chương nhắc đến.</string>
     <string name="storyChanged">Bạn đã sửa trang này. Các trợ thủ vẫn làm theo bản bạn duyệt lần trước.</string>
     <string name="storyChapterTitle">Tên chương</string>
     <string name="storyChapters">Các chương</string>

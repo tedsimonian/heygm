@@ -11262,6 +11262,17 @@
     <string name="storyBeatsHint">По одному моменту в строке.</string>
     <string name="storyBelieved">В это верят, но это неправда</string>
     <string name="storyBody">Об этой странице</string>
+    <string name="storyCardAlso">Другие имена: %1$s</string>
+    <string name="storyCardConnected">Связано с</string>
+    <string name="storyCardEmpty">На этой странице пока нет текста.</string>
+    <string name="storyCardFirst">Впервые появляется в</string>
+    <string name="storyCardFix">Исправить написание</string>
+    <string name="storyCardHere">Слова истории здесь</string>
+    <string name="storyCardHereHint">Наведите указатель на подчёркнутое слово или нажмите на имя, чтобы узнать, что это.</string>
+    <string name="storyCardLess">Показать меньше</string>
+    <string name="storyCardMeant">Вы имели в виду «%1$s»?</string>
+    <string name="storyCardMore">Показать больше</string>
+    <string name="storyCardNowhere">Ни одна сцена в главах пока это не упоминает.</string>
     <string name="storyChanged">Страница изменена. Помощники пока следуют последней одобренной версии.</string>
     <string name="storyChapterTitle">Название главы</string>
     <string name="storyChapters">Главы</string>

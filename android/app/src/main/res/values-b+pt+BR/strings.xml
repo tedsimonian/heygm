@@ -10935,6 +10935,17 @@
     <string name="storyBeatsHint">Um momento em cada linha.</string>
     <string name="storyBelieved">Acreditam, mas é falso</string>
     <string name="storyBody">Sobre esta página</string>
+    <string name="storyCardAlso">Também chamado de %1$s</string>
+    <string name="storyCardConnected">Conectado a</string>
+    <string name="storyCardEmpty">Esta página ainda não tem texto.</string>
+    <string name="storyCardFirst">Aparece primeiro em</string>
+    <string name="storyCardFix">Corrigir a grafia</string>
+    <string name="storyCardHere">Palavras da história aqui</string>
+    <string name="storyCardHereHint">Aponte para uma palavra sublinhada, ou pressione um nome, para ver o que é.</string>
+    <string name="storyCardLess">Mostrar menos</string>
+    <string name="storyCardMeant">Você quis dizer %1$s?</string>
+    <string name="storyCardMore">Mostrar mais</string>
+    <string name="storyCardNowhere">Nenhuma cena dos seus capítulos cita isso ainda.</string>
     <string name="storyChanged">Você mudou esta página. Os ajudantes ainda seguem a última versão que você aprovou.</string>
     <string name="storyChapterTitle">Nome do capítulo</string>
     <string name="storyChapters">Capítulos</string>

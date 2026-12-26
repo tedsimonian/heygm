@@ -9297,6 +9297,17 @@
 "storyBeatsHint" = "Mỗi dòng một khoảnh khắc.";
 "storyBelieved" = "Người ta tin, nhưng sai";
 "storyBody" = "Về trang này";
+"storyCardAlso" = "Còn gọi là %1$@";
+"storyCardConnected" = "Kết nối với";
+"storyCardEmpty" = "Trang này chưa có nội dung.";
+"storyCardFirst" = "Xuất hiện lần đầu trong";
+"storyCardFix" = "Sửa chính tả";
+"storyCardHere" = "Từ ngữ của câu chuyện ở đây";
+"storyCardHereHint" = "Trỏ vào từ được gạch chân, hoặc nhấn một tên, để xem đó là gì.";
+"storyCardLess" = "Ẩn bớt";
+"storyCardMeant" = "Ý bạn là %1$@?";
+"storyCardMore" = "Xem thêm";
+"storyCardNowhere" = "Chưa có cảnh nào trong các chương nhắc đến.";
 "storyChanged" = "Bạn đã sửa trang này. Các trợ thủ vẫn làm theo bản bạn duyệt lần trước.";
 "storyChapterTitle" = "Tên chương";
 "storyChapters" = "Các chương";
