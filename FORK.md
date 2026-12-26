@@ -15,6 +15,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
+- **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money always ask first (`docs/integrations.md`, "Game tools" and "Paid actions").
 
 ## Not changed yet
 

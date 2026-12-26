@@ -1085,6 +1085,7 @@
     <string name="cardHeadingWhatChanged">Những gì đã thay đổi</string>
     <string name="cardHeadingWhy">Lý do</string>
     <string name="cardIntegrationAskAccount">Đã đăng nhập với tên %1$s.</string>
+    <string name="cardIntegrationAskPaid">Việc này có thể dùng tín dụng %1$s của bạn hoặc khiến bạn mất tiền, nên lần nào cũng hỏi.</string>
     <string name="cardKnowledgeConceptRef">Khái niệm %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Phát hiện %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Không còn dùng</string>
@@ -2988,6 +2989,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM dùng đăng nhập %1$s của bạn cho các dự án của bạn ở đó.</string>
     <string name="integrationsForgeSignInUseResult">Một token chỉ được giữ trong bộ nhớ của HeyGM</string>
     <string name="integrationsForgeSignedIn">Đã đăng nhập vào %1$s.</string>
+    <string name="integrationsGameBlender">Cần Blender 5.1 trở lên có tiện ích MCP của Blender Lab, và chương trình uv. Hãy thay &lt;mcp folder&gt; bằng thư mục mcp trong bản sao máy chủ của bạn. Nó có thể chạy mã trong Blender, nên hãy làm việc trên bản sao của tệp.</string>
+    <string name="integrationsGameElevenLabs">Cần chương trình uv. Âm thanh tạo ra được lưu trên màn hình nền, trừ khi tác vụ chỉ định thư mục khác.</string>
+    <string name="integrationsGameGodot">Cần Godot 4.7 trở lên, chương trình uv và tiện ích Godot AI 4.6.4 đã bật trong dự án của bạn. Hãy mở dự án rồi kết nối.</string>
+    <string name="integrationsGameUnity">Cần Unity 6 trở lên, Unity CLI và gói Pipeline trong dự án của bạn. Hãy thay &lt;project folder&gt; bằng thư mục dự án của bạn.</string>
+    <string name="integrationsGameUnreal">Cần Unreal Engine 5.8 trở lên đã bật plugin Unreal MCP. Hãy mở dự án, khởi động máy chủ MCP của nó rồi kết nối.</string>
     <string name="integrationsGoogleAccountGone">Tài khoản Google đó không còn được kết nối.</string>
     <string name="integrationsGoogleAccountTaken">%1$s đã được kết nối. Trên trang của Google, hãy chọn tài khoản bạn muốn thêm.</string>
     <string name="integrationsGoogleAgentOn">Google hiện đã chấp nhận ứng dụng khách của bạn.</string>
@@ -3075,11 +3081,19 @@
     <string name="integrationsMcpGrantUpdateView">Hãy cập nhật ứng dụng đang hiển thị Cài đặt trước khi phê duyệt một lệnh MCP cục bộ.</string>
     <string name="integrationsMcpHeld">Bị tổ chức của bạn giữ lại</string>
     <string name="integrationsMcpHeldDetail">Chính sách của tổ chức bạn chỉ kết nối tới máy chủ MCP trên máy tính này qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535, nên máy chủ này không khởi động. Hãy gỡ nó, hoặc thêm lại ở một địa chỉ như vậy.</string>
+    <string name="integrationsMcpKey">Khóa</string>
     <string name="integrationsMcpKeyGoneRemove">Một khóa cần thiết không còn được lưu trong Bí mật. Hãy xóa %1$s rồi thêm lại cùng các khóa của nó.</string>
     <string name="integrationsMcpKeyGoneSignIn">Một khóa cần thiết không còn được lưu trong Bí mật. Hãy đăng nhập lại vào %1$s.</string>
+    <string name="integrationsMcpKeyHint">Sao chép khóa từ tài khoản của bạn trên trang web của %1$s. HeyGM giữ khóa trong Bí mật và chỉ dùng cho %1$s.</string>
     <string name="integrationsMcpKeyLocked">Bí mật đang bị khóa. Hãy mở khóa trong Cài đặt → Bí mật.</string>
+    <string name="integrationsMcpKeyNoSecrets">Khóa của %1$s được giữ trong Bí mật, mà máy tính này không có, nên không thể kết nối ở đây.</string>
     <string name="integrationsMcpKeyNotReady">HeyGM chưa khởi động xong. Hãy thử lại.</string>
+    <string name="integrationsMcpKeyOperation">Gửi một yêu cầu tới %1$s bằng khóa của bạn</string>
+    <string name="integrationsMcpKeyReason">%1$s trả lời một lệnh gọi công cụ</string>
+    <string name="integrationsMcpKeyRefused">%1$s không chấp nhận khóa đó. Hãy sao chép lại từ tài khoản của bạn ở đó rồi thử lại.</string>
+    <string name="integrationsMcpKeyResult">Câu trả lời của %1$s</string>
     <string name="integrationsMcpKeyUnreadable">Hiện không đọc được Bí mật. Hãy thử lại, và nếu vẫn xảy ra, mở Cài đặt → Bí mật.</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM không đọc được máy chủ nào dùng khóa nào, nên không thay đổi gì.</string>
     <string name="integrationsMcpLoopbackRule">Chính sách của tổ chức bạn chỉ kết nối tới máy chủ MCP trên máy tính này qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535 ghi trong địa chỉ.</string>
     <string name="integrationsMcpLoopbackSignIn">Trang đăng nhập của máy chủ tại %1$s nằm trên máy tính này, và chính sách của tổ chức bạn chỉ kết nối tới nó qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535 ghi trong địa chỉ.</string>
     <string name="integrationsMcpNameTooLong">Tên có thể dài tối đa %1$s ký tự.</string>
@@ -8006,8 +8020,10 @@
     <string name="settingsIntegrationsFind">Tìm thao tác</string>
     <string name="settingsIntegrationsFindNone">Không có thao tác nào khớp.</string>
     <string name="settingsIntegrationsFindPlaceholder">Tên hoặc từ khóa</string>
+    <string name="settingsIntegrationsGameTools">Công cụ làm game</string>
     <string name="settingsIntegrationsGroupAddedLater">Thêm sau: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Mỗi thao tác phá hủy giữ quy tắc riêng; hãy đặt trên dòng riêng của nó</string>
+    <string name="settingsIntegrationsGroupAllPaid">Thao tác trả phí luôn hỏi bạn</string>
     <string name="settingsIntegrationsGroupChanges">Thay đổi</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">%1$s thao tác phá hủy giữ quy tắc riêng</item>
@@ -8015,6 +8031,7 @@
     <string name="settingsIntegrationsGroupMixed">Hỗn hợp: cho phép %1$s trên %2$s</string>
     <string name="settingsIntegrationsGroupNoneOn">Bật một thao tác để thay đổi chế độ duyệt của nhóm này</string>
     <string name="settingsIntegrationsGroupNote">Đặt mọi thao tác trong nhóm này, trừ thao tác phá hủy</string>
+    <string name="settingsIntegrationsGroupNotePaid">Đặt mọi thao tác trong nhóm này, trừ thao tác phá hủy và trả phí</string>
     <string name="settingsIntegrationsGroupNoteSends">Thao tác gửi đến người khác, nên mục này đặt tất cả thành Hỏi bạn; hãy cho phép từng thao tác trên dòng riêng của nó</string>
     <string name="settingsIntegrationsGroupReads">Đọc</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -8028,6 +8045,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">Để chúng chờ và gỡ bỏ</string>
     <string name="settingsIntegrationsMcpAdd">Máy chủ MCP</string>
     <string name="settingsIntegrationsMoveProjects">Chuyển sang %1$s và gỡ bỏ</string>
+    <string name="settingsIntegrationsPaid">Tốn tín dụng</string>
+    <string name="settingsIntegrationsPaidNote">Việc này có thể khiến bạn mất tiền, nên luôn hỏi bạn</string>
     <string name="settingsIntegrationsPauseDetail">Không ai truy cập được cho đến khi bạn tiếp tục</string>
     <string name="settingsIntegrationsPaused">đang tạm dừng</string>
     <string name="settingsIntegrationsPlace">Luôn cho phép tại đây</string>

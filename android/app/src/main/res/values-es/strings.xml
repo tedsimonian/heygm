@@ -1193,6 +1193,7 @@
     <string name="cardHeadingWhatChanged">Qué cambió</string>
     <string name="cardHeadingWhy">Por qué</string>
     <string name="cardIntegrationAskAccount">Sesión iniciada como %1$s.</string>
+    <string name="cardIntegrationAskPaid">Esto puede gastar tus créditos de %1$s o costarte dinero, así que pregunta cada vez.</string>
     <string name="cardKnowledgeConceptRef">Concepto %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Hallazgo %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Retirado</string>
@@ -3196,6 +3197,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM usa tu inicio de sesión de %1$s para tus proyectos allí.</string>
     <string name="integrationsForgeSignInUseResult">Un token que solo se guarda en la memoria de HeyGM</string>
     <string name="integrationsForgeSignedIn">Sesión iniciada en %1$s.</string>
+    <string name="integrationsGameBlender">Necesita Blender 5.1 o posterior con el complemento MCP de Blender Lab, y el programa uv. Pon la carpeta mcp de tu copia de su servidor en lugar de &lt;mcp folder&gt;. Puede ejecutar código en Blender, así que trabaja con una copia de tu archivo.</string>
+    <string name="integrationsGameElevenLabs">Necesita el programa uv. Los sonidos que crea se guardan en tu escritorio, salvo que una tarea indique otra carpeta.</string>
+    <string name="integrationsGameGodot">Necesita Godot 4.7 o posterior, el programa uv y el complemento Godot AI 4.6.4 activado en tu proyecto. Abre tu proyecto y luego conecta.</string>
+    <string name="integrationsGameUnity">Necesita Unity 6 o posterior, Unity CLI y su paquete Pipeline en tu proyecto. Pon la carpeta de tu proyecto en lugar de &lt;project folder&gt;.</string>
+    <string name="integrationsGameUnreal">Necesita Unreal Engine 5.8 o posterior con el plugin Unreal MCP activado. Abre tu proyecto, inicia su servidor MCP y luego conecta.</string>
     <string name="integrationsGoogleAccountGone">Esa cuenta de Google ya no está conectada.</string>
     <string name="integrationsGoogleAccountTaken">%1$s ya está conectada. En la página de Google, elige la cuenta que quieres añadir.</string>
     <string name="integrationsGoogleAgentOn">Google ya acepta tu cliente.</string>
@@ -3291,11 +3297,19 @@
     <string name="integrationsMcpGrantUpdateView">Actualiza la app que muestra los ajustes antes de conceder aprobación para un comando MCP local.</string>
     <string name="integrationsMcpHeld">Retenido por tu organización</string>
     <string name="integrationsMcpHeldDetail">La política de tu organización solo llega a un servidor MCP en esta computadora en localhost o 127.0.0.1, con un puerto de 1024 a 65535, así que este no se inicia. Quítalo o vuelve a agregarlo en una dirección así.</string>
+    <string name="integrationsMcpKey">Clave</string>
     <string name="integrationsMcpKeyGoneRemove">Una clave que necesita ya no está guardada en Secretos. Quita %1$s y vuelve a agregarlo con sus claves.</string>
     <string name="integrationsMcpKeyGoneSignIn">Una clave que necesita ya no está guardada en Secretos. Vuelve a iniciar sesión en %1$s.</string>
+    <string name="integrationsMcpKeyHint">Cópiala de tu cuenta en el sitio web de %1$s. HeyGM la guarda en Secretos y solo la usa para %1$s.</string>
     <string name="integrationsMcpKeyLocked">Secretos está bloqueado. Desbloquéalo en Configuración → Secretos.</string>
+    <string name="integrationsMcpKeyNoSecrets">%1$s guarda su clave en Secretos, que este ordenador no ofrece, así que no puede conectarse aquí.</string>
     <string name="integrationsMcpKeyNotReady">HeyGM aún no había terminado de iniciarse. Vuelve a intentarlo.</string>
+    <string name="integrationsMcpKeyOperation">Enviar una solicitud a %1$s con tu clave</string>
+    <string name="integrationsMcpKeyReason">%1$s responde a una llamada de herramienta</string>
+    <string name="integrationsMcpKeyRefused">%1$s no aceptó esa clave. Cópiala otra vez de tu cuenta ahí e inténtalo de nuevo.</string>
+    <string name="integrationsMcpKeyResult">La respuesta de %1$s</string>
     <string name="integrationsMcpKeyUnreadable">No se pudo leer Secretos ahora. Vuelve a intentarlo y, si sigue pasando, abre Configuración → Secretos.</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM no pudo leer qué clave usa cada servidor, así que no cambió nada.</string>
     <string name="integrationsMcpLoopbackRule">La política de tu organización solo llega a un servidor MCP en esta computadora en localhost o 127.0.0.1, con un puerto de 1024 a 65535 escrito en la dirección.</string>
     <string name="integrationsMcpLoopbackSignIn">El inicio de sesión del servidor en %1$s está en esta computadora, y la política de tu organización solo llega a él en localhost o 127.0.0.1, con un puerto de 1024 a 65535 escrito en la dirección.</string>
     <string name="integrationsMcpNameTooLong">El nombre puede tener como máximo %1$s caracteres.</string>
@@ -8562,8 +8576,10 @@
     <string name="settingsIntegrationsFind">Buscar una acción</string>
     <string name="settingsIntegrationsFindNone">Ninguna acción coincide.</string>
     <string name="settingsIntegrationsFindPlaceholder">Nombre o palabras</string>
+    <string name="settingsIntegrationsGameTools">Herramientas para juegos</string>
     <string name="settingsIntegrationsGroupAddedLater">Añadidas después: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Cada acción destructiva mantiene su propia regla; fíjala en su propia línea</string>
+    <string name="settingsIntegrationsGroupAllPaid">Las acciones de pago siempre te preguntan</string>
     <string name="settingsIntegrationsGroupChanges">Cambios</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s destructiva mantiene su propia regla</item>
@@ -8573,6 +8589,7 @@
     <string name="settingsIntegrationsGroupMixed">Mixto: %1$s de %2$s permitidas</string>
     <string name="settingsIntegrationsGroupNoneOn">Activa una acción para cambiar la aprobación de este grupo</string>
     <string name="settingsIntegrationsGroupNote">Fija cada acción de este grupo, salvo las destructivas</string>
+    <string name="settingsIntegrationsGroupNotePaid">Fija cada acción de este grupo, salvo las destructivas y las de pago</string>
     <string name="settingsIntegrationsGroupNoteSends">Los envíos llegan a otras personas, así que esto los fija todos en «Te pregunta»; permite uno en su propia línea</string>
     <string name="settingsIntegrationsGroupReads">Lecturas</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -8588,6 +8605,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">Dejarlos esperando y quitar</string>
     <string name="settingsIntegrationsMcpAdd">Servidor MCP</string>
     <string name="settingsIntegrationsMoveProjects">Moverlos a %1$s y quitar</string>
+    <string name="settingsIntegrationsPaid">Gasta créditos</string>
+    <string name="settingsIntegrationsPaidNote">Esto puede costarte dinero, así que siempre te pregunta</string>
     <string name="settingsIntegrationsPauseDetail">Nadie accede hasta que la reanudes</string>
     <string name="settingsIntegrationsPaused">en pausa</string>
     <string name="settingsIntegrationsPlace">Siempre permitida aquí</string>

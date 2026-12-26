@@ -69321,6 +69321,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -70228,6 +70232,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -71074,6 +71082,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -71926,6 +71938,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -73167,6 +73183,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -74001,6 +74021,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -74853,6 +74877,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -75736,6 +75764,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -76599,6 +76631,10 @@
                             "const": true
                           },
                           "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "paid": {
                             "type": "boolean",
                             "const": true
                           }
@@ -77515,6 +77551,10 @@
                           "destructive": {
                             "type": "boolean",
                             "const": true
+                          },
+                          "paid": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -78235,6 +78275,11 @@
                     "additionalProperties": false
                   }
                 ]
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
               }
             },
             "required": [
@@ -78431,6 +78476,10 @@
                             "const": true
                           },
                           "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "paid": {
                             "type": "boolean",
                             "const": true
                           }
@@ -79273,6 +79322,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -80118,6 +80171,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -81014,6 +81071,10 @@
                             "const": true
                           },
                           "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "paid": {
                             "type": "boolean",
                             "const": true
                           }
@@ -81917,6 +81978,10 @@
                       "destructive": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "paid": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -82744,6 +82809,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }
@@ -212805,6 +212874,10 @@
                         "const": true
                       },
                       "destructive": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "paid": {
                         "type": "boolean",
                         "const": true
                       }

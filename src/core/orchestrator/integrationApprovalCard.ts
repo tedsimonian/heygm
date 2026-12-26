@@ -97,6 +97,7 @@ export function integrationApprovalCard(
         : [
             `<p>${asker} wants to use this action. ${effect}</p>`,
             accountLine(ask),
+            paidLine([ask]),
             `<p>${text(ask.description ?? "")}</p>`,
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
             ask.once ? askFirstParagraph() : alwaysParagraph(ask),
@@ -168,6 +169,14 @@ function alwaysParagraph(ask: IntegrationAsk): string {
 function accountLine(ask: IntegrationAsk): string {
   return ask.account
     ? `<p data-inf-ask-account>${withMono((account) => m.cardIntegrationAskAccount({ account }), ask.account)}</p>`
+    : "";
+}
+
+/** That a call may cost money, said on its card; empty when none of its asks is paid. */
+function paidLine(asks: readonly IntegrationAsk[]): string {
+  const paid = asks.find((ask) => ask.paid);
+  return paid
+    ? `<p class="inf-grants-note" data-inf-ask-paid>${escapeCardText(m.cardIntegrationAskPaid({ place: paid.place }))}</p>`
     : "";
 }
 
@@ -383,6 +392,7 @@ function integrationApprovalsCard(
     body: [
       `<p>The crewmate on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
       accountLine(first),
+      paidLine(listed),
       `<p>Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
       `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
       moreWaitingFold(options.more),

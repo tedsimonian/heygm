@@ -38,11 +38,11 @@ export type GroupState = {
 
 /**
  * A group's rule over the actions its press sets that are on: an action
- * turned Off keeps its rule but shows Off, and one marked destructive keeps
- * its own rule, so neither makes the line read Mixed.
+ * turned Off keeps its rule but shows Off, one marked destructive keeps its
+ * own rule and a paid one always asks, so none makes the line read Mixed.
  */
 export function groupState(actions: readonly IntegrationActionView[]): GroupState {
-  const set = actions.filter((action) => !action.destructive && action.enabled);
+  const set = actions.filter((action) => !action.destructive && !action.paid && action.enabled);
   const allowed = set.filter((action) => action.rule === "allow").length;
   const rule = allowed === 0 ? "ask" : allowed === set.length ? "allow" : "mixed";
   return { rule, allowed, count: set.length };
@@ -191,6 +191,7 @@ function GroupLine({
   const [pending, setPending] = useState<{ rule: GroupState["rule"]; on: string } | null>(null);
   const shownRule = pending?.on === seen ? pending.rule : state.rule;
   const destructive = actions.filter((action) => action.destructive).length;
+  const paid = actions.filter((action) => action.paid).length;
   const standing = standsAllowed(integration, effect);
   const name = GROUP_WORDS[effect]();
   const sends = effect === "sends";
@@ -207,11 +208,15 @@ function GroupLine({
   const note =
     destructive === actions.length
       ? m.settingsIntegrationsGroupAllDestructive()
-      : state.count === 0
-        ? m.settingsIntegrationsGroupNoneOn()
-        : sends
-          ? m.settingsIntegrationsGroupNoteSends()
-          : m.settingsIntegrationsGroupNote();
+      : paid === actions.length
+        ? m.settingsIntegrationsGroupAllPaid()
+        : state.count === 0
+          ? m.settingsIntegrationsGroupNoneOn()
+          : sends
+            ? m.settingsIntegrationsGroupNoteSends()
+            : paid > 0
+              ? m.settingsIntegrationsGroupNotePaid()
+              : m.settingsIntegrationsGroupNote();
   return (
     <li className="fm-integrations-group" data-integration-group={effect}>
       <button
