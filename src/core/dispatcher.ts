@@ -62,6 +62,7 @@ import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { playtestHandlers } from "./dispatcher/playtestHandlers";
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
@@ -76,6 +77,7 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { engineHere } from "./game/engineHere";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -539,6 +541,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:repos:batch-answer": (repoId, answer) => services.batches.answerOrThrow(repoId, answer),
     "inf:repos:batch-control": (repoId, control, wake?: boolean) =>
       services.batches.controlOrThrow(repoId, control, wake),
+    // The path from an idea to a finished game (docs/game-path.md).
+    "inf:game:list": () => services.gamePaths.list(),
+    "inf:game:open": (repoId) => services.gamePaths.open(repoId),
+    "inf:game:start": (repoId, spec) => services.gamePaths.start(repoId, spec),
+    "inf:game:change": (repoId, change) => services.gamePaths.change(repoId, change),
+    "inf:game:add-picture": (repoId, path, mine) =>
+      services.gamePaths.addPicture(repoId, path, mine),
+    "inf:game:engine-here": (choice) => engineHere(choice),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {
@@ -885,6 +895,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     ...starHandlers(services),
+    ...playtestHandlers(services),
 
     "inf:settings:listings:get": (fresh) => services.listings.view(fresh),
 

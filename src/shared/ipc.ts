@@ -10,10 +10,12 @@ import { callChannels } from "./channels/call";
 import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
 import { deviceChannels } from "./channels/devices";
+import { gameChannels } from "./channels/game";
 import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
 import { ownWindowChannels, ownWindowPushes } from "./channels/ownWindow";
 import { panelChannels } from "./channels/panels";
+import { playtestChannels } from "./channels/playtest";
 import { secretsChannels } from "./channels/secrets";
 import { settingsChannels } from "./channels/settings";
 import {
@@ -55,6 +57,7 @@ import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
 import { appPanelsSchema } from "./personal/appPanels";
 import { personalSnapshotSchema, personalStoreChangeSchema } from "./personal/manifest";
+import { playtestViewSchema } from "./playtest";
 import { shellPreferencesSchema } from "./preferences";
 import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
@@ -143,6 +146,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof cardChannels &
   typeof signInChannels &
   typeof modelChannels &
+  typeof playtestChannels &
   typeof upkeepChannels &
   typeof callChannels &
   typeof knowledgeChannels &
@@ -153,6 +157,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof activityChannels &
   typeof panelChannels &
   typeof ownWindowChannels &
+  typeof gameChannels &
   typeof workChannels;
 
 export const invokeContract: InvokeContract = {
@@ -162,6 +167,7 @@ export const invokeContract: InvokeContract = {
   ...cardChannels,
   ...signInChannels,
   ...modelChannels,
+  ...playtestChannels,
   ...upkeepChannels,
   ...callChannels,
   ...knowledgeChannels,
@@ -172,6 +178,7 @@ export const invokeContract: InvokeContract = {
   ...activityChannels,
   ...panelChannels,
   ...ownWindowChannels,
+  ...gameChannels,
   ...workChannels,
 } as const satisfies Record<string, ChannelDeclaration>;
 
@@ -364,6 +371,8 @@ export const pushContract = {
   // frame to each view whose hello lists `card-drafts`, never numbered or
   // kept (docs/connection.md, "Live pushes").
   "inf:cards:draft": { payload: cardDraftSchema, surface: "core" },
+  // The playtester's whole view: a game waiting for a yes, one being played, or an engine found.
+  "inf:playtest:changed": { payload: playtestViewSchema, surface: "core" },
   // The captain clicked a card's notification: the window takes which card
   // (`inf:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
   "inf:cards:notified": { payload: z.object({}), surface: "host" },

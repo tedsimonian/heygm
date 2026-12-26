@@ -1,6 +1,6 @@
 ---
 title: The journey
-description: The 8 steps from first idea to life after release.
+description: The 8 steps from first idea to release and beyond.
 status: planned
 ---
 
@@ -9,19 +9,23 @@ The path has 8 steps in three parts. You always know where you are and what come
 | Step | In simple words | You finish with |
 | --- | --- | --- |
 | [1. Idea](try/#1-idea) | What is the game, and why is it fun? | One page about your game |
-| [2. Prototype](try/#2-prototype) | Try the fun part with plain shapes | A rough game that someone wants to play again |
-| [3. Demo](try/#3-demo) | Make one small part look and feel finished | A short, finished-looking demo |
-| [4. Plan](make/#4-plan) | Decide how big the whole game is | A short plan, with a list of what can be cut |
-| [5. Build](make/#5-build) | Make the whole game, piece by piece | A game you can play from start to end |
+| [2. Prototype](try/#2-prototype) | Build the core loop, the part that makes your game unique | A rough game that someone wants to play again |
+| [3. Plan](make/#3-plan) | Decide how big the whole game is | A short plan, with a list of what can be cut |
+| [4. Build](make/#4-build) | Make the next piece of the game | A piece you can play |
+| [5. Demo](make/#5-demo) | Let people play it, then go back to Build | Real reactions, and a list of what to change |
 | [6. Polish](make/#6-polish) | Fix, balance and test. Add nothing big | The exact version you will release |
 | [7. Release](release/#7-release) | Put it in the store you chose | A game people can get |
-| [8. After release](release/#8-after-release) | Listen, fix and update | Updates, or a happy ending |
+| [8. New Game+](release/#8-new-game) | Listen, fix and update, so the game comes back better | Updates, or a happy ending |
 
-Think of baking. You choose the cake, taste the batter, bake one perfect cupcake and write the shopping list. Then you bake the big cake, ice it, serve it and ask who wants more.
+**Build and Demo are a loop.** You build one piece, let people play it, and use what they say to build the next piece. You go around until the game is whole. Then you polish it.
+
+Think of baking. You choose the cake, taste the batter and write the shopping list. Then you bake one layer, let a friend taste it, and bake the next one. When all the layers are there, you ice the cake, serve it and ask who wants more.
 
 ## Where the 8 steps come from
 
 The order follows how studios describe their own work. [Ubisoft](https://www.ubisoft.com/en-us/company/how-we-make-games/creative-process) goes from an idea to a first playable, then to production, testing and life after release. [Valve](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf) made Half-Life 2 by playing rough versions in short rounds before the final pass. [Unity's course](https://learn.unity.com/course/game-development-in-a-nutshell/tutorial/a-game-development-process-1) teaches much the same order.
+
+Studios also prove the fun before they plan big. [Riot](https://www.riotgames.com/en/r-and-d-office/prototype-building-a-games-substance) wants proof that players like a prototype before a bigger team joins. [Mark Cerny](https://www.slideshare.net/slideshow/the-cerny-method/71184108) goes further: he makes a small finished part before he schedules the whole game. That is why the first piece you build should be small and finished, and why the plan is updated after the first demo.
 
 The number 8 is our own choice. Many studios count three or four big stages. We split them, so that a beginner sees each moment when there is something to decide. We have not tested it with beginners yet.
 

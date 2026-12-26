@@ -1,0 +1,251 @@
+import type { PathAnswers } from "@shared/game/answers";
+import type { EngineTarget } from "@shared/game/engineFacts";
+import type { EngineNote } from "@shared/game/engineRules";
+import type { PathPartId, PathStepId, QuestionId, StepCheckId } from "@shared/game/path";
+import * as m from "@shared/i18n/messages.generated";
+
+type Words<T extends string> = Record<T, () => string>;
+type One<K extends keyof PathAnswers> = Extract<NonNullable<PathAnswers[K]>, string>;
+
+// i18n-exempt: a word players know from games, the same in every language
+const NEW_GAME_PLUS = () => "New Game+";
+export const STEP_WORDS: Words<PathStepId> = {
+  idea: m.gameStepIdea,
+  prototype: m.gameStepPrototype,
+  plan: m.gameStepPlan,
+  build: m.gameStepBuild,
+  demo: m.gameStepDemo,
+  polish: m.gameStepPolish,
+  release: m.gameStepRelease,
+  live: NEW_GAME_PLUS,
+};
+export const PART_WORDS: Words<PathPartId> = {
+  you: m.gamePartYou,
+  idea: m.gameStepIdea,
+  mood: m.gamePartMood,
+  size: m.gamePartSize,
+  engine: m.gamePartEngine,
+  rough: m.gamePartRough,
+  look: m.gamePartLook,
+  plan: m.gameStepPlan,
+  build: m.gameStepBuild,
+  demo: m.gameStepDemo,
+};
+
+export const SKILL_WORDS = {
+  design: m.gameSkillDesign,
+  code: m.gameSkillCode,
+  art: m.gameSkillArt,
+  release: m.gameSkillRelease,
+};
+export const LEVEL_WORDS = {
+  never: m.gameLevelNever,
+  little: m.gameLevelLittle,
+  comfortable: m.gameLevelComfortable,
+  professional: m.gameLevelProfessional,
+};
+export const PURPOSE_WORDS: Words<One<"purpose">> = {
+  fun: m.gamePurposeFun,
+  learn: m.gamePurposeLearn,
+  show: m.gamePurposeShow,
+  sell: m.gamePurposeSell,
+};
+export const HOURS_WORDS: Words<One<"hours">> = {
+  few: m.gameHoursFew,
+  some: m.gameHoursSome,
+  many: m.gameHoursMany,
+};
+// i18n-exempt: product names, the same in every language
+const WINDOWS = () => "Windows";
+// i18n-exempt: product names, the same in every language
+const LINUX = () => "Linux";
+export const PLATFORM_WORDS = {
+  web: m.gamePlatformWeb,
+  windows: WINDOWS,
+  linux: LINUX,
+  android: m.gamePlatformAndroid,
+  console: m.gamePlatformConsole,
+};
+export const TARGET_WORDS: Partial<Words<EngineTarget>> = {
+  web: m.gamePlatformWeb,
+  windows: WINDOWS,
+  linux: LINUX,
+  mobile: m.gamePlatformAndroid,
+  console: m.gamePlatformConsole,
+};
+export const targetWord = (target: EngineTarget) => TARGET_WORDS[target]?.() ?? target;
+
+export const GENRE_WORDS: Words<One<"genre">> = {
+  action2d: m.gameGenreAction2d,
+  roguelike_survival2d: m.gameGenreRoguelike2d,
+  puzzle_strategy2d: m.gameGenrePuzzle2d,
+  rpg2d: m.gameGenreRpg2d,
+  story: m.gameGenreStory,
+  small3d: m.gameGenreSmall3d,
+  action3d: m.gameGenreAction3d,
+  strategy3d: m.gameGenreStrategy3d,
+  not_sure: m.gameNotSure,
+};
+export const FEELING_WORDS = {
+  calm: m.gameFeelingCalm,
+  tense: m.gameFeelingTense,
+  powerful: m.gameFeelingPowerful,
+  curious: m.gameFeelingCurious,
+  silly: m.gameFeelingSilly,
+  moved: m.gameFeelingMoved,
+};
+export const FEATURE_WORDS = {
+  physics: m.gameFeaturePhysics,
+  big_world: m.gameFeatureBigWorld,
+  multiplayer: m.gameFeatureMultiplayer,
+  many_units: m.gameFeatureManyUnits,
+  story_choices: m.gameFeatureStoryChoices,
+  top_graphics: m.gameFeatureTopGraphics,
+};
+export const SIZE_WORDS: Words<One<"size">> = {
+  tiny: m.gameSizeTiny,
+  small: m.gameSizeSmall,
+  medium: m.gameSizeMedium,
+  large: m.gameSizeLarge,
+};
+export const LOOK_WORDS: Words<One<"look">> = {
+  "2d": m.gameLook2d,
+  "3d": m.gameLook3d,
+  realistic3d: m.gameLookRealistic,
+};
+export const STYLE_WORDS: Words<One<"style">> = {
+  pixel: m.gameStylePixel,
+  drawn: m.gameStyleDrawn,
+  shapes: m.gameStyleShapes,
+  paper: m.gameStylePaper,
+  lowpoly: m.gameStyleLowpoly,
+  toon: m.gameStyleToon,
+  clay: m.gameStyleClay,
+  realistic: m.gameStyleRealistic,
+};
+export const PALETTE_WORDS: Words<One<"palette">> = {
+  dusk: m.gamePaletteDusk,
+  forest: m.gamePaletteForest,
+  candy: m.gamePaletteCandy,
+  ink: m.gamePaletteInk,
+};
+export const ARTIST_WORDS: Words<One<"artist">> = {
+  helpers: m.gameArtistHelpers,
+  me: m.gameArtistMe,
+  free: m.gameArtistFree,
+};
+export const PLAYED_WORDS: Words<One<"roughGame">> = {
+  yes: m.gamePlayedYes,
+  change: m.gamePlayedChange,
+  not_yet: m.gamePlayedNot,
+};
+export const READY_WORDS: Words<One<"gamePlan">> = {
+  yes: m.gamePlayedYes,
+  not_yet: m.gameDoneMissing,
+};
+export const WORK_WORDS: Words<One<"work">> = {
+  agent: m.gameWorkAgent,
+  visual: m.gameWorkVisual,
+  code: m.gameWorkCode,
+};
+// i18n-exempt: names of coding languages, the same in every language
+const CODE_NAMES = {
+  javascript: "JavaScript",
+  csharp: "C#",
+  cpp: "C++",
+  python: "Python",
+  lua: "Lua",
+  rust: "Rust",
+  gdscript: "GDScript",
+};
+export const languageWord = (id: One<"language">) =>
+  id === "none" ? m.gameLanguageNone() : CODE_NAMES[id];
+
+/** Each question's words: what it asks, and why. */
+export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () => string }> = {
+  levels: { title: m.gameLevelsTitle, why: m.gameLevelsWhy },
+  purpose: { title: m.gamePurposeTitle, why: m.gamePurposeWhy },
+  hours: { title: m.gameHoursTitle, why: m.gameHoursWhy },
+  platforms: { title: m.gamePlatformsTitle, why: m.gamePlatformsWhy },
+  gameLanguages: { title: m.gameSpeaksTitle, why: m.gameSpeaksWhy },
+  pitch: { title: m.gamePitchTitle, why: m.gamePitchWhy },
+  genre: { title: m.gameGenreTitle, why: m.gameGenreWhy },
+  feelings: { title: m.gameFeelingsTitle, why: m.gameFeelingsWhy },
+  features: { title: m.gameFeaturesTitle, why: m.gameFeaturesWhy },
+  retry: { title: m.gameRetryTitle, why: m.gameRetryWhy },
+  size: { title: m.gameSizeTitle, why: m.gameSizeWhy },
+  pictures: { title: m.gamePicturesTitle, why: m.gamePicturesWhy },
+  look: { title: m.gameLookTitle, why: m.gameLookWhy },
+  style: { title: m.gameStyleTitle, why: m.gameStyleWhy },
+  palette: { title: m.gamePaletteTitle, why: m.gamePaletteWhy },
+  artist: { title: m.gameArtistTitle, why: m.gameArtistWhy },
+  work: { title: m.gameWorkTitle, why: m.gameWorkWhy },
+  language: { title: m.gameLanguageTitle, why: m.gameLanguageWhy },
+  engine: { title: m.gameEngineTitle, why: m.gameEngineWhy },
+  engineReady: { title: () => m.gameReadyTitle({ engine: "" }), why: () => "" },
+  roughGame: { title: m.gameRoughTitle, why: m.gameRoughWhy },
+  gamePlan: { title: m.gamePlanTitle, why: m.gamePlanWhy },
+  gamePart: { title: m.gameBuildTitle, why: m.gameBuildWhy },
+  demoGame: { title: m.gameDemoTitle, why: m.gameDemoWhy },
+};
+
+export const CHECK_WORDS: Words<StepCheckId> = {
+  helpLevel: m.gameCheckHelpLevel,
+  platforms: m.gameCheckPlatforms,
+  pitch: m.gameCheckPitch,
+  kind: m.gameCheckKind,
+  explained: m.gameCheckExplained,
+  style: m.gameCheckStyle,
+  pictureOwners: m.gameCheckPictureOwners,
+  engineChosen: m.gameCheckEngineChosen,
+  engineReady: m.gameCheckEngineReady,
+  engineRuns: m.gameCheckEngineRuns,
+  roughGame: m.gameCheckRough,
+  gamePlan: m.gameCheckPlan,
+  gamePart: m.gameCheckPart,
+  demoGame: m.gameCheckDemo,
+};
+
+export function noteWords(note: EngineNote): string {
+  switch (note.kind) {
+    case "wrong-look":
+      return m.gameNoteLook();
+    case "wrong-genre":
+      return m.gameNoteGenre();
+    case "no-target":
+      return m.gameNoteNoTarget({ place: targetWord(note.target) });
+    case "experimental":
+      return m.gameNoteExperimental({ place: targetWord(note.target) });
+    case "wrapper":
+      return m.gameNoteWrapper({ place: targetWord(note.target) });
+    case "heavy":
+      return m.gameNoteHeavy();
+    case "gdscript-web":
+      return m.gameNoteGodotWeb();
+    case "console-help":
+      return m.gameNoteConsole();
+    case "used-before":
+      return m.gameNoteUsed();
+  }
+}
+
+/** Small ideas to start from, each with the kind of game it is. */
+export const IDEAS = [
+  { words: m.gameIdea1, genre: "action2d" },
+  { words: m.gameIdea2, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea6, genre: "small3d" },
+  { words: m.gameIdea4, genre: "story" },
+  { words: m.gameIdea3, genre: "roguelike_survival2d" },
+  { words: m.gameIdea7, genre: "strategy3d" },
+  { words: m.gameIdea8, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea5, genre: "rpg2d" },
+  { words: m.gameIdea9, genre: "action3d" },
+] as const satisfies readonly { words: () => string; genre: One<"genre"> }[];
+
+/** What each of these questions asks the GM for, since work has to happen before the answer. */
+export const ASKS = {
+  roughGame: { button: m.gameRoughBuild, draft: m.gameDraftRough },
+  gamePlan: { button: m.gamePlanWhole, draft: m.gameDraftPlan },
+  gamePart: { button: m.gameBuildPart, draft: m.gameDraftBuild },
+  demoGame: { button: m.gamePlanDemo, draft: m.gameDraftDemo },
+};

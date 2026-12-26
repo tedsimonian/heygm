@@ -1,6 +1,6 @@
 ---
 title: "Part 3: Release it"
-description: Release and after release. Your game goes to players, and you listen to them.
+description: Release and New Game+. Your game goes to players, and each update makes it better.
 status: planned
 ---
 
@@ -18,7 +18,9 @@ The app guides you. It does not connect to the store, sign papers or press the b
 
 **You get:** a game that people can play.
 
-## 8. After release
+## 8. New Game+
+
+In many games, New Game+ opens when you finish. You play again, but stronger. This step is the same idea for your game: it is out, and now each update brings it back better.
 
 **What it is for:** listening, fixing and updating.
 

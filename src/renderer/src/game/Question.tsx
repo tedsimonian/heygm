@@ -1,0 +1,800 @@
+import {
+  ARTISTS,
+  FEATURES,
+  FEELINGS,
+  GAME_LANGUAGES,
+  GAME_PITCH_MAX,
+  GENRES,
+  HOURS,
+  LANGUAGES_KNOWN,
+  MORE_GAME_LANGUAGES,
+  PALETTES,
+  type PathAnswers,
+  PLATFORMS,
+  PLAYED,
+  PURPOSES,
+  READY,
+  SIZES,
+  SKILL_LEVELS,
+  SKILLS,
+  WORK_WAYS,
+} from "@shared/game/answers";
+import { isBeginner } from "@shared/game/engineRules";
+import { type GameView, looksFor, type QuestionId, stylesFor } from "@shared/game/path";
+import * as m from "@shared/i18n/messages.generated";
+import type React from "react";
+import { useId, useState } from "react";
+import { useShellStore } from "../app/store";
+import { Button } from "../design";
+import { isView } from "../devices/viewWords";
+import { EngineQuestion } from "./EngineQuestion";
+import { EngineReady } from "./EngineReady";
+import type { HeadingRef } from "./GamePath";
+import { addPicture, askAbout, changeGame, step as stepBy, useGamePath } from "./gamePathStore";
+import {
+  ARTIST_WORDS,
+  ASKS,
+  FEATURE_WORDS,
+  FEELING_WORDS,
+  GENRE_WORDS,
+  HOURS_WORDS,
+  IDEAS,
+  LEVEL_WORDS,
+  LOOK_WORDS,
+  languageWord,
+  PALETTE_WORDS,
+  PLATFORM_WORDS,
+  PLAYED_WORDS,
+  PURPOSE_WORDS,
+  QUESTION_WORDS,
+  READY_WORDS,
+  SIZE_WORDS,
+  SKILL_WORDS,
+  STYLE_WORDS,
+  WORK_WORDS,
+} from "./gameWords";
+import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
+
+export type QuestionProps = {
+  question: QuestionId;
+  game: GameView;
+  heading: HeadingRef;
+};
+
+/** What a screen has ready to save when the person moves on; null while there is no answer. */
+type Ready = PathAnswers | null;
+
+export function Question({ question, game, heading }: QuestionProps) {
+  if (question === "engine") return <EngineQuestion game={game} heading={heading} />;
+  if (question === "engineReady") return <EngineReady game={game} heading={heading} />;
+  return <PlainQuestion question={question} game={game} heading={heading} />;
+}
+
+function PlainQuestion({
+  question,
+  game,
+  heading,
+}: {
+  question: Exclude<QuestionId, "engine" | "engineReady">;
+  game: GameView;
+  heading: HeadingRef;
+}) {
+  const answers = game.journey.answers;
+  const [ready, setReady] = useState<Ready>(() =>
+    question !== "pictures" && answers[question] !== undefined
+      ? { [question]: answers[question] }
+      : null,
+  );
+  const busy = useGamePath((s) => s.busy);
+  const words = QUESTION_WORDS[question];
+  const save = async () => {
+    if (ready && !(await changeGame({ set: ready }))) return;
+    stepBy(1);
+  };
+  const back = async () => {
+    // Words typed so far are kept on the way back too.
+    if (ready && !(await changeGame({ set: ready }))) return;
+    stepBy(-1);
+  };
+  const answered = question === "pictures" ? game.journey.pictures.length > 0 : ready !== null;
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (answered) void save();
+      }}
+    >
+      <QuestionHead title={words.title()} why={words.why()} heading={heading} />
+      <Body question={question} game={game} value={{ ...answers, ...ready }} onReady={setReady} />
+      <div className="fm-game-foot">
+        <Button type="button" variant="ghost" size="lg" onClick={() => void back()}>
+          {m.gameBack()}
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="lg"
+          onClick={() => askAbout(helpDraft(game, words.title()))}
+        >
+          {m.gameAskHelp()}
+        </Button>
+        <span className="fm-game-grow" />
+        {!answered && (
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            data-game-skip=""
+            onClick={() => stepBy(1)}
+          >
+            {m.gameSkip()}
+          </Button>
+        )}
+        <Button type="submit" size="lg" disabled={!answered} pending={busy} data-game-continue="">
+          {m.gameContinue()}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+export const helpDraft = (game: GameView, question: string) =>
+  m.gameDraftHelp({ name: game.journey.name, question, folder: game.folder });
+
+export function QuestionHead({
+  title,
+  why,
+  heading,
+}: {
+  title: string;
+  why: string;
+  heading: HeadingRef;
+}) {
+  return (
+    <>
+      <h1 ref={heading} tabIndex={-1} className="fm-game-title">
+        {title}
+      </h1>
+      {why && <p className="fm-game-why">{why}</p>}
+    </>
+  );
+}
+
+/** The work comes before the answer, so its ask to the GM comes first. */
+function AskFirst({
+  question,
+  game,
+  done,
+}: {
+  question: keyof typeof ASKS;
+  game: GameView;
+  done: boolean;
+}) {
+  if (done) return null;
+  const { button, draft } = ASKS[question];
+  const { journey, folder } = game;
+  return (
+    <div>
+      <Button
+        type="button"
+        size="lg"
+        data-game-ask={question}
+        onClick={() => askAbout(draft({ name: journey.name, folder }))}
+      >
+        {button()}
+      </Button>
+    </div>
+  );
+}
+
+type BodyProps = {
+  question: Exclude<QuestionId, "engine" | "engineReady">;
+  game: GameView;
+  /** The saved answers with this screen's own over them. */
+  value: PathAnswers;
+  onReady: (ready: Ready) => void;
+};
+
+function Body({ question, game, value, onReady }: BodyProps) {
+  const one = <K extends keyof PathAnswers>(id: K, answer: PathAnswers[K]) =>
+    onReady({ [id]: answer });
+  switch (question) {
+    case "levels":
+      return <Levels value={value.levels} onReady={onReady} />;
+    case "purpose":
+      return (
+        <Choices
+          name={question}
+          options={PURPOSES}
+          value={value.purpose}
+          words={(id) => PURPOSE_WORDS[id]()}
+          onPick={(id) => one("purpose", id)}
+        />
+      );
+    case "hours":
+      return (
+        <Choices
+          name={question}
+          options={HOURS}
+          value={value.hours}
+          words={(id) => HOURS_WORDS[id]()}
+          onPick={(id) => one("hours", id)}
+        />
+      );
+    case "platforms":
+      return (
+        <>
+          <Many
+            name={question}
+            options={PLATFORMS}
+            value={value.platforms}
+            words={(id) => PLATFORM_WORDS[id]()}
+            none={m.gameNotSure()}
+            onPick={(ids) => one("platforms", ids)}
+          />
+          {value.platforms?.includes("android") && (
+            <p className="fm-game-note">{m.gameAndroidNote()}</p>
+          )}
+          {value.platforms?.includes("console") && (
+            <p className="fm-game-note">{m.gameConsoleNote()}</p>
+          )}
+        </>
+      );
+    case "gameLanguages":
+      return (
+        <GameLanguages value={value.gameLanguages} onPick={(tags) => one("gameLanguages", tags)} />
+      );
+    case "pitch":
+      return <Pitch value={value} way={value.way} onReady={onReady} />;
+    case "genre":
+      return (
+        <Choices
+          name={question}
+          columns={3}
+          options={GENRES}
+          value={value.genre}
+          words={(id) => GENRE_WORDS[id]()}
+          onPick={(id) => one("genre", id)}
+        />
+      );
+    case "feelings":
+      return (
+        <Many
+          name={question}
+          columns={3}
+          options={FEELINGS}
+          value={value.feelings}
+          words={(id) => FEELING_WORDS[id]()}
+          onPick={(ids) => one("feelings", ids)}
+        />
+      );
+    case "features":
+      return (
+        <>
+          <Many
+            name={question}
+            columns={3}
+            options={FEATURES}
+            value={value.features}
+            words={(id) => FEATURE_WORDS[id]()}
+            none={m.gameFeaturesNone()}
+            onPick={(ids) => one("features", ids)}
+          />
+          {value.features?.includes("multiplayer") && isBeginner(value) && (
+            <p className="fm-game-note">{m.gameMultiplayerNote()}</p>
+          )}
+        </>
+      );
+    case "retry":
+      return (
+        <Words
+          label={m.gameRetryTitle()}
+          hint={m.gameRetryHint()}
+          value={value.retry ?? ""}
+          onChange={(text) => onReady(text.trim() ? { retry: text } : null)}
+        />
+      );
+    case "size":
+      return (
+        <Choices
+          name={question}
+          options={SIZES}
+          value={value.size}
+          pick={
+            value.hours && ({ few: "tiny", some: "small", many: "medium" } as const)[value.hours]
+          }
+          words={(id) => SIZE_WORDS[id]()}
+          onPick={(id) => one("size", id)}
+        />
+      );
+    case "pictures":
+      return <Pictures game={game} />;
+    case "look":
+      return (
+        <Choices
+          name={question}
+          columns={3}
+          options={looksFor(value)}
+          value={value.look}
+          words={(id) => LOOK_WORDS[id]()}
+          onPick={(id) => one("look", id)}
+        />
+      );
+    case "roughGame":
+    case "demoGame":
+      return (
+        <>
+          <AskFirst question={question} game={game} done={value[question] === "yes"} />
+          <Choices
+            name={question}
+            columns={3}
+            options={PLAYED}
+            value={value[question]}
+            words={(id) => PLAYED_WORDS[id]()}
+            onPick={(id) => one(question, id)}
+          />
+        </>
+      );
+    case "gamePlan":
+    case "gamePart":
+      return (
+        <>
+          <AskFirst question={question} game={game} done={value[question] === "yes"} />
+          <Choices
+            name={question}
+            options={READY}
+            value={value[question]}
+            words={(id) => READY_WORDS[id]()}
+            onPick={(id) => one(question, id)}
+          />
+        </>
+      );
+    case "style": {
+      const styles = stylesFor(value);
+      const newToArt = value.levels?.art === "never" || value.levels?.art === "little";
+      return (
+        <Choices
+          name={question}
+          options={styles}
+          value={value.style}
+          // Simple shapes are the quickest to finish well.
+          pick={newToArt && value.look !== "realistic3d" ? styles[0] : undefined}
+          words={(id) => STYLE_WORDS[id]()}
+          picture={(id) => <StyleSwatch style={id} palette={value.palette} />}
+          onPick={(id) => one("style", id)}
+        />
+      );
+    }
+    case "palette":
+      return (
+        <Choices
+          name={question}
+          options={PALETTES}
+          value={value.palette}
+          words={(id) => PALETTE_WORDS[id]()}
+          picture={(id) =>
+            value.style ? (
+              <StyleSwatch style={value.style} palette={id} />
+            ) : (
+              <PaletteSwatch palette={id} />
+            )
+          }
+          onPick={(id) => one("palette", id)}
+        />
+      );
+    case "artist":
+      return (
+        <Choices
+          name={question}
+          columns={3}
+          options={ARTISTS}
+          value={value.artist}
+          words={(id) => ARTIST_WORDS[id]()}
+          onPick={(id) => one("artist", id)}
+        />
+      );
+    case "work":
+      return (
+        <Choices
+          name={question}
+          columns={3}
+          options={WORK_WAYS}
+          value={value.work}
+          pick={isBeginner(value) ? "agent" : undefined}
+          words={(id) => WORK_WORDS[id]()}
+          onPick={(id) => one("work", id)}
+        />
+      );
+    case "language":
+      return (
+        <Choices
+          name={question}
+          options={LANGUAGES_KNOWN}
+          value={value.language}
+          words={languageWord}
+          onPick={(id) => one("language", id)}
+        />
+      );
+  }
+}
+
+/** A language's name in itself, which its own readers find in any list. */
+const ownLanguageName = (tag: string) => {
+  const name = new Intl.DisplayNames([tag], { type: "language" }).of(tag) ?? tag;
+  return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+};
+
+type OptionProps = {
+  type: "radio" | "checkbox";
+  name: string;
+  id: string;
+  checked: boolean;
+  picked?: boolean;
+  picture?: React.ReactNode;
+  onChange: () => void;
+  children: React.ReactNode;
+};
+
+/** A native radio or checkbox drawn as a tile, so its keys and its words work as they do anywhere. */
+function Option({ type, name, id, checked, picked, picture, onChange, children }: OptionProps) {
+  return (
+    <label className="fm-game-option" data-picture={picture ? "" : undefined}>
+      <input
+        type={type}
+        name={name}
+        value={id}
+        checked={checked}
+        data-game-answer={id}
+        onChange={onChange}
+      />
+      {picture}
+      <span className="fm-game-option-words">{children}</span>
+      {picked && <span className="fm-game-pick">{m.gameMyPick()}</span>}
+    </label>
+  );
+}
+
+function Choices<T extends string>({
+  name,
+  options,
+  value,
+  words,
+  picture,
+  pick,
+  columns = 2,
+  onPick,
+}: {
+  name: string;
+  options: readonly T[];
+  value: T | undefined;
+  words: (id: T) => string;
+  picture?: (id: T) => React.ReactNode;
+  /** The one HeyGM would choose; it is marked, never chosen. */
+  pick?: T | undefined;
+  columns?: 2 | 3;
+  onPick: (id: T) => void;
+}) {
+  return (
+    <fieldset className="fm-game-options" data-columns={picture ? 4 : columns}>
+      {options.map((id) => (
+        <Option
+          key={id}
+          type="radio"
+          name={name}
+          id={id}
+          checked={value === id}
+          picked={pick === id}
+          picture={picture?.(id)}
+          onChange={() => onPick(id)}
+        >
+          {words(id)}
+        </Option>
+      ))}
+    </fieldset>
+  );
+}
+
+function Many<T extends string>({
+  name,
+  options,
+  value,
+  words,
+  none,
+  columns = 2,
+  onPick,
+}: {
+  name: string;
+  options: readonly T[];
+  value: readonly T[] | undefined;
+  words: (id: T) => string;
+  /** An answer that picks nothing, said on its own tile. */
+  none?: string;
+  columns?: 2 | 3;
+  onPick: (ids: T[]) => void;
+}) {
+  const picked = value ?? [];
+  return (
+    <>
+      <p className="fm-game-small">{m.gamePickMany()}</p>
+      <fieldset className="fm-game-options" data-columns={columns}>
+        {options.map((id) => (
+          <Option
+            key={id}
+            type="checkbox"
+            name={name}
+            id={id}
+            checked={picked.includes(id)}
+            onChange={() =>
+              onPick(options.filter((other) => (other === id) !== picked.includes(other)))
+            }
+          >
+            {words(id)}
+          </Option>
+        ))}
+        {none !== undefined && (
+          <Option
+            type="checkbox"
+            name={name}
+            id="none"
+            checked={value?.length === 0}
+            onChange={() => onPick([])}
+          >
+            {none}
+          </Option>
+        )}
+      </fieldset>
+    </>
+  );
+}
+
+/** The languages of the game's own words, in the order picked: the first is the one it is written in. */
+function GameLanguages({
+  value,
+  onPick,
+}: {
+  value: readonly string[] | undefined;
+  onPick: (tags: string[]) => void;
+}) {
+  const picked = value ?? [];
+  const id = useId();
+  const extra = picked.filter((tag) => !(GAME_LANGUAGES as readonly string[]).includes(tag));
+  const [first] = picked;
+  return (
+    <>
+      <fieldset className="fm-game-options" data-columns={4}>
+        {[...GAME_LANGUAGES, ...extra].map((tag) => (
+          <Option
+            key={tag}
+            type="checkbox"
+            name="gameLanguages"
+            id={tag}
+            checked={picked.includes(tag)}
+            onChange={() =>
+              onPick(
+                picked.includes(tag) ? picked.filter((other) => other !== tag) : [...picked, tag],
+              )
+            }
+          >
+            <span lang={tag}>{ownLanguageName(tag)}</span>
+          </Option>
+        ))}
+        <Option
+          type="checkbox"
+          name="gameLanguages"
+          id="none"
+          checked={value?.length === 0}
+          onChange={() => onPick([])}
+        >
+          {m.gameNotSure()}
+        </Option>
+      </fieldset>
+      <div className="fm-game-row">
+        <label htmlFor={id}>{m.gameSpeaksMore()}</label>
+        <select
+          id={id}
+          className="fm-game-select"
+          value=""
+          data-game-more-languages=""
+          onChange={(event) => onPick([...picked, event.target.value])}
+        >
+          <option value="" disabled>
+            {m.gameSpeaksPick()}
+          </option>
+          {MORE_GAME_LANGUAGES.filter((tag) => !picked.includes(tag)).map((tag) => (
+            <option key={tag} value={tag} lang={tag}>
+              {ownLanguageName(tag)}
+            </option>
+          ))}
+        </select>
+      </div>
+      {first && (
+        <p className="fm-game-note" role="status">
+          {m.gameSpeaksFirst({ language: ownLanguageName(first) })}
+        </p>
+      )}
+    </>
+  );
+}
+
+function Levels({
+  value,
+  onReady,
+}: {
+  value: PathAnswers["levels"];
+  onReady: (ready: Ready) => void;
+}) {
+  const [levels, setLevels] = useState<Partial<NonNullable<PathAnswers["levels"]>>>(value ?? {});
+  const change = (next: typeof levels) => {
+    setLevels(next);
+    const { design, code, art, release } = next;
+    onReady(design && code && art && release ? { levels: { design, code, art, release } } : null);
+  };
+  return (
+    <>
+      <div className="fm-game-levels">
+        {SKILLS.map((skill) => (
+          <fieldset key={skill} className="fm-game-level">
+            <legend>{SKILL_WORDS[skill]()}</legend>
+            {SKILL_LEVELS.map((level) => (
+              <label key={level}>
+                <input
+                  type="radio"
+                  name={`level-${skill}`}
+                  value={level}
+                  checked={levels[skill] === level}
+                  data-game-level={`${skill}:${level}`}
+                  onChange={() => change({ ...levels, [skill]: level })}
+                />
+                <span>{LEVEL_WORDS[level]()}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <Button
+        type="button"
+        variant="secondary"
+        data-game-all-new=""
+        onClick={() => change({ design: "never", code: "never", art: "never", release: "never" })}
+      >
+        {m.gameLevelsAllNew()}
+      </Button>
+    </>
+  );
+}
+
+function Words({
+  label,
+  hint,
+  value,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  value: string;
+  onChange: (text: string) => void;
+}) {
+  const id = useId();
+  const [text, setText] = useState(value);
+  // An idea picked beside the field fills it.
+  const [from, setFrom] = useState(value);
+  if (from !== value) {
+    setFrom(value);
+    if (value !== text.trim() && value !== text) setText(value);
+  }
+  return (
+    <>
+      <label htmlFor={id} className="fm-game-hidden">
+        {label}
+      </label>
+      <textarea
+        id={id}
+        className="fm-game-text"
+        rows={3}
+        maxLength={GAME_PITCH_MAX}
+        placeholder={hint}
+        value={text}
+        onChange={(event) => {
+          setText(event.target.value);
+          onChange(event.target.value);
+        }}
+      />
+    </>
+  );
+}
+
+function Pitch({
+  value,
+  way,
+  onReady,
+}: {
+  value: PathAnswers;
+  way: PathAnswers["way"];
+  onReady: (ready: Ready) => void;
+}) {
+  const [from, setFrom] = useState(way === "help" ? 0 : null);
+  const shown = from === null ? [] : [0, 1, 2].map((n) => IDEAS[(from + n) % IDEAS.length]);
+  return (
+    <>
+      {from !== null && (
+        <div className="fm-game-options" data-columns="3">
+          {shown.map(
+            (idea) =>
+              idea && (
+                <button
+                  key={idea.genre + idea.words()}
+                  type="button"
+                  className="fm-game-option"
+                  data-game-idea={idea.genre}
+                  aria-pressed={value.pitch === idea.words()}
+                  onClick={() => onReady({ pitch: idea.words(), genre: idea.genre })}
+                >
+                  {idea.words()}
+                </button>
+              ),
+          )}
+        </div>
+      )}
+      <Button
+        type="button"
+        variant="secondary"
+        data-game-ideas=""
+        onClick={() => setFrom(from === null ? 0 : (from + 3) % IDEAS.length)}
+      >
+        {from === null ? m.gameIdeasShow() : m.gameIdeasMore()}
+      </Button>
+      <Words
+        label={m.gamePitchTitle()}
+        hint={m.gamePitchHint()}
+        value={value.pitch ?? ""}
+        onChange={(text) => onReady(text.trim() ? { pitch: text } : null)}
+      />
+    </>
+  );
+}
+
+function Pictures({ game }: { game: GameView }) {
+  const busy = useGamePath((s) => s.busy);
+  const view = useShellStore((s) => isView(s.thisMac));
+  const { pictures } = game.journey;
+  return (
+    <>
+      {pictures.length > 0 && (
+        <ul className="fm-game-files">
+          {pictures.map((picture) => (
+            <li key={picture.file}>
+              <span>{picture.file}</span>
+              <span className="fm-game-small">
+                {picture.mine ? m.gamePictureMine() : m.gamePictureOther()}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {view ? (
+        <p className="fm-game-note">{m.gamePicturesElsewhere()}</p>
+      ) : (
+        <div className="fm-game-row">
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            disabled={busy}
+            onClick={() => void addPicture(true)}
+          >
+            {m.gamePicturesAddMine()}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            disabled={busy}
+            onClick={() => void addPicture(false)}
+          >
+            {m.gamePicturesAddOther()}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}

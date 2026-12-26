@@ -55,6 +55,7 @@ import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
+import type { GamePaths } from "./game/gamePaths";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
@@ -88,6 +89,7 @@ import type { PlacedSessions } from "./placed/placedSessions";
 import type { PlacedWork } from "./placed/placedWork";
 import type { ShellGroups } from "./placed/shellGroups";
 import type { WorkDevices } from "./placed/workDevices";
+import type { Playtests } from "./playtest/playtests";
 import type { ListingIndex } from "./plugins/listingIndex";
 import type { MediatedFetch } from "./plugins/mediatedFetch";
 import type { SaidPolicies } from "./policy/computerPolicies";
@@ -286,6 +288,8 @@ export type CoreServices = {
   /** This run's note in the data folder (src/core/runNote.ts); a quit ends it. */
   runNote: RunNote;
   repos: RepoRegistry;
+  /** Each game's path from an idea to a release (docs/game-path.md). */
+  gamePaths: GamePaths;
   /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;
@@ -442,6 +446,8 @@ export type CoreServices = {
   calls: Calls;
   /** The crew's pictures from a Codex plan and the Image generation list (docs/image-generation.md). */
   images: HomeImages;
+  /** Plays a built game and reports what it saw (docs/playtest.md). */
+  playtests: Playtests;
   /** This computer's administrator policy (docs/managed-policy.md). */
   policy: ManagedPolicyOwner;
   /** The yes at this computer before another device controls its first mate (docs/managed-policy.md, "A yes on this computer"). */

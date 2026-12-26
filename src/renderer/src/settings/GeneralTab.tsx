@@ -21,6 +21,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
+import { PlaytestSection } from "./PlaytestSection";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
@@ -770,6 +771,7 @@ export function GeneralTab() {
         {/* On a computer that controls another's first mate, the row resets both (docs/reset.md). */}
         {!remote ? <ResetRow /> : thisMac.homeResets && <ResetRow home={thisMac.name} />}
       </div>
+      <PlaytestSection />
       <OrganizationSection />
       <ClaudePolicySection />
       <SharingSection />
