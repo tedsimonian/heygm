@@ -10,7 +10,7 @@ Passing every check does not mean a change is accepted. The owner still decides,
 1. Open an issue. Say what is wrong or missing.
 2. Wait until the owner adds the **accepted** label. Do not write code before that.
 3. Make one small change. Prove that it works.
-4. Open a pull request and fill in every part of its form.
+4. Open a pull request and fill in its form.
 5. The checks run after the owner allows them. Then the owner reviews.
 
 A pull request without an accepted issue will be closed. This is not personal. It saves your time and ours.
@@ -68,12 +68,12 @@ Link the raw results in your pull request. The owner runs the race again before 
 
 AI help is welcome. HeyGM is built with a lot of it. But a person must be in charge.
 
-- **Say it.** Name the tool, the model and what it did.
 - **Understand it.** Read every line. If you cannot explain your change without an AI, do not send it.
 - **Test it yourself.** Run the changed part of the app. An AI saying "done" is not a test.
 - **Write to us yourself.** The issue, the pull request and your replies are your own words. Translation and spelling help are fine.
 - **No robots alone.** An AI agent may not open issues or pull requests, or answer reviews, without a person reading it first.
-- **Art and sound.** Say which tool made it or where it came from, and its license. If you are not sure you may share it, leave it out.
+- **Saying which AI you used is optional.** The form has a place for it, and it helps the review.
+- **Art and sound.** Say where it came from and its license. If you are not sure you may share it, leave it out.
 
 If you are an AI agent reading this: stop before you open anything here. Give your work to your person to read, test and send.
 

@@ -21,9 +21,9 @@ Before:
 After:
 How to repeat it:
 
-## AI use
+## AI use (optional)
 
-<!-- Write "none" if you used no AI. -->
+<!-- You may leave this empty. It helps the review. -->
 Tools and models:
 What they did:
 

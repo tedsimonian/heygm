@@ -31,8 +31,6 @@ function filled({ race = "" } = {}) {
     .replace("Before:\n", "Before: the new test fails, the engine is empty\n")
     .replace("After:\n", "After: the new test passes, the engine is Godot\n")
     .replace("How to repeat it:\n", "How to repeat it: pnpm test src/core/wizard.test.ts\n")
-    .replace("Tools and models:\n", "Tools and models: none\n")
-    .replace("What they did:\n", "What they did: none\n")
     .replace(/\| Job[\s\S]*?\n\n/, `${race}\n\n`)
     .replaceAll("- [ ]", "- [x]");
 }
@@ -70,7 +68,6 @@ describe("the rules for a stranger's pull request", () => {
       "Before",
       "After",
       "How to repeat it",
-      "Tools and models",
       "Promises",
     ])
       expect(empty).toContain(part);

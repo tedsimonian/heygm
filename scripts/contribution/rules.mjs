@@ -124,10 +124,6 @@ export function contributionProblems({ pull, files, issues, owner }) {
     for (const label of ["Before", "After", "How to repeat it"])
       if (!answer(proof, label)) problems.push(`Under "Proof", fill in "${label}:".`);
 
-  const ai = section(body, "AI use");
-  for (const label of ["Tools and models", "What they did"])
-    if (!answer(ai, label)) problems.push(`Under "AI use", fill in "${label}:". Write "none" if you used no AI.`);
-
   const promises = section(body, "Promises");
   if (!/^- \[x\]/im.test(promises) || /^- \[ \]/m.test(promises)) problems.push('Tick every box under "Promises", if it is true.');
 

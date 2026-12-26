@@ -77,7 +77,7 @@ The rules check runs again when the pull request's description is edited or new 
 | Rule | Who does it |
 | --- | --- |
 | Ask first, code later | [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/CONTRIBUTING.md) closes pull requests with no issue. [Pi](https://github.com/badlogic/pi-mono/blob/main/CONTRIBUTING.md) and [Ghostty](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md) close those from people they have not approved. |
-| Say which AI you used, and understand every line | [Ghostty](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md), [LLVM](https://github.com/llvm/llvm-project/blob/main/llvm/docs/AIToolPolicy.md), [Electron](https://github.com/electron/governance/blob/main/policy/ai.md) |
+| Understand every line, with or without AI | [Ghostty](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md), [LLVM](https://github.com/llvm/llvm-project/blob/main/llvm/docs/AIToolPolicy.md), [Electron](https://github.com/electron/governance/blob/main/policy/ai.md) |
 | A person writes the description, and no agent sends work alone | [Godot](https://github.com/godotengine/godot/blob/master/CONTRIBUTING.md), [LLVM](https://github.com/llvm/llvm-project/blob/main/llvm/docs/AIToolPolicy.md) |
 | Skills need measured results before and after | [Superpowers' pull request form](https://github.com/obra/superpowers/blob/main/.github/PULL_REQUEST_TEMPLATE.md) |
 | A fix's test must fail before and pass after | [SWE-bench](https://arxiv.org/abs/2310.06770) grades fixes this way. |
