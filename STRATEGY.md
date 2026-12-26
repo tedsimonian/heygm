@@ -10,8 +10,23 @@ It gives them a studio of their own: one GM (game master) to talk to, and helper
 The feeling it aims for is "I can do this": the next step is always clear, and the game always stays theirs.
 It owns the path between what the person imagines and a game that runs.
 
-HeyGM's own pillars are not written yet.
-The maintainer is choosing them, and they go here.
+### The five pillars
+
+<!-- pillars: chosen by the maintainer 2026-12-26 -->
+
+A pillar is a promise that all of HeyGM must keep.
+
+| Pillar | It says yes to | It says no to |
+| --- | --- | --- |
+| Anyone can finish a game | A "help me choose" button on every question | A step that only a programmer can pass |
+| You are the boss | A warning you can skip | Changing your story without your yes |
+| Play early, prove it works | A rough game before finished art | Saying "done" without running the game |
+| Every part fits your game | Music picked to match your game's pillars | A pretty dragon in the wrong style |
+| Your engine, your tools | Any engine you name, on your own computer | A feature that forces you to use one engine or service |
+
+Each new HeyGM feature names the pillar it serves, and whoever works on it speaks up when it fights one.
+Basics such as saving, settings, accessibility and bug fixes never need a pillar.
+The maintainer can still say yes to an exception.
 
 ### One GM, and the machinery stays hidden
 
