@@ -18,7 +18,15 @@ export function integrationHandlers(
     // Integrations (docs/integrations.md): Settings and app_change alike.
     "inf:integrations:list": () => services.integrations.view(),
     "inf:integrations:add": (server, how) =>
-      services.integrations.add("mcp", server, how?.signIn === true, how?.attempt, how?.app),
+      services.integrations.add(
+        "mcp",
+        server,
+        how?.signIn === true,
+        how?.attempt,
+        how?.app,
+        undefined,
+        how?.key,
+      ),
     "inf:integrations:discord": async (request) => {
       if (request.ask === "add")
         return services.integrations.add("discord", { token: request.token });

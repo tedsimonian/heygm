@@ -227,6 +227,8 @@ export type IntegrationAsk = {
   label?: string;
   description?: string;
   effect?: "reads" | "changes" | "sends";
+  /** The call may cost the person money, so its card says so and offers Only this time alone. */
+  paid?: true;
   reason?: string;
   /**
    * Words a crewmate's github_write offered to make standing with this yes
