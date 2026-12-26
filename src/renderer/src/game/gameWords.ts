@@ -1,25 +1,31 @@
 import type { PathAnswers } from "@shared/game/answers";
 import type { EngineTarget } from "@shared/game/engineFacts";
 import type { EngineNote } from "@shared/game/engineRules";
-import type { PathStepId, QuestionId, StepCheckId } from "@shared/game/path";
+import type { PathPartId, PathStepId, QuestionId, StepCheckId } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 
 type Words<T extends string> = Record<T, () => string>;
 type One<K extends keyof PathAnswers> = Extract<NonNullable<PathAnswers[K]>, string>;
 
 export const STEP_WORDS: Words<PathStepId> = {
-  start: m.gameStepStart,
   idea: m.gameStepIdea,
-  look: m.gameStepLook,
-  engine: m.gameStepEngine,
-  "demo-plan": m.gameStepDemoPlan,
-  "first-playable": m.gameStepFirstPlayable,
+  prototype: m.gameStepPrototype,
   demo: m.gameStepDemo,
-  "player-test": m.gameStepPlayerTest,
-  "full-plan": m.gameStepFullPlan,
+  plan: m.gameStepPlan,
   build: m.gameStepBuild,
-  finish: m.gameStepFinish,
+  polish: m.gameStepPolish,
   release: m.gameStepRelease,
+  live: m.gameStepLive,
+};
+export const PART_WORDS: Words<PathPartId> = {
+  you: m.gamePartYou,
+  idea: m.gameStepIdea,
+  mood: m.gamePartMood,
+  size: m.gamePartSize,
+  engine: m.gamePartEngine,
+  rough: m.gamePartRough,
+  look: m.gamePartLook,
+  demo: m.gameStepDemo,
 };
 
 export const SKILL_WORDS = {
@@ -122,6 +128,11 @@ export const ARTIST_WORDS: Words<One<"artist">> = {
   me: m.gameArtistMe,
   free: m.gameArtistFree,
 };
+export const PLAYED_WORDS: Words<One<"roughGame">> = {
+  yes: m.gamePlayedYes,
+  change: m.gamePlayedChange,
+  not_yet: m.gamePlayedNot,
+};
 export const WORK_WORDS: Words<One<"work">> = {
   agent: m.gameWorkAgent,
   visual: m.gameWorkVisual,
@@ -162,6 +173,8 @@ export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () =
   language: { title: m.gameLanguageTitle, why: m.gameLanguageWhy },
   engine: { title: m.gameEngineTitle, why: m.gameEngineWhy },
   engineReady: { title: () => m.gameReadyTitle({ engine: "" }), why: () => "" },
+  roughGame: { title: m.gameRoughTitle, why: m.gameRoughWhy },
+  demoGame: { title: m.gameDemoTitle, why: m.gameDemoWhy },
 };
 
 export const CHECK_WORDS: Words<StepCheckId> = {
@@ -175,6 +188,8 @@ export const CHECK_WORDS: Words<StepCheckId> = {
   engineChosen: m.gameCheckEngineChosen,
   engineReady: m.gameCheckEngineReady,
   engineRuns: m.gameCheckEngineRuns,
+  roughGame: m.gameCheckRough,
+  demoGame: m.gameCheckDemo,
 };
 
 export function noteWords(note: EngineNote): string {

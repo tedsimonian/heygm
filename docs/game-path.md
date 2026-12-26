@@ -1,4 +1,4 @@
-# The path from an idea to a finished game
+# The path from an idea to a released game
 
 The path leads a person from a first idea to a released game, one question at a time.
 It opens from the flag button in the top bar, the button under the greeting, or the command "Make a game", and it is a view of its own over the stage.
@@ -11,10 +11,26 @@ The GM is the one agent people talk to; code and older text say first mate.
 
 ## The steps
 
-`PATH_STEPS` in `src/shared/game/path.ts` names twelve steps:
-start, idea, look, engine, demo plan, first playable, demo, player test, full game plan, build, finish and release.
-The first four have questions (`OPEN_STEPS`).
-The step bar shows the other eight so the whole way is in sight, and they cannot be opened yet: after the engine, **Plan the demo with the GM** drafts that ask in the message box.
+`PATH_STEPS` in `src/shared/game/path.ts` names eight big steps:
+idea, prototype, demo, plan, build, polish, release and after release (`live`).
+The first three have questions (`OPEN_STEPS`), in smaller steps that `partsOf` lists and the screen names above each question.
+
+| Step | Smaller steps |
+| --- | --- |
+| Idea | About you, the idea, a mood picture, the size |
+| Prototype | The engine, the rough game |
+| Demo | The look, the demo |
+
+The engine comes when building starts, and the look only after the rough game, so nobody spends work on art before the game is fun.
+Whether the game is flat is asked with the idea, because the engine depends on it.
+Someone who starts from a picture is asked for it before the idea.
+
+Prototype and Demo end with the one question nobody can answer at a desk: did someone want to play it again?
+That screen drafts the ask to build it in the message box, and the path waits at the same question until the person comes back.
+A step whose game nobody has enjoyed yet is saved as skipped, never as done.
+
+The step bar shows the other five so the whole way is in sight, and they cannot be opened yet: after the demo, **Plan the whole game with the GM** drafts that ask.
+After release is a loop, so it never shows as done.
 
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.
@@ -62,6 +78,7 @@ The page links to the makers' own download page, and the GM can teach the setup.
 
 - `journey.json` holds the answers, each step's state and the pictures, with a version.
 - `setup.md`, `concept.md`, `look.md` and `engine.md` say the same for helpers, in English, and are written once their step ends.
+  `engine.md` and `look.md` are also written as soon as the engine or the style is chosen, because the GM builds from them before the step ends.
 - `art/` holds copies of the pictures the person added.
 
 Each change reads the file again and changes for one game run one after another, so two windows never lose an answer.

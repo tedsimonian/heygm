@@ -41,7 +41,7 @@ describe("GamePaths", () => {
     await expect(paths.open("r1")).rejects.toThrow(m.gamePathMissing());
     await paths.start("r1", { name: "Moth Post", way: "idea" });
     await expect(paths.list()).resolves.toMatchObject([
-      { repoId: "r1", name: "Moth Post", step: "start", problem: null },
+      { repoId: "r1", name: "Moth Post", step: "idea", problem: null },
     ]);
   });
 
@@ -80,6 +80,21 @@ describe("GamePaths", () => {
     expect(git(path, "ls-files")).toContain("game/concept.md");
   });
 
+  it("writes the engine and the look when chosen, for the GM to build with before their steps end", async () => {
+    const { paths, read, game } = await start();
+    await paths.change("r1", { step: { id: "idea", to: "passed" } });
+    expect(existsSync(join(game, "engine.md"))).toBe(false);
+    await paths.change("r1", { set: { engine: { kind: "none" } } });
+    expect(read("engine.md")).toContain("no engine, plain code");
+    expect(read("concept.md")).toContain("- **Rough game:** nobody has played it yet");
+    expect(existsSync(join(game, "look.md"))).toBe(false);
+    await paths.change("r1", { set: { style: "paper", roughGame: "yes" } });
+    expect(read("look.md")).toContain("paper cut-outs");
+    expect(read("concept.md")).toContain("- **Rough game:** played, and people want more");
+    await paths.change("r1", { clear: ["engine"] });
+    expect(read("engine.md")).toContain("- **Engine:** _Not answered yet._");
+  });
+
   it("commits the plan alone, and nothing in a folder the person brought", async () => {
     const made = await start();
     writeFileSync(join(made.path, "mine.txt"), "mine");
@@ -89,14 +104,14 @@ describe("GamePaths", () => {
     expect(git(made.path, "show", "--name-only", "--format=", "HEAD")).not.toContain("mine.txt");
 
     const brought = await start("folder");
-    const view = await brought.paths.change("r1", { step: { id: "start", to: "passed" } });
+    const view = await brought.paths.change("r1", { step: { id: "idea", to: "passed" } });
     expect(view.kept).toBe(false);
     expect(() => git(brought.path, "rev-parse", "--verify", "-q", "HEAD")).toThrow();
   });
 
   it("leaves a page the person changed alone, and says which", async () => {
     const { paths, read, game } = await start();
-    await paths.change("r1", { step: { id: "start", to: "passed" } });
+    await paths.change("r1", { step: { id: "idea", to: "passed" } });
     writeFileSync(join(game, "setup.md"), "my own words");
     const view = await paths.change("r1", { set: { purpose: "fun" } });
     expect(view.ownPages).toEqual(["setup.md"]);

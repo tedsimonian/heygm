@@ -6,8 +6,8 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 
 /**
- * The path from an idea to a finished game (docs/game-path.md): someone who
- * has never made a game answers the first four steps by mouse and keyboard,
+ * The path from an idea to a released game (docs/game-path.md): someone who
+ * has never made a game answers the first three steps by mouse and keyboard,
  * types an engine the app does not list, and finds everything again after a
  * restart, in files inside the game's own project.
  */
@@ -34,35 +34,29 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator('[data-game-way="help"]').click();
       await page.getByLabel(m.gameNameLabel()).fill("Moth Post");
       await page.keyboard.press("Enter");
-      await at(page, "start/levels");
+      await at(page, "idea/levels");
       await picture(page, "2-levels");
       await page.locator("[data-game-all-new]").click();
       await goOn(page);
     });
     await test.step("answer by keyboard, and skip a question", async () => {
-      await at(page, "start/purpose");
+      await at(page, "idea/purpose");
       await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Space");
       await expect(answer(page, "fun")).toBeChecked();
       await page.keyboard.press("Enter");
-      await at(page, "start/hours");
+      await at(page, "idea/hours");
       await page.locator("[data-game-skip]").click();
-      await at(page, "start/platforms");
+      await at(page, "idea/platforms");
       for (const id of ["web", "windows", "linux"]) await answer(page, id).check();
       await goOn(page);
-      await at(page, "start/gameLanguages");
+      await at(page, "idea/gameLanguages");
       for (const id of ["ja", "en"]) await answer(page, id).check();
       await page.locator("[data-game-more-languages]").selectOption("it");
       await expect(answer(page, "it")).toBeChecked();
       await picture(page, "2b-languages");
       await goOn(page);
-      await expect(page.locator('[data-check="platforms"]')).toHaveAttribute(
-        "data-result",
-        "passed",
-      );
-      await picture(page, "3-step-end");
-      await page.locator("[data-game-go-on]").click();
     });
     await test.step("pick an idea and shape it", async () => {
       await at(page, "idea/pitch");
@@ -81,33 +75,29 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await goOn(page);
       await page.getByRole("textbox").fill("The letter blows away.\n# Try again");
       await goOn(page);
+      await at(page, "idea/pictures");
+      await picture(page, "5b-mood");
+      await page.locator("[data-game-skip]").click();
       await answer(page, "small").check();
       await goOn(page);
+      await expect(page.locator('[data-check="platforms"]')).toHaveAttribute(
+        "data-result",
+        "passed",
+      );
+      await picture(page, "3-step-end");
       await expect(page.locator('[data-check="explained"]')).toHaveAttribute(
         "data-result",
         "untested",
       );
       await page.locator("[data-game-go-on]").click();
     });
-    await test.step("choose the look by eye", async () => {
-      // A flat kind of game is not asked whether it is flat.
-      await at(page, "look/style");
-      await picture(page, "6-style");
-      await answer(page, "paper").check();
-      await goOn(page);
-      await picture(page, "7-colors");
-      await answer(page, "dusk").check();
-      await goOn(page);
-      await answer(page, "helpers").check();
-      await goOn(page);
-      await page.locator("[data-game-go-on]").click();
-    });
+    const folder = join(launched.userDataDir, "fleet", "moth-post");
     await test.step("see two suggestions, then use another engine", async () => {
       await answer(page, "agent").check();
       await goOn(page);
       await answer(page, "none").check();
       await goOn(page);
-      await at(page, "engine/engine");
+      await at(page, "prototype/engine");
       await expect(page.locator("[data-game-suggested]")).toHaveCount(2);
       await picture(page, "8-engine");
       await page.locator('[data-game-engine-way="list"]').click();
@@ -116,15 +106,43 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator('[data-game-engine-way="other"]').click();
       await page.getByLabel(m.gameEngineOtherLabel()).fill("School Engine");
       await page.keyboard.press("Enter");
-      await at(page, "engine/engineReady");
+      await at(page, "prototype/engineReady");
       await expect(page.locator('[data-game-engine-here="unknown"]')).toBeVisible();
       await picture(page, "10-other-engine");
       await goOn(page);
+      await at(page, "prototype/roughGame");
+      await expect(page.locator('[data-game-ask="roughGame"]')).toBeVisible();
+      await picture(page, "10b-rough");
+      expect(readFileSync(join(folder, "game", "engine.md"), "utf8")).toContain("School Engine");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await expect(page.locator('[data-check="roughGame"]')).toHaveAttribute(
+        "data-result",
+        "passed",
+      );
       await page.locator("[data-game-go-on]").click();
-      await expect(page.locator("[data-game-plan-demo]")).toBeVisible();
+    });
+    await test.step("choose the look by eye", async () => {
+      await at(page, "demo/style");
+      await picture(page, "6-style");
+      await answer(page, "paper").check();
+      await goOn(page);
+      await picture(page, "7-colors");
+      await answer(page, "dusk").check();
+      await goOn(page);
+      await answer(page, "helpers").check();
+      await goOn(page);
+      await at(page, "demo/demoGame");
+      await picture(page, "10c-demo");
+      await page.locator("[data-game-skip]").click();
+      await expect(page.locator('[data-check="demoGame"]')).toHaveAttribute(
+        "data-result",
+        "missing",
+      );
+      await page.locator("[data-game-go-on]").click();
+      await expect(page.locator('[data-game-ask="plan"]')).toBeVisible();
       await picture(page, "11-plan");
     });
-    const folder = join(launched.userDataDir, "fleet", "moth-post");
     await test.step("the plan is in the game's own project and its history", async () => {
       expect(existsSync(folder)).toBe(true);
       const concept = readFileSync(join(folder, "game", "concept.md"), "utf8");
@@ -133,14 +151,14 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       expect(readFileSync(join(folder, "game", "setup.md"), "utf8")).toContain(
         "**Written in:** ja",
       );
-      expect(readFileSync(join(folder, "game", "engine.md"), "utf8")).toContain("School Engine");
+      expect(readFileSync(join(folder, "game", "look.md"), "utf8")).toContain("paper cut-outs");
       const git = (...args: string[]) =>
         execFileSync("git", ["-C", folder, ...args], { encoding: "utf8" }).trim();
       expect(git("status", "--porcelain")).toBe("");
       expect(git("ls-files")).toContain("game/journey.json");
     });
     await test.step("the GM is asked in the message box, and nothing is sent", async () => {
-      await page.locator("[data-game-plan-demo]").click();
+      await page.locator('[data-game-ask="plan"]').click();
       await expect(page.getByRole("textbox").first()).toHaveValue(/Moth Post/);
     });
     await launched.close();
@@ -150,7 +168,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       const again = relaunched?.page as Page;
       await again.locator("[data-open-game-path]").click();
       await again.getByRole("button", { name: /Moth Post/ }).click();
-      await expect(again.locator("[data-game-plan-demo]")).toBeVisible();
+      await expect(again.locator('[data-game-ask="plan"]')).toBeVisible();
       await again.keyboard.press("Escape");
       await expect(again.locator("[data-game-path]")).toBeHidden();
     });

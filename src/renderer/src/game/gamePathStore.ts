@@ -4,6 +4,7 @@ import {
   type GameView,
   gameFolderName,
   isOpenStep,
+  OPEN_STEPS,
   type OpenStepId,
   type PathChange,
   type PathStepId,
@@ -32,7 +33,7 @@ export type GamePathState = {
 export const useGamePath = create<GamePathState>()(() => ({
   games: null,
   game: null,
-  place: { step: "start", question: null },
+  place: { step: "idea", question: null },
   busy: false,
   error: null,
 }));
@@ -169,9 +170,8 @@ export function step(by: 1 | -1): void {
   goTo(place.step, questions[at + by] ?? null);
 }
 
-function previousStep(step: OpenStepId): OpenStepId | null {
-  return step === "idea" ? "start" : step === "look" ? "idea" : step === "engine" ? "look" : null;
-}
+const previousStep = (step: OpenStepId): OpenStepId | null =>
+  OPEN_STEPS[OPEN_STEPS.indexOf(step) - 1] ?? null;
 
 export async function finishStep(id: OpenStepId, to: "passed" | "skipped"): Promise<void> {
   if (!(await changeGame({ step: { id, to } }))) return;

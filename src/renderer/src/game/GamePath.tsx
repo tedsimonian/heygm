@@ -1,9 +1,12 @@
 import type { GameWay } from "@shared/game/answers";
 import {
+  type GameView,
   isOpenStep,
   type OpenStepId,
   PATH_STEPS,
   type PathStepId,
+  partsOf,
+  type QuestionId,
   stateOf,
   stepChecks,
 } from "@shared/game/path";
@@ -26,12 +29,12 @@ import {
   step as stepBy,
   useGamePath,
 } from "./gamePathStore";
-import { CHECK_WORDS, STEP_WORDS } from "./gameWords";
+import { CHECK_WORDS, PART_WORDS, STEP_WORDS } from "./gameWords";
 import { Question } from "./Question";
 import "./gamePath.css";
 
 /**
- * The path from an idea to a finished game (docs/game-path.md): a screen of
+ * The path from an idea to a released game (docs/game-path.md): a screen of
  * its own over the stage, one question at a time. Nothing here is a gate:
  * every question and step can be skipped, and every step opened again.
  */
@@ -61,13 +64,10 @@ export function GamePath() {
           ) : place.question === null ? (
             <StepEnd step={place.step} heading={heading} />
           ) : (
-            <Question
-              key={where}
-              question={place.question}
-              step={place.step}
-              game={game}
-              heading={heading}
-            />
+            <>
+              <PartLine step={place.step} question={place.question} game={game} />
+              <Question key={where} question={place.question} game={game} heading={heading} />
+            </>
           )}
           {error && (
             <p role="alert" className="fm-game-error" data-game-error="">
@@ -81,6 +81,33 @@ export function GamePath() {
 }
 
 export type HeadingRef = React.RefObject<HTMLHeadingElement | null>;
+
+/** The smaller step a question belongs to, and how many questions this big step has. */
+function PartLine({
+  step,
+  question,
+  game,
+}: {
+  step: OpenStepId;
+  question: QuestionId;
+  game: GameView;
+}) {
+  const parts = partsOf(step, game.journey.answers);
+  const questions = parts.flatMap((part) => part.questions);
+  const part = parts.find((each) => each.questions.includes(question));
+  if (!part) return null;
+  return (
+    <p className="fm-game-part" data-game-part={part.id}>
+      <span>{PART_WORDS[part.id]()}</span>
+      <span>
+        {m.gameQuestionOf({
+          number: formatNumber(questions.indexOf(question) + 1),
+          total: formatNumber(questions.length),
+        })}
+      </span>
+    </p>
+  );
+}
 
 function StepBar() {
   const game = useGamePath((s) => s.game);
@@ -280,7 +307,7 @@ function StepEnd({ step, heading }: { step: OpenStepId; heading: HeadingRef }) {
   );
 }
 
-/** After the engine: the plan so far, and the way on with HeyGM. */
+/** After the demo: the plan so far, and the way on with HeyGM. */
 function PlanReady({ heading }: { heading: HeadingRef }) {
   const game = useGamePath((s) => s.game);
   if (!game) return null;
@@ -298,16 +325,16 @@ function PlanReady({ heading }: { heading: HeadingRef }) {
       )}
       {!kept && <p className="fm-game-small">{m.gameNotKept()}</p>}
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={() => goTo("engine", null)}>
+        <Button variant="ghost" size="lg" onClick={() => goTo("demo", null)}>
           {m.gameBack()}
         </Button>
         <span className="fm-game-grow" />
         <Button
           size="lg"
-          data-game-plan-demo=""
-          onClick={() => askAbout(m.gameDraftDemo({ name: journey.name, folder }))}
+          data-game-ask="plan"
+          onClick={() => askAbout(m.gameDraftPlan({ name: journey.name, folder }))}
         >
-          {m.gamePlanDemo()}
+          {m.gamePlanWhole()}
         </Button>
       </div>
     </>

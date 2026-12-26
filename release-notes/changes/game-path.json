@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "projects",
       "title": "Turn an idea into a game plan, one question at a time",
-      "body": "Press the flag in the top bar to make a game. Four short steps ask about you, your idea, its look and its engine. HeyGM suggests two engines that fit your game, and you can always pick another, type the name of one it does not know, or use none. Skip any question and come back later. Your answers are saved in your game's own folder.",
+      "body": "Press the flag in the top bar to make a game. Start with your idea, pick an engine for a rough version, and choose the look once the rough game is fun. HeyGM suggests two engines that fit your game, and you can always pick another, type the name of one it does not know, or use none. Skip any question and come back later. Your answers are saved in your game's own folder.",
       "noPicture": "The look of these screens is still being chosen, so a picture now would soon show something else.",
       "noDocsSite": "The public help pages for making a game are not written yet, and no page describes this screen.",
       "provenance": { "origin": "change" }

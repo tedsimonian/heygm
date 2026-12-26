@@ -1,4 +1,4 @@
-/* The path from an idea to a finished game (docs/game-path.md). Every color,
+/* The path from an idea to a released game (docs/game-path.md). Every color,
    corner and face it draws is named here once, from the app's tokens. */
 .fm-game {
   --game-panel: var(--bg-1);
@@ -174,6 +174,17 @@
 .fm-game-count {
   font-size: var(--text-sm);
   color: var(--fg-2);
+}
+
+.fm-game-part {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-game-part span:first-child {
+  font-weight: var(--weight-medium);
 }
 
 /* Tiles */

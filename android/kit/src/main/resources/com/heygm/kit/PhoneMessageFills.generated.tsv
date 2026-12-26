@@ -2642,6 +2642,7 @@ gameArtistWhy
 gameAskHelp		
 gameBack		
 gameChangeAnswers		
+gameCheckDemo		
 gameCheckEngineChosen		
 gameCheckEngineReady		
 gameCheckEngineRuns		
@@ -2651,9 +2652,12 @@ gameCheckKind
 gameCheckPictureOwners		
 gameCheckPitch		
 gameCheckPlatforms		
+gameCheckRough		
 gameCheckStyle		
 gameContinue		
 gameCreate		
+gameDemoTitle		
+gameDemoWhy		
 gameDoneMissing		
 gameDoneOk		
 gameDoneTitle		
@@ -2661,6 +2665,8 @@ gameDoneUntested
 gameDraftDemo	folder,name	
 gameDraftHelp	folder,name,question	
 gameDraftInstall	engine,name	
+gameDraftPlan	folder,name	
+gameDraftRough	folder,name	
 gameEngineAlso		
 gameEngineChosen		
 gameEngineClose		
@@ -2768,6 +2774,12 @@ gamePaletteForest
 gamePaletteInk		
 gamePaletteTitle		
 gamePaletteWhy		
+gamePartEngine		
+gamePartLook		
+gamePartMood		
+gamePartRough		
+gamePartSize		
+gamePartYou		
 gamePathMissing		
 gamePathNewer		
 gamePathUnreadable		
@@ -2789,11 +2801,15 @@ gamePitchTitle
 gamePitchWhy		
 gamePlanDemo		
 gamePlanTitle		
+gamePlanWhole		
 gamePlanWhy		
 gamePlatformAndroid		
 gamePlatformWeb		
 gamePlatformsTitle		
 gamePlatformsWhy		
+gamePlayedChange		
+gamePlayedNot		
+gamePlayedYes		
 gameProblemNewer		
 gameProblemUnreadable		
 gameProjectGone		
@@ -2803,6 +2819,7 @@ gamePurposeSell
 gamePurposeShow		
 gamePurposeTitle		
 gamePurposeWhy		
+gameQuestionOf	number,total	
 gameReadyAgain		
 gameReadyBrowser		
 gameReadyFound		
@@ -2822,6 +2839,9 @@ gameReasonTargets	places
 gameRetryHint		
 gameRetryTitle		
 gameRetryWhy		
+gameRoughBuild		
+gameRoughTitle		
+gameRoughWhy		
 gameSaveFailed		
 gameSizeLarge		
 gameSizeMedium		
@@ -2845,17 +2865,13 @@ gameStateLook
 gameStateSkipped		
 gameStepBuild		
 gameStepDemo		
-gameStepDemoPlan		
-gameStepEngine		
-gameStepFinish		
-gameStepFirstPlayable		
-gameStepFullPlan		
 gameStepIdea		
-gameStepLook		
+gameStepLive		
 gameStepOf	step,total	
-gameStepPlayerTest		
+gameStepPlan		
+gameStepPolish		
+gameStepPrototype		
 gameStepRelease		
-gameStepStart		
 gameStyleClay		
 gameStyleDrawn		
 gameStyleLowpoly		

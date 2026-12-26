@@ -2,26 +2,22 @@ import { z } from "zod";
 import { type AnswerId, type PathAnswers, pathAnswersSchema } from "./answers";
 
 /**
- * The path from a first idea to a finished game (docs/game-path.md): twelve
- * steps, kept in the game's own folder. The first four have questions here;
- * the later ones are named so the map can show the whole way.
+ * The path from a first idea to a released game and after (docs/game-path.md):
+ * eight big steps, kept in the game's own folder. The first three have
+ * questions here; the later ones are named so the map can show the whole way.
  */
 export const PATH_STEPS = [
-  "start",
   "idea",
-  "look",
-  "engine",
-  "demo-plan",
-  "first-playable",
+  "prototype",
   "demo",
-  "player-test",
-  "full-plan",
+  "plan",
   "build",
-  "finish",
+  "polish",
   "release",
+  "live",
 ] as const;
 export type PathStepId = (typeof PATH_STEPS)[number];
-export const OPEN_STEPS = ["start", "idea", "look", "engine"] as const;
+export const OPEN_STEPS = ["idea", "prototype", "demo"] as const;
 export type OpenStepId = (typeof OPEN_STEPS)[number];
 export const isOpenStep = (step: PathStepId): step is OpenStepId =>
   (OPEN_STEPS as readonly string[]).includes(step);
@@ -136,31 +132,58 @@ const flat = (answers: PathAnswers) =>
   answers.genre === "puzzle_strategy2d" ||
   answers.genre === "rpg2d";
 
-/** The questions of a step in order, without the ones the answers already settle. */
-export function questionsOf(step: OpenStepId, answers: PathAnswers): QuestionId[] {
+/** The smaller steps inside a big one, each a few questions about one thing. */
+export type PathPartId = "you" | "idea" | "mood" | "size" | "engine" | "rough" | "look" | "demo";
+type PathPart = { id: PathPartId; questions: readonly QuestionId[] };
+
+/** A step's parts in order, without the questions the answers already settle. */
+export function partsOf(step: OpenStepId, answers: PathAnswers): PathPart[] {
   switch (step) {
-    case "start":
-      return ["levels", "purpose", "hours", "platforms", "gameLanguages"];
-    case "idea":
-      return ["pitch", "genre", "feelings", "features", "retry", "size"];
-    case "look":
+    case "idea": {
+      const mood: PathPart = { id: "mood", questions: ["pictures"] };
+      const idea: PathPart = {
+        id: "idea",
+        questions: [
+          "pitch",
+          "genre",
+          // A flat kind of game has already said it. The engine depends on it, so it is asked here.
+          ...(flat(answers) ? [] : (["look"] as const)),
+          "feelings",
+          "features",
+          "retry",
+        ],
+      };
       return [
-        "pictures",
-        // A flat kind of game has already said it.
-        ...(flat(answers) ? [] : (["look"] as const)),
-        "style",
-        "palette",
-        "artist",
+        { id: "you", questions: ["levels", "purpose", "hours", "platforms", "gameLanguages"] },
+        // Someone who starts from a picture shows it first.
+        ...(answers.way === "picture" ? [mood, idea] : [idea, mood]),
+        { id: "size", questions: ["size"] },
       ];
-    case "engine":
+    }
+    case "prototype":
       return [
-        "work",
-        "language",
-        "engine",
-        ...(answers.engine && answers.engine.kind !== "none" ? (["engineReady"] as const) : []),
+        {
+          id: "engine",
+          questions: [
+            "work",
+            "language",
+            "engine",
+            ...(answers.engine && answers.engine.kind !== "none" ? (["engineReady"] as const) : []),
+          ],
+        },
+        { id: "rough", questions: ["roughGame"] },
+      ];
+    case "demo":
+      return [
+        { id: "look", questions: ["style", "palette", "artist"] },
+        { id: "demo", questions: ["demoGame"] },
       ];
   }
 }
+
+/** The questions of a step in order. */
+export const questionsOf = (step: OpenStepId, answers: PathAnswers): QuestionId[] =>
+  partsOf(step, answers).flatMap((part) => part.questions);
 
 /** The looks a kind of game can have. */
 export function looksFor(answers: PathAnswers): readonly ("2d" | "3d" | "realistic3d")[] {
@@ -192,11 +215,10 @@ export function settleAnswers(answers: PathAnswers): PathAnswers {
 
 /** Which later steps rest on an answer, so changing it asks for another look at them. */
 const RESTS_ON: Partial<Record<AnswerId, readonly PathStepId[]>> = {
-  platforms: ["engine"],
-  genre: ["look", "engine"],
-  features: ["engine"],
-  look: ["engine"],
-  style: ["engine"],
+  platforms: ["prototype"],
+  genre: ["prototype", "demo"],
+  features: ["prototype"],
+  look: ["prototype", "demo"],
 };
 
 export function applyChange(journey: Journey, change: PathChange, now: string): Journey {
@@ -225,7 +247,8 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
       // Opening a finished step to read it does not undo it.
       if (state === "not-started" || state === "skipped") steps[id] = { state: "active" };
     } else {
-      steps[id] = { state: to, at: now };
+      // After release is a loop: it never ends.
+      steps[id] = id === "live" ? { state: "active" } : { state: to, at: now };
       const next = PATH_STEPS[PATH_STEPS.indexOf(id) + 1];
       if (next) {
         step = next;
@@ -253,7 +276,9 @@ export type StepCheckId =
   | "pictureOwners"
   | "engineChosen"
   | "engineReady"
-  | "engineRuns";
+  | "engineRuns"
+  | "roughGame"
+  | "demoGame";
 
 export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | "pictures">) {
   const { answers } = journey;
@@ -263,29 +288,31 @@ export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | 
   });
   const untested = (id: StepCheckId): StepCheck => ({ id, result: "untested" });
   switch (step) {
-    case "start":
+    case "idea":
       return [
         has("helpLevel", answers.levels !== undefined),
         has("platforms", (answers.platforms?.length ?? 0) > 0),
-      ];
-    case "idea":
-      return [
         has("pitch", answers.pitch !== undefined),
         has("kind", answers.genre !== undefined && answers.genre !== "not_sure"),
+        ...(journey.pictures.length ? [has("pictureOwners", true)] : []),
         untested("explained"),
       ];
-    case "look":
-      return [
-        has("style", answers.style !== undefined),
-        ...(journey.pictures.length ? [has("pictureOwners", true)] : []),
-      ];
-    case "engine":
+    case "prototype":
       return [
         has("engineChosen", answers.engine !== undefined),
         ...(answers.engine && answers.engine.kind !== "none"
           ? [has("engineReady", answers.engineReady === true)]
           : []),
-        untested("engineRuns"),
+        // A game somebody played has started; until then nobody tried it.
+        answers.roughGame === "yes" || answers.roughGame === "change"
+          ? has("engineRuns", true)
+          : untested("engineRuns"),
+        has("roughGame", answers.roughGame === "yes"),
+      ];
+    case "demo":
+      return [
+        has("style", answers.style !== undefined),
+        has("demoGame", answers.demoGame === "yes"),
       ];
   }
 }
@@ -295,8 +322,8 @@ export function newJourney(name: string, way: PathAnswers["way"], now: string): 
     version: JOURNEY_VERSION,
     name,
     startedAt: now,
-    step: "start",
-    steps: { start: { state: "active" } },
+    step: "idea",
+    steps: { idea: { state: "active" } },
     answers: way ? { way } : {},
     pictures: [],
     pages: {},

@@ -11,6 +11,7 @@ import {
   PALETTES,
   type PathAnswers,
   PLATFORMS,
+  PLAYED,
   PURPOSES,
   SIZES,
   SKILL_LEVELS,
@@ -18,13 +19,7 @@ import {
   WORK_WAYS,
 } from "@shared/game/answers";
 import { isBeginner } from "@shared/game/engineRules";
-import {
-  type GameView,
-  looksFor,
-  type OpenStepId,
-  type QuestionId,
-  stylesFor,
-} from "@shared/game/path";
+import { type GameView, looksFor, type QuestionId, stylesFor } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useId, useState } from "react";
@@ -47,6 +42,7 @@ import {
   languageWord,
   PALETTE_WORDS,
   PLATFORM_WORDS,
+  PLAYED_WORDS,
   PURPOSE_WORDS,
   QUESTION_WORDS,
   SIZE_WORDS,
@@ -58,7 +54,6 @@ import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
 
 export type QuestionProps = {
   question: QuestionId;
-  step: OpenStepId;
   game: GameView;
   heading: HeadingRef;
 };
@@ -292,6 +287,40 @@ function Body({ question, game, value, onReady }: BodyProps) {
           onPick={(id) => one("look", id)}
         />
       );
+    case "roughGame":
+    case "demoGame": {
+      const { name } = game.journey;
+      const { folder } = game;
+      const rough = question === "roughGame";
+      return (
+        <>
+          {value[question] !== "yes" && (
+            <div>
+              <Button
+                type="button"
+                size="lg"
+                data-game-ask={question}
+                onClick={() =>
+                  askAbout(
+                    rough ? m.gameDraftRough({ name, folder }) : m.gameDraftDemo({ name, folder }),
+                  )
+                }
+              >
+                {rough ? m.gameRoughBuild() : m.gamePlanDemo()}
+              </Button>
+            </div>
+          )}
+          <Choices
+            name={question}
+            columns={3}
+            options={PLAYED}
+            value={value[question]}
+            words={(id) => PLAYED_WORDS[id]()}
+            onPick={(id) => one(question, id)}
+          />
+        </>
+      );
+    }
     case "style": {
       const styles = stylesFor(value);
       const newToArt = value.levels?.art === "never" || value.levels?.art === "little";

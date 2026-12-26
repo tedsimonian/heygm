@@ -1,11 +1,11 @@
 import type { EngineChoice } from "@shared/game/answers";
 import { ENGINES } from "@shared/game/engineFacts";
 import { isEngineId } from "@shared/game/engineRules";
-import type { Journey } from "@shared/game/path";
+import type { Journey, OpenStepId } from "@shared/game/path";
 
 /**
- * The pages the path writes in a game's `game/` folder, one per finished
- * step (docs/game-path.md, "The files"). Helpers read them before they work,
+ * The pages the path writes in a game's `game/` folder, one per part
+ * of the plan (docs/game-path.md, "The files"). Helpers read them before they work,
  * so they stay English, and each says only what the person answered.
  */
 // i18n-exempt: pages the crew reads, written in English
@@ -86,6 +86,12 @@ const WORK = {
 };
 
 // i18n-exempt: pages the crew reads, written in English
+const PLAYED = {
+  yes: "played, and people want more",
+  change: "played, and the person wants to change something first",
+  not_yet: "nobody has played it yet",
+};
+// i18n-exempt: pages the crew reads, written in English
 const OPEN = "_Not answered yet._";
 
 function page(title: string, rows: readonly (readonly [string, string | undefined])[]): string {
@@ -114,7 +120,11 @@ export function gamePages(journey: Journey): Record<string, string> {
   const { answers: a, steps } = journey;
   const pages: Record<string, string> = {};
   const levels = a.levels;
-  if (steps.start && steps.start.state !== "active")
+  const ended = (step: OpenStepId) => steps[step] !== undefined && steps[step].state !== "active";
+  // The GM needs the engine and the look while their steps still run, to build what ends them.
+  const due = (page: string, step: OpenStepId, answer: unknown) =>
+    ended(step) || answer !== undefined || journey.pages[page] !== undefined;
+  if (due("setup.md", "idea", undefined)) {
     // i18n-exempt: a page the crew reads, written in English
     pages["setup.md"] = page(`${line(journey.name)}: setup`, [
       ["Game design", levels && LEVEL[levels.design]],
@@ -131,11 +141,11 @@ export function gamePages(journey: Journey): Record<string, string> {
         "keep them all in one language file from the first day, never in the code; the game-languages skill says how",
       ],
     ]);
-  if (steps.idea && steps.idea.state !== "active")
     // i18n-exempt: a page the crew reads, written in English
     pages["concept.md"] = page(`${line(journey.name)}: concept`, [
       ["In one sentence", line(a.pitch)],
       ["Kind of game", a.genre && GENRE[a.genre]],
+      ["Space", a.look && LOOK[a.look]],
       ["The player should feel", list(a.feelings, "no special feeling picked")],
       [
         "It needs",
@@ -146,16 +156,8 @@ export function gamePages(journey: Journey): Record<string, string> {
       ],
       ["When the player fails", line(a.retry)],
       ["Size", a.size && SIZE[a.size]],
-    ]);
-  if (steps.look && steps.look.state !== "active")
-    // i18n-exempt: a page the crew reads, written in English
-    pages["look.md"] = page(`${line(journey.name)}: look`, [
-      ["Space", a.look && LOOK[a.look]],
-      ["Style", a.style && STYLE[a.style]],
-      ["Colors", a.palette && PALETTE[a.palette]],
-      ["Who makes the final art", a.artist && ARTIST[a.artist]],
       [
-        "Pictures",
+        "Mood pictures",
         list(
           journey.pictures.map(
             (p) =>
@@ -164,8 +166,18 @@ export function gamePages(journey: Journey): Record<string, string> {
           "none added",
         ),
       ],
+      ["Rough game", PLAYED[a.roughGame ?? "not_yet"]],
+      ["Demo", PLAYED[a.demoGame ?? "not_yet"]],
     ]);
-  if (steps.engine && steps.engine.state !== "active")
+  }
+  if (due("look.md", "demo", a.style))
+    // i18n-exempt: a page the crew reads, written in English
+    pages["look.md"] = page(`${line(journey.name)}: look`, [
+      ["Style", a.style && STYLE[a.style]],
+      ["Colors", a.palette && PALETTE[a.palette]],
+      ["Who makes the final art", a.artist && ARTIST[a.artist]],
+    ]);
+  if (due("engine.md", "prototype", a.engine))
     // i18n-exempt: a page the crew reads, written in English
     pages["engine.md"] = page(`${line(journey.name)}: engine`, [
       ["Engine", a.engine && line(engineName(a.engine))],
