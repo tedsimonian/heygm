@@ -434,7 +434,7 @@ jobs:
     uses: ./.github/upstream-workflows/mac-installer.yml
     with:
       trigger: ${{ inputs.trigger || 'Manual request' }}
-      ref: ${{ inputs.ref || (github.repository == 'tedsimonian/heygm' && github.ref || github.sha) }}
+      ref: ${{ inputs.ref || (github.repository == 'tedsimonian/heygm-archive' && github.ref || github.sha) }}
       reuse: ${{ inputs.installer_reuse || '' }}
     # A called workflow reads its job environment's credentials only when its
     # caller hands its secrets on (docs/public-ci.md, "Release environments").
