@@ -790,7 +790,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         parameters: Record<string, unknown>,
       ) => method(parameters),
     };
-    const context = { repo: { owner: "tedsimonian", repo: "heygm-apps" } };
+    const context = { repo: { owner: "tedsimonian", repo: "heygm" } };
     const warnings: string[] = [];
     const summary = { addRaw: () => summary, write: async () => undefined };
 

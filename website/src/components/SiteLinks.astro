@@ -1,0 +1,28 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { downloads, repoUrl } from '../../site.config.mjs';
+import { pageUrl } from '../page-url';
+
+const { t } = Astro.locals;
+const { locale } = Astro.locals.starlightRoute;
+const hasDownload = Object.values(downloads).some(Boolean);
+---
+
+<a href={pageUrl(locale, 'start/what-it-is/')}>{t('nav.docs')}</a>
+<a href={repoUrl} rel="me"><Icon name="github" />{t('nav.github')}</a>
+{hasDownload && <a href={pageUrl(locale, '#download')}>{t('nav.download')}</a>}
+
+<style>
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--sl-color-gray-1);
+		font: 500 1rem / 1.5 var(--ow-display);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	a:hover {
+		color: var(--sl-color-text-accent);
+	}
+</style>

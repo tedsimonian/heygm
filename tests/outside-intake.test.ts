@@ -28,7 +28,7 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // gets a reminder at 14 days and closes at 28 (the captain's pick "A reminder
 // at 14 days, closed at 28").
 
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const maintainer = { login: "heygm-maintainer", id: 1001, type: "User" };
 const contributor = { login: "octo-contributor", id: 98765432, type: "User" };
 const stranger = { login: "drive-by", id: 55555, type: "User" };
@@ -351,7 +351,7 @@ function pullWithStatuses(labels: string[], statuses: Status[], own = false) {
     head: {
       sha: "4f1c2d9e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e",
       repo: {
-        full_name: own ? "tedsimonian/heygm" : "octo-contributor/heygm-apps",
+        full_name: own ? "tedsimonian/heygm" : "octo-contributor/heygm",
       },
     },
   };

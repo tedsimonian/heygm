@@ -1189,7 +1189,7 @@ describe("an alpha from a push a batch partly covered", () => {
     main: { sha: string; run_id: number };
   };
   const repository = "tedsimonian/heygm";
-  const repo = { owner: "tedsimonian", repo: "heygm-apps" };
+  const repo = { owner: "tedsimonian", repo: "heygm" };
   const source = recorded.main.sha;
   const mainUrl = `https://github.com/${repository}/actions/runs/${recorded.main.run_id}`;
   const pass = { result: "success" };

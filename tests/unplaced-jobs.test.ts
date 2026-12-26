@@ -67,7 +67,7 @@ const alpha107 = JSON.parse(
   readFileSync(new URL("./fixtures/unplaced-jobs/alpha-run-107.json", import.meta.url), "utf8"),
 ) as Fixture;
 
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const UNPLACED_91 = 139100151348;
 
 /** The same run at a later attempt that ended the same way, as GitHub copies its jobs into it. */
@@ -298,7 +298,7 @@ describe("a batch run's jobs GitHub never placed on a runner", () => {
 
   it("reads no job of a run that is not a batch pull request's own", async () => {
     for (const run of [
-      { ...batch91.run, head_repository: { full_name: "octo-contributor/heygm-apps" } },
+      { ...batch91.run, head_repository: { full_name: "octo-contributor/heygm" } },
       { ...batch91.run, head_branch: "inf/some-change" },
       { ...batch91.run, path: ".github/upstream-workflows/main.yml", event: "push" },
     ]) {
@@ -717,10 +717,7 @@ describe("unplaced-jobs.yml", () => {
     expect(workflowValue(job.if, ended({ conclusion: "cancelled" }))).toBe(true);
     expect(workflowValue(job.if, ended({ conclusion: "success" }))).toBe(false);
     expect(
-      workflowValue(
-        job.if,
-        ended({ head_repository: { full_name: "octo-contributor/heygm-apps" } }),
-      ),
+      workflowValue(job.if, ended({ head_repository: { full_name: "octo-contributor/heygm" } })),
     ).toBe(false);
     expect(workflowValue(job.if, ended({ head_branch: "inf/some-change" }))).toBe(false);
     expect(workflowValue(job.if, ended({ event: "push" }))).toBe(false);

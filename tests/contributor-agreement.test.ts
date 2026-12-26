@@ -21,7 +21,7 @@ const template = readFileSync(
   "utf8",
 );
 const version = agreementVersion(agreement);
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 
 // Users and the Actions bot as GitHub's API returns them (pull request 12
 // of this project, and the account an Actions token writes as).
@@ -44,7 +44,7 @@ function pullRequest({
   body?: string;
   own?: boolean;
 } = {}) {
-  const head = own ? "tedsimonian/heygm" : `${author.login}/heygm-apps`;
+  const head = own ? "tedsimonian/heygm" : `${author.login}/heygm`;
   return {
     number,
     html_url: `https://github.com/tedsimonian/heygm/pull/${number}`,

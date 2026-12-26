@@ -16,7 +16,7 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // each failed check and a log link, labeled waiting on author, leaving out
 // checks that also fail on main (docs/public-ci.md, "Outside contributors").
 
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const bot = { login: "github-actions[bot]", type: "Bot" };
 const server = "https://github.com";
 
@@ -126,7 +126,7 @@ function pullRequest({ sha = forkSha, own = false, number = 35 } = {}) {
     labels: [] as { name: string }[],
     head: {
       sha,
-      repo: { full_name: own ? "tedsimonian/heygm" : "kunchenguid/heygm-apps" },
+      repo: { full_name: own ? "tedsimonian/heygm" : "kunchenguid/heygm" },
     },
   };
 }
@@ -260,7 +260,7 @@ const finished = ({
   id = forkCi.id,
   conclusion = "failure",
   sha = forkSha,
-  fork = "kunchenguid/heygm-apps",
+  fork = "kunchenguid/heygm",
   event = "pull_request",
 } = {}) => ({
   repo: project,

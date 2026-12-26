@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-home",
+      "reason": "New home page order and words, GitHub and docs links, and language support on the public website; the app does not change."
+    }
+  ]
+}

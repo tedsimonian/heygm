@@ -67,7 +67,7 @@ describe("the project a freeze's fix goes to", () => {
     ["heygm-apps", "heygm"],
   ])("matches %s over %s when it is the active release source", (active, inactive) => {
     const other = project("other", `https://github.com/tedsimonian/${inactive}`);
-    const own = project("inf", `git@github.com:HeyGM-Labs/${active}.git`);
+    const own = project("inf", `git@github.com:TedSimonian/${active}.git`);
     const repository = `tedsimonian/${active}`;
     expect(heygmProject([other, own], repository)).toBe(own);
     expect(heygmProject([other], repository)).toBeUndefined();
