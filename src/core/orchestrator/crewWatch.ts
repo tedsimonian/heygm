@@ -706,7 +706,10 @@ export class CrewWatch {
       const ids = this.core.turns.deliverRows(taskId, steered);
       // Not waited for: a computer that sleeps answers a steer only once it is back, and the one
       // sweep would serve no other task until then. Its rows are settled when the answer comes.
-      void this.steerRows(task, task.session, steered, ids, pictures.images);
+      this.steerRows(task, task.session, steered, ids, pictures.images).catch((caught: unknown) => {
+        // The rows stay out, as a stop leaves them, and the next launch gives them back.
+        console.warn("[crew] could not settle a steered message:", caught);
+      });
       return;
     }
     const record = this.core.options.tasks.get(taskId);
