@@ -101,7 +101,11 @@ describe("who and what starts a publish", () => {
       false,
     ],
     ["anyone else", { ...mainPush, actor: "someone-else" }, false],
-    ["the archived earlier project", { ...mainPush, repository: "tedsimonian/heygm-archive" }, false],
+    [
+      "the archived earlier project",
+      { ...mainPush, repository: "tedsimonian/heygm-archive" },
+      false,
+    ],
     ["a copy of the repository", { ...mainPush, repository: "someone-else/heygm" }, false],
     ["a release run on main that succeeded", releaseEnded("success"), true],
     ["a release run that failed", releaseEnded("failure"), false],
