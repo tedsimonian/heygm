@@ -1118,6 +1118,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "game-map",
       "game-memory-and-stutter",
       "game-not-fun",
+      "game-systems",
       "game-voice",
       "gamedev-craft-audio",
       "gamedev-craft-audit",

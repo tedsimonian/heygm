@@ -44,6 +44,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
+- `game-systems.md`: the map of how a game's systems connect, and how the crew finds clashes before a new one is built.
 - `game-map.md`: a game's own checks, which HeyGM runs before a merge card, and the four answers they give.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.

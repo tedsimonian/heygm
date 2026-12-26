@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "game-systems",
+      "kind": "feature",
+      "title": "Hear about clashes before a new part of your game is built",
+      "body": "Ask for something new, such as fishing or a shop, and the crew first checks how it fits the rest of your game. It tells you which older parts would change, which two may not be fun together, and a few ways to fix it. It remembers what you decide, so you are not asked twice.",
+      "area": "crewmates",
+      "noPicture": "The help is in how the crew plans a game, so no screen of the app changes.",
+      "noDocsSite": "The docs site's pages belong to the website's own work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
