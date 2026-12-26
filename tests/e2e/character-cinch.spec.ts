@@ -46,9 +46,7 @@ async function watch(page: Page): Promise<void> {
     let frame = 0;
     const sample = () => {
       frame += 1;
-      const canvas = document.querySelector<HTMLCanvasElement>(
-        'canvas[aria-label^="GM - "]',
-      );
+      const canvas = document.querySelector<HTMLCanvasElement>('canvas[aria-label^="GM - "]');
       const ctx = canvas?.getContext("2d");
       if (canvas && ctx && frame % 3 === 0 && canvas.width > 0) {
         const { width, height } = canvas;
