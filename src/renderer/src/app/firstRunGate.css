@@ -54,8 +54,9 @@
 
 .fm-gate-display {
   margin: 0;
+  font-family: var(--font-title);
   font-size: var(--text-xl);
-  font-weight: var(--weight-light);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-tight);
   color: var(--fg-1);
@@ -309,10 +310,10 @@ html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-s
   border-color: var(--accent);
 }
 
-.fm-stage-greeting-starter:disabled,
-
-
-
+.fm-stage-greeting-starter:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 
 @media (max-height: 719px) {
   .fm-stage-greeting-inner {
@@ -326,9 +327,6 @@ html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-s
   }
   .fm-stage-greeting-starter {
     padding: var(--space-1) var(--space-2);
-    font-size: var(--text-xs);
-  }
-  .fm-stage-greeting-firstmate-btn {
     font-size: var(--text-xs);
   }
 }

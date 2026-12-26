@@ -1,0 +1,173 @@
+{
+  "name": "The original look, in space",
+  "colors": {
+    "--bg-0": [
+      "#05070d",
+      "#eef1f7"
+    ],
+    "--material-tint": [
+      "rgba(5, 7, 13, 1)",
+      "rgba(238, 241, 247, 1)"
+    ],
+    "--bg-1": [
+      "#0a0e18",
+      "#f7f9fc"
+    ],
+    "--bg-2": [
+      "#0f1424",
+      "#ffffff"
+    ],
+    "--bg-3": [
+      "#161c30",
+      "#e7ecf5"
+    ],
+    "--line-1": [
+      "rgba(150, 180, 255, 0.2)",
+      "rgba(30, 50, 90, 0.18)"
+    ],
+    "--line-2": [
+      "rgba(150, 180, 255, 0.24)",
+      "rgba(30, 50, 90, 0.26)"
+    ],
+    "--fg-1": [
+      "#e9eef8",
+      "#151b2b"
+    ],
+    "--fg-2": [
+      "#98a4bd",
+      "#4d5a75"
+    ],
+    "--fg-3": [
+      "#7a86a0",
+      "#6c7891"
+    ],
+    "--accent": [
+      "#7fdcff",
+      "#0e8fd0"
+    ],
+    "--accent-strong": [
+      "#38aae6",
+      "#0a72a8"
+    ],
+    "--accent-hover": [
+      "#38aae6",
+      "#0c80bc"
+    ],
+    "--accent-dim": [
+      "rgba(127, 220, 255, 0.14)",
+      "rgba(14, 143, 208, 0.1)"
+    ],
+    "--accent-glow": [
+      "rgba(127, 220, 255, 0.35)",
+      "rgba(14, 143, 208, 0.25)"
+    ],
+    "--on-accent": [
+      "#05070d",
+      "#05070d"
+    ],
+    "--ok": [
+      "#7fdcff",
+      "#0e8fd0"
+    ],
+    "--ok-dim": [
+      "rgba(127, 220, 255, 0.14)",
+      "rgba(14, 143, 208, 0.1)"
+    ],
+    "--hot": [
+      "#ffa257",
+      "#d97a1f"
+    ],
+    "--hot-dim": [
+      "rgba(255, 162, 87, 0.14)",
+      "rgba(217, 122, 31, 0.12)"
+    ],
+    "--hot-glow": [
+      "rgba(255, 148, 66, 0.35)",
+      "rgba(217, 122, 31, 0.28)"
+    ],
+    "--warn": [
+      "#ffa257",
+      "#d97a1f"
+    ],
+    "--warn-dim": [
+      "rgba(255, 162, 87, 0.14)",
+      "rgba(217, 122, 31, 0.12)"
+    ],
+    "--danger": [
+      "#ff6b52",
+      "#cf4a2e"
+    ],
+    "--danger-dim": [
+      "rgba(255, 107, 82, 0.12)",
+      "rgba(207, 74, 46, 0.1)"
+    ],
+    "--captain": [
+      "#b99aff",
+      "#7254c9"
+    ],
+    "--captain-dim": [
+      "rgba(185, 154, 255, 0.14)",
+      "rgba(114, 84, 201, 0.12)"
+    ],
+    "--idle": [
+      "#5d6884",
+      "#8b96ad"
+    ],
+    "--slot-premium": [
+      "#ff6b52",
+      "#cf4a2e"
+    ],
+    "--slot-high": [
+      "#ffa257",
+      "#d97a1f"
+    ],
+    "--slot-medium": [
+      "#7fdcff",
+      "#0e8fd0"
+    ],
+    "--slot-low": [
+      "#8a93a8",
+      "#8b96ad"
+    ],
+    "--wire-accent": [
+      "#7fdcff",
+      "#0a72a8"
+    ],
+    "--wire-hot": [
+      "#ffa257",
+      "#e8760a"
+    ],
+    "--wire-dim": [
+      "#2e6a8c",
+      "#82b4cf"
+    ]
+  },
+  "fonts": {
+    "title": "Space Grotesk",
+    "text": "Space Grotesk"
+  },
+  "sizes": {
+    "--text-xs": 11,
+    "--text-sm": 12.5,
+    "--text-base": 14,
+    "--text-md": 16,
+    "--text-lg": 20,
+    "--text-xl": 28,
+    "--text-display": 44
+  },
+  "corners": {
+    "--radius-xs": 3,
+    "--radius-s": 6,
+    "--radius-m": 10,
+    "--radius-l": 16,
+    "--radius-pill": 999
+  },
+  "more": {
+    "--weight-display": "300",
+    "--weight-title": "500",
+    "--weight-button": "500",
+    "--button-radius": "10px",
+    "--button-second-bg": "transparent",
+    "--button-second-line": "var(--line-2)"
+  }
+}

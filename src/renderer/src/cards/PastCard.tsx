@@ -225,8 +225,9 @@ export function PastCardColumn({
               padding: risk
                 ? `8px calc(16px + ${riskChartBox().width}px + var(--space-4)) 0 16px`
                 : "8px 16px 0",
+              fontFamily: "var(--font-title)",
               fontSize: "var(--text-lg)",
-              fontWeight: 500,
+              fontWeight: "var(--weight-title)",
               letterSpacing: "var(--tracking-display)",
               color: "var(--fg-1)",
               lineHeight: "var(--leading-tight)",

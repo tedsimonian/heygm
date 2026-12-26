@@ -47,10 +47,10 @@ export type ButtonProps = {
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "style">;
 
 const base: React.CSSProperties = {
-  fontFamily: "var(--font-ui)",
+  fontFamily: "var(--font-title)",
   fontSize: "var(--text-base)",
-  fontWeight: 500,
-  borderRadius: "var(--radius-m)",
+  fontWeight: "var(--weight-button)",
+  borderRadius: "var(--button-radius)",
   cursor: "pointer",
   display: "inline-flex",
   alignItems: "center",
@@ -67,7 +67,11 @@ const base: React.CSSProperties = {
 
 const variants: Record<ButtonVariant, React.CSSProperties> = {
   primary: { background: "var(--accent)", color: "var(--on-accent)", borderColor: "transparent" },
-  secondary: { background: "transparent", color: "var(--fg-1)", borderColor: "var(--line-2)" },
+  secondary: {
+    background: "var(--button-second-bg)",
+    color: "var(--fg-1)",
+    borderColor: "var(--button-second-line)",
+  },
   ghost: { background: "transparent", color: "var(--fg-2)", borderColor: "transparent" },
   danger: { background: "transparent", color: "var(--danger)", borderColor: "var(--danger)" },
 };

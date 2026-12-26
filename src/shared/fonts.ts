@@ -137,6 +137,8 @@ export function fontDeclarations(
     if (family)
       declarations[FACE_TOKENS[slot]] = `${cssFamily(family)}, ${cssFamily(OWN_FONTS[slot])}`;
   }
+  // Titles follow the app's font once one is chosen, so a choice never mixes with a look's title face.
+  if (fonts.app) declarations["--font-title-face"] = cssFamily(fonts.app);
   const faces = scripts.flatMap((script) => {
     const entry = SCRIPT_FACES[script];
     return entry ? [entry] : [];

@@ -32,6 +32,7 @@ describe("fontDeclarations", () => {
     expect(fontDeclarations({ app: "Inter", code: "ui-monospace" }, [])).toEqual({
       "--font-ui-face": '"Inter", "Space Grotesk"',
       "--font-mono-face": 'ui-monospace, "JetBrains Mono"',
+      "--font-title-face": '"Inter"',
     });
     expect(fontDeclarations({ reading: "Iowan Old Style" }, [])).toEqual({
       "--font-text-face": '"Iowan Old Style", "Space Grotesk"',

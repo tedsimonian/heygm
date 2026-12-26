@@ -5,6 +5,9 @@
   --radius-m: 10px; /* buttons, inputs */
   --radius-l: 16px; /* cards, panels */
   --radius-pill: 999px; /* voice input shell, pills */
+  --button-radius: 10px; /* text buttons, so a look can round them alone */
+  --button-second-bg: transparent; /* a secondary button's fill */
+  --button-second-line: var(--line-2);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-2: 0 8px 30px -12px rgba(0, 0, 0, 0.6);
   --shadow-card: 0 12px 40px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(150, 180, 255, 0.06) inset;

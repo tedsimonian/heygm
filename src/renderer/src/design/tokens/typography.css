@@ -6,9 +6,13 @@
    unless a reading font is chosen. */
 :root {
   --font-ui-face: "Space Grotesk";
+  --font-title-face: var(--font-ui-face);
   --font-text-face: var(--font-ui-face);
   --font-mono-face: "JetBrains Mono";
   --font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
+  --font-title:
+    var(--font-title-face), var(--font-ui-face), var(--font-script-ui, system-ui), system-ui,
+    sans-serif;
   --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
     var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
@@ -27,6 +31,9 @@
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-display: 300; /* the greeting */
+  --weight-title: 500; /* card titles and headings */
+  --weight-button: 500;
 }
 body {
   font-family: var(--font-ui);
