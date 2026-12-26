@@ -40,6 +40,12 @@ const WORK_REQUEST: ActionException = [
 // i18n-exempt: an inventory reason the channel parity test reads, never shown
 const CARD_CLICKS: ActionException = ["consent", "Captain card clicks"];
 
+// i18n-exempt: an inventory reason the channel parity test reads, never shown
+const STORY_WORDS: ActionException = [
+  "window",
+  "The person's own words on the Story screen; an agent changes a story only by suggesting through the story tool",
+];
+
 /** Operations which are not app settings, with the reason they stay outside the table. */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionException>> = {
@@ -542,6 +548,33 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:keys:set": [
     "window",
     "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
+  ],
+  "inf:story:outline:save": STORY_WORDS,
+  "inf:story:page:save": STORY_WORDS,
+  "inf:story:page:remove": STORY_WORDS,
+  "inf:story:page:approve": [
+    "consent",
+    "The person's own approval of a story page, which every helper then follows; an agent only suggests through the story tool",
+  ],
+  "inf:story:suggestion:answer": [
+    "consent",
+    "The person's own answer to what AI suggested for their story; no agent accepts a suggestion",
+  ],
+  "inf:story:on-purpose": [
+    "consent",
+    "The person's own word that two lines of their story do not clash; an agent cannot quiet a check",
+  ],
+  "inf:story:write": [
+    "window",
+    "Asks the writing model for a suggestion from the Story screen; the first mate suggests through its own story tool",
+  ],
+  "inf:story:check": [
+    "window",
+    "Asks the writing model to compare one page with the approved ones, for the Story screen to show; nothing is set",
+  ],
+  "inf:story:writer:set": [
+    "window",
+    "The person's pick of whose voice helps write their story, made in Settings while they compare models",
   ],
   "inf:settings:web-search:set": [
     "consent",

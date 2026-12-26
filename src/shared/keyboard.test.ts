@@ -108,6 +108,7 @@ describe("the command catalog", () => {
       "cards.show-browser",
       "cards.next-tab",
       "cards.previous-tab",
+      "story.open",
       "settings.keyboard",
       "settings.panels", // INF-2344: Arrange panels is chosen by name.
       "updates.show", // INF-640: the update notice is also chosen by name.
@@ -253,6 +254,7 @@ describe("the command catalog", () => {
       "cards.show-browser",
       "cards.next-tab",
       "cards.previous-tab",
+      "story.open",
       "settings.open",
       "settings.keyboard",
       "settings.panels", // INF-2344: the shell opens Settings → Panels.

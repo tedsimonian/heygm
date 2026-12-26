@@ -1619,4 +1619,25 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
     ),
   },
+  "src/shared/story/pack.ts": {
+    PACK_LIMIT: physical(
+      "the answer ends by naming each approved page it left out, and the reader asks for those by name",
+    ),
+    PAGE_LIMIT: physical(
+      "the page is cut and says how much is missing; asked for alone, it reads more",
+    ),
+    ALONE_LIMIT: physical(
+      "the page is cut and says how much is missing, so the person can split a scene that long",
+    ),
+  },
+  "src/shared/story/path.ts": {
+    WALK_LIMIT: physical(
+      "the reader is told that other values may be possible, and no scene is called unreachable",
+    ),
+  },
+  "src/shared/story/types.ts": {
+    STORY_LIMITS: physical(
+      "a page past a size is refused as it saves, and the words stay on the screen to split in two pages",
+    ),
+  },
 };

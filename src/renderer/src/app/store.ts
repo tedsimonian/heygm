@@ -57,7 +57,7 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  * mid-turn is `firstmateBusy`; crew work never heats the character (a
  * working crewmate heats only its own glyph in the orbit).
  */
-export type ShellView = "home" | "settings";
+export type ShellView = "home" | "settings" | "story";
 
 /** What command search lists alone: open cards (Go to a card) or Settings' rows (Find a setting). */
 export type CommandSearchOnly = "cards" | "settings" | null;

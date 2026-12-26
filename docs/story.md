@@ -1,0 +1,72 @@
+# A game's story
+
+Each project keeps one story: who is in the game, where it happens, what they hide, and the scenes in order.
+The person writes and approves it, AI may suggest, and everyone who builds the game reads only what the person approved.
+
+## Pages
+
+A page has a kind: rules, character, place, group, item, term, lore, secret, scene or note (`STORY_PAGE_KINDS`, `src/shared/story/types.ts`).
+Every page holds a name, other names, text, facts and connections to other pages, each with the person's own words for how they are connected.
+A fact is true, or only believed by people in the story, so a helper never states a rumor as the truth.
+A place also holds clues a player can find there, and a secret names the scene where the player learns it.
+A scene holds what happens, its steps, its script, when it plays, what playing it changes, and choices.
+A choice names the scene it leads to, when it is offered, what it changes, and how the game shows it noticed.
+A note is the person's alone: no model and no helper ever reads it.
+
+The outline holds the chapters, their scenes in order, and what the game remembers: numbers, yes-or-no values and one-of-a-list values that conditions read and effects change.
+
+## Approving
+
+A page has a draft and, once approved, numbered versions.
+The window saves the draft as it is typed.
+Only Approve on the Story screen makes a version, and it names the draft's revision, so words the person has not seen are never approved.
+Editing an approved page leaves its last version in force until the person approves again.
+No tool, first mate action or model answer can approve; `StoryService.approve` has the window's channel as its one caller.
+The outline has no approval of its own: chapters and values hold no story text, and a helper sees only the scenes in it that are approved.
+Taking a page out keeps its row and its versions, and Undo puts it back whole.
+
+## What a helper reads
+
+The `story` tool (`src/core/story/storyTool.ts`) reads, searches, checks and suggests over the approved pages.
+A crewmate on the first mate's computer reads its own project's story; the first mate names the project.
+A crewmate on another computer does not hold the tool.
+A crewmate's brief gets one line when its project has approved pages, telling it to read what it touches first and to check its words when it is done.
+
+One answer (`storyPack`, `src/shared/story/pack.ts`) holds the rules, the pages asked for in full, the facts of the pages they touch, and the names of the rest.
+It holds the needed part and not the whole story, since a model given a whole long story misses more of it, and names what it left out.
+With a scene, it adds what can be true as that scene starts, followed over every path of choices (`src/shared/story/path.ts`), and marks each secret the player does not know yet.
+
+Each read by a task is recorded with the page's version.
+When a page is approved again, the Story screen names the tasks made with the older version.
+
+A suggestion changes a page or adds one.
+It waits beside the page, and Use it puts it in the draft, where the person can still change it before approving.
+Lists only ever grow by a suggestion, so using one never drops the person's own facts.
+
+## The writing model
+
+Settings → Intelligence, "Story writing model", picks any connected model that can write.
+With no pick, HeyGM uses the strongest slotted model below the costliest slot.
+A picked model that is not connected is never replaced by another, since the voice is what was picked: the Story screen says so and asks for nothing.
+
+Help me write sends the page, the approved pages it touches and the person's words, and the answer becomes a suggestion.
+Look for clashes asks the same model for statements that cannot both be true.
+A clash is kept only when both quotes are in the two pages word for word, so the person always sees real text from both sides.
+"It's on purpose" keeps that pair from being shown again.
+Both spend one turn on the person's own subscription and are recorded in the usage ledger.
+`src/core/story/storyWriter.ts` owns both.
+
+## Problems the app finds by itself
+
+With no model, `storyProblems` (`src/shared/story/checks.ts`) finds misspelled names, two pages with one name, connections to pages that were taken out, choices that lead nowhere, scenes no path reaches, secrets with no scene, and conditions or effects that cannot be read or name an unknown value.
+The Story screen lists them beside the page as things to fix, and none of them stops an approval.
+
+## Where it is kept
+
+The story is in the record's own database: `story_books`, `story_pages`, `story_versions`, `story_suggestions`, `story_uses` and `story_on_purpose` (`src/core/storage/migration-steps/story.ts`).
+`StoryStore` is their one writer.
+Nothing prunes them, and clearing old tasks leaves the story as it is.
+
+## Where it came from
+
+The name finder, the condition and effect language, and the shape of scenes, choices and values are adapted from Story Boarder by Patrick Simonian (Apache License 2.0; `NOTICE`, `src/shared/story/LICENSE-story-boarder.txt`).

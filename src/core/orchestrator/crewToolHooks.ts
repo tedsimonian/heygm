@@ -363,6 +363,7 @@ export class CrewToolHooks {
             onReadConversation: (input: ConversationWindowInput) => this.readConversation(input),
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
+            ...this.storyHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -620,6 +621,28 @@ export class CrewToolHooks {
           : undefined,
       ),
     };
+  }
+
+  /**
+   * The project's approved story (docs/story.md), read here for a crewmate
+   * on this computer; a computer that runs work does not ask for it yet.
+   */
+  private storyHooks(task: TaskRuntime, machine: string): Pick<CrewmateSpec, "story"> {
+    const { story } = this.core.options;
+    const projectId = this.storyProject(task.id, machine);
+    if (!story || !projectId) return {};
+    return { story: (input) => story.answer({ projectId, taskId: task.id }, input) };
+  }
+
+  /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */
+  approvedStoryPages(taskId: string): number {
+    const projectId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
+    return projectId ? (this.core.options.story?.approvedCount(projectId) ?? 0) : 0;
+  }
+
+  /** The project whose story a task's crewmate can read, from this computer alone. */
+  private storyProject(taskId: string, machine: string): string | null | undefined {
+    return machine === LOCAL_MACHINE_ID ? this.core.options.tasks.get(taskId)?.repoId : null;
   }
 
   /**

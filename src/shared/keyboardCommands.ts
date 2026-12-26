@@ -1081,6 +1081,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsPreviousTabWords());
     },
   },
+  // Chosen by name or from the top bar; the person may give it a key.
+  "story.open": {
+    get label() {
+      return m.commandStoryOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandStoryOpenWords());
+    },
+  },
   "settings.open": {
     get label() {
       return m.commandSettingsOpen();

@@ -273,6 +273,8 @@
   "commandSizeLarger": "Aumentar tudo",
   "commandSizeReset": "Voltar ao tamanho normal",
   "commandSizeSmaller": "Diminuir tudo",
+  "commandStoryOpen": "Abrir a história",
+  "commandStoryOpenWords": "mitologia, personagens, lugares, capítulos, cenas, roteiro, enredo",
   "commandTaskCloseDone": "Encerrar a tarefa como concluída",
   "commandTaskCloseDoneWords": "concluído, concluir, terminar, terminado, completo, encerrar, fechar, registro, tarefa",
   "commandTaskEditTags": "Editar as etiquetas da tarefa",

@@ -28,6 +28,7 @@ import { useCommandKeys } from "../app/keyHints";
 import { usePrivateVersion, withStandIns } from "../app/PrivateText";
 import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
+import { StoryWriterRow } from "../story/StoryWriterRow";
 import { type AccountActions, AccountGroup, LABEL_STYLE } from "./AccountGroup";
 import { openReaderSheet, useReaderSheet } from "./AllowanceReaderSheet";
 import { HOME_GROUP } from "./accountArrival";
@@ -914,6 +915,7 @@ export function SubscriptionsTab() {
             <>
               <CostLimitRow />
               <UsageConnectionRow />
+              <StoryWriterRow accountsKey={webSearchAccountsKey(accounts)} />
               <SummaryPointRow />
               <SettingRow
                 id="personal-resources"
