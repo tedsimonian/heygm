@@ -200,16 +200,12 @@ test("the figures draw while they can be seen and run no frames while the page i
 
   // Behind the stack the state name still follows the first mate's turn.
   bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
-  await expect
-    .poll(label, { message: "a turn starts behind the stack" })
-    .toBe("GM - working");
+  await expect.poll(label, { message: "a turn starts behind the stack" }).toBe("GM - working");
   bridge.push("inf:events", [{ type: "firstmate_state", busy: false }]);
   await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("GM - idle");
   // An emote plays out on its own clock: its name shows, then idle once its time is up.
   bridge.push("inf:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
-  await expect
-    .poll(label, { message: "an emote starts behind the stack" })
-    .toBe("GM - celebrate");
+  await expect.poll(label, { message: "an emote starts behind the stack" }).toBe("GM - celebrate");
   await expect
     .poll(label, { message: "the emote ends behind the stack", timeout: 10_000 })
     .toBe("GM - idle");
