@@ -4312,6 +4312,8 @@
     <string name="panelMountTooLarge">Không thể dùng mã nguồn của bảng này: dung lượng quá lớn.</string>
     <string name="panelMountTooMany">Có quá nhiều bảng đang mở. Hãy đóng bớt một bảng để mở bảng này.</string>
     <string name="panelMoveNotAsked">Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới di chuyển được tác vụ. Không có gì được ghi.</string>
+    <string name="panelOwnHint">Nói với GM bảng này nên hiện gì</string>
+    <string name="panelOwnTitle">Tạo bảng của riêng bạn</string>
     <string name="panelRailFolded">Các bảng thu gọn để chừa chỗ</string>
     <string name="panelRailMore">Thêm %1$s</string>
     <string name="panelReadsSettings">giao diện, nhạc nền và một vài cài đặt khác của bạn</string>

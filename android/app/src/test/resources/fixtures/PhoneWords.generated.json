@@ -3720,6 +3720,8 @@
   {"said":{"m":"panelMountTooLarge"},"words":"This panel's code could not be used: it is too large."},
   {"said":{"m":"panelMountTooMany"},"words":"Too many panels are open. Close one to open this one."},
   {"said":{"m":"panelMoveNotAsked"},"words":"Only your own click or key in this panel moves a task. Nothing was written."},
+  {"said":{"m":"panelOwnHint"},"words":"Tell your GM what this should show"},
+  {"said":{"m":"panelOwnTitle"},"words":"Create your own panel"},
   {"said":{"m":"panelRailFolded"},"words":"Panels folded for room"},
   {"said":{"m":"panelRailMore","a":{"count":"‹count›"}},"words":"‹count› more"},
   {"said":{"m":"panelReadsSettings"},"words":"your look, music and a few other settings"},

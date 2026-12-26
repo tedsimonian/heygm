@@ -4454,6 +4454,8 @@
     <string name="panelMountTooLarge">Der Code dieses Panels ist nicht nutzbar: Er ist zu groß.</string>
     <string name="panelMountTooMany">Es sind zu viele Panels offen. Schließ eines, um dieses zu öffnen.</string>
     <string name="panelMoveNotAsked">Nur dein eigener Klick oder Tastendruck in diesem Panel verschiebt eine Aufgabe. Es wurde nichts geschrieben.</string>
+    <string name="panelOwnHint">Sag deinem GM, was es zeigen soll</string>
+    <string name="panelOwnTitle">Eigenes Panel erstellen</string>
     <string name="panelRailFolded">Panels aus Platzgründen eingeklappt</string>
     <string name="panelRailMore">%1$s weitere</string>
     <string name="panelReadsSettings">dein Erscheinungsbild, deine Musik und einige weitere Einstellungen</string>

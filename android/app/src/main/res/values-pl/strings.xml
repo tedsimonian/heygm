@@ -4738,6 +4738,8 @@
     <string name="panelMountTooLarge">Nie udało się użyć kodu tego panelu: jest za duży.</string>
     <string name="panelMountTooMany">Otwartych jest zbyt wiele paneli. Zamknij jeden, żeby otworzyć ten.</string>
     <string name="panelMoveNotAsked">Zadanie przenosi tylko twoje własne kliknięcie lub naciśnięcie klawisza w tym panelu. Niczego nie zapisano.</string>
+    <string name="panelOwnHint">Powiedz swojemu GM, co ma pokazywać</string>
+    <string name="panelOwnTitle">Utwórz własny panel</string>
     <string name="panelRailFolded">Panele zwinięte, żeby zrobić miejsce</string>
     <string name="panelRailMore">Jeszcze %1$s</string>
     <string name="panelReadsSettings">twój wygląd, muzykę i kilka innych ustawień</string>

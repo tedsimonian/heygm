@@ -137619,6 +137619,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Only your own click or key in this panel moves a task. Nothing was written.`;
   }
+  function panelOwnHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخبر GM بما يجب أن تعرضه`;
+      case "cs":
+        return `Řekněte svému GM, co má ukazovat`;
+      case "de":
+        return `Sag deinem GM, was es zeigen soll`;
+      case "es":
+        return `Dile a tu GM qué debe mostrar`;
+      case "fr":
+        return `Dites à votre GM ce qu’il doit afficher`;
+      case "ja":
+        return `ここに何を表示するか GM に伝えてください`;
+      case "ko":
+        return `여기에 무엇을 보여줄지 GM에게 말하세요`;
+      case "pl":
+        return `Powiedz swojemu GM, co ma pokazywać`;
+      case "pt-BR":
+        return `Diga ao seu GM o que ele deve mostrar`;
+      case "ru":
+        return `Скажите GM, что здесь показывать`;
+      case "vi":
+        return `Nói với GM bảng này nên hiện gì`;
+      case "zh-Hans":
+        return `告诉 GM 这里该显示什么`;
+      case "zh-Hant":
+        return `告訴 GM 這裡該顯示什麼`;
+      case "en-XA":
+        return `[Ţéļļ ýöûŕ ĜṀ ŵĥáţ ţĥîš šĥöûļð šĥöŵ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell your GM what this should show‬`;
+    }
+    return `Tell your GM what this should show`;
+  }
+  function panelOwnTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنشئ لوحتك الخاصة`;
+      case "cs":
+        return `Vytvořte si vlastní panel`;
+      case "de":
+        return `Eigenes Panel erstellen`;
+      case "es":
+        return `Crea tu propio panel`;
+      case "fr":
+        return `Créer votre propre panneau`;
+      case "ja":
+        return `自分のパネルを作る`;
+      case "ko":
+        return `나만의 패널 만들기`;
+      case "pl":
+        return `Utwórz własny panel`;
+      case "pt-BR":
+        return `Crie seu próprio painel`;
+      case "ru":
+        return `Создайте свою панель`;
+      case "vi":
+        return `Tạo bảng của riêng bạn`;
+      case "zh-Hans":
+        return `创建你自己的面板`;
+      case "zh-Hant":
+        return `建立你自己的面板`;
+      case "en-XA":
+        return `[Çŕéáţé ýöûŕ öŵñ þáñéļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Create your own panel‬`;
+    }
+    return `Create your own panel`;
+  }
   function panelRailFolded() {
     switch (currentLanguage()) {
       case "ar":
@@ -368504,6 +368574,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelMountTooLarge,
     panelMountTooMany,
     panelMoveNotAsked,
+    panelOwnHint,
+    panelOwnTitle,
     panelRailFolded,
     panelRailMore,
     panelReadsSettings,
@@ -377848,6 +377920,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelMountTooLarge": [],
     "panelMountTooMany": [],
     "panelMoveNotAsked": [],
+    "panelOwnHint": [],
+    "panelOwnTitle": [],
     "panelRailFolded": [],
     "panelRailMore": ["count"],
     "panelReadsSettings": [],

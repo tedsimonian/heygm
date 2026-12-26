@@ -4312,6 +4312,8 @@
     <string name="panelMountTooLarge">このパネルのコードを使えませんでした。大きすぎます。</string>
     <string name="panelMountTooMany">開いているパネルが多すぎます。このパネルを開くには、どれか1つを閉じてください。</string>
     <string name="panelMoveNotAsked">タスクを動かせるのは、このパネルでのあなた自身のクリックかキー操作だけです。何も書き込まれていません。</string>
+    <string name="panelOwnHint">ここに何を表示するか GM に伝えてください</string>
+    <string name="panelOwnTitle">自分のパネルを作る</string>
     <string name="panelRailFolded">スペースが足りないためパネルを折りたたみました</string>
     <string name="panelRailMore">ほか%1$s件</string>
     <string name="panelReadsSettings">外観、音楽、その他いくつかの設定</string>

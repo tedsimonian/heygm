@@ -4030,6 +4030,8 @@ public enum PhoneMessages {
     public static func `panelMountTooLarge`() -> String { PhoneWords.format("panelMountTooLarge", []) }
     public static func `panelMountTooMany`() -> String { PhoneWords.format("panelMountTooMany", []) }
     public static func `panelMoveNotAsked`() -> String { PhoneWords.format("panelMoveNotAsked", []) }
+    public static func `panelOwnHint`() -> String { PhoneWords.format("panelOwnHint", []) }
+    public static func `panelOwnTitle`() -> String { PhoneWords.format("panelOwnTitle", []) }
     public static func `panelRailFolded`() -> String { PhoneWords.format("panelRailFolded", []) }
     public static func `panelRailMore`(`count`: String) -> String { PhoneWords.format("panelRailMore", [`count`]) }
     public static func `panelReadsSettings`() -> String { PhoneWords.format("panelReadsSettings", []) }
@@ -14789,6 +14791,8 @@ extension PhoneWords {
         "panelMountTooLarge": [],
         "panelMountTooMany": [],
         "panelMoveNotAsked": [],
+        "panelOwnHint": [],
+        "panelOwnTitle": [],
         "panelRailFolded": [],
         "panelRailMore": ["count"],
         "panelReadsSettings": [],

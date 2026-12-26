@@ -4312,6 +4312,8 @@
     <string name="panelMountTooLarge">이 패널의 코드를 쓸 수 없었어요. 너무 커요.</string>
     <string name="panelMountTooMany">열린 패널이 너무 많아요. 이 패널을 열려면 하나를 닫아 주세요.</string>
     <string name="panelMoveNotAsked">이 패널에서 직접 클릭하거나 키를 눌러야만 작업이 옮겨져요. 아무것도 기록하지 않았어요.</string>
+    <string name="panelOwnHint">여기에 무엇을 보여줄지 GM에게 말하세요</string>
+    <string name="panelOwnTitle">나만의 패널 만들기</string>
     <string name="panelRailFolded">공간이 부족해 접은 패널</string>
     <string name="panelRailMore">%1$s개 더</string>
     <string name="panelReadsSettings">모양, 음악 및 몇 가지 다른 설정</string>

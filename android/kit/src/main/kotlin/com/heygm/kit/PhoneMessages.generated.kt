@@ -4030,6 +4030,8 @@ object PhoneMessages {
     fun `panelMountTooLarge`(): String = PhoneWords.format("panelMountTooLarge", listOf())
     fun `panelMountTooMany`(): String = PhoneWords.format("panelMountTooMany", listOf())
     fun `panelMoveNotAsked`(): String = PhoneWords.format("panelMoveNotAsked", listOf())
+    fun `panelOwnHint`(): String = PhoneWords.format("panelOwnHint", listOf())
+    fun `panelOwnTitle`(): String = PhoneWords.format("panelOwnTitle", listOf())
     fun `panelRailFolded`(): String = PhoneWords.format("panelRailFolded", listOf())
     fun `panelRailMore`(`count`: String): String = PhoneWords.format("panelRailMore", listOf(`count`))
     fun `panelReadsSettings`(): String = PhoneWords.format("panelReadsSettings", listOf())

@@ -128,6 +128,8 @@
   "panelMountTooLarge": "無法使用這個面板的程式碼：它太大了。",
   "panelMountTooMany": "開啟的面板太多了。關閉一個，才能開啟這個面板。",
   "panelMoveNotAsked": "只有你自己在這個面板裡的點按或按鍵才會移動任務。沒有寫入任何內容。",
+  "panelOwnHint": "告訴 GM 這裡該顯示什麼",
+  "panelOwnTitle": "建立你自己的面板",
   "panelRailFolded": "面板已收合以騰出空間",
   "panelRailMore": "還有 {count} 個",
   "panelReadsSettings": "你的外觀、音樂和其他幾項設定",

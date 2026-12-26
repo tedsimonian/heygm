@@ -3883,6 +3883,8 @@
 "panelMountTooLarge" = "无法使用这个面板的代码：它太大了。";
 "panelMountTooMany" = "打开的面板太多了。关闭一个，才能打开这个面板。";
 "panelMoveNotAsked" = "只有你在这个面板里亲自点击或按键才会移动任务。没有写入任何内容。";
+"panelOwnHint" = "告诉 GM 这里该显示什么";
+"panelOwnTitle" = "创建你自己的面板";
 "panelRailFolded" = "面板已折叠以腾出空间";
 "panelRailMore" = "还有 %1$@ 个";
 "panelReadsSettings" = "你的外观、音乐和其他几项设置";

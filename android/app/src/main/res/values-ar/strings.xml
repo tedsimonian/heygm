@@ -5022,6 +5022,8 @@
     <string name="panelMountTooLarge">تعذّر استخدام شيفرة هذه اللوحة: إنها كبيرة جدًا.</string>
     <string name="panelMountTooMany">اللوحات المفتوحة كثيرة جدًا. أغلق واحدة لتفتح هذه.</string>
     <string name="panelMoveNotAsked">لا ينقل مهمةً إلا نقرك أو مفتاحك أنت في هذه اللوحة. لم يُكتب شيء.</string>
+    <string name="panelOwnHint">أخبر GM بما يجب أن تعرضه</string>
+    <string name="panelOwnTitle">أنشئ لوحتك الخاصة</string>
     <string name="panelRailFolded">طُويت اللوحات لتوفير المساحة</string>
     <string name="panelRailMore">%1$s أخرى</string>
     <string name="panelReadsSettings">مظهرك وموسيقاك وبعض الإعدادات الأخرى</string>

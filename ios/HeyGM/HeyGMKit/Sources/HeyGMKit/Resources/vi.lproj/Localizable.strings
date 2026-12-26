@@ -3883,6 +3883,8 @@
 "panelMountTooLarge" = "Không thể dùng mã nguồn của bảng này: dung lượng quá lớn.";
 "panelMountTooMany" = "Có quá nhiều bảng đang mở. Hãy đóng bớt một bảng để mở bảng này.";
 "panelMoveNotAsked" = "Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới di chuyển được tác vụ. Không có gì được ghi.";
+"panelOwnHint" = "Nói với GM bảng này nên hiện gì";
+"panelOwnTitle" = "Tạo bảng của riêng bạn";
 "panelRailFolded" = "Các bảng thu gọn để chừa chỗ";
 "panelRailMore" = "Thêm %1$@";
 "panelReadsSettings" = "giao diện, nhạc nền và một vài cài đặt khác của bạn";

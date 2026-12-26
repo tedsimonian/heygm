@@ -4024,6 +4024,8 @@ panelMountOutOfReach
 panelMountTooLarge		
 panelMountTooMany		
 panelMoveNotAsked		
+panelOwnHint		
+panelOwnTitle		
 panelRailFolded		
 panelRailMore	count	
 panelReadsSettings		

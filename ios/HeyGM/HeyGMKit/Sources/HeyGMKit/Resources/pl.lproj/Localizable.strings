@@ -3883,6 +3883,8 @@
 "panelMountTooLarge" = "Nie udało się użyć kodu tego panelu: jest za duży.";
 "panelMountTooMany" = "Otwartych jest zbyt wiele paneli. Zamknij jeden, żeby otworzyć ten.";
 "panelMoveNotAsked" = "Zadanie przenosi tylko twoje własne kliknięcie lub naciśnięcie klawisza w tym panelu. Niczego nie zapisano.";
+"panelOwnHint" = "Powiedz swojemu GM, co ma pokazywać";
+"panelOwnTitle" = "Utwórz własny panel";
 "panelRailFolded" = "Panele zwinięte, żeby zrobić miejsce";
 "panelRailMore" = "Jeszcze %1$@";
 "panelReadsSettings" = "twój wygląd, muzykę i kilka innych ustawień";

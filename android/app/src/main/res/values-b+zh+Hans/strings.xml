@@ -4312,6 +4312,8 @@
     <string name="panelMountTooLarge">无法使用这个面板的代码：它太大了。</string>
     <string name="panelMountTooMany">打开的面板太多了。关闭一个，才能打开这个面板。</string>
     <string name="panelMoveNotAsked">只有你在这个面板里亲自点击或按键才会移动任务。没有写入任何内容。</string>
+    <string name="panelOwnHint">告诉 GM 这里该显示什么</string>
+    <string name="panelOwnTitle">创建你自己的面板</string>
     <string name="panelRailFolded">面板已折叠以腾出空间</string>
     <string name="panelRailMore">还有 %1$s 个</string>
     <string name="panelReadsSettings">你的外观、音乐和其他几项设置</string>

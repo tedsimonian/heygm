@@ -4738,6 +4738,8 @@
     <string name="panelMountTooLarge">Kód tohoto panelu nelze použít: je příliš velký.</string>
     <string name="panelMountTooMany">Je otevřeno příliš mnoho panelů. Pro otevření tohoto jeden zavřete.</string>
     <string name="panelMoveNotAsked">Úkol přesouvá jen vaše vlastní kliknutí nebo klávesa v tomto panelu. Nic se nezapsalo.</string>
+    <string name="panelOwnHint">Řekněte svému GM, co má ukazovat</string>
+    <string name="panelOwnTitle">Vytvořte si vlastní panel</string>
     <string name="panelRailFolded">Panely sbalené kvůli místu</string>
     <string name="panelRailMore">další: %1$s</string>
     <string name="panelReadsSettings">váš vzhled, hudbu a několik dalších nastavení</string>
