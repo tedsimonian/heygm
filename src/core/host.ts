@@ -974,6 +974,30 @@ export type HostCapabilities = {
    * Node. Absent, a file is set aside in the core's own process.
    */
   readonly setAsideProcess?: HostChildSpawner;
+  /**
+   * Hidden pages of their own for testing web games (docs/playtest.md, "Web
+   * games"). Absent, a web game cannot be tested here.
+   */
+  readonly playtestPages?: HostPlaytestPages;
+};
+
+/** One hidden page that plays a web game: in-memory site data, no app bridge, no permission. */
+export type HostPlaytestPage = {
+  /** One command of the browser's own protocol, to this page alone. */
+  send: (method: string, params?: Record<string, unknown>) => Promise<unknown>;
+  onEvent: (listener: (method: string, params: Record<string, unknown>) => void) => void;
+  /** The page crashed or was closed by something else. */
+  onGone: (listener: () => void) => void;
+  close: () => Promise<void>;
+};
+
+export type HostPlaytestPages = {
+  open: (input: {
+    width: number;
+    height: number;
+    /** Asked before every request the page makes; false refuses it. */
+    allow: (url: string) => boolean;
+  }) => Promise<HostPlaytestPage>;
 };
 
 /** A child process the core talks to by messages and may kill at any moment. */

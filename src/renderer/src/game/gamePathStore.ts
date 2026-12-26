@@ -174,7 +174,19 @@ const previousStep = (step: OpenStepId): OpenStepId | null =>
   OPEN_STEPS[OPEN_STEPS.indexOf(step) - 1] ?? null;
 
 export async function finishStep(id: OpenStepId, to: "passed" | "skipped"): Promise<void> {
+  const before = read().game;
   if (!(await changeGame({ step: { id, to } }))) return;
+  const { game } = read();
+  if (!game) return;
+  const { step, answers } = game.journey;
+  // A step opened for the first time starts at its first question, answered in an earlier step or not.
+  const fresh = isOpenStep(step) && !before?.journey.steps[step];
+  goTo(step, fresh ? (questionsOf(step, answers)[0] ?? null) : firstQuestion(step, game));
+}
+
+/** After a demo: the next round, back in Build. */
+export async function buildNextPart(): Promise<void> {
+  if (!(await changeGame({ again: true }))) return;
   const { game } = read();
   if (game) goTo(game.journey.step, firstQuestion(game.journey.step, game));
 }

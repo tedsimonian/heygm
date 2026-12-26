@@ -96,6 +96,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:update:asked": (_channel, listener) => window.heygm.update.onAsked(listener),
   // The yes at this computer: its sheet subscribes directly.
   "inf:local-yes": (_channel, listener) => window.heygm.localYes.onChange(listener),
+  // The playtester: its question and its Settings section subscribe directly.
+  "inf:playtest:changed": (_channel, listener) => window.heygm.playtest.onChanged(listener),
   "inf:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
   "inf:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),
   // Personal extensions (talk-to-personalize Step 2): no read names these
