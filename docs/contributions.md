@@ -26,22 +26,29 @@ This page holds what enforces them, the settings only the owner can turn on, and
 
 ## The settings only the owner can change
 
-1. **Protect main.**
+1. **Let "Contribution rules" start.**
+   Since 2 December 2026 GitHub [blocks](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/) the `pull_request_target` event on public projects until the owner allows it.
+   Settings, Actions, Policies, make a new policy.
+   Target only the workflow file `.github/workflows/contribution-rules.yml`, allow only the event `pull_request_target`, and set it to Active.
+   Do not target all workflows: that would stop "Checks".
+   This is safe here because that file never downloads or runs a pull request's code and holds no secret.
+   Until it is on, each pull request shows "Contribution rules" as failed to start.
+2. **Protect main.**
    Settings, Rules, Rulesets, New ruleset, Import a ruleset.
    Pick `.github/rulesets/main.json`, read it, then Create.
-2. **Hold strangers' runs.**
+3. **Hold strangers' runs.**
    Settings, Actions, General.
    Under "Approval for running fork pull request workflows from contributors" pick "Require approval for all external contributors".
    Save.
-3. **Keep robots weak.**
+4. **Keep robots weak.**
    On the same page, under "Workflow permissions", pick the read-only choice and untick "Allow GitHub Actions to create and approve pull requests".
    Save.
-4. **Limit floods.**
+5. **Limit floods.**
    Settings, Moderation options, Interaction limits.
    Under "Pull request limits" pick 1 or 2.
-5. **Take private reports.**
+6. **Take private reports.**
    Settings, Security, turn on "Private vulnerability reporting".
-6. **Never give a stranger write access.**
+7. **Never give a stranger write access.**
    Anyone with it can push branches here, and their runs then wait for nobody.
 
 ### What the main rule changes

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "contribution-rules-policy",
+      "reason": "Project page only: one more GitHub setting for the owner; app behavior is unchanged."
+    }
+  ]
+}

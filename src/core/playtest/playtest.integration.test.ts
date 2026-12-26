@@ -1,7 +1,7 @@
 import { chmodSync, cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { type PlaytestPlan, playtestPlanSchema } from "@shared/playtest";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { chromePages, chromeProgram } from "../../../tests/helpers/playtestPages";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { judge } from "./judge";
@@ -79,6 +79,18 @@ describe.skipIf(!chrome)("a web game", () => {
     );
     return folder;
   };
+
+  // A computer's very first Chrome reads itself from disk, which can outlast a
+  // game's limit when five start at once: that wait is no game's own.
+  beforeAll(async () => {
+    const plan = playtestPlanSchema.parse({
+      ...web,
+      steps: [{ forMs: 200, picture: "start" }],
+      checks: [],
+      limits: { ...web.limits, firstPictureMs: 45_000 },
+    });
+    await result(start, plan, gameDir(""));
+  }, 60_000);
 
   it.concurrent("passes when it works", async () => {
     const { failed, unsure, numbers } = await result(start, web, gameDir(""));

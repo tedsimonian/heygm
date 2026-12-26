@@ -60,7 +60,7 @@ describe("cards for a computer's own acts", () => {
     const left: DeviceView = { ...MINI, ssh: { state: "stopped", reason: "other-home" } };
     for (const action of ["device-change-address", "home-move"] as const)
       expect(() => offer(action, { deviceId: MINI.id }, [left], { standbys: [] })).toThrow(
-        "another first mate",
+        "another GM",
       );
     expect(() =>
       offer("device-change-address", { deviceId: MINI.id }, [{ ...MINI, ssh: undefined }]),
