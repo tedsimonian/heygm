@@ -181,9 +181,42 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator("[data-game-go-on]").click();
       await page.locator("[data-game-skip]").click();
       await page.locator("[data-game-go-on]").click();
-      await expect(page.locator('[data-game-ask="polish"]')).toBeVisible();
+    });
+    await test.step("polish the whole game, release it, and reach New Game+", async () => {
+      await at(page, "polish/comfort");
+      await answer(page, "captions").check();
+      await answer(page, "buttons").check();
+      await picture(page, "17-comfort");
+      await goOn(page);
+      await at(page, "polish/wholeGame");
+      await expect(page.locator('[data-game-ask="wholeGame"]')).toBeVisible();
+      // What to build in is on a page before the GM is asked to polish.
+      expect(readFileSync(join(folder, "game", "release.md"), "utf8")).toContain("text on screen");
+      await picture(page, "18-whole-game");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await page.locator("[data-game-go-on]").click();
+      await at(page, "release/stores");
+      await answer(page, "itch").check();
+      await picture(page, "19-stores");
+      await goOn(page);
+      await at(page, "release/safe");
+      await answer(page, "crash").check();
+      await picture(page, "20-safe");
+      await goOn(page);
+      await at(page, "release/released");
+      await picture(page, "21-released");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await expect(page.locator('[data-check="crash"]')).toHaveAttribute("data-result", "passed");
+      await expect(page.locator('[data-check="version"]')).toHaveAttribute(
+        "data-result",
+        "missing",
+      );
+      await picture(page, "22-release-end");
+      await page.locator("[data-game-go-on]").click();
       await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
-      await picture(page, "17-polish");
+      await picture(page, "23-new-game-plus");
     });
     await test.step("the plan is in the game's own project and its history", async () => {
       expect(existsSync(folder)).toBe(true);
@@ -200,7 +233,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       expect(git("ls-files")).toContain("game/journey.json");
     });
     await test.step("the GM is asked in the message box, and nothing is sent", async () => {
-      await page.locator('[data-game-ask="polish"]').click();
+      await page.locator('[data-game-ask="listen"]').click();
       await expect(page.getByRole("textbox").first()).toHaveValue(/Moth Post/);
     });
     await launched.close();
@@ -210,7 +243,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       const again = relaunched?.page as Page;
       await again.locator("[data-open-game-path]").click();
       await again.getByRole("button", { name: /Moth Post/ }).click();
-      await expect(again.locator('[data-game-ask="polish"]')).toBeVisible();
+      await expect(again.locator('[data-game-ask="listen"]')).toBeVisible();
       await again.keyboard.press("Escape");
       await expect(again.locator("[data-game-path]")).toBeHidden();
     });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { PathAnswers } from "./answers";
 import {
   applyChange,
   type Journey,
@@ -159,6 +160,36 @@ describe("the path", () => {
     const next = finish(opened, "plan", "build");
     expect(next.step).toBe("demo");
     expect(stateOf(next, "demo")).toBe("skipped");
+  });
+
+  it("polishes and releases a new part of a released game again", () => {
+    const set: PathAnswers = {
+      comfort: [],
+      wholeGame: "yes",
+      stores: ["itch"],
+      released: "yes",
+    };
+    const out = finish(applyChange(fresh(), { set }, NOW), "polish", "release");
+    expect(out.step).toBe("live");
+    const again = applyChange(out, { again: true }, LATER);
+    expect(again).toMatchObject({ step: "build", round: 2 });
+    expect(stateOf(again, "polish")).toBe("needs-a-look");
+    expect(stateOf(again, "release")).toBe("needs-a-look");
+    // Where people get it stays; whether this version is out is asked again.
+    expect(again.answers).toMatchObject({ comfort: [], stores: ["itch"] });
+    expect(again.answers.wholeGame).toBeUndefined();
+    expect(again.answers.released).toBeUndefined();
+  });
+
+  it("says each thing a game needs before players come on its own line", () => {
+    const answers = { stores: [], safe: ["crash" as const], released: "not_yet" as const };
+    expect(stepChecks("release", { answers, pictures: [] })).toEqual([
+      { id: "stores", result: "missing" },
+      { id: "crash", result: "passed" },
+      { id: "feedback", result: "missing" },
+      { id: "version", result: "missing" },
+      { id: "released", result: "missing" },
+    ]);
   });
 
   it("never ends the step after release", () => {

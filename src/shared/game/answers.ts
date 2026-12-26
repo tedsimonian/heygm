@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** The closed answers of the path's first five steps (docs/game-path.md, "The questions"). */
+/** The closed answers of the path's steps (docs/game-path.md, "The questions"). */
 export const GAME_WAYS = ["idea", "help", "picture", "existing"] as const;
 export const SKILLS = ["design", "code", "art", "release"] as const;
 export const SKILL_LEVELS = ["never", "little", "comfortable", "professional"] as const;
@@ -45,6 +45,11 @@ export const ARTISTS = ["helpers", "me", "free"] as const;
 /** What happened when somebody played it. */
 export const PLAYED = ["yes", "change", "not_yet"] as const;
 export const READY = ["yes", "not_yet"] as const;
+/** What lets more people play the game; empty means nothing extra. */
+export const COMFORTS = ["captions", "buttons", "text", "colors"] as const;
+export const STORES = ["itch", "steam", "epic", "googlePlay", "console", "website"] as const;
+/** What a game needs before players come, because it is hard to add once they have it. */
+export const SAFE = ["crash", "feedback", "version"] as const;
 export const WORK_WAYS = ["agent", "visual", "code"] as const;
 export const LANGUAGES_KNOWN = [
   "none",
@@ -182,6 +187,13 @@ export const pathAnswersSchema = z
     gamePart: z.enum(READY),
     /** Whether new people enjoyed this round's demo. */
     demoGame: z.enum(PLAYED),
+    comfort: z.array(z.enum(COMFORTS)).max(COMFORTS.length),
+    /** Whether the whole game plays well, by someone who played all of it. */
+    wholeGame: z.enum(PLAYED),
+    stores: z.array(z.enum(STORES)).max(STORES.length),
+    safe: z.array(z.enum(SAFE)).max(SAFE.length),
+    /** The person published the game. */
+    released: z.enum(READY),
   })
   .partial();
 export type PathAnswers = z.infer<typeof pathAnswersSchema>;
