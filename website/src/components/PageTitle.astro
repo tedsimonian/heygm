@@ -1,9 +1,69 @@
 ---
-import Default from '@astrojs/starlight/components/PageTitle.astro';
+// The top of a docs page: its chapter, title, short description, status and picture.
+import { Image } from 'astro:assets';
+import { pagePicture } from '../look';
 import Status from './Status.astro';
 
-const { status } = Astro.locals.starlightRoute.entry.data;
+const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const { title, description, status } = entry.data;
+const chapter = sidebar.find((g) => g.type === 'group' && g.entries.some((e) => e.type === 'link' && e.isCurrent));
+const page = entry.id.replace(/\/index$/, '').replace(/^index$/, '');
+const picture = pagePicture(page || id);
 ---
 
-<Default />
+<div class:list={['page-title', picture.shape]}>
+	<div>
+		{chapter && <p class="chapter">{chapter.label}</p>}
+		<h1 id="_top" data-page-title>{title}</h1>
+		{description && <p class="about">{description}</p>}
+	</div>
+	<Image src={picture.image} alt="" widths={picture.shape === 'wide' ? [736, 1310] : [180, 360]} sizes={picture.shape === 'wide' ? '46rem' : '11rem'} loading="eager" />
+</div>
 {status && <p class="status-line"><Status is={status} /> {Astro.locals.t(`status.${status}.note`)}</p>}
+
+<style>
+	.page-title {
+		display: grid;
+		grid-template-columns: 1fr 9.5rem;
+		gap: 1rem 2rem;
+		align-items: center;
+	}
+	.wide {
+		grid-template-columns: 1fr;
+	}
+	.chapter {
+		margin: 0;
+		color: var(--muted);
+		font-weight: 600;
+	}
+	h1 {
+		margin: 0.15rem 0 0;
+		color: var(--ink);
+		font: var(--display-weight) calc(clamp(2.1rem, 4vw, 2.9rem) * var(--type-scale)) / 1.08 var(--display);
+		text-wrap: balance;
+	}
+	.about {
+		margin: 0.7rem 0 0;
+		color: var(--muted);
+		font-size: calc(1.15rem * var(--type-scale));
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--corner);
+	}
+	.wide img {
+		max-height: 17rem;
+		object-fit: cover;
+	}
+	@media (max-width: 40rem) {
+		.page-title:not(.wide) {
+			grid-template-columns: 1fr 5.5rem;
+			gap: 1rem;
+			align-items: start;
+		}
+	}
+</style>
