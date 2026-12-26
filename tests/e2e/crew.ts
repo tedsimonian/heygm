@@ -103,7 +103,7 @@ export async function waitForFirstmateIdle(page: Page, timeout = 30_000): Promis
     .poll(
       () =>
         page
-          .getByRole("img", { name: /^First mate - /, includeHidden: true })
+          .getByRole("img", { name: /^GM - /, includeHidden: true })
           .evaluateAll((nodes) =>
             nodes.map((node) => {
               const canvas = node as HTMLCanvasElement;
@@ -116,7 +116,7 @@ export async function waitForFirstmateIdle(page: Page, timeout = 30_000): Promis
           ),
       { timeout, intervals: [100] },
     )
-    .toEqual(["First mate - idle"]);
+    .toEqual(["GM - idle"]);
 }
 
 /** The summary beside the crewmate being read; DOM, never canvas text. */

@@ -195,7 +195,7 @@ describe("the one notice", () => {
     const card = noticeCard("a", "hello", [], { at: sent });
     inLanguage("de", () => {
       expect(wordedCardText(card.title, card.body)).toBe(
-        "Dein erster Offizier hat deine Nachricht vielleicht übersehen",
+        "Dein GM hat deine Nachricht vielleicht übersehen",
       );
       expect(wordSaidMarks(card.body)).toContain(">Deine Nachricht, ");
     });
