@@ -273,6 +273,8 @@
   "commandSizeLarger": "Zvětšit vše",
   "commandSizeReset": "Vrátit obvyklou velikost",
   "commandSizeSmaller": "Zmenšit vše",
+  "commandStoryOpen": "Otevřít příběh",
+  "commandStoryOpenWords": "pozadí světa, postavy, místa, kapitoly, scény, scénář, zápletka",
   "commandTaskCloseDone": "Uzavřít úkol jako hotový",
   "commandTaskCloseDoneWords": "hotovo, dokončit, dokončený, splněný, uzavřít, záznam, úkol",
   "commandTaskEditTags": "Upravit štítky úkolu",

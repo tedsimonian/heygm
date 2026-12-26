@@ -18,6 +18,7 @@ import {
   parseWithZodRefusal,
   stringEnum,
 } from "../session/tools";
+import { STORY_TOOL } from "../story/storyTool";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
@@ -744,6 +745,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     SQL_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
+    STORY_TOOL,
     LINT_PANEL_TOOL,
     placePanelToolFor(),
     capturePanelToolFor(),
@@ -779,6 +781,8 @@ type CrewmateToolName = (typeof CREWMATE_TOOLS)[number]["name"];
  * asking its home, or listed in `RUN_THERE_TOOLS`.
  */
 export const HOME_ONLY_TOOLS = {
+  story:
+    "the approved story is read on the home; a computer that runs work has no request for it yet",
   lint_panel: "the personal workspace and its live panel are the home's own",
   place_panel: "the personal workspace and its live panel are the home's own",
   capture_panel: "the personal workspace and its live panel are the home's own",

@@ -24,6 +24,7 @@ import type { DuplicateResult } from "../storage/cardStore";
 import type { MissedEscalationResult, SupervisionOutcome } from "../storage/decisionStore";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
+import type { StoryService } from "../story/storyService";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { RunningComputerVersion } from "./computerFacts";
@@ -161,6 +162,8 @@ export type FirstmateAgentOptions = {
    * says how much is saved, never a saved word; absent, its tools and context are exactly as before.
    */
   knowledge?: KnowledgeService;
+  /** Each project's story (docs/story.md): the first mate reads its approved pages and suggests changes. */
+  story?: StoryService;
   /** The agents' read-only query over the record's views, served as `heygm-task-axi sql` where the seat serves commands. */
   agentSql?: import("../sql/agentSql").AgentSql;
   /** The cron-prompt scheduler (R3); absent = no scheduling tools. */

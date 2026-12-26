@@ -273,6 +273,8 @@
   "commandSizeLarger": "Увеличить всё",
   "commandSizeReset": "Вернуть обычный размер",
   "commandSizeSmaller": "Уменьшить всё",
+  "commandStoryOpen": "Открыть историю",
+  "commandStoryOpenWords": "предыстория, персонажи, места, главы, сцены, сценарий, сюжет",
   "commandTaskCloseDone": "Закрыть задачу как выполненную",
   "commandTaskCloseDoneWords": "готово, завершить, завершена, выполнена, закрыть, журнал, задача",
   "commandTaskEditTags": "Изменить метки задачи",
