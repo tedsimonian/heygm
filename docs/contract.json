@@ -174649,9 +174649,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -174726,8 +174726,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -174743,9 +174751,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -174758,9 +174766,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -174788,6 +174796,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -175072,6 +175086,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -175126,6 +175154,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -175203,8 +175232,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -175220,9 +175257,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -175235,9 +175272,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -175265,6 +175302,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -175549,6 +175592,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -175603,6 +175660,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -175928,6 +175986,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -175965,6 +176037,8 @@
                     "engine",
                     "engineReady",
                     "roughGame",
+                    "gamePlan",
+                    "gamePart",
                     "demoGame"
                   ]
                 }
@@ -175982,9 +176056,9 @@
                     "enum": [
                       "idea",
                       "prototype",
-                      "demo",
                       "plan",
                       "build",
+                      "demo",
                       "polish",
                       "release",
                       "live"
@@ -176004,6 +176078,10 @@
                   "to"
                 ],
                 "additionalProperties": false
+              },
+              "again": {
+                "type": "boolean",
+                "const": true
               },
               "leave": {
                 "type": "boolean",
@@ -176030,8 +176108,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -176047,9 +176133,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -176062,9 +176148,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -176092,6 +176178,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -176376,6 +176468,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -176430,6 +176536,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"
@@ -176491,8 +176598,16 @@
             "type": "object",
             "properties": {
               "version": {
-                "type": "number",
-                "const": 1
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
               },
               "name": {
                 "type": "string",
@@ -176508,9 +176623,9 @@
                 "enum": [
                   "idea",
                   "prototype",
-                  "demo",
                   "plan",
                   "build",
+                  "demo",
                   "polish",
                   "release",
                   "live"
@@ -176523,9 +176638,9 @@
                   "enum": [
                     "idea",
                     "prototype",
-                    "demo",
                     "plan",
                     "build",
+                    "demo",
                     "polish",
                     "release",
                     "live"
@@ -176553,6 +176668,12 @@
                     "state"
                   ]
                 }
+              },
+              "round": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "answers": {
                 "type": "object",
@@ -176837,6 +176958,20 @@
                       "not_yet"
                     ]
                   },
+                  "gamePlan": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
+                  "gamePart": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
+                  },
                   "demoGame": {
                     "type": "string",
                     "enum": [
@@ -176891,6 +177026,7 @@
               "startedAt",
               "step",
               "steps",
+              "round",
               "answers",
               "pictures",
               "pages"

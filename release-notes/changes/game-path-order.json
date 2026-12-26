@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "game-path-order",
+      "reason": "The new step order changes a screen no release has had yet, and the note game-path already describes the new order."
+    }
+  ]
+}
