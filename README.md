@@ -43,9 +43,7 @@ HeyGM takes all of these into account while it works on your game:
 - Game pillars, the few promises your game has to keep
 - The eight kinds of fun, and game feel
 - Level design, controls and difficulty
-- Art direction and color theory
-- Sound design and music
-- Animation
+- Art and sound design
 - Story and lore
 - Multiplayer and balance
 - Performance, loading and stutter
