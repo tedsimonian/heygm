@@ -39,7 +39,8 @@ export class X11 {
     socket.on("data", (chunk: Buffer) => this.read(chunk));
     const gone = () => {
       this.closed = true;
-      for (const each of this.waiting.values()) each.reject(new Error("The hidden screen is gone."));
+      for (const each of this.waiting.values())
+        each.reject(new Error("The hidden screen is gone."));
       this.waiting.clear();
     };
     socket.on("close", gone);

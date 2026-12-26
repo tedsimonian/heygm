@@ -827,6 +827,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     listings: {
       get: (fresh = false) => invoke("inf:settings:listings:get", fresh),
     },
+    playtest: {
+      get: () => invoke("inf:playtest:get"),
+      look: (may) => invoke("inf:playtest:look", may),
+      place: (engine, folder) => invoke("inf:playtest:place", engine, folder),
+      answer: (ask, answer) => invoke("inf:playtest:answer", ask, answer),
+      forget: (game) => invoke("inf:playtest:forget", game),
+      onChanged: (listener) => subscribe("inf:playtest:changed", listener),
+    },
     star: {
       get: () => invoke("inf:star:get"),
     },

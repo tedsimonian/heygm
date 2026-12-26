@@ -1,0 +1,166 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { PlaytestView } from "@shared/playtest";
+import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { enginesNotChecked } from "../engines/findEngines";
+import { NotTested, type StartGame } from "./game";
+import { type PlaytestRequest, Playtests, type PlaytestsOptions } from "./playtests";
+
+vi.mock("../platform", () => ({ hostPlatform: () => "linux" }));
+
+const plan = {
+  name: "Start",
+  target: "web",
+  start: { folder: "." },
+  seed: 1,
+  steps: [{ picture: "one" }],
+};
+
+function setUp(more: Partial<PlaytestsOptions> = {}) {
+  const folder = scratchDir("playtests-");
+  const gameDir = join(folder, "Fox Run");
+  mkdirSync(gameDir);
+  writeFileSync(join(gameDir, "index.html"), "<p>game</p>");
+  const start = vi.fn<StartGame>(async () => {
+    throw new NotTested("stand-in: started");
+  });
+  const views: PlaytestView[] = [];
+  const options: PlaytestsOptions = {
+    file: join(folder, "kept", "playtest.json"),
+    changed: (view) => views.push(view),
+    start: { web: start },
+    look: async () => enginesNotChecked(),
+    ...more,
+  };
+  const playtests = new Playtests(options);
+  const run = (request: Partial<PlaytestRequest> = {}) =>
+    playtests.run({ gameDir, plan, ...request });
+  const asked = () =>
+    vi.waitFor(() => {
+      const [ask] = playtests.view().asks;
+      if (!ask) throw new Error("Nothing was asked yet.");
+      return ask;
+    });
+  return { playtests, options, gameDir, start, views, run, asked };
+}
+
+describe("permission to play a game", () => {
+  it("starts nothing before the person's yes, and asks again the next time", async () => {
+    const { playtests, start, run, asked } = setUp();
+    const first = run();
+    const ask = await asked();
+    expect(ask).toMatchObject({ game: { name: "Fox Run" }, target: "web" });
+    expect(start).not.toHaveBeenCalled();
+    playtests.answer(ask.id, "once");
+    await first;
+    expect(start).toHaveBeenCalledTimes(1);
+    const second = run();
+    playtests.answer((await asked()).id, "no");
+    expect(await second).toMatchObject({
+      result: "not-tested",
+      reason: "The person said no to playing the game here.",
+    });
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps an always for the project across copies and restarts, until it is taken back", async () => {
+    const { playtests, options, start, run, asked } = setUp();
+    const game = { id: "project-1", name: "Fox Run" };
+    const first = run({ game });
+    playtests.answer((await asked()).id, "always");
+    await first;
+    const later = new Playtests(options);
+    expect(later.view().games).toEqual([game]);
+    const copy = scratchDir("playtests-copy-");
+    await later.run({ gameDir: copy, plan, game });
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(later.forget("project-1").games).toEqual([]);
+    expect(new Playtests(options).view().games).toEqual([]);
+  });
+
+  it("does not test when nobody answers or the test is stopped", async () => {
+    const { start, run } = setUp({ answerWaitMs: 5 });
+    expect((await run()).reason).toMatch(/Nobody answered/);
+    const stop = new AbortController();
+    stop.abort();
+    expect((await run({ signal: stop.signal })).reason).toMatch(/stopped before it began/);
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it("asks again when what was kept cannot be read", () => {
+    const { options } = setUp();
+    mkdirSync(join(options.file, ".."), { recursive: true });
+    writeFileSync(options.file, "{ broken");
+    expect(new Playtests(options).view()).toMatchObject({ mayLook: false, games: [] });
+  });
+});
+
+describe("a run", () => {
+  it("saves its report beside the game and shows it in the view", async () => {
+    const { playtests, gameDir, run, asked } = setUp();
+    const running = run({ withoutInput: true });
+    playtests.answer((await asked()).id, "once");
+    const report = await running;
+    const saved = join(gameDir, ".heygm/playtests", report.id, "report.json");
+    expect(JSON.parse(readFileSync(saved, "utf8"))).toEqual(report);
+    expect(report).toMatchObject({ withoutInput: true, build: { path: expect.any(String) } });
+    expect(playtests.view()).toMatchObject({ playing: null, runs: [{ id: report.id }] });
+  });
+
+  it("plays one game at a time", async () => {
+    let now = 0;
+    let most = 0;
+    const { playtests, run, asked } = setUp({
+      start: {
+        web: async () => {
+          most = Math.max(most, ++now);
+          await new Promise((resolve) => setTimeout(resolve, 10));
+          now--;
+          throw new NotTested("stand-in");
+        },
+      },
+    });
+    const both = [run(), run()];
+    playtests.answer((await asked()).id, "always");
+    await Promise.all(both);
+    expect(most).toBe(1);
+  });
+
+  it("says a build for another system was not tested, without asking", async () => {
+    const { run, views } = setUp();
+    const windows = { ...plan, target: "windows", start: { program: "game.exe" } };
+    expect(await run({ plan: windows })).toMatchObject({
+      result: "not-tested",
+      reason: "A Windows game is tested on a Windows computer.",
+    });
+    expect(views.every((view) => view.asks.length === 0)).toBe(true);
+  });
+
+  it("refuses a plan that cannot be played and still plays the next one", async () => {
+    const { run } = setUp({ answerWaitMs: 5 });
+    await expect(run({ plan: { ...plan, steps: [] } })).rejects.toThrow(/cannot be played/);
+    expect((await run()).result).toBe("not-tested");
+  });
+});
+
+describe("looking for engines", () => {
+  it("looks only after a yes, once in each run of the app", async () => {
+    const look = vi.fn(async () => enginesNotChecked());
+    const { playtests, options } = setUp({ look });
+    await playtests.ready();
+    expect(look).not.toHaveBeenCalled();
+    await playtests.look(true);
+    const later = new Playtests(options);
+    await Promise.all([later.ready(), later.ready()]);
+    expect(look).toHaveBeenCalledTimes(2);
+    expect((await later.look(false)).mayLook).toBe(false);
+    expect(look).toHaveBeenCalledTimes(2);
+  });
+
+  it("refuses a folder without the engine's program", async () => {
+    const { playtests, gameDir } = setUp();
+    await expect(playtests.place("godot", gameDir)).rejects.toThrow(/not in this folder/);
+    expect(playtests.view().mayLook).toBe(false);
+  });
+});

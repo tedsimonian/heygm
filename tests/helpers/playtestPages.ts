@@ -1,10 +1,19 @@
 import { spawn } from "node:child_process";
-import { rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
+import { homedir } from "node:os";
 import type { Readable, Writable } from "node:stream";
 import type { HostPlaytestPages } from "@core/host";
+import { chromium } from "@playwright/test";
 import { CdpPipe } from "../../src/main/host/chrome/cdpPipe";
+import { findChrome } from "../../src/main/host/chrome/findChrome";
 import { chromiumTempEnv } from "./browserChromiumTemp";
 import { scratchDir } from "./scratchDirs";
+
+/** The Chrome this computer has, Playwright's own first; empty when it has none. */
+export function chromeProgram(): string {
+  const places = [chromium.executablePath(), findChrome(process.platform, process.env, homedir())];
+  return places.find((path) => path && existsSync(path)) ?? "";
+}
 
 /** Hidden pages from a Chrome started without a window, in place of the app's own. */
 export function chromePages(chrome: string): HostPlaytestPages {

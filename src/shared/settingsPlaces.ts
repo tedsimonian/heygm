@@ -120,6 +120,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralPrivateDetails,
     words: m.settingsPlaceWordsPrivateDetails,
   },
+  { section: "general", item: "playtest", title: m.playtestLook },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {

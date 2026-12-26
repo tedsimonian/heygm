@@ -32,7 +32,10 @@ function step() {
   draw.fillRect(0, 0, 640, 360);
   if (fault !== "blank") {
     draw.fillStyle = "#ffcc00";
-    for (const drop of drops) draw.fillRect(drop.x, (drop.y += 2), 10, 10);
+    for (const drop of drops) {
+      drop.y += 2;
+      draw.fillRect(drop.x, drop.y, 10, 10);
+    }
     draw.fillStyle = "#00ff00";
     draw.fillRect(x - 20, 320, 40, 20);
     if (held.has("pointer")) {

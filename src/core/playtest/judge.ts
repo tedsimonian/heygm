@@ -36,6 +36,7 @@ const LOG_FINE = /\b(0|no) errors?\b/i;
 const MEMORY_SETTLES_MS = 1_000;
 const GROWTH_NEEDS_MS = 2_000;
 
+// i18n-exempt: the report, served to the crew (docs/playtest.md)
 const seconds = (ms: number): string => `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} seconds`;
 const round = (value: number, places = 1): number => Number(value.toFixed(places));
 
@@ -47,7 +48,8 @@ export function frameNumbers(
   const seen = frames.filter((at) => at >= from && at <= to).sort((a, b) => a - b);
   const gaps = seen.slice(1).map((at, index) => at - (seen[index] ?? at));
   const sorted = [...gaps].sort((a, b) => a - b);
-  const part = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
+  const part = (p: number) =>
+    sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
   const span = to - from;
   let longestStill = 0;
   let before = from;
@@ -78,6 +80,7 @@ export function growthPerSecond(readings: readonly { at: number; mb: number }[])
   return under === 0 ? 0 : (over / under) * 1000;
 }
 
+// i18n-exempt: the report, served to the crew (docs/playtest.md)
 export function judge(
   plan: PlaytestPlan,
   run: Measured,
@@ -99,8 +102,7 @@ export function judge(
       measured: Math.round(load),
       limit: limits.firstPictureMs,
     });
-  else if (run.end)
-    add("first-picture", "failed", "The game ended before it showed anything.");
+  else if (run.end) add("first-picture", "failed", "The game ended before it showed anything.");
   else if (run.doubt) add("first-picture", "could-not-tell", run.doubt);
   else
     add(
@@ -127,6 +129,7 @@ export function judge(
   if (run.firstPictureAt !== null) {
     if (run.stepsDone === plan.steps.length) add("steps-done", "passed", "Every step was played.");
     else {
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
       const played = `${run.stepsDone} of ${plan.steps.length} steps were played.`;
       if (run.doubt && !run.end && !run.unanswered)
         add("steps-done", "could-not-tell", `${run.doubt} ${played}`);
@@ -135,7 +138,9 @@ export function judge(
 
     const played = run.endedAt - run.firstPictureAt;
     if (run.unanswered)
-      add("no-freeze", "failed", "The game froze: it stopped answering.", { limit: limits.frozenMs });
+      add("no-freeze", "failed", "The game froze: it stopped answering.", {
+        limit: limits.frozenMs,
+      });
     else if (plan.animated) {
       if (run.frames === null) {
         add("no-freeze", "could-not-tell", "This game's frames could not be counted.");
@@ -169,6 +174,7 @@ export function judge(
           );
       }
       const rate = { measured: round(seen.fps), limit: limits.minFps };
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
       const said = `${round(seen.fps)} frames per second`;
       if (seen.fps >= limits.minFps) add("frame-rate", "passed", `${said}.`, rate);
       else if (run.graphicsCard === false && seen.count > 2)
@@ -281,6 +287,7 @@ function planCheck(check: PlaytestPlan["checks"][number], run: Measured, add: Ad
   if (check.kind === "changes") {
     const part = changedPart(before, after);
     const values = { measured: round(part, 4), limit: check.atLeast };
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     const said = `${round(part * 100)}% of the picture changed between ${check.before} and ${check.after}`;
     if (part >= check.atLeast) add(check.id, "passed", `${said}.`, values);
     else add(check.id, "failed", `Only ${said}.`, values);

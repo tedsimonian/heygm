@@ -85,6 +85,7 @@ import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
+import { Playtests } from "./playtest/playtests";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -884,6 +885,11 @@ async function buildServices(
     catalog: () => quota.latestModels()?.models ?? [],
     recordUsage,
   });
+  const playtests = new Playtests({
+    file: paths.playtestFile,
+    pages: host.playtestPages,
+    changed: (view) => emit("inf:playtest:changed", view),
+  });
   // The crew's restore draws each open merge card's project-files line, which
   // names rules the scheduler keeps, but startHomeAutomation makes the
   // scheduler only once the supervisor exists: until then the line names each
@@ -1661,6 +1667,7 @@ async function buildServices(
     liveVoice,
     calls,
     images,
+    playtests,
     forgeChanges: forges.changes,
     homeForges: forges,
     forgeAccountToAdd: forges.accountToAdd,

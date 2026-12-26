@@ -17,10 +17,12 @@ export function gameFile(gameDir: string, path: string): string {
     root = realpathSync(gameDir);
     file = realpathSync(resolve(root, path));
   } catch {
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     throw new NotTested(`There is no ${path} in the game folder. Build the game first.`);
   }
   const inside = relative(root, file);
   if (inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside))
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     throw new NotTested(`${path} is outside the game folder.`);
   return file;
 }

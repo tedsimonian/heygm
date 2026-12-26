@@ -42,7 +42,18 @@ socket.on("data", (chunk) => {
   base = setup.readUInt32LE(12);
   const screen = 40 + ((setup.readUInt16LE(24) + 3) & ~3) + setup[29] * 8;
   const [window, gc] = [base + 1, base + 2];
-  request(1, 24, window, setup.readUInt32LE(screen), pair(20, 20), pair(W, H), pair(0, 1), 0, 0x800, 3);
+  request(
+    1,
+    24,
+    window,
+    setup.readUInt32LE(screen),
+    pair(20, 20),
+    pair(W, H),
+    pair(0, 1),
+    0,
+    0x800,
+    3,
+  );
   request(8, 0, window);
   request(55, 0, gc, window, 0);
   let x = 200;

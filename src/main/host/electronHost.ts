@@ -40,6 +40,7 @@ import {
 import { outsideNotifications } from "./outsideWords";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
+import { createPlaytestPages } from "./playtestPage";
 import { createProgramProcessSpawner } from "./programProcess";
 import { createSecretRecoveryDialogs } from "./secretRecoveryDialogs";
 import { createSetAsideProcessSpawner } from "./setAsideProcess";
@@ -388,6 +389,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     // A page the captain holds that asks for a file gets it from the app's own
     // picker, a sheet over the app's window, never one on the page's hidden
     // window (docs/task-browser.md, "A page that asks for a file").
+    playtestPages: createPlaytestPages(),
     browser: createTaskBrowserHost(async ({ multiple }) => {
       const owner = frontWindows().find((win) => win.isFocused()) ?? frontWindows()[0];
       if (!owner) return [];

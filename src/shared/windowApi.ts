@@ -89,6 +89,7 @@ import type {
   ThisMac,
 } from "./devices";
 import type { DictationSettings } from "./dictation";
+import type { EngineId } from "./engines";
 import type { CrewCounts, FmEvent } from "./events";
 import type { FeedLine } from "./feed";
 import type { FileViewAnswer } from "./fileViewer";
@@ -157,6 +158,7 @@ import type {
 import type { PanelMounts } from "./personal/mounts";
 import type { OffPanel, PanelRemoveAnswer } from "./personal/panelRemoval";
 import type { ComputerDirected } from "./placement";
+import type { PlaytestAnswer, PlaytestView } from "./playtest";
 import type { MediatedFetchCall, MediatedFetchResult } from "./plugins/fetch";
 import type { FrameMountAnswer, FrameMountRequest } from "./plugins/frameDocument";
 import type {
@@ -1307,6 +1309,18 @@ export type FirstmateApi = {
   /** The public list of shared panels and runbooks, as the first mate's computer keeps it; `fresh` asks for it again first. */
   listings: {
     get: (fresh?: boolean) => Promise<ListingsView>;
+  };
+  /** Game tests on the first mate's computer (docs/playtest.md): each answer is the whole view. */
+  playtest: {
+    get: () => Promise<PlaytestView>;
+    /** The person's yes or no to looking for engines; yes looks again. */
+    look: (may: boolean) => Promise<PlaytestView>;
+    /** The folder an engine is in; null forgets it. */
+    place: (engine: EngineId, folder: string | null) => Promise<PlaytestView>;
+    answer: (ask: string, answer: PlaytestAnswer) => Promise<PlaytestView>;
+    /** Asks again before the next test of this game. */
+    forget: (game: string) => Promise<PlaytestView>;
+    onChanged: (listener: (view: PlaytestView) => void) => () => void;
   };
   /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
   star: {

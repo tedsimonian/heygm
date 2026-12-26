@@ -47,6 +47,7 @@ function keyOf(key: PlaytestKey): { key: string; code: string; number: number; t
  * even while its page lives on. A seed makes `Math.random` repeat itself.
  */
 function pageScript(seed: number | null): string {
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
   return `(() => {
     const tell = globalThis.${FRAME};
     if (typeof requestAnimationFrame === "function") {
@@ -87,6 +88,7 @@ const wordsOf = (args: unknown): string =>
 
 export function webGames(host: HostPlaytestPages): StartGame {
   return async ({ plan, gameDir }) => {
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     if (!("page" in plan.start)) throw new NotTested("The plan names no page to open.");
     const folder = gameFile(gameDir, plan.start.folder);
     gameFile(folder, plan.start.page);
@@ -109,7 +111,8 @@ export function webGames(host: HostPlaytestPages): StartGame {
           const from = URL.canParse(url) ? new URL(url) : null;
           if (from && `${from.protocol.replace("ws", "http")}//${from.host}` === server.origin)
             return true;
-          if (outside.size < 20) outside.add(from ? `${from.protocol}//${from.host}` : "an address");
+          if (outside.size < 20)
+            outside.add(from ? `${from.protocol}//${from.host}` : "an address");
           return false;
         },
       });
@@ -180,6 +183,7 @@ export function webGames(host: HostPlaytestPages): StartGame {
             x: Math.round(at.x * (plan.screen.width - 1)),
             y: Math.round(at.y * (plan.screen.height - 1)),
           };
+          // i18n-exempt: the report, served to the crew (docs/playtest.md)
           if (down === button) throw new CouldNotTell("The pointer was already there.");
           button = down;
           if (down) await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...place });
@@ -209,7 +213,8 @@ export function webGames(host: HostPlaytestPages): StartGame {
           })) as { result?: RemoteObject };
           const name = String(answer.result?.value ?? "");
           return name === ""
-            ? { name: "a hidden browser page", graphicsCard: null }
+            ? // i18n-exempt: the report, served to the crew (docs/playtest.md)
+              { name: "a hidden browser page", graphicsCard: null }
             : { name, graphicsCard: !DRAWN_BY_PROCESSOR.test(name) };
         },
         stop,

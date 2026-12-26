@@ -1,12 +1,9 @@
-import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { chmodSync, cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { chromium } from "@playwright/test";
 import { type PlaytestPlan, playtestPlanSchema } from "@shared/playtest";
 import { describe, expect, it, vi } from "vitest";
-import { chromePages } from "../../../tests/helpers/playtestPages";
+import { chromePages, chromeProgram } from "../../../tests/helpers/playtestPages";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { findChrome } from "../../main/host/chrome/findChrome";
 import { judge } from "./judge";
 import { findProgram, startLinuxGame } from "./linuxGame";
 import { play } from "./runner";
@@ -20,10 +17,7 @@ import { webGames } from "./webGame";
 vi.setConfig({ testTimeout: 40_000 });
 
 const fixtures = resolve(import.meta.dirname, "../../../tests/fixtures/playtest");
-const chrome =
-  [chromium.executablePath(), findChrome(process.platform, process.env, homedir())].find(
-    (path) => path && existsSync(path),
-  ) ?? "";
+const chrome = chromeProgram();
 
 const moves = (direction: "left" | "right", before: string, after: string) => ({
   kind: "moves" as const,
@@ -100,9 +94,7 @@ describe.skipIf(!chrome)("a web game", () => {
         { press: { x: 0.5, y: 0.5 }, forMs: 300 },
         { forMs: 200, picture: "after" },
       ],
-      checks: [
-        { kind: "changes", id: "reacts", before: "before", after: "after", atLeast: 0.2 },
-      ],
+      checks: [{ kind: "changes", id: "reacts", before: "before", after: "after", atLeast: 0.2 }],
     });
     expect((await result(start, plan, gameDir(""))).failed).toEqual([]);
     expect((await result(start, plan, gameDir(""), true)).failed).toEqual(["reacts"]);

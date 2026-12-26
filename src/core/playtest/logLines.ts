@@ -17,6 +17,7 @@ export class LogLines {
   lines(): string[] {
     return [
       ...this.first,
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
       ...(this.dropped > 0 ? [`(${this.dropped} lines left out here)`] : []),
       ...this.newest,
       ...(this.open ? [this.open] : []),

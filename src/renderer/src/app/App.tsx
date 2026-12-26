@@ -36,6 +36,7 @@ import {
   leaveMessageField,
   typingTarget,
 } from "./notTypingKeys";
+import { PlaytestAskSheet } from "./PlaytestAskSheet";
 import { applyTheme } from "./preferences";
 import { projectFocus } from "./projectFocus";
 import { followShellCommands } from "./shellCommands";
@@ -295,6 +296,7 @@ export function App() {
       <CommandStoppedNotice />
       {/* Another device waits for a yes at this computer (docs/managed-policy.md). */}
       <LocalYesSheet />
+      <PlaytestAskSheet />
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       <SharePanelHost />
       <LinkInputPanelHost />

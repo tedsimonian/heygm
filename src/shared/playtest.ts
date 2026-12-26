@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { engineHereSchema } from "./engines";
 
 /**
  * Game tests (docs/playtest.md): the plan one run follows and the report it
@@ -102,6 +103,7 @@ export const playtestLimitsSchema = z.strictObject({
 });
 export type PlaytestLimits = z.infer<typeof playtestLimitsSchema>;
 
+// i18n-exempt: served to the crew, who write the plan
 export const playtestPlanSchema = z
   .strictObject({
     name: z.string().trim().min(1).max(100),
@@ -128,23 +130,34 @@ export const playtestPlanSchema = z
     if ((plan.target === "web") === "program" in plan.start)
       say(
         plan.target === "web"
-          ? "A web game starts from a folder and a page."
-          : "This target starts a program.",
+          ? // i18n-exempt: served to the crew, who write the plan
+            "A web game starts from a folder and a page."
+          : // i18n-exempt: served to the crew, who write the plan
+            "This target starts a program.",
       );
     const pictures = plan.steps.flatMap((step) => (step.picture ? [step.picture] : []));
+    // i18n-exempt: served to the crew, who write the plan
     if (pictures.length === 0) say("At least one step must take a picture.");
+    // i18n-exempt: served to the crew, who write the plan
     if (new Set(pictures).size !== pictures.length) say("Each picture needs a name of its own.");
+    // i18n-exempt: served to the crew, who write the plan
     if (pictures.includes("last")) say('"last" is the runner\'s own picture name.');
     const ids = plan.checks.map((check) => check.id);
+    // i18n-exempt: served to the crew, who write the plan
     if (new Set(ids).size !== ids.length) say("Each check needs an id of its own.");
     for (const id of ids)
-      if ((OWN_CHECKS as readonly string[]).includes(id)) say(`"${id}" is one of the runner's checks.`);
+      if ((OWN_CHECKS as readonly string[]).includes(id))
+        // i18n-exempt: served to the crew, who write the plan
+        say(`"${id}" is one of the runner's checks.`);
     for (const check of plan.checks)
+      // i18n-exempt: served to the crew, who write the plan
       for (const name of [check.before, check.after])
         if (!pictures.includes(name)) say(`No step takes the picture "${name}".`);
     if (!plan.animated && plan.checks.length === 0)
+      // i18n-exempt: served to the crew, who write the plan
       say("A game that stands still needs at least one check, or a frozen game would pass.");
     const total = plan.steps.reduce((sum, step) => sum + step.forMs, 0);
+    // i18n-exempt: served to the crew, who write the plan
     if (total > PLAY_MAX_MS) say("The steps last longer than 10 minutes together.");
   });
 export type PlaytestPlan = z.infer<typeof playtestPlanSchema>;
@@ -228,3 +241,38 @@ export function overallResult(checks: readonly Pick<PlaytestCheck, "result">[]):
   if (checks.some((check) => check.result !== "passed")) return "could-not-tell";
   return "passed";
 }
+
+/** How the person answers a question about one game. */
+export const playtestAnswerSchema = z.enum(["once", "always", "no"]);
+export type PlaytestAnswer = z.infer<typeof playtestAnswerSchema>;
+
+const gameSchema = z.strictObject({ id: z.string().max(4_096), name: z.string().max(200) });
+
+/** What the window shows of the playtester (docs/playtest.md, "Permission"). */
+export const playtestViewSchema = z.strictObject({
+  /** The person let the app look for engines here. */
+  mayLook: z.boolean(),
+  engines: z.array(engineHereSchema),
+  /** What a Linux game's hidden screen needs is missing; null where no Linux game is tested. */
+  linuxScreen: z.enum(["found", "missing"]).nullable(),
+  /** Games waiting for the person's yes, oldest first. */
+  asks: z.array(
+    z.strictObject({ id: z.string().max(64), game: gameSchema, target: z.enum(PLAYTEST_TARGETS) }),
+  ),
+  /** Games the person said yes to for good. */
+  games: z.array(gameSchema),
+  /** The game being played now. */
+  playing: gameSchema.nullable(),
+  /** The newest runs since the app started, newest first. */
+  runs: z.array(
+    z.strictObject({
+      id: z.string().max(64),
+      game: gameSchema,
+      target: z.enum(PLAYTEST_TARGETS),
+      result: playtestResultSchema,
+      reason: z.string().max(1_000),
+      endedAt: z.string().max(40),
+    }),
+  ),
+});
+export type PlaytestView = z.infer<typeof playtestViewSchema>;

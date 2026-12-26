@@ -7,7 +7,7 @@ import { hostEnv } from "../hostEnv";
 import { CouldNotTell, NotTested, now, type RunningGame, type StartGame } from "./game";
 import { gameFile } from "./gameFiles";
 import { LogLines } from "./logLines";
-import { X11, type Window } from "./x11";
+import { type Window, X11 } from "./x11";
 
 /**
  * A Linux game on a hidden screen of its own (Xvfb), so a test never takes
@@ -74,9 +74,11 @@ function ended(child: ChildProcess, ms: number): Promise<void> {
 }
 
 async function openScreen(size: { width: number; height: number }) {
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
   const program = findProgram("Xvfb");
   if (!program)
     throw new NotTested(
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
       "Linux games are tested on a hidden screen, and this computer has no Xvfb to make one.",
     );
   const child = spawn(
@@ -85,6 +87,7 @@ async function openScreen(size: { width: number; height: number }) {
     { env: hostEnv(), stdio: ["ignore", "ignore", "ignore", "pipe"] },
   );
   const display = await new Promise<number>((resolve, reject) => {
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     const refuse = () => reject(new NotTested("The hidden screen did not start."));
     const timer = setTimeout(refuse, 10_000);
     child.once("error", refuse);
@@ -104,7 +107,9 @@ async function openScreen(size: { width: number; height: number }) {
   return { child, display };
 }
 
+// i18n-exempt: the report, served to the crew (docs/playtest.md)
 export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
   if (!("program" in plan.start)) throw new NotTested("The plan names no program to start.");
   const program = gameFile(gameDir, plan.start.program);
   const screen = await openScreen(plan.screen);
@@ -184,6 +189,7 @@ export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
       return window !== null;
     },
     picture: async () => {
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
       if (!window) throw new CouldNotTell("The game has no window.");
       window = await screenNow.geometry(window.id);
       return screenNow.picture(window);
@@ -192,6 +198,7 @@ export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
       screenNow.key(KEY_SYMBOLS[key] ?? key.charCodeAt(0), down);
     },
     press: async (at, down) => {
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
       if (!window) throw new CouldNotTell("The game has no window.");
       screenNow.pointer(
         Math.round(window.x + at.x * (window.width - 1)),
@@ -203,6 +210,7 @@ export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
     ended: () => end,
     memoryMb: async () => (child.pid === undefined ? null : groupMemory(child.pid)),
     log: () => log.lines(),
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     drawnBy: async () => ({ name: "a hidden screen (Xvfb)", graphicsCard: false }),
     stop,
   };
@@ -210,6 +218,7 @@ export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
 
 /** Used by the engine check, which names what a Linux test needs. */
 export const linuxScreenProgram = (): string | null => {
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
   const found = findProgram("Xvfb");
   return found && realpathSync(found);
 };

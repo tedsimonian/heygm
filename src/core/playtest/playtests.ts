@@ -1,0 +1,323 @@
+import { randomBytes } from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { release, type } from "node:os";
+import { basename, dirname, join } from "node:path";
+import { type EngineHere, type EngineId, engineIdSchema } from "@shared/engines";
+import {
+  overallResult,
+  type PlaytestAnswer,
+  type PlaytestReport,
+  type PlaytestTarget,
+  type PlaytestView,
+  playtestPlanSchema,
+  playtestReportSchema,
+} from "@shared/playtest";
+import { z } from "zod";
+import { enginesNotChecked, findEngines, programIn } from "../engines/findEngines";
+import type { HostPlaytestPages } from "../host";
+import { hostPlatform } from "../platform";
+import { NotTested, type StartGame } from "./game";
+import { fingerprint, keepRunsOutOfGit, RUNS_FOLDER, sourceOf } from "./gameFiles";
+import { judge } from "./judge";
+import { linuxScreenProgram, startLinuxGame } from "./linuxGame";
+import { encodePng } from "./picture";
+import { play } from "./runner";
+import { webGames } from "./webGame";
+
+/**
+ * The playtester (docs/playtest.md): the one owner of whether a game may be
+ * run on this computer, of the runs, and of what the window shows of them.
+ * Nothing is looked for or started before the person said yes, and one game
+ * is played at a time, because two at once make each other slow.
+ */
+
+const keptSchema = z.object({
+  version: z.literal(1),
+  mayLook: z.boolean(),
+  games: z.array(z.object({ id: z.string(), name: z.string() })),
+  places: z.partialRecord(engineIdSchema, z.string()),
+});
+type Kept = z.infer<typeof keptSchema>;
+
+export const ANSWER_WAIT_MS = 5 * 60_000;
+const RUNS_SHOWN = 20;
+
+export type PlaytestRequest = {
+  /** The folder that holds the game's files, which may be a task's own working copy. */
+  gameDir: string;
+  plan: unknown;
+  /** What the person's yes belongs to: the project, whichever copy of it is played. */
+  game?: { id: string; name: string };
+  signal?: AbortSignal;
+  /** Plays the plan with its key presses left out, to see its checks fail. */
+  withoutInput?: boolean;
+};
+
+export type PlaytestsOptions = {
+  file: string;
+  pages?: HostPlaytestPages | undefined;
+  changed: (view: PlaytestView) => void;
+  /** Stand-ins for tests. */
+  start?: Partial<Record<PlaytestTarget, StartGame>>;
+  look?: typeof findEngines;
+  answerWaitMs?: number;
+};
+
+type Game = { id: string; name: string };
+type Ask = {
+  id: string;
+  game: Game;
+  target: PlaytestTarget;
+  settle: (answer: PlaytestAnswer | "unanswered") => void;
+};
+
+export class Playtests {
+  private kept: Kept;
+  private engines: EngineHere[] = enginesNotChecked();
+  private readonly asks: Ask[] = [];
+  private playing: Game | null = null;
+  private runs: PlaytestView["runs"] = [];
+  private firstLook: Promise<unknown> | undefined;
+  private line: Promise<unknown> = Promise.resolve();
+
+  constructor(private readonly options: PlaytestsOptions) {
+    this.kept = this.read();
+  }
+
+  view(): PlaytestView {
+    return {
+      mayLook: this.kept.mayLook,
+      engines: this.engines,
+      linuxScreen:
+        hostPlatform() === "linux" && this.kept.mayLook
+          ? linuxScreenProgram()
+            ? "found"
+            : "missing"
+          : null,
+      asks: this.asks.map(({ id, game, target }) => ({ id, game, target })),
+      games: this.kept.games,
+      playing: this.playing,
+      runs: this.runs,
+    };
+  }
+
+  /** Looks for engines once in each run of the app, where the person already said yes. */
+  ready(): Promise<unknown> {
+    this.firstLook ??= this.kept.mayLook ? this.look(true) : Promise.resolve();
+    return this.firstLook;
+  }
+
+  /** The person's yes or no to looking for engines; yes looks again each time. */
+  async look(may: boolean): Promise<PlaytestView> {
+    if (may !== this.kept.mayLook) this.keep({ mayLook: may });
+    this.engines = may
+      ? await (this.options.look ?? findEngines)({ pointed: this.kept.places })
+      : enginesNotChecked();
+    return this.tell();
+  }
+
+  /** The folder an engine is in, from the person; null forgets it. */
+  async place(engine: EngineId, folder: string | null): Promise<PlaytestView> {
+    if (folder !== null && !programIn(engine, folder))
+      throw new Error("That engine's program is not in this folder.");
+    const { [engine]: _old, ...others } = this.kept.places;
+    this.keep({ places: folder === null ? others : { ...others, [engine]: folder } });
+    // Pointing to an engine is the person's yes to looking for it.
+    return this.look(true);
+  }
+
+  answer(ask: string, answer: PlaytestAnswer): PlaytestView {
+    this.asks.find((each) => each.id === ask)?.settle(answer);
+    return this.view();
+  }
+
+  /** Asks again before the next test of a game the person once said "always" to. */
+  forget(game: string): PlaytestView {
+    this.keep({ games: this.kept.games.filter((each) => each.id !== game) });
+    return this.tell();
+  }
+
+  /** Plays one plan and answers its report, saved beside the game. A game's own trouble is a result, never a throw. */
+  run(request: PlaytestRequest): Promise<PlaytestReport> {
+    const turn = this.line.then(() => this.runNow(request));
+    this.line = turn.catch(() => {});
+    return turn;
+  }
+
+  private async runNow(request: PlaytestRequest): Promise<PlaytestReport> {
+    const parsed = playtestPlanSchema.safeParse(request.plan);
+    if (!parsed.success)
+      throw new Error(`The plan cannot be played: ${z.prettifyError(parsed.error)}`);
+    const plan = parsed.data;
+    const signal = request.signal ?? new AbortController().signal;
+    const game = request.game ?? { id: request.gameDir, name: basename(request.gameDir) };
+    const startedAt = new Date();
+    const id = `${startedAt.toISOString().slice(0, 19).replaceAll(/[:T]/g, "-")}-${randomBytes(3).toString("hex")}`;
+    const report: PlaytestReport = {
+      version: 1,
+      id,
+      startedAt: startedAt.toISOString(),
+      endedAt: startedAt.toISOString(),
+      target: plan.target,
+      plan: { name: plan.name, seed: plan.seed },
+      withoutInput: request.withoutInput === true,
+      source: null,
+      build: null,
+      result: "not-tested",
+      reason: "",
+      checks: [],
+      numbers: {},
+      pictures: [],
+      log: null,
+      machine: { system: `${type()} ${release()}`.slice(0, 100), drawnBy: "", graphicsCard: null },
+    };
+    const folder = join(request.gameDir, RUNS_FOLDER, id);
+    try {
+      const start = this.starter(plan.target);
+      await this.permit(game, plan.target, signal);
+      await keepRunsOutOfGit(request.gameDir);
+      report.source = await sourceOf(request.gameDir);
+      const built =
+        "page" in plan.start
+          ? plan.start.folder
+          : (plan.start.folder ?? dirname(plan.start.program));
+      report.build = await fingerprint(request.gameDir, built);
+      const firstStart = !(await this.playedBefore(request.gameDir, report.build?.sha256));
+      await mkdir(folder, { recursive: true });
+      this.playing = game;
+      this.tell();
+      const seen = await play(start, {
+        plan,
+        gameDir: request.gameDir,
+        signal,
+        withoutInput: report.withoutInput,
+      });
+      const { checks, numbers } = judge(plan, seen);
+      report.checks = checks;
+      report.numbers = { firstStart, ...numbers };
+      report.machine.drawnBy = seen.drawnBy.slice(0, 300);
+      report.machine.graphicsCard = seen.graphicsCard;
+      for (const [name, picture] of seen.pictures) {
+        await writeFile(join(folder, `${name}.png`), encodePng(picture));
+        report.pictures.push(`${name}.png`);
+      }
+      await writeFile(join(folder, "game.log"), `${seen.log.join("\n")}\n`);
+      report.log = "game.log";
+      report.result = overallResult(checks);
+      report.reason = reasonOf(report);
+    } catch (error) {
+      report.reason =
+        error instanceof NotTested
+          ? error.message
+          : // i18n-exempt: the report, served to the crew (docs/playtest.md)
+            `The test could not run: ${error instanceof Error ? error.message : String(error)}`;
+    }
+    this.playing = null;
+    report.endedAt = new Date().toISOString();
+    report.reason = report.reason.slice(0, 1_000);
+    await mkdir(folder, { recursive: true })
+      .then(() => writeFile(join(folder, "report.json"), `${JSON.stringify(report, null, 2)}\n`))
+      .catch(() => {});
+    const { target, result, reason, endedAt } = report;
+    this.runs = [{ id, game, target, result, reason, endedAt }, ...this.runs].slice(0, RUNS_SHOWN);
+    this.tell();
+    return report;
+  }
+
+  private starter(target: PlaytestTarget): StartGame {
+    const own = this.options.start?.[target];
+    if (own) return own;
+    if (target === "web") {
+      if (this.options.pages) return webGames(this.options.pages);
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      throw new NotTested("This copy of the app has no page to play a web game in.");
+    }
+    if (target === "linux" && hostPlatform() === "linux") return startLinuxGame;
+    if (target === "windows" && hostPlatform() === "win32")
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      throw new NotTested("Testing Windows programs is not built yet. A web build can be tested.");
+    throw new NotTested(
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      `A ${target === "linux" ? "Linux" : "Windows"} game is tested on a ${target === "linux" ? "Linux" : "Windows"} computer.`,
+    );
+  }
+
+  /** Waits for the person's yes to playing this game here. */
+  private async permit(game: Game, target: PlaytestTarget, signal: AbortSignal): Promise<void> {
+    if (this.kept.games.some((each) => each.id === game.id)) return;
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    if (signal.aborted) throw new NotTested("The test was stopped before it began.");
+    const answer = await new Promise<PlaytestAnswer | "unanswered" | "stopped">((resolve) => {
+      const done = (value: PlaytestAnswer | "unanswered" | "stopped") => {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", stopped);
+        this.asks.splice(this.asks.indexOf(ask), 1);
+        resolve(value);
+      };
+      const stopped = () => done("stopped");
+      const timer = setTimeout(
+        () => done("unanswered"),
+        this.options.answerWaitMs ?? ANSWER_WAIT_MS,
+      );
+      const ask: Ask = { id: randomBytes(8).toString("hex"), game, target, settle: done };
+      signal.addEventListener("abort", stopped, { once: true });
+      this.asks.push(ask);
+      this.tell();
+    });
+    if (answer === "always") this.keep({ games: [...this.kept.games, game] });
+    this.tell();
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    if (answer === "no") throw new NotTested("The person said no to playing the game here.");
+    if (answer === "unanswered")
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      throw new NotTested("Nobody answered whether the game may be played here.");
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    if (answer === "stopped") throw new NotTested("The test was stopped before it began.");
+  }
+
+  /** Whether an earlier run here already started this same build. */
+  private async playedBefore(gameDir: string, sha256: string | undefined): Promise<boolean> {
+    const runs = join(gameDir, RUNS_FOLDER);
+    for (const name of await readdir(runs).catch(() => [])) {
+      try {
+        const text = await readFile(join(runs, name, "report.json"), "utf8");
+        const old = playtestReportSchema.parse(JSON.parse(text));
+        if (old.build?.sha256 === sha256 && old.numbers.loadMs !== undefined) return true;
+      } catch {}
+    }
+    return false;
+  }
+
+  private tell(): PlaytestView {
+    const view = this.view();
+    this.options.changed(view);
+    return view;
+  }
+
+  private read(): Kept {
+    try {
+      return keptSchema.parse(JSON.parse(readFileSync(this.options.file, "utf8")));
+    } catch {
+      // Nothing kept, or nothing readable: ask again rather than guess a yes.
+      return { version: 1, mayLook: false, games: [], places: {} };
+    }
+  }
+
+  private keep(change: Partial<Omit<Kept, "version">>): void {
+    this.kept = { ...this.kept, ...change };
+    mkdirSync(dirname(this.options.file), { recursive: true });
+    const temp = `${this.options.file}.${process.pid}.tmp`;
+    writeFileSync(temp, `${JSON.stringify(this.kept)}\n`, { mode: 0o600 });
+    renameSync(temp, this.options.file);
+  }
+}
+
+/** The one sentence a person reads first: the first thing that failed, or the first doubt. */
+function reasonOf({ result, checks }: Pick<PlaytestReport, "result" | "checks">): string {
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  if (result === "passed") return `All ${checks.length} checks passed.`;
+  const first = checks.find((check) => check.result === result) ?? checks[0];
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  return first?.detail ?? "Nothing was checked.";
+}

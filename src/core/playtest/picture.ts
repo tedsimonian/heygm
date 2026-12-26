@@ -115,7 +115,12 @@ export function decodePng(png: Buffer): Picture {
   const pixel = PNG_BYTES_PER_PIXEL[type] ?? 3;
   const rgb = Buffer.alloc(width * height * 3);
   let y = 0;
-  for (const row of unfilteredRows(inflateSync(Buffer.concat(data)), width * pixel, pixel, height)) {
+  for (const row of unfilteredRows(
+    inflateSync(Buffer.concat(data)),
+    width * pixel,
+    pixel,
+    height,
+  )) {
     if (pixel === 3) row.copy(rgb, y * width * 3);
     else
       for (let x = 0; x < width; x++) row.copy(rgb, (y * width + x) * 3, x * pixel, x * pixel + 3);

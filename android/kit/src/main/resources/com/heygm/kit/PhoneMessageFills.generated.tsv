@@ -4722,6 +4722,36 @@ planStepCardUpNow
 planStepClosed		
 planStepCommand		
 planStepYou		
+playtestAllowed		
+playtestAskAct		
+playtestAskAgain		
+playtestAskAgainLabel	game	
+playtestAskAlways		
+playtestAskTitle	game	
+playtestAskWhat		
+playtestAskWhatText		
+playtestAskWork		
+playtestAskWorkText		
+playtestChooseFolder		
+playtestChooseLabel	engine	
+playtestCouldNotTell		
+playtestError		
+playtestFailed		
+playtestGet		
+playtestGetLabel	engine	
+playtestInstalled		
+playtestLatest		
+playtestLook		
+playtestLookAgain		
+playtestLookNote		
+playtestLooking		
+playtestMissing		
+playtestMissingCount	count	
+playtestNotTested		
+playtestPassed		
+playtestScreen		
+playtestScreenNote		
+playtestSection		
 policyAsksFirst		
 policyCareBound		
 policyHelper		
