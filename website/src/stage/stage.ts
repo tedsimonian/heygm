@@ -272,7 +272,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		if (mapOn) {
 			const rList = box(list);
 			const pinned = rMap.height > h * 1.4;
-			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.9 : (h * 0.82 - rList.top) / (rList.height + h * 0.1);
+			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.76 : (h * 0.92 - rList.top) / (rList.height + h * 0.1);
 			const steps = done * cells.length;
 			plugged = clamp(Math.floor(steps + 1 - PLUG), 0, cells.length);
 			told = plugged;
