@@ -1,0 +1,578 @@
+/* Settings -> Integrations (design skill components/integrations/IntegrationRow):
+   the forge rows' list box and rhythm, a chevron at the row's end that opens
+   the row's actions, and the actions list beneath it. */
+
+.fm-forges-row[data-integration-row] {
+  cursor: pointer;
+}
+
+.fm-integrations-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--fg-3);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-s);
+}
+
+.fm-integrations-toggle svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.fm-integrations-renamed {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3) calc(var(--space-4) + var(--space-5));
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+}
+/* The Google row's live line, kept in place empty so a screen reader hears what it later says. */
+.fm-integrations-renamed:empty {
+  padding: 0;
+}
+
+.fm-integrations-runs {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3) calc(var(--space-4) + 20px);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  overflow-wrap: anywhere;
+}
+
+.fm-integrations-actions {
+  list-style: none;
+  margin: 0;
+  padding: 4px var(--space-4) 10px calc(var(--space-4) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-actions > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 112px auto;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 32px;
+}
+
+.fm-integrations-action-label {
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+/* A tool the place marks destructive: no group press sets it. */
+.fm-integrations-action-destructive {
+  display: inline-flex;
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
+
+/* A group's line: its name, count and destructive note fold its actions; its button sets them all. */
+.fm-integrations-actions > li.fm-integrations-group {
+  border-top: 1px solid var(--line-1);
+  padding-top: var(--space-2);
+}
+
+/* The switch's width, so the group's rule button lines up with its actions' rule buttons. */
+.fm-integrations-actions > li.fm-integrations-group > span:last-child {
+  width: 36px;
+}
+
+.fm-integrations-actions > li.fm-integrations-group:first-child,
+.fm-integrations-actions > li.fm-integrations-find + li.fm-integrations-group {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.fm-integrations-group-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  row-gap: 2px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fm-integrations-group-toggle:focus-visible {
+  outline: none;
+  border-radius: var(--radius-s);
+  box-shadow: var(--focus-ring);
+}
+
+.fm-integrations-group-toggle > svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+  align-self: center;
+  color: var(--fg-3);
+  flex: none;
+}
+
+.fm-integrations-group-name {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.fm-integrations-group-count,
+.fm-integrations-group-added-later,
+.fm-integrations-group-destructive {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* The find field over a long list of actions: it narrows what shows, never what a press sets. */
+.fm-integrations-actions > li.fm-integrations-find {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.fm-integrations-find-label {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-integrations-actions > li.fm-integrations-find-none {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+}
+
+/* A group of one's standing rule, under its only action, where a group's line would say it. */
+.fm-integrations-actions > li.fm-integrations-added-later-line {
+  display: block;
+  min-height: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* A tool the administrator's policy denies: its switch stays, and a call is refused. */
+.fm-integrations-action-blocked {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--danger);
+}
+
+/* A place an action always runs in (Always allow here), under its action, with its Remove. */
+.fm-integrations-actions > li.fm-integrations-place {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding-inline-start: var(--space-4);
+  min-height: 28px;
+}
+
+.fm-integrations-place-kind {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-integrations-place-words {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+
+/* Open tasks' yeses on this connection, by task. */
+.fm-integrations-task-yeses {
+  padding: 0 var(--space-4) 12px calc(var(--space-4) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-task-yeses > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-task-yeses li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fm-integrations-task-yes-title {
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.fm-integrations-task-yes-line {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+
+/* A direction line: where, how many, and its Show in Knowledge. */
+.fm-integrations-task-yeses li.fm-integrations-direction-yes {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+/* An open row's keys: each slot, whether it is kept, and a write-only field. */
+.fm-integrations-keys {
+  padding: 0 var(--space-4) 12px calc(var(--space-4) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-keys-head {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-integrations-keys > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-keys li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.fm-integrations-key-entry {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fm-integrations-key-entry > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm-integrations-keys-note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* A kind's notice before its sign-in (INF-949): what it uses and where it
+   goes, in the aside's place, framed so the focus ring it takes on opening
+   follows its edge, at a reading measure. */
+.fm-integrations-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 72ch;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+}
+
+.fm-integrations-notice-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-1);
+}
+
+.fm-integrations-notice-lead,
+.fm-integrations-notice-closing {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-integrations-notice-closing {
+  color: var(--fg-3);
+}
+
+/* Google's own-client setup: two numbered steps in the notice's frame, the
+   second a drop target for the client file that lights while a file is over it. */
+.fm-integrations-setup-steps {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-integrations-setup-steps p {
+  margin: 0 0 var(--space-2);
+}
+
+.fm-integrations-setup-steps ul {
+  margin: 0 0 var(--space-2);
+  padding-inline-start: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fm-integrations-setup-drop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-m);
+}
+
+.fm-integrations-setup-drop[data-over] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.fm-integrations-setup-drop-words {
+  color: var(--fg-3);
+}
+
+.fm-integrations-setup-problem {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.fm-integrations-setup-problem:empty,
+.fm-integrations-setup-status:empty {
+  display: none;
+}
+
+.fm-integrations-notice-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-notice-head {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-integrations-notice-group > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-integrations-notice-name {
+  display: block;
+  font-weight: 500;
+  color: var(--fg-1);
+}
+
+/* One keyboard-reachable choice beside the independent Off switch. */
+.fm-integration-rule {
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  padding: var(--space-1);
+  cursor: pointer;
+  text-align: start;
+}
+.fm-integration-rule:hover {
+  background: var(--bg-3);
+}
+.fm-integration-rule:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.fm-integration-rule[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* The inbox's open row: the line to copy, the short name's link, and its rule. */
+.fm-integrations-door {
+  padding: 0 var(--space-4) 12px calc(var(--space-4) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-integrations-door-lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-integrations-door-line,
+.fm-integrations-door-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-integrations-door-line code {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.fm-integrations-door-note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* The Infinitary Inbox's own box, under the connections. */
+.fm-integrations-inbox {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fm-integrations-inbox-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.fm-integrations-inbox-title {
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--fg-1);
+  margin-bottom: var(--space-1);
+}
+
+.fm-integrations-inbox .fm-integrations-door {
+  padding: 0;
+}
+
+/* Private sites: one box holds the title, the list and the way to add (design skill IntegrationRow). */
+.fm-private-sites:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.fm-private-sites-head {
+  padding: 14px var(--space-4) 12px;
+}
+
+.fm-private-sites-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fm-private-sites-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 46px;
+  padding: 9px var(--space-4);
+  border-top: 1px solid var(--line-1);
+  min-width: 0;
+}
+
+.fm-private-sites-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.fm-private-sites-suffix {
+  font-family: var(--font-ui);
+  color: var(--fg-3);
+}
+
+.fm-private-sites-empty {
+  margin: 0;
+  padding: 12px var(--space-4);
+  border-top: 1px solid var(--line-1);
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+}
+
+.fm-private-sites-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 10px var(--space-4) 12px;
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-private-sites-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fm-private-sites-hint,
+.fm-private-sites-error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+}
+
+.fm-private-sites-error {
+  color: var(--danger);
+}
+
+.fm-integrations-command {
+  padding: var(--space-2) var(--space-4);
+  padding-inline-start: calc(var(--space-4) + 20px);
+}
+
+.fm-integrations-command .fm-forges-field {
+  max-width: none;
+}
+
+.fm-integrations-command p {
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+  margin-block: var(--space-2) 0;
+}
+
+.fm-integrations-command [role="status"] {
+  color: var(--danger);
+  margin-block: 0;
+}
+
+.fm-integrations-command .fm-forges-aside-actions {
+  margin-block-start: var(--space-2);
+}
+
+/* Where the place asks itself (Google), one line over the actions says Infinitary does not ask. */
+.fm-integrations-asker-line {
+  margin: 0;
+  padding: 4px var(--space-4) 0 calc(var(--space-4) + 20px);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-private-sites-head + .fm-private-sites-foot {
+  border-top: 0;
+}

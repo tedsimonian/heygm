@@ -1,0 +1,908 @@
+/* Settings -> Devices (design skill components/devices/DevicesTab): the
+   link panel at the top, the Your devices list box with a row per device in
+   components/machines/MachineRow's shape and the chip foot, then where
+   devices find this Mac. The layout rules inline styles cannot express live
+   here. */
+
+.fm-devices-say {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  margin: -4px 0 12px;
+}
+
+.fm-devices-box {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.fm-devices-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line-1);
+  min-width: 0;
+}
+
+/* A Secrets question under a phone's switch makes the row tall; the dot and Remove stay beside the
+   phone's name instead of drifting down beside the question (docs/secrets.md, "Asking in place"). */
+.fm-devices-row:has([data-secret-question]) {
+  align-items: flex-start;
+}
+
+.fm-devices-row:has([data-secret-question]) .fm-devices-dot {
+  margin-top: 6px;
+}
+
+/* Add another first mate sits under the first mates box, at its left edge: the box's own edge
+   separates them, so the first launch's centered group under a hairline would float beside it. */
+[data-first-mates-add] .fm-join-group {
+  width: 100%;
+  align-items: flex-start;
+  padding-top: 0;
+  border-top: 0;
+}
+
+[data-first-mates-add] .fm-join-row {
+  justify-content: flex-start;
+}
+
+.fm-devices-box > .fm-devices-row:first-child {
+  border-top: 0;
+}
+
+.fm-devices-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--idle);
+}
+
+.fm-devices-dot[data-tone="ok"] {
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.fm-devices-dot[data-tone="warn"] {
+  background: var(--warn);
+}
+
+.fm-devices-tailscale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 6px;
+}
+
+/* Tailscale's own words behind a sign-in that never got its page
+   (components/devices/DevicesTab, "Built-in Tailscale on a row"). */
+.fm-devices-tailscale-said {
+  margin-block-start: 6px;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-devices-tailscale-said summary {
+  cursor: pointer;
+  inline-size: fit-content;
+}
+
+.fm-devices-tailscale-said summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-s);
+}
+
+.fm-devices-tailscale-said-words {
+  display: block;
+  margin-block-start: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.fm-devices-tailscale-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 6px;
+  font-size: var(--text-sm);
+  color: var(--warn);
+}
+
+.fm-devices-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fm-devices-name {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+.fm-devices-detail {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* Your first mates (components/devices/DevicesTab, "Your first mates"): the window shows one at a
+   time, so the shown row keeps the full look and the one glowing dot, and every other row is gray -
+   its name in --fg-3 and its dot --idle. A first mate that does not answer from here keeps its
+   --warn dot, the one fact about a row not shown that still needs color. */
+[data-first-mates] .fm-devices-row:not([data-first-mate-shown]) .fm-devices-name {
+  color: var(--fg-3);
+}
+
+[data-first-mates]
+  .fm-devices-row:not([data-first-mate-shown])
+  .fm-devices-dot:not([data-tone="warn"]) {
+  background: var(--idle);
+  box-shadow: none;
+}
+
+/* Each part of the detail line moves to the next line whole; a part wider than the row wraps inside itself. */
+.fm-devices-detail-part {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.fm-devices-summary {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-devices-summary[data-tone="warn"] {
+  color: var(--warn);
+}
+
+/* A paired phone's Approves secret uses switch (components/devices/DevicesTab,
+   "Approving secret uses"), with the line that says where it stands. */
+.fm-devices-approvals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+/* What a computer on another version of Firstmate has (components/devices/
+   DevicesTab, "Another version"): warn while it takes no new work. */
+.fm-devices-version {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-devices-version[data-tone="warn"] {
+  color: var(--warn);
+}
+
+/* The mono state on a row's right (components/machines/MachineRow): its
+   tasks in the accent, idle, connecting, or out of reach in warn. */
+.fm-devices-state {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--fg-3);
+}
+
+.fm-devices-state[data-tone="busy"] {
+  color: var(--accent);
+}
+
+.fm-devices-state[data-tone="warn"] {
+  color: var(--warn);
+}
+
+.fm-devices-question {
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.fm-devices-question + .fm-devices-question {
+  color: var(--fg-2);
+}
+
+.fm-devices-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-devices-foot-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* + A Mac's question, under the chip foot: how to add it. */
+.fm-devices-aside {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-devices-worker-update:not(:empty) {
+  padding: 0 18px 14px 46px;
+}
+
+.fm-devices-worker-update > .fm-devices-aside {
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+}
+
+/* + A computer's two other ways, under its address form after a hairline (design skill DevicesTab). */
+.fm-devices-other-ways {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-devices-other-way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 8px;
+}
+
+.fm-devices-other-way > .fm-devices-aside-say {
+  margin-top: 0;
+}
+
+.fm-devices-aside-say {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  margin-top: 2px;
+}
+
+.fm-devices-aside-say[data-tone="warn"] {
+  color: var(--warn);
+}
+
+.fm-devices-aside-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Addresses your devices gave, under the home's own ways (design skill DevicesTab). */
+.fm-devices-added {
+  border-top: 1px solid var(--line-1);
+  padding-top: 12px;
+}
+
+.fm-devices-added-label {
+  padding: 0 18px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.fm-devices-added > .fm-devices-aside-say {
+  padding: 0 18px;
+}
+
+/* Reach <name> at another address, under the Controlling row while out of reach (design skill RemoteControl). */
+.fm-devices-reach {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fm-devices-reach.fm-devices-box {
+  align-items: stretch;
+  padding: 14px 18px;
+}
+
+.fm-devices-ready-address-form {
+  padding: 14px 18px;
+}
+
+.fm-devices-reach > .fm-devices-aside-say {
+  margin-top: 0;
+}
+
+/* Macs nearby, under the address field (components/devices/AddAMac,
+   "Nearby"): a micro label, then one row per Mac, each a button that fills
+   the field; the list is one Tab stop. */
+.fm-devices-nearby {
+  margin-top: 14px;
+}
+
+.fm-devices-nearby-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.fm-devices-nearby-list {
+  list-style: none;
+  margin: 0 -10px;
+  padding: 0;
+}
+
+.fm-devices-nearby-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font-family: var(--font-ui);
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.fm-devices-nearby-row:hover {
+  background: var(--bg-2);
+}
+
+/* A column wide enough for a Mac's usual name, so the addresses line up. */
+.fm-devices-nearby-name {
+  flex: 0 0 160px;
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+.fm-devices-nearby-address {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  overflow-wrap: anywhere;
+}
+
+.fm-devices-check {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-s);
+  background: var(--accent-dim);
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.fm-devices-panel {
+  background: var(--bg-1);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-m);
+  padding: 14px 18px;
+  margin-bottom: 32px;
+}
+
+.fm-devices-panel[data-panel-state="joined"],
+.fm-devices-panel[data-panel-state="expired"] {
+  border-color: var(--line-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fm-devices-panel-say {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  margin: -6px 0 10px;
+}
+
+/*
+ * A phone panel's two steps, Get the app then Join (components/devices/PhoneView):
+ * the current step reads in --fg-1 with an accent mark, a step behind it
+ * reads done with a check, and a step ahead stays quiet.
+ */
+.fm-devices-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 14px;
+}
+
+.fm-devices-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--fg-3);
+  border-radius: var(--radius-s);
+}
+
+.fm-devices-step[aria-selected="true"] {
+  color: var(--fg-1);
+  cursor: default;
+}
+
+.fm-devices-step[data-done] {
+  color: var(--fg-2);
+}
+
+.fm-devices-step-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-2);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-devices-step[aria-selected="true"] .fm-devices-step-mark {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.fm-devices-step[data-done] .fm-devices-step-mark {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.fm-devices-step-rule {
+  width: 24px;
+  height: 1px;
+  background: var(--line-2);
+}
+
+/* A home's firewall that may keep its devices out (components/devices/DevicesTab). */
+.fm-devices-firewall {
+  margin: 0 0 12px;
+}
+
+/* Under the Address row, clear of its box. */
+.fm-devices-firewall[data-under="address"] {
+  margin-top: 10px;
+}
+
+.fm-devices-firewall-say {
+  font-size: var(--text-sm);
+  color: var(--warn);
+  margin-bottom: 6px;
+}
+
+.fm-devices-firewall-way {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-1);
+  background: var(--bg-0);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-s);
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.fm-devices-panel-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.fm-devices-link {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-1);
+  background: var(--bg-0);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-s);
+  padding: 7px 10px;
+  user-select: all;
+}
+
+.fm-devices-panel-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.fm-devices-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-devices-ways-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line-1);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-devices-ways-foot p {
+  margin: 0;
+}
+
+.fm-devices-ways-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.fm-devices-address {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+select.fm-devices-address {
+  background: var(--bg-0);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  padding: 6px 8px;
+}
+
+/* A project's Runs on, the same kind of select as the address (components/devices/RunsOn). */
+select.fm-runs-on {
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  background: var(--bg-0);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  padding: 6px 8px;
+  max-width: 100%;
+}
+
+/* A scanner needs a quiet white margin in either theme. The code is never cached. */
+.inf-phone-code {
+  display: block;
+  width: calc(var(--space-8) * 4);
+  max-width: 100%;
+  height: auto;
+  margin-block: var(--space-3);
+}
+
+/* Get the app with two stores (components/devices/PhoneView): each code over its store's name, side by side. */
+.fm-devices-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.fm-devices-store {
+  margin: 0;
+}
+
+.fm-devices-store figcaption {
+  font-size: var(--text-xs);
+  color: var(--fg-2);
+  margin-block-end: var(--space-3);
+}
+
+.fm-devices-store .inf-phone-code {
+  margin-block-end: var(--space-2);
+}
+
+/* The Ready list for moving your first mate (components/devices/DevicesTab,
+   "Moving your first mate"): one line per gap, a gap that blocks in warn. */
+.fm-devices-move-gaps {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-devices-move-gaps li + li {
+  margin-top: 4px;
+}
+
+.fm-devices-move-gaps li[data-level="blocks"],
+.fm-devices-move-gaps li[data-tone="warn"] {
+  color: var(--warn);
+}
+
+/* The Ready list's one choice, between its lines and Move now. */
+.fm-devices-move-login {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  cursor: pointer;
+}
+
+.fm-devices-move-login input {
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+/* Under the line saying the computer answered at none of its addresses: each
+   address dialed in mono with why in --fg-2, and the firewall's command in its
+   own box, as Devices shows a home's firewall. */
+.fm-devices-move-tried {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-2);
+}
+
+.fm-devices-move-tried-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.fm-devices-move-address {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+.fm-devices-move-gaps .fm-devices-firewall-way {
+  margin-top: 6px;
+}
+
+.fm-devices-move-count {
+  margin-inline-start: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* A device's row (components/devices/DevicesTab, "The row"): the head with
+   its dot, name, one status and the ⋯ menu; the facts under the name; then
+   one strip per thing that needs the captain, its sentence beside its one
+   button. Every state fills these parts in this order. */
+.fm-devices-entry {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+[data-device-inspector] .fm-devices-entry {
+  flex-wrap: nowrap;
+}
+
+/* A Secrets question under a phone's switch grows the facts, never the head. */
+.fm-devices-entry:has([data-secret-question]) {
+  align-items: stretch;
+}
+
+.fm-devices-entry:has([data-secret-question]) .fm-devices-dot {
+  margin-top: 0;
+}
+
+.fm-devices-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.fm-devices-head .fm-devices-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm-devices-head .fm-devices-state {
+  white-space: normal;
+  text-align: end;
+}
+
+/* The kebab keeps the head's height: it reaches into the row's padding. */
+.fm-devices-more {
+  margin-block: -4px;
+  margin-inline-end: -6px;
+}
+
+/* A computer's hours sit under its abilities, the change button at the row's end like their switches. */
+.fm-devices-work-hours {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* This computer's row is no column of parts, so its margins collapse and the line keeps its own room below. */
+.fm-devices-work-hours[data-device-work-hours="this"] {
+  margin-bottom: var(--space-3);
+}
+
+/* The hours editor takes the line's place, so its hairline keeps the line's room above it. */
+.fm-devices-work-hours-editor {
+  margin-top: var(--space-3);
+}
+
+.fm-devices-work-hours-editor > fieldset {
+  align-items: center;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fm-devices-work-hours-editor > fieldset > legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+}
+
+.fm-devices-work-hours-editor > fieldset > label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: 0;
+}
+
+/* Inset to the name's left edge: the dot's width and the head's gap. */
+.fm-devices-facts,
+.fm-devices-notices {
+  margin-inline-start: calc(7px + var(--space-3));
+  min-width: 0;
+}
+
+.fm-devices-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+/* Restart Infinitary sits under the facts, before the strips, left in the row. */
+.fm-devices-row-acts {
+  display: flex;
+  margin-top: var(--space-3);
+  margin-inline-start: calc(7px + var(--space-3));
+}
+
+.fm-devices-notices {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-3);
+}
+
+/* The button drops under a long sentence, to the right. */
+.fm-devices-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-4);
+  padding-block: 10px;
+  border-top: 1px solid var(--line-1);
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.fm-devices-notice:last-child {
+  padding-bottom: 0;
+}
+
+.fm-devices-notice-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.fm-devices-notice[data-tone="warn"] .fm-devices-notice-text {
+  color: var(--warn);
+}
+
+.fm-devices-tailscale-peer {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-devices-tailscale-peer > .fm-devices-row {
+  padding-inline: 0;
+  padding-bottom: 0;
+}
+
+/* What it can do: the row's two switches in view, under its facts (docs/devices.md, "What a computer can do"). */
+.fm-device-abilities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  margin-inline-start: calc(7px + var(--space-3));
+  margin-inline-end: 0;
+  margin-bottom: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* The home's own groups sit above its Ways panel, which draws no top margin of its own. */
+.fm-device-abilities[data-device-abilities="this"],
+.fm-device-abilities[data-device-while="this"] {
+  margin-bottom: var(--space-3);
+}
+
+/* The add form's switches lead the form, flush with its question, above the address, link and command. */
+.fm-devices-add-abilities {
+  margin: 0 0 var(--space-3);
+}
+
+.fm-device-abilities-label {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-device-ability {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+}
+
+.fm-device-ability-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fm-device-ability-title {
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.fm-device-ability-line {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-device-ability-question {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+}
+
+.fm-device-ability-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.fm-device-ability-problem {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}

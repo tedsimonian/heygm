@@ -1,0 +1,79 @@
+name: Linux automatic startup
+description: Exercise startup classification with real systemd and container fixtures.
+runs:
+  using: composite
+  steps:
+    - id: systemd
+      if: ${{ !cancelled() }}
+      name: Running systemd, logged-out user, and working user manager
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(cat /proc/1/comm)" = systemd
+        user=infinitary-startup-fixture
+        sudo useradd --create-home "$user"
+        uid=$(id -u "$user")
+        fixture=$(mktemp -d)
+        chmod 0755 "$fixture"
+        mkdir -p "$fixture/scripts" "$fixture/src/core/helper"
+        cp scripts/check-linux-startup.ts "$fixture/scripts/"
+        cp src/core/helper/linuxStartup.ts "$fixture/src/core/helper/"
+        cleanup() {
+          rm -rf "$fixture"
+          sudo systemctl stop "user@$uid.service" || true
+          sudo loginctl disable-linger "$user" || true
+          sudo userdel --remove "$user" || true
+        }
+        trap cleanup EXIT
+        test "$(loginctl list-sessions --no-legend | awk -v u="$user" '$0 ~ u { print }')" = ""
+        sudo -u "$user" env -u DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR="/run/user/$uid" "$(command -v node)" "$fixture/scripts/check-linux-startup.ts" at-login
+        sudo loginctl enable-linger "$user"
+        sudo systemctl start "user@$uid.service"
+        sudo -u "$user" env -u DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR="/run/user/$uid" "$(command -v node)" "$fixture/scripts/check-linux-startup.ts" available
+    - id: container
+      if: ${{ !cancelled() }}
+      name: Plain Ubuntu container, with and without systemctl
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The container's files are this machine's own bash and systemctl
+        # and every library they and node load, imported as a local image
+        # and run with no network. The fixture fetches no image and no
+        # package, so Docker Hub or Ubuntu's archive refusing connections
+        # cannot fail it with no change to the code; --pull never makes a
+        # later edit naming an image this machine lacks fail every run.
+        root=$(mktemp -d)
+        image=infinitary-startup-fixture:local
+        trap 'rm -rf "$root"; docker image rm "$image" >/dev/null 2>&1 || true' EXIT
+        chmod 0755 "$root"
+        mkdir -p "$root/run" "$root/tmp"
+        chmod 1777 "$root/tmp"
+        # Ubuntu keeps /bin, /lib and /lib64 as links into /usr, and programs
+        # name their loader by such a path, so the container keeps the links.
+        for link in /bin /sbin /lib /lib32 /lib64 /libx32; do
+          if [ -L "$link" ]; then cp -P "$link" "$root$link"; fi
+        done
+        node=$(command -v node)
+        programs="$(command -v bash) $(command -v systemctl)"
+        for file in $programs $(for program in $programs "$node"; do
+          ldd "$program" | awk '$2 == "=>" && $3 ~ /^\// { print $3 } $1 ~ /^\// { print $1 }'
+        done | sort -u); do
+          place="$(readlink -f "$(dirname "$file")")/$(basename "$file")"
+          mkdir -p "$root$(dirname "$place")"
+          cp -L "$file" "$root$place"
+        done
+        tar -C "$root" --owner=0 --group=0 --numeric-owner -c . | docker import - "$image"
+        docker run --rm --pull never --network none -v "$PWD:/work:ro" -v "$(dirname "$node"):/node:ro" -w /work "$image" bash -euc '
+          command -v systemctl
+          systemctl --version
+          /node/node scripts/check-linux-startup.ts unavailable
+          PATH=/no-programs /node/node scripts/check-linux-startup.ts unavailable
+        '
+    - name: Report startup fixtures
+      if: ${{ !cancelled() }}
+      shell: bash
+      env:
+        SYSTEMD: ${{ steps.systemd.outcome }}
+        CONTAINER: ${{ steps.container.outcome }}
+      run: |
+        printf '### Linux automatic startup\n\n| Fixture | Result |\n| --- | --- |\n| Logged-out user and user manager | %s |\n| Plain container with and without systemctl | %s |\n' "$SYSTEMD" "$CONTAINER" >> "$GITHUB_STEP_SUMMARY"

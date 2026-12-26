@@ -1,0 +1,291 @@
+import { AxiError } from "axi-sdk-js";
+import type { SecretAskAnswer, SecretAskStatus } from "../secrets/asks";
+import { type SecretAskInput, secretAskHowProblem, validSecretAsk } from "../secrets/asks";
+import {
+  type SecretBringRequest,
+  type SecretBringStatus,
+  validSecretBring,
+} from "../secrets/bring";
+import { SECRET_BRING_FLAGS } from "../secrets/commandWords";
+import { type SecretGiveRequest, type SecretGiveStatus, validSecretGive } from "../secrets/give";
+import {
+  type InjectAnswer,
+  type Injection,
+  SECRETS_COMMAND,
+  type SecretReference,
+  type UseCheck,
+  type UseReceipt,
+  validInjection,
+} from "../secrets/requests";
+import type { AxiCommand, TaskAxiCli } from "./cli";
+import type { ChannelReply } from "./protocol";
+
+export type SecretsOp =
+  | "secrets.list"
+  | "secrets.show"
+  | "secrets.check"
+  | "secrets.inject"
+  | "secrets.status"
+  | "secrets.cancel"
+  | "secrets.ask"
+  | "secrets.bring"
+  | "secrets.give";
+export type SecretsAnswer = {
+  secrets?: SecretReference[];
+  secret?: SecretReference;
+  requests?: UseReceipt[];
+  receipt?: InjectAnswer;
+  /** The crew's pre-check: the failed check, or the checked run and its saved decision. */
+  check?: UseCheck;
+  /** An ask to keep secrets: waiting, kept with references, not kept, unavailable (its help beside it), or withdrawn. */
+  ask?:
+    | Exclude<SecretAskAnswer, { state: "unavailable" }>
+    | SecretAskStatus
+    | { ask: string; state: "unavailable" | "withdrawn" };
+  /** A bring from another tool: waiting, unavailable (its help beside it), or how it ended, by name, reference and outcome. */
+  bring?: SecretBringStatus | { bring: string; state: "unavailable" | "withdrawn" };
+  /** A give to a connection: waiting, unavailable (why, its help beside it), or how it ended. */
+  give?:
+    | SecretGiveStatus
+    | { give: string; state: "unavailable"; refused?: string }
+    | { give: string; state: "withdrawn" };
+  unavailable?: true;
+  /** The id a status read found no use, ask, bring or give by; its help says so. */
+  unknown?: string;
+  /** Why a use is unavailable, what a check means, or where a run's files go; host words, never a backend's. */
+  help?: string;
+};
+export type SecretsReply = ChannelReply<SecretsAnswer>;
+export type SecretsConnection = {
+  call(command: string, op: SecretsOp, input: unknown): Promise<SecretsReply>;
+};
+
+async function call(
+  connection: SecretsConnection,
+  command: string,
+  op: SecretsOp,
+  input: unknown,
+): Promise<Record<string, unknown>> {
+  const reply = await connection.call(command, op, input);
+  if (reply.kind === "answer") return { ...reply.answer };
+  if (reply.kind === "earlier")
+    return {
+      earlier: reply.command,
+      note: "This command was not run; this is the earlier command's answer.",
+      ...reply.answer,
+    };
+  if (reply.kind === "busy")
+    throw new AxiError(
+      "The earlier command is still answering. Read its kept answer before submitting another operation.",
+      "BUSY",
+    );
+  return {
+    state: reply.kind,
+    help: `Run ${SECRETS_COMMAND} again to read the kept answer; do not repeat the operation.`,
+  };
+}
+function invalid(): never {
+  throw new AxiError("The request is not valid. Use this command's --help.", "VALIDATION_ERROR");
+}
+
+/** This interface accepts a flat JSON string map; duplicate decoded keys refuse. */
+function mapping(raw: string): Record<string, string> {
+  const parsed: unknown = JSON.parse(raw);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) invalid();
+  const keys = new Set<string>();
+  // JSON.parse already checked syntax. Tokenize strings, skipping their escaped contents.
+  const strings = raw.match(/"(?:[^"\\]|\\.)*"/g) ?? [];
+  if (strings.length !== Object.keys(parsed).length * 2) invalid();
+  for (let i = 0; i < strings.length; i += 2) {
+    const token = strings[i];
+    if (token === undefined) invalid();
+    const key = JSON.parse(token) as string;
+    if (keys.has(key)) invalid();
+    keys.add(key);
+  }
+  if (Object.values(parsed).some((value) => typeof value !== "string")) invalid();
+  return parsed as Record<string, string>;
+}
+
+const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
+  list: {
+    usage: "list",
+    description: "List the secrets the captain added: metadata, never values.",
+    run: async (args, connection) => {
+      if (args.positional.length) invalid();
+      return call(connection, "list", "secrets.list", {});
+    },
+  },
+  show: {
+    usage: "show <reference>",
+    description: "Describe one secret's metadata, never its value.",
+    run: async (args, connection) => {
+      if (args.positional.length !== 1 || !args.positional[0]) invalid();
+      return call(connection, "show", "secrets.show", { ref: args.positional[0] });
+    },
+  },
+  check: {
+    usage: "check --env '<JSON references>' -- <program> [args...]",
+    description:
+      "Check one exact program operation before asking: the same checks inject makes. Asks no one, records nothing and runs nothing.",
+    flags: { "--env": "value" },
+    parse: { programAfterDash: true },
+    run: async (args, connection) => {
+      let env: unknown;
+      try {
+        env = mapping(String(args.flags["--env"]));
+      } catch {
+        invalid();
+      }
+      const input = { env, argv: args.positional } as Injection;
+      if (!validInjection({ ...input, id: "check", reason: "Check before asking" })) invalid();
+      return call(connection, "check", "secrets.check", input);
+    },
+  },
+  inject: {
+    usage: "inject --env '<JSON references>' --reason '<why>' --id <intent> -- <program> [args...]",
+    description:
+      "Request one exact program operation. Values go only to the approved recipient, not this shell. Approval is separate. --reason is what the captain reads on the card: for a check, name it, what it may cost and that its yes lasts for the rest of the task.",
+    flags: { "--env": "value", "--reason": "value", "--id": "value" },
+    parse: { programAfterDash: true },
+    run: async (args, connection) => {
+      let env: unknown;
+      try {
+        env = mapping(String(args.flags["--env"]));
+      } catch {
+        invalid();
+      }
+      const input = {
+        id: args.flags["--id"],
+        reason: args.flags["--reason"],
+        env,
+        argv: args.positional,
+      } as Injection;
+      if (!validInjection(input)) invalid();
+      return call(connection, "inject", "secrets.inject", input);
+    },
+  },
+  ask: {
+    usage:
+      "ask --name '<name>' [--place '<place>'] [--how '<HTML>'] --reason '<why>' --id <ask> | ask --replace <reference> [--how '<HTML>'] --reason '<why>' --id <ask> | ask --secrets '<JSON list>' [--how '<HTML>'] --reason '<why>' --id <ask>",
+    description:
+      'Ask the captain to keep a secret, by name and reason, never a value: Infinitary draws its own field for them. When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: Infinitary draws its own field for the captain, and you hear once which reference was kept, never the value. A value you can make yourself, such as a random token, is never asked of the captain: keep it with `bring` from a generator, such as `openssl rand -hex 32` read as value. Keep the name short ("Bitbucket API token"). A place is only a short label such as staging that tells two secrets of one name apart. --place is only a short label that tells two secrets of one name apart, such as staging or production, never where to get it. When the captain must make or find the secret themselves, give `--how`: the clearest layout of how to get it, which its help describes. --how is how the captain gets it when they must make or find it themselves: an HTML fragment you design, drawn on the card under "How to get it", such as an <ol> of steps, a <ul class="inf-grid"> of exact scope names in <code>, a <table>, or <details> for what most need not read. Make it the clearest layout for this case. It may use only text, headings, paragraphs, lists, tables, details, code, kbd, mark and links (classes inf-mono, inf-muted, inf-row, inf-grid, inf-panel): no script, style, form field or picture. Each link is a full https:// address with that address as its text. --replace names one already kept that stopped working. --secrets asks for several on one card, as [{"name":"...","place":"...","replace":"..."}], with one --how for all of them. Answers at once; whether it was kept, and each reference, reach your inbox once. Cancel a waiting ask with cancel <ask>.',
+    flags: {
+      "--name": "value",
+      "--place": "value",
+      "--replace": "value",
+      "--secrets": "value",
+      "--how": "value",
+      "--reason": "value",
+      "--id": "value",
+    },
+    run: async (args, connection) => {
+      if (args.positional.length) invalid();
+      const one = (flag: string) =>
+        args.flags[flag] === undefined ? undefined : String(args.flags[flag]);
+      let secrets: unknown;
+      if (one("--secrets") !== undefined) {
+        if (one("--name") ?? one("--place") ?? one("--replace")) invalid();
+        try {
+          secrets = JSON.parse(String(one("--secrets")));
+        } catch {
+          invalid();
+        }
+      } else if (one("--replace") !== undefined) {
+        if (one("--name") ?? one("--place")) invalid();
+        secrets = [{ replace: one("--replace") }];
+      } else {
+        const place = one("--place");
+        secrets = [{ name: one("--name"), ...(place !== undefined ? { place } : {}) }];
+      }
+      const how = one("--how");
+      const input = {
+        id: one("--id"),
+        reason: one("--reason"),
+        secrets,
+        ...(how !== undefined ? { how } : {}),
+      } as SecretAskInput;
+      // A refused how-to says why, so the asker can fix it; nothing is asked.
+      const problem = how !== undefined ? secretAskHowProblem(input) : undefined;
+      if (problem) throw new AxiError(`Nothing was asked. ${problem}`, "VALIDATION_ERROR");
+      if (!validSecretAsk(input)) invalid();
+      return call(connection, "ask", "secrets.ask", input);
+    },
+  },
+  give: {
+    usage:
+      'give <reference> --to \'{"connection":"<name>","variable":"<NAME>"}\' --reason \'<why>\' --id <give>',
+    description:
+      'Hand a kept secret to a connection that runs a program on the computer that keeps Secrets, such as an MCP server, so it has the secret at every start; never ask the captain to paste a key into a connection. <reference> is the kept secret, as list names it. --to names the connection as integrations lists it, and the variable its program reads the key from. To add the connection with the same press, since a program that needs its key cannot start without it, give its new name and "runs":"<program> <args...>", with no key in it. Every check runs first, and a refusal says what passes. Infinitary\'s own card then asks the captain once; on Allow it starts the program with the secret and keeps it only if the program answers, and a failure changes nothing. Answers at once; how it ended reaches your inbox once, never the value. status <give> reads it; cancel <give> withdraws it.',
+    flags: { "--to": "value", "--reason": "value", "--id": "value" },
+    run: async (args, connection) => {
+      if (args.positional.length !== 1) invalid();
+      let to: unknown;
+      try {
+        to = mapping(String(args.flags["--to"]));
+      } catch {
+        invalid();
+      }
+      const input = {
+        id: args.flags["--id"],
+        reason: args.flags["--reason"],
+        secret: args.positional[0],
+        to,
+      } as SecretGiveRequest;
+      if (!validSecretGive(input)) invalid();
+      return call(connection, "give", "secrets.give", input);
+    },
+  },
+  bring: {
+    usage: "bring --from '<JSON>' --reason '<why>' --id <bring>",
+    description:
+      'Bring secrets the captain keeps in another tool into Secrets, never seeing a value: Infinitary shows its own card, and on the captain\'s press runs the tool\'s command or reads the file itself and keeps the output. A value you can make yourself, such as a random token, comes this way too: run a generator, such as `openssl rand -hex 32` read as value, and never ask the captain to make one. --from is {"tool":"<the tool\'s name>","source":{"run":["<program>","<args>..."],"folder":"<absolute folder>"} or {"file":"<absolute path>"},"reads":"value"|"lines"|"env0"|"json","secrets":[{"name":"<name in the source>","as":"<name to keep>","place":"<place>","replace":"<reference>"}],"trim":"newline","uses":{"<variable>":"<kept reference>"}}. value: the whole output is one secret (one entry in secrets). lines: NAME=value lines as in a .env file; leave out secrets to list every name after a first read. env0: NAME=value entries ended by a zero byte, as /usr/bin/env -0 prints. json: exact named text fields of a top-level JSON object. uses: optional, for a trusted run with explicit names and no file arguments; your captain confirms delivery to the program for this run only. A key a website shows, which your page answers hide as [key hidden]: --from is {"source":{"page":"<the ref on its line, such as g3:e7>"},"secrets":[{"name":"<name to keep>","place":"<place>","replace":"<reference>"}]} and nothing else; the card names the site and the words beside the key, and the press reads that place again and keeps it only while the page still shows the same key, so leave the page as it is until you hear. Never run a command that prints a value yourself. Answers at once; each name, reference and outcome reach your inbox once. status <bring> reads it; cancel <bring> withdraws it.',
+    flags: SECRET_BRING_FLAGS,
+    run: async (args, connection) => {
+      if (args.positional.length) invalid();
+      let from: unknown;
+      try {
+        from = JSON.parse(String(args.flags["--from"]));
+      } catch {
+        invalid();
+      }
+      const input = {
+        id: args.flags["--id"],
+        reason: args.flags["--reason"],
+        from,
+      } as SecretBringRequest;
+      if (!validSecretBring(input)) invalid();
+      return call(connection, "bring", "secrets.bring", input);
+    },
+  },
+};
+for (const name of ["status", "cancel"] as const) {
+  COMMANDS[name] = {
+    usage: `${name} <request>`,
+    description:
+      name === "status"
+        ? "Read a use's state and exit status without launching again, or an ask's, bring's or give's state, by the id it was made with."
+        : "Withdraw unused permission, or a waiting ask, bring or give by its id; an operation already sent may still finish.",
+    run: async (args, connection) => {
+      if (args.positional.length !== 1 || !args.positional[0]) invalid();
+      return call(connection, name, `secrets.${name}`, { request: args.positional[0] });
+    },
+  };
+}
+
+export function secretsAxi(
+  version: string,
+  connect: () => Promise<SecretsConnection>,
+): TaskAxiCli<SecretsConnection> {
+  return {
+    name: SECRETS_COMMAND,
+    version,
+    connect,
+    description:
+      "Request approved program operations using secret references, ask the captain to keep a secret, bring secrets from another tool, or give a kept secret to a connection. Task names are context, not secret authority. No value-returning command.",
+    commands: COMMANDS,
+    // i18n-exempt: served to the crew in English
+    bare: "the secrets the captain added, as the list command does",
+    home: (connection) => call(connection, "list", "secrets.list", {}),
+  };
+}

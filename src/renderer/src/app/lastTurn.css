@@ -1,0 +1,446 @@
+/*
+ * The last turn above the input (docs/composer.md "The last turn"), drawn as
+ * the Chat layout the captain approved on INF-1770's plan: the last two
+ * rounds, each the captain's words in a soft grey bubble on the right and,
+ * under them, the Firstmate's reply as plain type beside its mark on the
+ * left. The older round sits above at half strength. Type is --text-sm on
+ * 18 px lines: the captain's row is 22 px with its bubble, the reply's
+ * 20 px, 2 px apart, so a round is 44 px; rounds are 10 px apart and the
+ * newest 10 px above the input's top edge, in the slot hung from that edge,
+ * so it never moves the input. Each line is one line, cut after its last
+ * whole word with an ellipsis (LastTurn's useWholeWords narrows .words to
+ * it). The captain's words are plain text: no underline or focus ring. A
+ * press anywhere on a round opens the conversation there, so the round
+ * takes the pointer, and resting on the strip or focusing its button lays
+ * one --bg-3 fill behind the whole strip (INF-6623's plan, the captain's
+ * words: "highlight the whole area"); a press between rounds opens the
+ * round nearest it. Once the older round has dissolved, the newest round
+ * alone takes the pointer and lights. A reply line, and a card round's name, is a
+ * button (docs/composer.md "The conversation"): a Tab stop and the focus
+ * ring, and no other chrome, so it still reads as a line of type.
+ *
+ * A round enters with a 6 px rise over --dur-med; on a new message the
+ * rounds that stay glide up over --dur-med (LastTurn's glide), the newest
+ * eases to the older round's strength, and the round pushed out leaves over
+ * --dur-fast. The working words leave over --dur-fast and the reply rises
+ * in over --dur-med. After its reading time the older round dissolves in
+ * place over --dur-slow, with no movement, and the slot stays. Under
+ * reduced motion the durations are zero, so every move is a cut, and the
+ * working mark turns ember and stands still.
+ */
+
+[data-last-turn] {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  /* LastTurn sets the height: each round's own (44 px, a card row 22) and the 10 px between. */
+  margin: 0 14px 10px;
+  color: var(--fg-1);
+  font-size: var(--text-sm);
+  line-height: 18px;
+  pointer-events: none;
+}
+/* While the lines are up, the slot takes the pointer so resting on them pauses the fade. */
+[data-last-turn][data-last-turn-fade="shown"],
+[data-last-turn][data-last-turn-fade="fading"] {
+  pointer-events: auto;
+}
+/* Once the older round has dissolved, the slot lets the pointer through its
+   empty room, and the newest round alone takes it across its whole width,
+   so its fill stays on and any press on it opens the conversation (the
+   captain's choice on INF-6624's review: "Light the whole newest row and
+   open on any click there"). */
+[data-last-turn][data-last-turn-fade="hidden"] [data-last-turn-pair] {
+  pointer-events: auto;
+}
+/* The round a new message pushes out leaves from where it stood. */
+[data-last-turn] > [data-outgoing] {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+[data-last-turn-pair] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+@starting-style {
+  :not([data-kept]) > [data-last-turn-pair] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* The whole strip lights as one area while it is read, so a press reads as
+   the strip's, not one line's (the captain's "highlight the whole area"):
+   one fill 6 px past the strip on every side, inside its 14 px side margin
+   and 10 px above the input, moving nothing. Once the older round has
+   dissolved, its reserved room stays empty, so the fill covers the newest
+   round alone. */
+[data-last-turn]::before,
+[data-last-turn][data-last-turn-fade="hidden"] [data-last-turn-pair]::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: var(--radius-m);
+  background: var(--bg-3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+[data-last-turn]:not([data-last-turn-fade="hidden"]):is(:hover, :has(button:focus))::before,
+[data-last-turn][data-last-turn-fade="hidden"]
+  [data-last-turn-pair]:is(:hover, :has(button:focus))::before {
+  opacity: 1;
+}
+/* Each round takes presses 5 px into the gap beside it and 6 px past its
+   sides, so a press anywhere inside the lit strip opens a round: the one
+   nearest it. The two reaches meet in the 10 px between rounds. */
+[data-last-turn-pair]::after {
+  content: "";
+  position: absolute;
+  inset: -5px -6px;
+  z-index: -1;
+}
+/* The older round, at the strength the captain chose. */
+[data-last-turn-pair][data-older] {
+  opacity: 0.5;
+}
+[data-last-turn-pair][data-leaving] {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition-duration: var(--dur-fast);
+}
+/* The older round dissolves in place after its reading time. No movement,
+   and reduced motion cuts --dur-slow to zero, so the dissolve is a cut. */
+[data-last-turn-pair][data-fading] {
+  opacity: 0;
+  transform: none;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+/* A turn of an ended call that only a card answer is on the record of: its
+   words dissolve, and the answer's row stays. */
+[data-last-turn-pair][data-dissolving] > :not([data-last-turn-press]) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+[data-last-turn] .row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+[data-last-turn] .row.you {
+  justify-content: flex-end;
+  height: 22px;
+}
+/* A message the captain's own command sent names it beside his bubble, quiet. */
+[data-last-turn] .row.you .through {
+  flex: none;
+  margin-inline-end: 8px;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+  white-space: nowrap;
+}
+/* While the Firstmate works after a card round, the round's row starts with
+   the spinning mark, at the line's start like a reply's, with no words, so
+   the row stays 22 px. A full row takes the whole auto margin, so the padding
+   alone keeps the mark a reply's 8 px from the card's name. */
+[data-last-turn] .row.you .card-working {
+  display: inline-flex;
+  flex: none;
+  margin-inline-end: auto;
+  padding-inline-end: 8px;
+}
+/* A card round (INF-6337's plan): the card's name before the captain's
+   words on the one 22 px row. On a card round it is the round's button and
+   opens the conversation there (INF-6623's plan); it lights with its round,
+   never on its own. */
+[data-last-turn] .card-name {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 45%;
+  height: 18px;
+  margin: 0;
+  margin-inline-end: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--fg-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 18px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+[data-last-turn-pair]:hover .card-name,
+[data-last-turn-pair]:has(button:focus) .card-name {
+  color: var(--fg-1);
+}
+[data-last-turn] .card-name .glyph {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+[data-last-turn] .row.mate {
+  gap: 8px;
+  height: 20px;
+}
+
+[data-last-turn-bubble] {
+  /* It takes the pointer so a cut line shows its whole text on rest; the
+     captain's line is plain text, and the reply line a button (below). */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 18px;
+  color: var(--fg-1);
+  font-size: var(--text-sm);
+  line-height: 18px;
+  cursor: inherit;
+  pointer-events: auto;
+}
+/* The captain's words in a soft grey bubble, its tail corner toward the input's end. */
+[data-last-turn-bubble="you"] {
+  box-sizing: border-box;
+  max-width: 75%;
+  height: 22px;
+  padding: 2px 10px;
+  border-radius: 11px 11px 4px 11px;
+  background: color-mix(in srgb, var(--fg-1) 8%, transparent);
+}
+/* Said on a call: the voice mark stands in the bubble before the words. */
+[data-last-turn-bubble="you"]:has(.spoken-mark) {
+  gap: 5px;
+}
+/* A card answer the voice gave in a turn, on its own row under the words
+   that asked for it, in the same bubble as a card round's. */
+[data-last-turn-bubble="press"] {
+  box-sizing: border-box;
+  max-width: 75%;
+  height: 22px;
+  padding: 2px 10px;
+  border-radius: 11px 11px 4px 11px;
+  background: color-mix(in srgb, var(--fg-1) 8%, transparent);
+}
+/* INF-1968's C: newest ordinary words stay quiet until that round is read.
+   Only colors change, immediately; the resting mark stays cyan. */
+[data-last-turn-pair]:not([data-older]) {
+  --last-turn-words: color-mix(in srgb, var(--fg-2) 75%, var(--fg-3));
+  --last-turn-bubble: color-mix(in srgb, var(--fg-1) 4%, transparent);
+}
+[data-last-turn-pair]:not([data-older]):hover,
+[data-last-turn-pair]:not([data-older]):has(button:focus) {
+  --last-turn-words: var(--fg-1);
+  --last-turn-bubble: color-mix(in srgb, var(--fg-1) 8%, transparent);
+}
+[data-last-turn-pair]:not([data-older]) [data-last-turn-bubble="you"],
+[data-last-turn-pair]:not([data-older]) [data-last-turn-bubble="press"],
+[data-last-turn-pair]:not([data-older]) [data-last-turn-bubble][data-state="reply"],
+[data-last-turn-pair]:not([data-older]) [data-last-turn-bubble][data-state="writing"] {
+  color: var(--last-turn-words);
+}
+[data-last-turn-pair]:not([data-older])
+  :is([data-last-turn-bubble="you"], [data-last-turn-bubble="press"]) {
+  background: var(--last-turn-bubble);
+}
+
+/* The voice says an older turn's answer now: its round reads whole meanwhile. */
+[data-last-turn-pair][data-older][data-speaking] {
+  opacity: 1;
+}
+/* Reading the older round lifts only its own half-strength treatment. */
+[data-last-turn-pair][data-older]:hover,
+[data-last-turn-pair][data-older]:has(button:focus) {
+  opacity: 1;
+}
+
+button[data-last-turn-bubble] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* The first mate's mark: the app's hexagon in --accent. While the Firstmate
+   works it turns ember (--hot, the app's working color) over --dur-fast and
+   spins (LastTurn's MateMark); it fades back to cyan over --dur-med. */
+[data-last-turn] .mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  transition: color var(--dur-med) linear;
+}
+[data-last-turn] .mark[data-working] {
+  color: var(--hot);
+  transition-duration: var(--dur-fast);
+}
+[data-last-turn] .mark .o {
+  stroke: currentColor;
+}
+[data-last-turn] .mark .i {
+  stroke: currentColor;
+  opacity: 0.45;
+}
+[data-last-turn] .mark .d {
+  fill: currentColor;
+}
+/* The reply line beside the mark. */
+[data-last-turn] .line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 80%;
+}
+
+[data-last-turn] .said {
+  display: inline-flex;
+  min-width: 0;
+}
+[data-last-turn] .words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A call's words (docs/live-voice/the-words.md): quiet while they may
+   still change or no request took them. While more arrive the line keeps
+   its end in sight and fades over 24 px at a start that is cut; once they
+   settle, the settled line and the arriving one cross over --dur-med. */
+[data-last-turn] .turn-words {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+[data-last-turn] .turn-words [data-dim] {
+  color: var(--fg-3);
+}
+[data-last-turn] .turn-words .arriving {
+  display: flex;
+  justify-content: flex-end;
+  text-overflow: clip;
+}
+[data-last-turn] .turn-words .run {
+  flex: none;
+}
+[data-last-turn] .turn-words .arriving[data-cut-start] {
+  mask-image: linear-gradient(to right, transparent 0, #000 24px);
+}
+[data-last-turn] .turn-words .arriving[data-cut-start]:dir(rtl) {
+  mask-image: linear-gradient(to left, transparent 0, #000 24px);
+}
+[data-last-turn] .turn-words .leaving {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  animation: turn-words-cross var(--dur-med) var(--ease-out) reverse both;
+}
+[data-last-turn] .turn-words [data-settling] {
+  animation: turn-words-cross var(--dur-med) var(--ease-out);
+}
+@keyframes turn-words-cross {
+  from {
+    opacity: 0;
+  }
+}
+[data-last-turn-bubble="firstmate"] .said {
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+@starting-style {
+  [data-last-turn-bubble="firstmate"] .said {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+/* The first words show on the frame they arrive in: no rise holds them back. */
+[data-last-turn-bubble="firstmate"][data-state="writing"] .said {
+  transition: none;
+}
+[data-last-turn-bubble="firstmate"] .said[data-leaving] {
+  opacity: 0;
+  transition-duration: var(--dur-fast);
+}
+[data-last-turn-bubble][data-state="working"] .words {
+  color: var(--fg-3);
+}
+[data-last-turn-bubble][data-state="problem"] .words {
+  color: var(--danger);
+}
+
+/* The reply's polite status: read, never seen. */
+[data-last-turn] .status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The revert control beside the newest message while it may be taken back
+   (docs/composer.md "The last turn"): a 20 px icon button 6 px before the
+   bubble, its glyph in --fg-2. It shows while the round is rested on or
+   holds focus, and takes its Tab stop at every moment, so the keyboard
+   reaches it as the pointer does. */
+[data-last-turn] .revert {
+  flex: none;
+  margin-inline-end: 6px;
+  /* The browser's own button padding would squeeze the glyph to 6 px. */
+  padding: 0;
+  color: var(--fg-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+[data-last-turn-pair]:hover .revert,
+[data-last-turn-pair]:has(button:focus) .revert {
+  opacity: 1;
+  pointer-events: auto;
+}
+[data-last-turn] .revert:is(:hover, :focus-visible) {
+  color: var(--fg-1);
+}
+/* A message the captain took back: its words struck in --fg-3 in a 4%
+   bubble, after a quiet "Reverted" mark. */
+[data-last-turn] .row.you .reverted {
+  flex: none;
+  margin-inline-end: 8px;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+  white-space: nowrap;
+}
+[data-last-turn-pair][data-taken-back] [data-last-turn-bubble="you"] {
+  background: color-mix(in srgb, var(--fg-1) 4%, transparent);
+  color: var(--fg-3);
+}
+[data-last-turn-pair][data-taken-back] [data-last-turn-bubble="you"] .words {
+  text-decoration: line-through;
+}

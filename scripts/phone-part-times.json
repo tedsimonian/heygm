@@ -1,0 +1,224 @@
+{
+  "join-read": {
+    "ipad": 277561,
+    "iphone": 250276
+  },
+  "talk-tasks": {
+    "ipad": 238491,
+    "iphone": 232892
+  },
+  "address": {
+    "ipad": 47471,
+    "iphone": 46100
+  },
+  "keyboard-pinned": {
+    "ipad": 92704,
+    "iphone": 90889
+  },
+  "keyboard-scrolling": {
+    "ipad": 72020,
+    "iphone": 71276
+  },
+  "settings-pages": {
+    "ipad": 120283,
+    "iphone": 112319
+  },
+  "panels": {
+    "ipad": 172611,
+    "iphone": 168230
+  },
+  "panels-files": {
+    "ipad": 68857,
+    "iphone": 218664
+  },
+  "talk-compose": {
+    "ipad": 469328,
+    "iphone": 307480
+  },
+  "rest": {
+    "ipad": 448129,
+    "iphone": 480611
+  },
+  "fold": {
+    "duo": 152731,
+    "iphone": 32755
+  },
+  "join-activity": {
+    "iphone": 116903
+  },
+  "join-away": {
+    "iphone": 219123
+  },
+  "talk-drafts": {
+    "iphone": 185563
+  },
+  "relaunch-first": {
+    "iphone": 57734
+  },
+  "relaunch-second": {
+    "iphone": 54295
+  },
+  "cards-merge": {
+    "iphone": 181119
+  },
+  "cards-form": {
+    "iphone": 219196
+  },
+  "cards-media": {
+    "iphone": 216661
+  },
+  "pick": {
+    "iphone": 48390
+  },
+  "cards-revise": {
+    "iphone": 39889
+  },
+  "cards-top-bar": {
+    "iphone": 285000
+  },
+  "cards-revised-scroll": {
+    "iphone": 200000
+  },
+  "scene-drift": {
+    "iphone": 60000
+  },
+  "cards-reader": {
+    "iphone": 60000
+  },
+  "cards-edges": {
+    "iphone": 60000
+  },
+  "cards-place": {
+    "iphone": 54087
+  },
+  "cards-notes": {
+    "iphone": 99900
+  },
+  "cards-drafts": {
+    "iphone": 84495
+  },
+  "cards-run": {
+    "iphone": 80941
+  },
+  "cards-copy": {
+    "iphone": 60000
+  },
+  "sent-rows": {
+    "iphone": 240000
+  },
+  "cards-carried": {
+    "iphone": 150000
+  },
+  "cards-diagram": {
+    "iphone": 63890
+  },
+  "cards-reads": {
+    "iphone": 120000
+  },
+  "keyboard-ways-out": {
+    "iphone": 73775
+  },
+  "body-field": {
+    "iphone": 143586
+  },
+  "card-questions": {
+    "iphone": 47348
+  },
+  "google": {
+    "iphone": 58014
+  },
+  "languages": {
+    "iphone": 154766
+  },
+  "panels-cards": {
+    "iphone": 50270
+  },
+  "weak-link": {
+    "iphone": 401958
+  },
+  "cards-secret": {
+    "iphone": 44255
+  },
+  "take-over": {
+    "iphone": 135745
+  },
+  "move-reach": {
+    "ipad": 96543
+  },
+  "push": {
+    "iphone": 84202
+  },
+  "homes": {
+    "iphone": 210000
+  },
+  "project-filter": {
+    "iphone": 106324,
+    "ipad": 118927
+  },
+  "project-filter-cards": {
+    "iphone": 120000
+  },
+  "cards-secret-bring": {
+    "iphone": 112425,
+    "ipad": 70191
+  },
+  "cards-share": {
+    "iphone": 124990,
+    "ipad": 126385
+  },
+  "tasks-rest": {
+    "ipad": 60000,
+    "iphone": 60000
+  },
+  "cards-new": {
+    "iphone": 153802,
+    "duo": 155117
+  },
+  "sample": {
+    "ipad": 45338,
+    "iphone": 97841
+  },
+  "cards-files": {
+    "iphone": 128358,
+    "ipad": 139168
+  },
+  "task-files": {
+    "iphone": 144454,
+    "ipad": 131841
+  },
+  "task-updates-bottom": {
+    "iphone": 108150
+  },
+  "task-updates-middle": {
+    "iphone": 74495
+  },
+  "task-updates-finish": {
+    "iphone": 58377
+  },
+  "task-updates-start": {
+    "iphone": 57421
+  },
+  "task-updates-finish-middle": {
+    "iphone": 69442
+  },
+  "task-updates-open-done": {
+    "iphone": 50385
+  },
+  "task-updates-short": {
+    "iphone": 26412
+  },
+  "task-updates-finish-short": {
+    "iphone": 37679
+  },
+  "tailscale": {
+    "iphone": 152970
+  },
+  "cards-swipe": {
+    "ipad": 334316,
+    "iphone": 305681
+  },
+  "call": {
+    "ipad": 123102,
+    "iphone": 122935
+  }
+}
