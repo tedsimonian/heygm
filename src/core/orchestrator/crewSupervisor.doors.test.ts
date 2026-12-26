@@ -114,7 +114,7 @@ describe("the first mate's settle_task reaches the close each mode names", () =>
         closing_sentence: "The meter is fixed.",
       }),
     ).toContain(
-      'Closed SCR-1 "Fix the meter" as finished. Result named by the first mate: The meter test passes.',
+      'Closed SCR-1 "Fix the meter" as finished. Result named by the GM: The meter test passes.',
     );
     expect(tasks.get("meter-fix")).toMatchObject({ status: "done", closedReason: "finished" });
   });

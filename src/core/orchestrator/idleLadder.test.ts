@@ -361,7 +361,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>",
         );
         expect(body).toContain(
-          "<p>It is still waiting: No alpha is being cut</p><p>Your first mate recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
+          "<p>It is still waiting: No alpha is being cut</p><p>Your GM recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
         );
         expect(body).not.toContain("Let the crewmate finish step one.");
         expect(backstop(h)?.actions.map((action) => action.label)).toEqual([
@@ -740,7 +740,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ["Discard", false],
     ]);
     expect(card?.body).toContain(
-      "<p>It stopped with nothing running and no question for you. Your first mate was told twice, and nothing has moved since.</p>",
+      "<p>It stopped with nothing running and no question for you. Your GM was told twice, and nothing has moved since.</p>",
     );
     expect(card?.body).toContain("there is no Nudge");
 

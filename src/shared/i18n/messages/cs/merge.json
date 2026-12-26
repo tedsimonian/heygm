@@ -74,12 +74,12 @@
   "mergeRuleWorkflows": "povinné workflow",
   "mergeSentForReview": "Změna {change} odeslána k posouzení. Služba {place} o posouzení požádala: {who}.",
   "mergeSentForReviewUnnamed": "Změna {change} odeslána k posouzení ve službě {place}.",
-  "mergeSetByFirstMate": "Nastavil váš první důstojník pro tento úkol.",
+  "mergeSetByFirstMate": "Nastavil váš GM pro tento úkol.",
   "mergeSetInProject": "Určeno nastavením tohoto projektu.",
   "mergeStartHoldChanged": "Vaše zásada {id} se po spuštění tohoto úkolu změnila nebo byla vyřazena, takže se vás toto sloučení zeptá.",
   "mergeStartHoldRisk": "Hodnocení rizik této změny nesplňuje pravidlo pro rizika ve vaší zásadě {id}, takže se vás toto sloučení zeptá.",
   "mergeStartHoldUnread": "Model pro rozhodování nemá z vaší zásady {id} jasné hodnocení rizik, takže se vás toto sloučení zeptá.",
-  "mergeStartSet": "Nastavil váš první důstojník na začátku podle vaší zásady {id}.",
-  "mergeStartSetItem": "Nastavil váš první důstojník na začátku podle bodu {item} vaší zásady {id}.",
+  "mergeStartSet": "Nastavil váš GM na začátku podle vaší zásady {id}.",
+  "mergeStartSetItem": "Nastavil váš GM na začátku podle bodu {item} vaší zásady {id}.",
   "mergeWaitsForReview": "Toto sloučení čeká na vaše odpovědi k posouzení:"
 }

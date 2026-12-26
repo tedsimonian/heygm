@@ -30,7 +30,7 @@
   "refuseNoUpdateIsAvailable": "利用可能なアップデートはありません",
   "refuseNoUpdateIsSavingWorkNow": "作業を保存中のアップデートはありません",
   "refuseNothingIsBeingFound": "このカードでは何も検索していません",
-  "refuseOnlyOneFirstMate": "ここにある一等航海士は1人だけです",
+  "refuseOnlyOneFirstMate": "ここにあるGMは1人だけです",
   "refuseRunbooksFolderOn": "ランブックのフォルダは {computer} にあります",
   "refuseSecretsIsNotInThisBuild": "このビルドにはシークレットがありません",
   "refuseSecretsTab": "シークレット",

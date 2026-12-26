@@ -528,7 +528,7 @@ it("sends the move-back card's Stay button only to views that read it", async ()
       providerId: "openai-codex",
       providerName: "Codex",
       currentProviderName: "Claude",
-      body: "Codex can serve your first mate again. Your first mate stays on Claude until you choose.",
+      body: "Codex can serve your GM again. Your GM stays on Claude until you choose.",
     }),
     createdAt: 1000,
   });

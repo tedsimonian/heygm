@@ -20,7 +20,7 @@ import { pressKey } from "./windowKeys";
  * 7; docs/devices.md, "Keeping a copy on another computer"). The home is the
  * built app on a scratch data folder; Mac mini and Mac Studio are two work
  * modes in this process, each joined to it as another Mac. The captain
- * turns on Can run your first mate in each row in Settings, Devices, by keys. Both
+ * turns on Can run your GM in each row in Settings, Devices, by keys. Both
  * take a full copy and follow each change; Mac Studio stops while the first
  * mate keeps saving, starts again and catches up. After a quiet moment the
  * home's record and both copies compare equal, neither computer can act on
@@ -116,7 +116,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
   const rowOf = (there: Computer) => selectDevice(pro.page, there.deviceId);
   const lineOf = async (there: Computer) => (await rowOf(there)).locator("[data-standby]");
 
-  await test.step("Can run your first mate turned on in each row, by keys: both take a full copy and read in sync", async () => {
+  await test.step("Can run your GM turned on in each row, by keys: both take a full copy and read in sync", async () => {
     await openDevices(pro.page);
     for (const there of [mini, studio]) {
       await rowOf(there);

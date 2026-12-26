@@ -72,7 +72,6 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | call (one request an integration action sends) | volání | Neuter; "{place} volání zastavil". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Může spouštět vašeho prvního důstojníka; Spouští vašeho prvního důstojníka | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Zrušit přesun | The record's button while the move waits. |
-| captain | kapitán | Vocative "kapitáne"; masculine default, see the register. |
 | card | karta | |
 | certificate | certifikát | "certifikát CA" for an organization certificate. |
 | Chat (card button) | Chat | Masculine; pages name it as the button shows. |
@@ -139,8 +138,6 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | file (to the backlog) | zařadit do backlogu | "Proč byl zařazen". |
 | file picker (the computer's own) | výběr souboru | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | otisk |  |
-| first mate | první důstojník | The merchant-navy rank for a ship's second-in-command; lowercase mid-sentence ("váš první důstojník"), "První důstojník" at a sentence start or as a short label. |
-| first mate (thread author tag) | Důstojník | The very short author label in a card's thread. |
 | first-mate guide (a runbook's guidance for the first mate) | návod pro prvního důstojníka | Masculine, plural "návody pro prvního důstojníka". |
 | fold (where an iPhone Duo folds) | ohyb | |
 | folder picker (the computer's own) | výběr složky | What Work in a folder on my computer opens: "výběr složky vašeho počítače". |
@@ -149,6 +146,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | frame (a frame inside a web page) | rámec | Masculine, plural "rámce"; in the administrator guide's section on the crew's browser. |
 | Full access (a Crew actions mode) | Plný přístup | |
 | gate (what work passes before it merges) | brána | Kept apart from "kontroly" and "posouzení". |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | Zásady skupiny | Windows' own Czech name; kept apart from a direction, "zásada", by „skupiny“. |
 | guest (an anonymous viewer of a shared card) | host | "Host 3"; kept apart from "hostitel", the project's host. |
 | guidance (words held for a crewmate) | usměrnění | Neuter; kept apart from "pokyny", a person's instructions. |

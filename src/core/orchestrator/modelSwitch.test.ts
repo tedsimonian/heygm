@@ -187,7 +187,7 @@ describe("a switch to another model asked mid-turn", () => {
     });
     expect(kept.ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toBeUndefined();
-    expect(lines(h).at(-1)).toBe("your first mate kept Grok 5; the switch to GPT-6.1 Sol ended");
+    expect(lines(h).at(-1)).toBe("your GM kept Grok 5; the switch to GPT-6.1 Sol ended");
   });
 
   // The task's goal: "Let a move take a level as well as a model ... a later
@@ -480,8 +480,8 @@ describe("a change of effort asked mid-turn", () => {
     });
     expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
     expect(effortLines(h)).toEqual([
-      "your first mate asked for Low reasoning when its turn ends",
-      "your first mate changed its reasoning from Extra high to Low",
+      "your GM asked for Low reasoning when its turn ends",
+      "your GM changed its reasoning from Extra high to Low",
     ]);
     const notes = h.tasks
       .timeline(h.taskId)
@@ -515,8 +515,8 @@ describe("a change of effort asked mid-turn", () => {
     await tick();
     expect(h.open).toHaveBeenCalledTimes(1);
     expect(effortLines(h)).toEqual([
-      "your first mate asked for Low reasoning when its turn ends",
-      "your first mate asked for Medium reasoning when its turn ends",
+      "your GM asked for Low reasoning when its turn ends",
+      "your GM asked for Medium reasoning when its turn ends",
       "you kept Extra high reasoning; the change to Medium ended",
     ]);
   });
@@ -561,7 +561,7 @@ describe("a change of effort asked mid-turn", () => {
     await tick();
     expect(h.open).toHaveBeenCalledTimes(1);
     expect(effortLines(h).at(-1)).toBe(
-      "your first mate kept Extra high reasoning; the change to Low ended",
+      "your GM kept Extra high reasoning; the change to Low ended",
     );
   });
 
@@ -613,7 +613,7 @@ describe("a change of effort asked mid-turn", () => {
     await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(3));
     await vi.waitFor(() => expect(h.supervisor.moves.efforts.isRunning(h.taskId)).toBe(false));
     expect(servedNow(h)).toBe("high");
-    expect(effortLines(h).at(-1)).toBe("your first mate changed its reasoning from Low to High");
+    expect(effortLines(h).at(-1)).toBe("your GM changed its reasoning from Low to High");
   });
 
   // The approved plan: "an ask for the level it already runs at, after the model's cap, changes nothing".
@@ -659,7 +659,7 @@ describe("a change of effort asked mid-turn", () => {
     expect(servedNow(h)).toBe("low");
     expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
     expect(effortLines(h).at(-1)).toBe(
-      "your first mate changed its reasoning from Extra high to Low",
+      "your GM changed its reasoning from Extra high to Low",
     );
     await after.disposeAll();
   });

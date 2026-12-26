@@ -26,9 +26,9 @@
   "projectsMoveApply": "Appliquer le déplacement",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Votre second demande à déplacer ce dépôt. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
-    "many": "Votre second demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
-    "other": "Votre second demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement »."
+    "one": "Votre GM demande à déplacer ce dépôt. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
+    "many": "Votre GM demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
+    "other": "Votre GM demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement »."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -106,7 +106,7 @@
   "projectsPickerSelectShown": "Choisir tous ceux affichés",
   "projectsPickerSelected": "Projets choisis",
   "projectsSetupBatchAdd": "Ajouter les projets",
-  "projectsSetupBatchLead": "Votre second demande à ajouter ces projets. Décochez ceux que vous voulez ignorer ou ouvrez une ligne pour modifier ses réglages. Rien ne change tant que vous n’avez pas cliqué sur « Ajouter les projets ».",
+  "projectsSetupBatchLead": "Votre GM demande à ajouter ces projets. Décochez ceux que vous voulez ignorer ou ouvrez une ligne pour modifier ses réglages. Rien ne change tant que vous n’avez pas cliqué sur « Ajouter les projets ».",
   "projectsSetupBatchListLegend": "Projets à ajouter",
   "projectsSetupBatchSuggested": "Suggéré",
   "projectsSetupBatchTitle": {
@@ -115,7 +115,7 @@
     "many": "Ajouter {count} projets ?",
     "other": "Ajouter {count} projets ?"
   },
-  "projectsSetupBatchWork": "Une fois ajoutés, votre second lance ce travail : {work}",
+  "projectsSetupBatchWork": "Une fois ajoutés, votre GM lance ce travail : {work}",
   "projectsSetupDeliveryDirectPr": "Demandes de tirage",
   "projectsSetupDeliveryLocalOnly": "Fusion locale",
   "projectsSetupDeliveryQueuePr": "Demandes de tirage groupées",

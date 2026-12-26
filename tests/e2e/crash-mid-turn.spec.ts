@@ -56,7 +56,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
           requestToolNames(body).includes("report") &&
           providerMessages(body).at(-1)?.role === "user",
       );
-  /** The first mate's model calls that carry the held lane's wake. */
+  /** The GM's model calls that carry the held lane's wake. */
   const toldFirstmate = () =>
     mockProvider
       .requestBodies()

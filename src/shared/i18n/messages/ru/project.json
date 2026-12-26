@@ -59,7 +59,7 @@
   "projectFilesRuleDelete": "Эта автоматизация задана файлами {json} и {md} в репозитории проекта. Чтобы удалить её, уберите эти файлы из его основной ветки.",
   "projectFilesRuleRefused": "Эта автоматизация задана файлами {json} и {md} в репозитории проекта. Чтобы изменить её, измените эти файлы в его основной ветке.",
   "projectFilesRunbookPartCrew": "разделы для экипажа",
-  "projectFilesRunbookPartGuide": "указания для старпома",
+  "projectFilesRunbookPartGuide": "указания для GM",
   "projectFilesRunbookPartManifest": "манифест",
   "projectFilesRunbookPartOther": "другие файлы",
   "projectFilesRunbookPartSkills": "навыки",

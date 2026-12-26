@@ -162,10 +162,10 @@ export function placesAs(fact: Said, name: string): Said {
   return moved ? { ...fact, a: fills } : fact;
 }
 
-/** The computer where your first mate lives, named from another one that does not know its name. */
+/** The computer where your GM lives, named from another one that does not know its name. */
 export const HOME = {
-  the: "the computer where your first mate lives",
-  The: "The computer where your first mate lives",
+  the: "the computer where your GM lives",
+  The: "The computer where your GM lives",
 } as const;
 
 /** Every other computer, by its noun. */

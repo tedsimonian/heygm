@@ -29,14 +29,14 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   await selectDevice("mini");
 
   // Section: out of reach after the stop, the start waits and the panel
-  // offers Start my first mate here again; from the keyboard it asks first,
+  // offers Start my GM here again; from the keyboard it asks first,
   // with Keep waiting focused, so Enter keeps waiting.
   const atStart = copying({ state: "done", fill: 1, bytes: undefined }).map((step) =>
     step.id === "start"
       ? { ...step, state: "waiting" as const, startedAt: STARTED + 45 * 60_000 }
       : { ...step, state: "done" as const, fill: 1 },
   );
-  const holding = `Your first mate stopped, and is waiting for ${label} to answer.`;
+  const holding = `Your GM stopped, and is waiting for ${label} to answer.`;
   bridge.push(
     "inf:home-move:progress",
     push(label, {
@@ -86,7 +86,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   expect(offer.querySelector(".fm-move-panel-sub")?.textContent).toBe("");
 
   // Section: a cancel heads the panel as stopped and says the move's own words.
-  const cancelled = `The move to ${label} was cancelled. Your first mate stays here.`;
+  const cancelled = `The move to ${label} was cancelled. Your GM stays here.`;
   bridge.push(
     "inf:home-move:progress",
     push(label, {
@@ -101,7 +101,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   );
 
   // Section: a failure heads the panel as stopped, says why in warn and offers Move now again.
-  const why = `Your first mate could not move to ${label}, and stays here. The copy failed.`;
+  const why = `Your GM could not move to ${label}, and stays here. The copy failed.`;
   const failed = copying({ state: "failed" });
   bridge.push(
     "inf:home-move:progress",
@@ -122,7 +122,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   expect(button(panel, m.settingsDevicesMoveNotNow())).toBeTruthy();
 
   // Section: moved: the move's words head it at 100%, every step done.
-  const moved = `Your first mate now runs on ${label}.`;
+  const moved = `Your GM now runs on ${label}.`;
   bridge.push(
     "inf:home-move:progress",
     push(label, {

@@ -244,7 +244,7 @@
   "batchesPanelWhoFixRunningFailed": "The checks are running again with {key}’s fix, and some already failed.",
   "batchesPanelWhoFixing": "{key} made a fix. It joins this batch and the checks run again.",
   "batchesPanelWhoNoWay": "Your project's merge settings refuse this way to merge.",
-  "batchesPanelWhoNone": "No one is fixing this batch. Your first mate was told when it held.",
+  "batchesPanelWhoNone": "No one is fixing this batch. Your GM was told when it held.",
   "batchesPanelWhoOwn": "{key} is fixing its own change. Nothing is needed from you.",
   "batchesPanelWhoPassed": "The failed check passed when run again. It merges on the app’s next look. Nothing is needed from you.",
   "batchesPanelWhoPassedRunning": {

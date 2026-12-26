@@ -334,7 +334,7 @@ describe("host cards", () => {
       taskId: undefined,
       author: "host",
       priority: expect.any(Number),
-      title: "Your first mate has gone quiet",
+      title: "Your GM has gone quiet",
       meta: FIRSTMATE_CARD_META,
       body: "<p>No word for ten minutes.</p>",
       actions: [],

@@ -2,5 +2,5 @@
 "NSCameraUsageDescription" = "HeyGM skanuje kod, który otwierasz w Urządzeniach na swoim komputerze, aby ten telefon mógł się z nim połączyć, oraz robi zdjęcia, które dodajesz do odpowiedzi.";
 "NSFaceIDUsageDescription" = "HeyGM prosi o Face ID przed każdym użyciem twoich sekretów, na które zezwalasz z tego urządzenia.";
 "NSLocalNetworkUsageDescription" = "HeyGM znajduje twój komputer i czyta jego karty i Aktywność w twojej sieci, a gdy łączysz się przez adres, pokazuje listę komputerów, które przyjmują logowanie przez SSH.";
-"NSMicrophoneUsageDescription" = "Podczas połączenia z twoim pierwszym oficerem HeyGM wysyła to, co mówisz, na twój komputer, a stamtąd do wybranego przez ciebie modelu głosu na żywo.";
+"NSMicrophoneUsageDescription" = "Podczas połączenia z twoim GM HeyGM wysyła to, co mówisz, na twój komputer, a stamtąd do wybranego przez ciebie modelu głosu na żywo.";
 "NSPhotoLibraryAddUsageDescription" = "HeyGM zapisuje obraz lub wideo z pliku karty w twoich zdjęciach, gdy tak zdecydujesz.";

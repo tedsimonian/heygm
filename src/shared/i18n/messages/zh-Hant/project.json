@@ -56,7 +56,7 @@
   "projectFilesRuleDelete": "此自動化來自專案儲存庫中的 {json} 和 {md}。請從預設分支移除這些檔案來刪除它。",
   "projectFilesRuleRefused": "此自動化來自專案儲存庫中的 {json} 和 {md}。請在預設分支上修改這些檔案來變更它。",
   "projectFilesRunbookPartCrew": "船員章節",
-  "projectFilesRunbookPartGuide": "大副指南",
+  "projectFilesRunbookPartGuide": "GM 指南",
   "projectFilesRunbookPartManifest": "資訊清單",
   "projectFilesRunbookPartOther": "其他檔案",
   "projectFilesRunbookPartSkills": "技能",

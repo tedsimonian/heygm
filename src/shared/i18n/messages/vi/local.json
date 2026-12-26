@@ -16,7 +16,7 @@
   "localYesCliUpdateAllowed": "Đã cho phép {device} cập nhật HeyGM tại đây từ {from} lên {to}, chỉ lần này.",
   "localYesCliUpdateHow": "Chạy allow --update kèm tên thiết bị để cho phép riêng lần cập nhật đó.",
   "localYesCliWhich": "Nhiều thiết bị đang xin sự đồng ý ở đây: {devices}.",
-  "localYesControl": "Điều khiển thuyền phó của máy tính này",
+  "localYesControl": "Điều khiển GM của máy tính này",
   "localYesDevice": "Thiết bị",
   "localYesFiles": "Sao chép tệp từ máy tính này",
   "localYesFor": "Thời hạn",

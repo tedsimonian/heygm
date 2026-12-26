@@ -92,7 +92,7 @@ describe("a message with pictures for a first mate whose model reads words only"
 
     expect(t.card(FIRSTMATE_FAILURE_CARD_ID)).toBeUndefined();
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
-    expect(card?.title).toBe("Your first mate's model cannot read pictures");
+    expect(card?.title).toBe("Your GM's model cannot read pictures");
     expect(card?.body).toContain(
       "your first mate answers on DeepSeek V4 Pro, which reads words only",
     );

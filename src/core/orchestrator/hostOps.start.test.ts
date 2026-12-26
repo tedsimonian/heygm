@@ -112,7 +112,7 @@ describe("the task graph (R1)", () => {
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(notes()).toContain(
-        "started without applying your standing directions: your first mate's turn failed",
+        "started without applying your standing directions: your GM's turn failed",
       );
 
       const lost = supervisor.intake.plan({
@@ -337,9 +337,9 @@ describe("the task graph (R1)", () => {
     });
 
     it.each([
-      ["clean", "your first mate finished its turn without starting it"],
-      ["failed", "your first mate's turn failed"],
-      ["broke", "your first mate's turn broke"],
+      ["clean", "your GM finished its turn without starting it"],
+      ["failed", "your GM's turn failed"],
+      ["broke", "your GM's turn broke"],
     ] as const)(
       "starts as it is, said on Activity, when a %s turn neither started nor held it",
       async (outcome, why) => {
@@ -399,7 +399,7 @@ describe("the task graph (R1)", () => {
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(tasks.timeline(task.id).map((event) => event.text)).toContain(
-        `${AS_IS}your first mate's request for it was lost`,
+        `${AS_IS}your GM's request for it was lost`,
       );
     });
 

@@ -5,7 +5,7 @@
   "pastEndingCrewmateChose": "اختار فرد الطاقم {label}",
   "pastEndingDismissed": "أُغلقت دون اختيار",
   "pastEndingDuplicate": "أُغلقت بوصفها مكررة",
-  "pastEndingFirstmateChose": "اختار نائب القبطان {label}",
+  "pastEndingFirstmateChose": "اختار GM {label}",
   "pastEndingHostWithdrawal": "أزالها التطبيق",
   "pastEndingPutOffByReply": "أجّلها ردّك",
   "pastEndingSettledByReply": "حسمه ردّك",

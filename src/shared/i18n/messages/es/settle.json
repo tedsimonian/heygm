@@ -95,7 +95,7 @@
   "settleDurationUnderMinute": "menos de 1 min",
   "settleFollowupDeferred": "tras esta fusión, espera a que pulses Iniciar",
   "settleFollowupDeferredSentence": "Espera a que esto se fusione y luego a que pulses Iniciar. No retrasa esta fusión.",
-  "settleFollowupFilingVerdict": "Veredicto de tu primer oficial: {verdict}",
+  "settleFollowupFilingVerdict": "Veredicto de tu GM: {verdict}",
   "settleHoldAllowance": "espera a que vuelva la asignación de tu plan: espérala o fusiónala tú",
   "settleHoldAlreadyMerged": "ya está fusionada",
   "settleHoldAnswerTask": "entrega una respuesta, no un cambio, así que no hay nada que fusionar",

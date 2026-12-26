@@ -123,6 +123,6 @@ it("says a clock rule's first mate turns under When", () => {
     />,
   );
   expect(markup).toMatch(
-    /<span data-automation-when-cost[^>]*>Runs about 96 times a day\. Each run is a first mate turn, even when nothing changed\.<\/span>/,
+    /<span data-automation-when-cost[^>]*>Runs about 96 times a day\. Each run is a GM turn, even when nothing changed\.<\/span>/,
   );
 });

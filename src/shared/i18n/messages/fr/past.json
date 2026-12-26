@@ -5,7 +5,7 @@
   "pastEndingCrewmateChose": "Son équipier a choisi {label}",
   "pastEndingDismissed": "Fermée sans choix",
   "pastEndingDuplicate": "Fermée comme doublon",
-  "pastEndingFirstmateChose": "Votre second a choisi {label}",
+  "pastEndingFirstmateChose": "Votre GM a choisi {label}",
   "pastEndingHostWithdrawal": "Retirée par l’app",
   "pastEndingPutOffByReply": "Reportée par votre réponse",
   "pastEndingSettledByReply": "Réglée par votre réponse",

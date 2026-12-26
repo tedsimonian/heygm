@@ -572,7 +572,7 @@ describe("shared cards", () => {
     expect(f.cards.get(id)?.actions).toEqual([]);
 
     f.cards.hostCards.addFirstmateQuietCard(
-      "<p>Your first mate has not answered for ten minutes.</p>",
+      "<p>Your GM has not answered for ten minutes.</p>",
     );
     const quiet = f.cards.get("card-fm-quiet") as Card;
     const app = f.cards.contribute(

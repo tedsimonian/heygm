@@ -262,7 +262,7 @@
   "batchesPanelWhoFixRunningFailed": "As verificações estão rodando de novo com a correção de {key}, e algumas já falharam.",
   "batchesPanelWhoFixing": "{key} fez uma correção. Ela entra neste lote e as verificações rodam de novo.",
   "batchesPanelWhoNoWay": "Os ajustes de mesclagem do seu projeto recusam esta forma de mesclar.",
-  "batchesPanelWhoNone": "Ninguém está corrigindo este lote. Seu imediato foi avisado quando ele ficou retido.",
+  "batchesPanelWhoNone": "Ninguém está corrigindo este lote. Seu GM foi avisado quando ele ficou retido.",
   "batchesPanelWhoOwn": "{key} está corrigindo a própria alteração. Nada é necessário de você.",
   "batchesPanelWhoPassed": "A verificação que falhou passou ao rodar de novo. Ele é mesclado na próxima checagem do app. Nada é necessário de você.",
   "batchesPanelWhoPassedRunning": {

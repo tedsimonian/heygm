@@ -81,7 +81,7 @@
   "settleDurationUnderMinute": "dưới 1 phút",
   "settleFollowupDeferred": "sau khi gộp, chờ bạn nhấn Bắt đầu",
   "settleFollowupDeferredSentence": "Đang chờ thay đổi này được gộp, rồi chờ bạn nhấn Bắt đầu. Không giữ lần gộp này lại.",
-  "settleFollowupFilingVerdict": "Nhận định của thuyền phó: {verdict}",
+  "settleFollowupFilingVerdict": "Nhận định của GM: {verdict}",
   "settleHoldAllowance": "tác vụ đang chờ hạn mức gói của bạn có lại - hãy chờ, hoặc tự gộp",
   "settleHoldAlreadyMerged": "đã được gộp rồi",
   "settleHoldAnswerTask": "tác vụ này đưa ra câu trả lời chứ không phải thay đổi, nên không có gì để gộp",

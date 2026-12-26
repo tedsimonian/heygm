@@ -147,7 +147,7 @@
   "nowPanelBoardTileActions": "Actions de {key}",
   "nowPanelBoardTileFoundOn": "trouvée sur {key}",
   "nowPanelBoardTilePartOf": "partie de {key}",
-  "nowPanelBoardTileVerdict": "Second : {verdict}",
+  "nowPanelBoardTileVerdict": "GM : {verdict}",
   "nowPanelBoardUnpinDetail": "La range de nouveau sous son état dans Tâches · immédiatement",
   "nowPanelBoardUnqueueLabel": "Remettre en réserve",
   "nowPanelBoardViewAsks": "Vos demandes",
@@ -182,7 +182,7 @@
     "many": "{count} n’ont pas pu démarrer",
     "other": "{count} n’ont pas pu démarrer"
   },
-  "nowPanelRowFirstmate": "second",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "trouvée sur {key}",
   "nowPanelRowHeld": "retenue",
   "nowPanelRowMaintainers": "mainteneurs",

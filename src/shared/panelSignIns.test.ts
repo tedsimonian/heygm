@@ -12,8 +12,8 @@ const namer = panelNamer([
 
 describe("panelNamer", () => {
   it("writes a sign-in as its account's name, whatever its letter case or the punctuation after it", () => {
-    expect(namer("Your first mate is answering again on sam@example.com.")).toBe(
-      "Your first mate is answering again on Account 1.",
+    expect(namer("Your GM is answering again on sam@example.com.")).toBe(
+      "Your GM is answering again on Account 1.",
     );
     expect(namer("Captain: forward it to Sam@Example.com, then sam@work.example.org")).toBe(
       "Captain: forward it to Account 1, then Account 2",

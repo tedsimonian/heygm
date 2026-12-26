@@ -81,7 +81,7 @@ describe("CardService", () => {
     cards.hostCards.addFirstmateMoveBackCard({
       providerId: "anthropic-claude",
       providerName: "Claude",
-      body: "Claude can serve your first mate again.",
+      body: "Claude can serve your GM again.",
     });
     const ids = [
       "card-fm-refused",
@@ -91,7 +91,7 @@ describe("CardService", () => {
     ];
     for (const id of ids) gatedOn(id);
     expect(cards.get("card-fm-no-headroom")?.title).toBe(
-      "Your first mate needs you to sign in again",
+      "Your GM needs you to sign in again",
     );
 
     // The pause is over: its three cards and their rows go; the way back's card stays.
@@ -154,7 +154,7 @@ describe("CardService", () => {
       providerName: "Codex",
     });
     const revised = cards.get("card-fm-no-headroom");
-    expect(revised?.title).toBe("Your first mate needs you to sign in again");
+    expect(revised?.title).toBe("Your GM needs you to sign in again");
     expect(revised?.actions.map((action) => action.id)).toEqual(["sign-in"]);
     // One question, revised: its row is the same row.
     expect(tasks.capture.openCardTaskFor("card-fm-no-headroom")?.id).toBe(row?.id);
@@ -176,10 +176,10 @@ describe("CardService", () => {
       providerId: "openai-codex",
       providerName: "Codex",
       currentProviderName: "Claude",
-      body: "Codex can serve your first mate again. Your first mate stays on Claude until you choose.",
+      body: "Codex can serve your GM again. Your GM stays on Claude until you choose.",
     });
     const card = cards.get("card-fm-move-back");
-    expect(card?.title).toBe("Move your first mate back to Codex?");
+    expect(card?.title).toBe("Move your GM back to Codex?");
     expect(card?.actions).toEqual([
       {
         id: "move-flagship",
@@ -201,7 +201,7 @@ describe("CardService", () => {
     cards.hostCards.addFirstmateMoveBackCard({
       providerId: "openai-codex",
       providerName: "Codex",
-      body: "Codex can serve your first mate again.",
+      body: "Codex can serve your GM again.",
     });
     expect(cards.get("card-fm-move-back")?.actions[1]?.label).toBe("Stay on current provider");
   });

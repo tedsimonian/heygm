@@ -19,7 +19,7 @@
   "localYesCliUpdateAllowed": "{device} разрешено один раз обновить HeyGM здесь с {from} до {to}.",
   "localYesCliUpdateHow": "Выполните allow --update и имя устройства, чтобы разрешить только это обновление.",
   "localYesCliWhich": "Здесь просят согласия несколько устройств: {devices}.",
-  "localYesControl": "Управлять старпомом этого компьютера",
+  "localYesControl": "Управлять GM этого компьютера",
   "localYesDevice": "Устройство",
   "localYesFiles": "Копировать файлы с этого компьютера",
   "localYesFor": "Срок",

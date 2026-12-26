@@ -586,7 +586,7 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
   it("fails the attach for a Claude model with no account to stand on, rather than a Pi runtime", async () => {
     const { flagship } = flagshipOver([codex]);
     await expect(flagship.resolveBinding("anthropic-claude")).rejects.toThrow(
-      "No signed-in model is available for your first mate: Claude is not connected.",
+      "No signed-in model is available for your GM: Claude is not connected.",
     );
   });
 

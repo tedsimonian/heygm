@@ -135,7 +135,7 @@ describe("approved welcome document", () => {
       (node) => node.attribs["data-inf-draft"] !== undefined,
       document.children,
     );
-    expect(starters.filter(drawn)).toHaveLength(4);
+    expect(starters.filter(drawn)).toHaveLength(3);
   });
 
   it("keeps the legacy welcome note shape for saved welcome card tests, without a dead answer field", () => {

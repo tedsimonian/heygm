@@ -55,7 +55,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | call (one request an integration action sends) | 调用 | “停止了这次调用”. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以运行你的大副; 运行你的大副 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移动 | The record's button while the move waits. |
-| captain | 船长 | The ship's captain, the word a crew uses. |
 | card | 卡片 | Measure word 张. |
 | certificate | 证书 | Only where the person chooses an organization's CA certificate. |
 | Chat (card button) | 聊天 | Pages name it as the button shows. |
@@ -114,7 +113,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | file picker (the computer's own) | 文件选择器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 发现 | Measure word 条, as on cards. |
 | fingerprint (a computer's key) | 指纹 |  |
-| first mate | 大副 | The ship's second-in-command, a common noun, never a name. |
 | first-mate guide (a runbook's) | 大副指南 | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | 折痕 | |
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
@@ -124,6 +122,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
 | Full access | 完全访问 | a Crew actions mode |
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | guest (an anonymous viewer of a shared card) | 访客 | “访客 3”. |
 | guidance (words held for a crewmate) | 引导 |  |

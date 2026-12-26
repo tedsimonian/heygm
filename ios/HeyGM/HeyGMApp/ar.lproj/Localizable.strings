@@ -6,9 +6,9 @@
 "phoneShortcutGlanceType" = "ما ينتظرك";
 "phoneShortcutGlanceWaiting" = "المهام المنتظرة";
 "phoneShortcutGlanceWorking" = "المهام قيد العمل";
-"phoneShortcutMessageAsk" = "ماذا تريد أن يسمع نائب القبطان؟";
-"phoneShortcutMessageDescription" = "يرسل كلماتك إلى نائب القبطان على الحاسوب الذي يعرضه HeyGM، دون فتح التطبيق.";
-"phoneShortcutMessageTitle" = "راسل نائب القبطان";
+"phoneShortcutMessageAsk" = "ماذا تريد أن يسمع GM؟";
+"phoneShortcutMessageDescription" = "يرسل كلماتك إلى GM على الحاسوب الذي يعرضه HeyGM، دون فتح التطبيق.";
+"phoneShortcutMessageTitle" = "راسل GM";
 "phoneShortcutMessageWords" = "الرسالة";
 "phoneShortcutOpenCard" = "البطاقة";
 "phoneShortcutOpenDescription" = "يفتح HeyGM على بطاقة تنتظرك: الأحدث، أو التي تختارها.";

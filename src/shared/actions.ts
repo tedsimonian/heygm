@@ -429,7 +429,7 @@ const actionLines = {
           cardId: "app-device-invite",
           title: `Run work as another user on ${HERE.this}`,
           paragraphs: [
-            "Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.",
+            "Its work then runs as that user, with sign-ins of its own, and cannot control your GM.",
             anotherUserHere(here.platform).thatUserReads,
             `${anotherUserHere(here.platform).makeUser} Then make the command here, and run it once as that user.`,
           ],
@@ -453,7 +453,7 @@ const actionLines = {
         cardId: "app-device-invite",
         title: name ? `Connect your ${name}` : `Connect a ${COMPUTER.one}`,
         paragraphs: [
-          `Your first mate stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
+          `Your GM stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
           `Make a link here, then paste it into HeyGM on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
           "It works once, for ten minutes. Only your click can make it, so I never see it.",
         ],
@@ -1167,7 +1167,7 @@ const actionLines = {
     toRequest: (v) => [v.model],
     readValue: (c) => ({ model: c }),
     done: (v) =>
-      `First mate model ${v.model ? `${(v.model as { provider: string; id: string }).provider}/${(v.model as { id: string }).id}` : "Auto"}`,
+      `GM model ${v.model ? `${(v.model as { provider: string; id: string }).provider}/${(v.model as { id: string }).id}` : "Auto"}`,
   },
   "firstmate-account": {
     area: "intelligence",
@@ -1178,7 +1178,7 @@ const actionLines = {
     line: "Choose which account of its model's provider the first mate answers on, by id; null lets the app pick by allowance when it next binds. Applies after this answer, never mid-turn. Crew work's preferred account is account-prefer.",
     toRequest: (v) => [v.accountId],
     readValue: (c) => ({ accountId: c }),
-    done: (v) => `First mate account ${(v.label as string | null | undefined) ?? "Auto"}`,
+    done: (v) => `GM account ${(v.label as string | null | undefined) ?? "Auto"}`,
   },
   "crew-slots": {
     area: "intelligence",

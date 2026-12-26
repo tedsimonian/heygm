@@ -316,11 +316,11 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
   function offerCard(h: Harness) {
     const id = h.supervisor.addFirstmateCard({
       title: "Keep this for future work?",
-      body: "<p>Keep this instruction for your first mate only?</p>",
+      body: "<p>Keep this instruction for your GM only?</p>",
       actions: [
         { id: "just-this-time", label: "Just this time", declines: true },
         { id: "keep-other", label: "Keep everywhere" },
-        { id: "keep", label: "Keep for your first mate only", default: true },
+        { id: "keep", label: "Keep for your GM only", default: true },
       ],
     });
     const reaches: Record<string, string> = { keep: "captain", "keep-other": "everywhere" };
@@ -385,7 +385,7 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
         "The captain pressed Just this time.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} The captain's click on card "Keep this for future work?" kept no instruction, so it heard none.`,
+      `${DIRECTION_REFUSED} The user's click on card "Keep this for future work?" kept no instruction, so it heard none.`,
     );
     expect(knowledge.directions.read({ id: "declined-rule" })).toEqual({ state: "missing" });
   });
@@ -514,7 +514,7 @@ describe("confirming the directions saved before heard marks", () => {
     await confirmFrom("mornings", "Plan reviews for the morning.");
     await confirmFrom("squash", "Squash-merge every pull request.");
     expect(await confirmFrom("quiet", "Never post to the team channel.")).toContain(
-      `${DIRECTION_REFUSED} The captain's click on card "Which of these directions are yours?" named d:mornings, d:squash, not d:quiet; it heard only those.`,
+      `${DIRECTION_REFUSED} The user's click on card "Which of these directions are yours?" named d:mornings, d:squash, not d:quiet; it heard only those.`,
     );
     // The click turn's only words are its button's label, so citing this
     // turn cannot hear a direction the click left unticked.
@@ -567,7 +567,7 @@ describe("confirming the directions saved before heard marks", () => {
         "The captain clicked without ticking it.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} The captain's click on card "Is this one yours?" ticked no direction, so it heard none.`,
+      `${DIRECTION_REFUSED} The user's click on card "Is this one yours?" ticked no direction, so it heard none.`,
     );
     expect(readDirection(knowledge, "quiet")).toMatchObject({ revision: 1 });
   });

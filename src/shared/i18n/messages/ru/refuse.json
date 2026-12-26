@@ -33,7 +33,7 @@
   "refuseNoUpdateIsAvailable": "Обновлений нет",
   "refuseNoUpdateIsSavingWorkNow": "Сейчас никакое обновление не сохраняет работу",
   "refuseNothingIsBeingFound": "Поиск в этой карточке не идёт",
-  "refuseOnlyOneFirstMate": "Здесь хранится только один старпом",
+  "refuseOnlyOneFirstMate": "Здесь хранится только один GM",
   "refuseRunbooksFolderOn": "Папка ваших руководств находится на компьютере {computer}",
   "refuseSecretsIsNotInThisBuild": "Раздела «Секреты» нет в этой сборке",
   "refuseSecretsTab": "Секреты",

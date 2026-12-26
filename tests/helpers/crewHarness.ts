@@ -383,7 +383,7 @@ export type SetupExtras = {
   webRead?: CrewSupervisorOptions["webRead"];
   githubWrite?: CrewSupervisorOptions["githubWrite"];
   sendTakenIntegrationAsk?: CrewSupervisorOptions["sendTakenIntegrationAsk"];
-  /** The captain's click on a crewmate's kept write sends it once (`GithubGatewayService.sendAsk`). */
+  /** The user's click on a crewmate's kept write sends it once (`GithubGatewayService.sendAsk`). */
   sendWriteAsk?: CrewSupervisorOptions["sendWriteAsk"];
   /** The home's personal instructions switch and the version of its set (docs/personal-resources.md). */
   personal?: {

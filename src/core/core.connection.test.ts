@@ -693,7 +693,7 @@ describe("the connection serves the core to paired devices", () => {
           cardId: "app-device-invite",
           title: "Connect your MacBook Air",
           paragraphs: [
-            "Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.",
+            "Your GM stays on this computer. Your MacBook Air will show it and can run work for it.",
             "Make a link here, then paste it into HeyGM on your MacBook Air.",
             "It works once, for ten minutes. Only your click can make it, so I never see it.",
           ],

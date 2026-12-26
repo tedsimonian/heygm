@@ -242,7 +242,7 @@ describe("the browser's directions", () => {
     const captain = knowledge.directions.page({ scope: "captain" });
     // The captain's rename: "i would consider renaming the current
     // \"everywhere\" to \"first mate only\" to clarify".
-    expect(captain.state === "ready" && captain.rows[0]?.scopeName).toBe("First mate only");
+    expect(captain.state === "ready" && captain.rows[0]?.scopeName).toBe("GM only");
     const counted = knowledge.window.collections();
     expect(
       counted.state === "ready" &&

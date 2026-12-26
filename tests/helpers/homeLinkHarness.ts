@@ -46,7 +46,7 @@ export function standInCore() {
       };
     if (channel === "inf:cards:close") return { ok: true };
     if (channel === "inf:home-move:start-here")
-      return { ok: true, text: "Your first mate starts here again." };
+      return { ok: true, text: "Your GM starts here again." };
     // A change the home reads against its real contract, as its dispatcher does.
     if (channel === "inf:accounts:add" || channel === "inf:task:run")
       return { added: parseInvokeRequest(channel, args) };

@@ -127,7 +127,7 @@ describe("the goal and the fold under it", () => {
     const live = goal(task({ filing: { ...filing, verdict: "still real on main" } }));
     expect(textOf(find(live, "data-record-words-fold"))).toBe("Why it was filed");
     expect(textOf(find(live, "data-record-filed-why"))).toBe(filing.why);
-    expect(textOf(find(live, "data-record-filed-verdict"))).toBe("First mate: still real on main");
+    expect(textOf(find(live, "data-record-filed-verdict"))).toBe("GM: still real on main");
     const closed = goal(task({ status: "done", closedReason: "finished", filing }));
     expect(find(closed, "data-record-filed-why")).toBeDefined();
     expect(find(closed, "data-record-filed-verdict")).toBeUndefined();
@@ -173,7 +173,7 @@ describe("the head above the goal", () => {
       />,
     );
     expect(textOf(find(html, "data-record-why"))).toBe(filing.why);
-    expect(textOf(find(html, "data-record-verdict"))).toBe("Your first mate has not said yet.");
+    expect(textOf(find(html, "data-record-verdict"))).toBe("Your GM has not said yet.");
   });
 
   it("puts a failure's sentence first and says nothing when nothing needs saying", () => {
@@ -200,7 +200,7 @@ describe("the head above the goal", () => {
       { basis: "checked" as const, text: "Its own pull request #55 is still open" },
       {
         basis: "stated" as const,
-        text: "Result named by the first mate: The meter reads on time.",
+        text: "Result named by the GM: The meter reads on time.",
       },
       { basis: "unread" as const, text: "Its working copy could not be read" },
     ];
@@ -247,7 +247,7 @@ describe("the head above the goal", () => {
   it("words the Delivered row's label and how each fact is known in the window's language", () => {
     const facts = [
       { basis: "checked" as const, text: "Pull request #55 merged" },
-      { basis: "stated" as const, text: "Result named by the first mate: 0.4.2 is out." },
+      { basis: "stated" as const, text: "Result named by the GM: 0.4.2 is out." },
       { basis: "unread" as const, text: "Its working copy could not be read" },
     ];
     const closed = task({
@@ -262,7 +262,7 @@ describe("the head above the goal", () => {
     const list = find(html, "data-record-delivery-facts");
     expect(list?.children?.map((row) => row.children?.map(textOf))).toEqual([
       ["Pull request #55 merged", "Geprüft"],
-      ["Result named by the first mate: 0.4.2 is out.", "Wie angegeben"],
+      ["Result named by the GM: 0.4.2 is out.", "Wie angegeben"],
       ["Its working copy could not be read", "Nicht gelesen"],
     ]);
   });
@@ -303,7 +303,7 @@ describe("the head above the goal", () => {
     expect(lines("de")).toEqual(
       starts([
         "Ihr eigener Pull Request #55 ist noch offen",
-        "Vom ersten Offizier genanntes Ergebnis: The meter reads on time.",
+        "Vom GM genanntes Ergebnis: The meter reads on time.",
         "Its working copy could not be read",
       ]),
     );

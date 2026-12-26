@@ -12,9 +12,9 @@ vi.mock("../../src/panels/knowledge/browser.css", () => ({ default: "" }));
 /**
  * #395's approved plan, part B: a direction scope every crewmate in every
  * project reads, named Everywhere. In the Knowledge panel an Everywhere
- * direction carries no tag, since everyone reads it, while First mate only
+ * direction carries no tag, since everyone reads it, while GM only
  * and project directions keep theirs; the Knowledge card's Project filter
- * lists Everywhere, First mate only, then the projects, and names both
+ * lists Everywhere, GM only, then the projects, and names both
  * reserved scopes in the window's language.
  *
  * Layer: the panel and the card component in a page, with their reads as
@@ -50,7 +50,7 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     kind: "direction",
     text: "Write every card in plain words, with no technical terms.",
     scope: "captain",
-    scopeName: "First mate only",
+    scopeName: "GM only",
     origin: "captain-turn",
     authority: "instruction",
     revision: 1,
@@ -127,14 +127,14 @@ test("an Everywhere direction carries no tag in the panel, while the others keep
     .poll(() => host.querySelector('[data-knowledge-direction="secrets-storage"]'))
     .not.toBeNull();
   expect(tagOf(host, "secrets-storage")).toBeNull();
-  expect(tagOf(host, "plain-words")).toBe("First mate only");
+  expect(tagOf(host, "plain-words")).toBe("GM only");
   expect(tagOf(host, "harbor-release")).toBe("harbor");
   expect(
     host.querySelector('[data-knowledge-direction="secrets-storage"]')?.getAttribute("aria-label"),
   ).toBe("Keep new secrets in HeyGM's Secrets. · Open Knowledge");
 });
 
-test("the Project filter lists Everywhere, First mate only, then the projects, in the window's language", async () => {
+test("the Project filter lists Everywhere, GM only, then the projects, in the window's language", async () => {
   const options = async (lang: string) => {
     const host = mount(lang, (props) => <KnowledgeBrowser {...props} />);
     const select = () => host.querySelector<HTMLSelectElement>("[data-knowledge-scope-select]");
@@ -148,7 +148,7 @@ test("the Project filter lists Everywhere, First mate only, then the projects, i
   expect(await options("en")).toEqual([
     ["all", "All projects"],
     ["everywhere", "Everywhere"],
-    ["captain", "First mate only"],
+    ["captain", "GM only"],
     ["b84e77d0", "dock"],
     ["3f9a0c12", "harbor"],
   ]);

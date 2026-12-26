@@ -1246,7 +1246,7 @@ describe("a later part built on an earlier part's approved version, wired to the
 // crewmate to rebuild even with no approval". Done when INF-7453's stop and merge replay with the
 // crewmate hearing both.
 describe("an approval that ends while its change waits, wired to the task record", () => {
-  const STOP = "the first mate interrupted the crewmate";
+  const STOP = "the GM interrupted the crewmate";
 
   /**
    * The app's kept approval whose end takes the change out of the line through the merge's own
@@ -1328,7 +1328,7 @@ describe("an approval that ends while its change waits, wired to the task record
     await at.pass();
     at.approve(
       EXPORT,
-      approvalOf(EXPORT, { status: "revoked", reason: "the captain withdrew it" }),
+      approvalOf(EXPORT, { status: "revoked", reason: "the user withdrew it" }),
     );
     at.approve(LEGEND, approvalOf(LEGEND, { status: "superseded", reason: "a new card" }));
     await at.pass();

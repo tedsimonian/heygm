@@ -133,7 +133,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
 
     h.spec.onReply?.({
       cardId: h.card.id,
-      text: "Your first mate starts it; I passed your words on.",
+      text: "Your GM starts it; I passed your words on.",
       answersMessage: asked.id,
     });
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)).toMatchObject({
@@ -180,7 +180,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
 
     const receipt = await h.spec.onReply?.({
       cardId: h.card.id,
-      text: "Your first mate starts it.",
+      text: "Your GM starts it.",
       answersMessage: asked,
     });
 
@@ -189,7 +189,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     expect(receipt).not.toContain("The captain cannot see your line");
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)).toMatchObject({
       who: "crewmate",
-      text: "Your first mate starts it.",
+      text: "Your GM starts it.",
       answersMessage: asked,
     });
     expect(h.supervisor.cards.owed(h.card.id)).toBe("closed");

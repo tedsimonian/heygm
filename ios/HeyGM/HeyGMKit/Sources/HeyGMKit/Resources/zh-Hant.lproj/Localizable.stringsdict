@@ -1274,7 +1274,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>還有 %2$ld 個步驟未開始 · 你的大副會在 %1$@ 上繼續執行</string>
+      <string>還有 %2$ld 個步驟未開始 · 你的 GM 會在 %1$@ 上繼續執行</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1386,7 +1386,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>修正了 %1$ld 次，檢查仍未通過，大副會問你接下來怎麼做</string>
+      <string>修正了 %1$ld 次，檢查仍未通過，GM 會問你接下來怎麼做</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2506,7 +2506,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>你的大副請求移動下列存放庫。按下「套用移動」之前，不會移動任何內容。</string>
+      <string>你的 GM 請求移動下列存放庫。按下「套用移動」之前，不會移動任何內容。</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3458,7 +3458,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每天約執行 %1$ld 次。即使沒有變化，每次執行也是大副的一輪。</string>
+      <string>每天約執行 %1$ld 次。即使沒有變化，每次執行也是 GM 的一輪。</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3472,7 +3472,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每 %1$ld 分鐘查看一次，不佔用你的額度。每次變化是大副的一輪，每小時最多 %2$@ 輪。</string>
+      <string>每 %1$ld 分鐘查看一次，不佔用你的額度。每次變化是 GM 的一輪，每小時最多 %2$@ 輪。</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3486,7 +3486,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每週約執行 %1$ld 次。即使沒有變化，每次執行也是大副的一輪。</string>
+      <string>每週約執行 %1$ld 次。即使沒有變化，每次執行也是 GM 的一輪。</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>大副所在的電腦。每台電腦上的大副和船員都透過這裡的登入存取 %2$@。</string>
+      <string>GM 所在的電腦。每台電腦上的 GM 和船員都透過這裡的登入存取 %2$@。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4550,7 +4550,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>你的大副透過 %2$@ 回應，它的 %1$ld 個模型需要重新檢查一次。檢查可能會用到計費的 token，而且只會送出測試文字，絕不會送出你的工作內容。</string>
+      <string>你的 GM 透過 %2$@ 回應，它的 %1$ld 個模型需要重新檢查一次。檢查可能會用到計費的 token，而且只會送出測試文字，絕不會送出你的工作內容。</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>

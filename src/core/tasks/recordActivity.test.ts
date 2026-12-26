@@ -94,7 +94,7 @@ describe("the record's condensed activity", () => {
       folds([
         event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
         event("note", "a fresh working copy of main at 1a2b3c4", { news: false }),
-        event("note", "The captain approved merging #977 at 9f8e7d6.", { news: true }),
+        event("note", "The user approved merging #977 at 9f8e7d6.", { news: true }),
         event("note", "Cannot merge #977: it has a conflict.", { news: true, problem: "conflict" }),
         event("status", "done", { status: "done", reason: "merged" }),
         event("note", "working copy removed", { news: false }),
@@ -102,7 +102,7 @@ describe("the record's condensed activity", () => {
     ).toEqual([
       ["crewmate 3 started.", []],
       [
-        "The captain approved merging #977 at 9f8e7d6.",
+        "The user approved merging #977 at 9f8e7d6.",
         ["a fresh working copy of main at 1a2b3c4"],
       ],
       ["Cannot merge #977: it has a conflict.", []],

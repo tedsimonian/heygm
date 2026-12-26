@@ -316,8 +316,8 @@ describe("a refused merge's remaining reasons", () => {
     const german = read("de");
     expect(read("en")).toEqual(
       expect.arrayContaining([
-        "Noted: The captain's kept merge approval ended: the captain interrupted the crewmate.",
-        `Noted: The kept merge approvals of #${PR + 1} ended too: the captain interrupted the crewmate.`,
+        "Noted: The user's kept merge approval ended: the user interrupted the crewmate.",
+        `Noted: The kept merge approvals of #${PR + 1} ended too: the user interrupted the crewmate.`,
       ]),
     );
     expect(german).toContain(

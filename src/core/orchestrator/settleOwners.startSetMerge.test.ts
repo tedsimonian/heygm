@@ -97,7 +97,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
     const { h, card } = await offered("none", { value: "unsure", outcome: "abstained" });
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
     expect(card()?.body).toContain(
-      "Set by your first mate at the start, from item 1 of your direction d:d-meter-fixes.",
+      "Set by your GM at the start, from item 1 of your direction d:d-meter-fixes.",
     );
   });
 

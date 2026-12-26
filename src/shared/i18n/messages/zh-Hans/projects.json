@@ -22,7 +22,7 @@
   "projectsMoveApply": "应用移动",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "你的大副请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。"
+    "other": "你的 GM 请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。"
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,14 +82,14 @@
   "projectsPickerSelectShown": "全选显示的项目",
   "projectsPickerSelected": "选定的项目",
   "projectsSetupBatchAdd": "添加项目",
-  "projectsSetupBatchLead": "你的大副请求添加以下项目。取消勾选想跳过的项目，或展开某一行修改其设置。点击“添加项目”之前，不会更改任何内容。",
+  "projectsSetupBatchLead": "你的 GM 请求添加以下项目。取消勾选想跳过的项目，或展开某一行修改其设置。点击“添加项目”之前，不会更改任何内容。",
   "projectsSetupBatchListLegend": "要添加的项目",
   "projectsSetupBatchSuggested": "建议",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "添加 {count} 个项目？"
   },
-  "projectsSetupBatchWork": "添加完成后，你的大副会开始这项工作：{work}",
+  "projectsSetupBatchWork": "添加完成后，你的 GM 会开始这项工作：{work}",
   "projectsSetupDeliveryDirectPr": "拉取请求",
   "projectsSetupDeliveryLocalOnly": "本地合并",
   "projectsSetupDeliveryQueuePr": "批量拉取请求",

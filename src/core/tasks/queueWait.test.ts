@@ -390,9 +390,9 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
         file(f, "filed");
         const unread = f.line("filed");
         expect(words("filed", f)).toEqual({
-          line: "Your first mate has not looked at it yet",
+          line: "Your GM has not looked at it yet",
           said: { m: "taskQueueWaitFilingUnread" },
-          tile: "Your first mate has not looked at it yet",
+          tile: "Your GM has not looked at it yet",
           filing: { state: "unread" },
         });
         f.tick();

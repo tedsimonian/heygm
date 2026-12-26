@@ -22,7 +22,7 @@
   "projectsMoveApply": "Áp dụng di chuyển",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "Thuyền phó của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển."
+    "other": "GM của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,14 +82,14 @@
   "projectsPickerSelectShown": "Chọn tất cả đang hiện",
   "projectsPickerSelected": "Dự án đã chọn",
   "projectsSetupBatchAdd": "Thêm dự án",
-  "projectsSetupBatchLead": "Thuyền phó của bạn đề nghị thêm các dự án này. Bỏ chọn mục bạn muốn bỏ qua, hoặc mở một dòng để đổi cài đặt. Chưa có gì thay đổi cho đến khi bạn nhấp Thêm dự án.",
+  "projectsSetupBatchLead": "GM của bạn đề nghị thêm các dự án này. Bỏ chọn mục bạn muốn bỏ qua, hoặc mở một dòng để đổi cài đặt. Chưa có gì thay đổi cho đến khi bạn nhấp Thêm dự án.",
   "projectsSetupBatchListLegend": "Các dự án cần thêm",
   "projectsSetupBatchSuggested": "Đề xuất",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "Thêm {count} dự án?"
   },
-  "projectsSetupBatchWork": "Sau khi thêm xong, thuyền phó của bạn sẽ khởi chạy công việc này: {work}",
+  "projectsSetupBatchWork": "Sau khi thêm xong, GM của bạn sẽ khởi chạy công việc này: {work}",
   "projectsSetupDeliveryDirectPr": "Pull request",
   "projectsSetupDeliveryLocalOnly": "Gộp cục bộ",
   "projectsSetupDeliveryQueuePr": "Pull request theo lô",

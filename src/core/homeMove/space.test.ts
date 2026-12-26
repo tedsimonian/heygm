@@ -155,7 +155,7 @@ describe("the Ready list's room for a move", () => {
     const { outgoing } = move(old, to, host);
     expect(await outgoing.lookForSpace("mini", "space")).toEqual({
       ok: true,
-      text: "Your first mate is starting a look on Mac mini. Its card will list what can go.",
+      text: "Your GM is starting a look on Mac mini. Its card will list what can go.",
     });
     expect(told).toEqual([
       {

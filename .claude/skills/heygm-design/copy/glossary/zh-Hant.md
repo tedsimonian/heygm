@@ -55,7 +55,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | call (one request an integration action sends) | 呼叫 | 「停止了這次呼叫」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移動 | The record's button while the move waits. |
-| captain | 船長 | The usual title a crew uses for a ship's captain; also the welcome's form of address. |
 | card | 卡片 | Counter 張. |
 | certificate | 憑證 | Taiwan's word; 證書 reads as mainland in this sense. |
 | Chat (card button) | 聊天 | Pages name it as the button shows. |
@@ -112,7 +111,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | file picker (the computer's own) | 檔案選擇器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 發現 | Counter 項, as on cards. |
 | fingerprint (a computer's key) | 指紋 |  |
-| first mate | 大副 | The ship's second-in-command in Chinese naval usage, written as a common noun, often 你的大副. |
 | first-mate guide (a runbook's) | 大副指南 | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | 摺痕 | |
 | folder picker (the computer's own) | 資料夾選擇器 | What Work in a folder on my computer opens; as the file picker is 檔案選擇器. |
@@ -122,6 +120,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | From your projects (Settings, Runbooks group) | 來自你的專案 | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
 | Full access | 完整存取 | a Crew actions mode |
 | gate (the checks work passes before it merges) | 把關 | As in 不經過把關; 閘門 and 關卡 are avoided. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | 群組原則 | Microsoft's own Taiwan name. |
 | guest (an anonymous viewer of a shared card) | 訪客 | 「訪客 3」. |
 | guidance (words held for a crewmate) | 引導訊息 |  |

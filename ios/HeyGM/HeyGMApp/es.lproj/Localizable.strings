@@ -6,9 +6,9 @@
 "phoneShortcutGlanceType" = "Lo que te espera";
 "phoneShortcutGlanceWaiting" = "Tareas que esperan";
 "phoneShortcutGlanceWorking" = "Tareas en curso";
-"phoneShortcutMessageAsk" = "¿Qué debe oír tu primer oficial?";
-"phoneShortcutMessageDescription" = "Envía palabras a tu primer oficial en la computadora que muestra HeyGM, sin abrir la app.";
-"phoneShortcutMessageTitle" = "Escribir a tu primer oficial";
+"phoneShortcutMessageAsk" = "¿Qué debe oír tu GM?";
+"phoneShortcutMessageDescription" = "Envía palabras a tu GM en la computadora que muestra HeyGM, sin abrir la app.";
+"phoneShortcutMessageTitle" = "Escribir a tu GM";
 "phoneShortcutMessageWords" = "Mensaje";
 "phoneShortcutOpenCard" = "Tarjeta";
 "phoneShortcutOpenDescription" = "Abre HeyGM en una tarjeta que te espera: la más reciente o la que elijas.";

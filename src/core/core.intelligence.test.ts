@@ -114,7 +114,7 @@ describe("the core, driven with no Electron in the process", () => {
         })
       ).text,
     ).toBe(
-      "Work is a Grok account, and your first mate answers with Codex. Choose a Grok model for your first mate first.",
+      "Work is a Grok account, and your first mate answers with Codex. Choose a Grok model for your GM first.",
     );
     expect(core.services.settings.getFirstmateAccount()).toBe(seatBefore);
     expect(core.services.tasks.list().filter((t) => t.kind === "operation")).toHaveLength(
@@ -134,8 +134,8 @@ describe("the core, driven with no Electron in the process", () => {
     ).toBe(false);
     const seatLines = core.services.tasks
       .list()
-      .filter((t) => t.kind === "operation" && t.title.startsWith("First mate account"));
-    expect(seatLines.map((t) => t.title)).toEqual(["First mate account Work"]);
+      .filter((t) => t.kind === "operation" && t.title.startsWith("GM account"));
+    expect(seatLines.map((t) => t.title)).toEqual(["GM account Work"]);
     core.services.settings.setFirstmateBinding(modelBefore, seatBefore);
     const routing = await core.dispatch("inf:settings:routing:get", []);
     await run("model-pins", { pins: [{ provider: "xai", id: "grok-4" }] });

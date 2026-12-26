@@ -851,7 +851,7 @@ describe("CrewSupervisor", () => {
       expect(withdrawn.authorization()).toMatchObject({ status: "revoked", holds: true });
       expect(
         await withdrawn.supervisor.settling.settle.settleTask(withdrawn.taskId, "merge-pr"),
-      ).toContain("the captain's merge approval ended because the captain withdrew it");
+      ).toContain("the captain's merge approval ended because the user withdrew it");
       expect(withdrawn.forge.merges).toEqual([]);
 
       const guided = await kept();
@@ -874,7 +874,7 @@ describe("CrewSupervisor", () => {
       expect(
         await guided.supervisor.settling.settle.settleTask(guided.taskId, "merge-pr"),
       ).toContain(
-        "its crewmate declared that the captain's newer guidance changes the approved work",
+        "its crewmate declared that the user's newer guidance changes the approved work",
       );
       expect(guided.forge.merges).toEqual([]);
       await guided.supervisor.disposeAll();
@@ -1515,7 +1515,7 @@ describe("CrewSupervisor", () => {
       expect(
         await harness.supervisor.settling.settle.settleTask(harness.taskId, "merge-pr"),
       ).toContain(
-        "is not yours to do: the captain's merge approval ended because the captain withdrew it",
+        "is not yours to do: the captain's merge approval ended because the user withdrew it",
       );
       await repairTurn(harness, async () => {});
       expect(harness.forge.merges).toEqual([]);
@@ -1610,7 +1610,7 @@ describe("CrewSupervisor", () => {
       expect(h.forge.merges).toEqual([]);
       vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(true);
       expect(await h.supervisor.settling.settle.settleTask(h.taskId, "merge-pr")).toContain(
-        "its crewmate declared that the captain's newer guidance changes the approved work",
+        "its crewmate declared that the user's newer guidance changes the approved work",
       );
       expect(h.forge.merges).toEqual([]);
     });

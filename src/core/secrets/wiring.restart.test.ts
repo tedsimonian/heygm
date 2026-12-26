@@ -102,7 +102,7 @@ function home() {
         send: async () => new Response("{}", { headers: { "content-type": "application/json" } }),
       }),
     );
-    /** The captain's click on a card's button, as the card's chrome sends it. */
+    /** The user's click on a card's button, as the card's chrome sends it. */
     const press = async (id: string, label: string) => {
       const effect = stack.get(id)?.actions.find((action) => action.label === label)?.effect;
       if (effect?.kind !== "host" || effect.op !== "secrets-decision" || !effect.arg)

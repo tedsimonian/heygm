@@ -750,7 +750,7 @@ describe("the task protocol (task-system P3)", () => {
       status: "done",
       reason: "finished",
       actor: "captain",
-      text: "finished on the captain's word",
+      text: "finished on the user's word",
       data: {
         why: "word",
         captainWords: "Close as done, pressed on the task's record.",
@@ -770,7 +770,7 @@ describe("the task protocol (task-system P3)", () => {
           {
             kind: "evidence",
             basis: "stated",
-            text: "Result named by the first mate: The meter reads on time.",
+            text: "Result named by the GM: The meter reads on time.",
           },
           {
             kind: "pull-request",
@@ -785,7 +785,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.closing).toEqual({
       at: expect.any(Number),
       // The host's words stay whole for a reader that does not read onWord.
-      note: "finished on the captain's word",
+      note: "finished on the user's word",
       onWord: true,
       facts: [
         {
@@ -800,7 +800,7 @@ describe("the task protocol (task-system P3)", () => {
         },
         {
           basis: "stated",
-          text: "Result named by the first mate: The meter reads on time.",
+          text: "Result named by the GM: The meter reads on time.",
         },
         // A fact this version cannot read leaves the English saved beside it.
         { basis: "unread", text: "Its own pull request #54 could not be read" },
@@ -930,7 +930,7 @@ describe("the task protocol (task-system P3)", () => {
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.");
     expect(protocol.detail("a").problem).toBe(
-      "Could not reach the provider - your first mate is told.",
+      "Could not reach the provider - your GM is told.",
     );
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.", undefined, {
@@ -1033,7 +1033,7 @@ describe("the task protocol (task-system P3)", () => {
     tick();
     activity.record({
       kind: "info",
-      text: "First mate · remembered: squash merges",
+      text: "GM · remembered: squash merges",
     });
     tick();
     tasks.turns.recordReport("a", { text: "Built. Tests green." });
@@ -1041,7 +1041,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(feed.map((line) => [line.text, line.taskKey ?? null])).toEqual([
       ["Captain: build it", null],
       ["Started", "NIA-1"],
-      ["First mate · remembered: squash merges", null],
+      ["GM · remembered: squash merges", null],
       ["Reported: Built.", "NIA-1"],
     ]);
     expect(feed.map((line) => line.kind)).toEqual(["you", "info", "info", "info"]);
@@ -1050,7 +1050,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(feed.map((line) => line.event ?? null)).toEqual([null, "dispatched", null, "report"]);
     // The limit cuts the oldest, whichever table they came from.
     expect(recentFeed(tasks, activity, 2).map((line) => line.text)).toEqual([
-      "First mate · remembered: squash merges",
+      "GM · remembered: squash merges",
       "Reported: Built.",
     ]);
   });

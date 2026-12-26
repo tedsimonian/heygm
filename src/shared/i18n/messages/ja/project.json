@@ -56,7 +56,7 @@
   "projectFilesRuleDelete": "この自動化はプロジェクトのリポジトリにある {json} と {md} から来ています。削除するには、デフォルトブランチからこれらのファイルを削除してください。",
   "projectFilesRuleRefused": "この自動化はプロジェクトのリポジトリにある {json} と {md} から来ています。変更するには、デフォルトブランチのこれらのファイルを変更してください。",
   "projectFilesRunbookPartCrew": "乗組員向けのセクション",
-  "projectFilesRunbookPartGuide": "一等航海士向けの手引き",
+  "projectFilesRunbookPartGuide": "GM向けの手引き",
   "projectFilesRunbookPartManifest": "マニフェスト",
   "projectFilesRunbookPartOther": "その他のファイル",
   "projectFilesRunbookPartSkills": "スキル",

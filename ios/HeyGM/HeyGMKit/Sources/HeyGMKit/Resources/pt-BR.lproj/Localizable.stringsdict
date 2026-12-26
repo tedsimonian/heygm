@@ -1634,11 +1634,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld etapa a mais não iniciada · seu imediato continua rodando em %1$@</string>
+      <string>%2$ld etapa a mais não iniciada · seu GM continua rodando em %1$@</string>
       <key>many</key>
-      <string>%2$ld etapas a mais não iniciadas · seu imediato continua rodando em %1$@</string>
+      <string>%2$ld etapas a mais não iniciadas · seu GM continua rodando em %1$@</string>
       <key>other</key>
-      <string>%2$ld etapas a mais não iniciadas · seu imediato continua rodando em %1$@</string>
+      <string>%2$ld etapas a mais não iniciadas · seu GM continua rodando em %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1778,11 +1778,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld tentativa de correção não fez as verificações passarem - seu imediato vai perguntar o que fazer</string>
+      <string>%1$ld tentativa de correção não fez as verificações passarem - seu GM vai perguntar o que fazer</string>
       <key>many</key>
-      <string>%1$ld tentativas de correção não fizeram as verificações passarem - seu imediato vai perguntar o que fazer</string>
+      <string>%1$ld tentativas de correção não fizeram as verificações passarem - seu GM vai perguntar o que fazer</string>
       <key>other</key>
-      <string>%1$ld tentativas de correção não fizeram as verificações passarem - seu imediato vai perguntar o que fazer</string>
+      <string>%1$ld tentativas de correção não fizeram as verificações passarem - seu GM vai perguntar o que fazer</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -3218,11 +3218,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Seu imediato pede para mover este repositório. Nada muda até você clicar em “Aplicar mudança”.</string>
+      <string>Seu GM pede para mover este repositório. Nada muda até você clicar em “Aplicar mudança”.</string>
       <key>many</key>
-      <string>Seu imediato pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.</string>
+      <string>Seu GM pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.</string>
       <key>other</key>
-      <string>Seu imediato pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.</string>
+      <string>Seu GM pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -4442,11 +4442,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <string>Executa cerca de uma vez por dia. Cada execução é um turno do seu GM, mesmo quando nada mudou.</string>
       <key>many</key>
-      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu GM, mesmo quando nada mudou.</string>
       <key>other</key>
-      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu GM, mesmo quando nada mudou.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -4460,11 +4460,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <string>Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu GM, no máximo %2$@ por hora.</string>
       <key>many</key>
-      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu GM, no máximo %2$@ por hora.</string>
       <key>other</key>
-      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu GM, no máximo %2$@ por hora.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -4478,11 +4478,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <string>Executa cerca de uma vez por semana. Cada execução é um turno do seu GM, mesmo quando nada mudou.</string>
       <key>many</key>
-      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu GM, mesmo quando nada mudou.</string>
       <key>other</key>
-      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu GM, mesmo quando nada mudou.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -5036,11 +5036,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao %2$@ por este login.</string>
+      <string>O computador do GM. Seu GM e sua tripulação em todos os computadores chegam ao %2$@ por este login.</string>
       <key>many</key>
-      <string>O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$@ por estes logins.</string>
+      <string>O computador do GM. Seu GM e sua tripulação em todos os computadores chegam a %2$@ por estes logins.</string>
       <key>other</key>
-      <string>O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$@ por estes logins.</string>
+      <string>O computador do GM. Seu GM e sua tripulação em todos os computadores chegam a %2$@ por estes logins.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5846,11 +5846,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Seu imediato responde por %2$@, e o modelo dele precisa de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
+      <string>Seu GM responde por %2$@, e o modelo dele precisa de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
       <key>many</key>
-      <string>Seu imediato responde por %2$@, e os %1$ld modelos dele precisam de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
+      <string>Seu GM responde por %2$@, e os %1$ld modelos dele precisam de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
       <key>other</key>
-      <string>Seu imediato responde por %2$@, e os %1$ld modelos dele precisam de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
+      <string>Seu GM responde por %2$@, e os %1$ld modelos dele precisam de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>

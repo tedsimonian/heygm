@@ -1454,9 +1454,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld weiterer Schritt nicht begonnen · dein erster Offizier läuft auf %1$@ weiter</string>
+      <string>%2$ld weiterer Schritt nicht begonnen · dein GM läuft auf %1$@ weiter</string>
       <key>other</key>
-      <string>%2$ld weitere Schritte nicht begonnen · dein erster Offizier läuft auf %1$@ weiter</string>
+      <string>%2$ld weitere Schritte nicht begonnen · dein GM läuft auf %1$@ weiter</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1582,9 +1582,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Nach %1$ld Reparaturversuch sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</string>
+      <string>Nach %1$ld Reparaturversuch sind die Überprüfungen noch nicht erfolgreich – dein GM fragt dich, wie es weitergeht</string>
       <key>other</key>
-      <string>Nach %1$ld Reparaturversuchen sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</string>
+      <string>Nach %1$ld Reparaturversuchen sind die Überprüfungen noch nicht erfolgreich – dein GM fragt dich, wie es weitergeht</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2862,9 +2862,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Dein erster Offizier möchte dieses Repository verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst.</string>
+      <string>Dein GM möchte dieses Repository verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst.</string>
       <key>other</key>
-      <string>Dein erster Offizier möchte diese Repositorys verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst.</string>
+      <string>Dein GM möchte diese Repositorys verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3950,9 +3950,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</string>
+      <string>Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</string>
       <key>other</key>
-      <string>Läuft etwa %1$ld-mal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</string>
+      <string>Läuft etwa %1$ld-mal am Tag. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3966,9 +3966,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens %2$@ pro Stunde.</string>
+      <string>Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines GM, höchstens %2$@ pro Stunde.</string>
       <key>other</key>
-      <string>Schaut alle %1$ld Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens %2$@ pro Stunde.</string>
+      <string>Schaut alle %1$ld Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines GM, höchstens %2$@ pro Stunde.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3982,9 +3982,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</string>
+      <string>Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</string>
       <key>other</key>
-      <string>Läuft etwa %1$ld-mal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</string>
+      <string>Läuft etwa %1$ld-mal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -4478,9 +4478,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldung.</string>
+      <string>Der Computer des GM. Dein GM und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldung.</string>
       <key>other</key>
-      <string>Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldungen.</string>
+      <string>Der Computer des GM. Dein GM und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldungen.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5198,9 +5198,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Dein erster Offizier antwortet über %2$@, und sein Modell braucht eine neue Prüfung. Die Prüfung kann kostenpflichtige Tokens verbrauchen und sendet nur Testtext, nie deine Arbeit.</string>
+      <string>Dein GM antwortet über %2$@, und sein Modell braucht eine neue Prüfung. Die Prüfung kann kostenpflichtige Tokens verbrauchen und sendet nur Testtext, nie deine Arbeit.</string>
       <key>other</key>
-      <string>Dein erster Offizier antwortet über %2$@, und seine %1$ld Modelle brauchen eine neue Prüfung. Die Prüfung kann kostenpflichtige Tokens verbrauchen und sendet nur Testtext, nie deine Arbeit.</string>
+      <string>Dein GM antwortet über %2$@, und seine %1$ld Modelle brauchen eine neue Prüfung. Die Prüfung kann kostenpflichtige Tokens verbrauchen und sendet nur Testtext, nie deine Arbeit.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>

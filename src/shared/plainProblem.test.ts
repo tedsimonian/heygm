@@ -34,7 +34,7 @@ describe("a turn cut while it waited on an app command", () => {
 
   it("names the command and never says the model ran out of time", () => {
     expect(plainProblem(cut)).toBe(
-      "your first mate will try again - the app's command heygm-app-axi change project-batch-control did not answer in time",
+      "your GM will try again - the app's command heygm-app-axi change project-batch-control did not answer in time",
     );
   });
 

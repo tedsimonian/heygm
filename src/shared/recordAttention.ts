@@ -49,7 +49,7 @@ type AttentionDetail = Pick<
 
 /** What the record says under "Stuck at its provider". */
 export const STUCK_GUIDANCE =
-  "The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your first mate is choosing whether to restart it in a new conversation or move it to another model.";
+  "The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your GM is choosing whether to restart it in a new conversation or move it to another model.";
 
 export function recordAttentionOf(task: AttentionDetail, now: number): RecordAttention | null {
   const closed = task.status === "done" || task.status === "dropped";
@@ -64,7 +64,7 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
   const crashHeld = live && task.workPosture?.crashHeld === true;
   if (task.closedReason === "failed" || (live && task.activity === "interrupted" && !crashHeld)) {
     title = task.closedReason === "failed" ? "Task failed" : "Work was interrupted";
-    guidance = task.problem ?? "Ask your first mate how to continue.";
+    guidance = task.problem ?? "Ask your GM how to continue.";
     urgent = true;
     danger = true;
   } else if (parent) {
@@ -85,7 +85,7 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     // edge still needs the first mate's decision before it starts
     // (docs/task-graph.md).
     title = "A task it waits on was dropped";
-    guidance = "Ask your first mate about its dependencies before starting.";
+    guidance = "Ask your GM about its dependencies before starting.";
   } else if (live && task.workPosture?.atProvider === "stuck") {
     // Stuck at its provider (docs/inbox.md): the app stopped retrying and
     // the first mate chooses the way on, so the captain has nothing to do.
@@ -338,10 +338,11 @@ export function recordClosedLineOf(task: TaskDetail): RecordClosedLine | null {
       : "Dropped";
   // A close the captain's own word asked says so in its lead (INF-3169's
   // plan, piece 3), so its note drops the words that only repeat it.
+  // Records saved before the rename say the captain's word.
   const onWord = task.closing?.onWord === true;
   const said = onWord ? `${word} on your word` : word;
   const words = onWord
-    ? task.closing?.note?.replace(/ on the captain's word$/, "")
+    ? task.closing?.note?.replace(/ on the (?:captain|user)'s word$/, "")
     : task.closing?.note;
   const saved =
     reason === "discarded" && recordBarOf(task)?.next === "start-again"

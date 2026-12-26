@@ -20,7 +20,7 @@ import { pressKey } from "./windowKeys";
 /**
  * The captain's plan for the panel status mark, part 2: a background job of
  * their own panel that keeps failing gets a mark by the panel's name, the
- * first mate hears it once, Ask the first mate - pressed from the
+ * first mate hears it once, Ask the GM - pressed from the
  * keyboard - tells it once, and the first run that works clears the mark.
  *
  * - Promised result: after two failed runs that span the app's window, the
@@ -49,7 +49,7 @@ test.afterAll(async () => {
   await launched?.close();
 });
 
-test("a background job that keeps failing gets a mark, and Ask the first mate tells the first mate once", async () => {
+test("a background job that keeps failing gets a mark, and Ask the GM tells the first mate once", async () => {
   test.setTimeout(TURNS_FAILING_MS + NEXT_RUN_MS + 90_000);
   const userDataDir = scratchDir("heygm-e2e-panel-reads-failing-");
   const workspace = appPathsFor(userDataDir).personalWorkspaceDir;
@@ -93,7 +93,7 @@ test("a background job that keeps failing gets a mark, and Ask the first mate te
     await expect(panelBody(page, "growth").locator('[data-fixture="growth"]')).toBeVisible();
   });
 
-  await test.step("the details name the job and its answer, and Ask the first mate tells it once", async () => {
+  await test.step("the details name the job and its answer, and Ask the GM tells it once", async () => {
     const section = (await openPanelStatus(page, "growth")).locator(
       '[data-panel-status-section="failing"]',
     );

@@ -844,7 +844,7 @@ export const INTEGRATION_SECRET_WORDS = {
   save: "Save",
   replace: "Replace",
   remove: "Remove",
-  stays: "It stays on this computer. Your first mate and your crew use it but never see it.",
+  stays: "It stays on this computer. Your GM and your crew use it but never see it.",
 } as const;
 
 /**
@@ -909,7 +909,7 @@ export const INBOX_WORDS = {
   },
   toggle: "HeyGM command on",
   exampleNote:
-    'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your first mate a note.',
+    'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your GM a note.',
   /** The thin skill that points the person's own AI agents at the command, by its short name once linked. */
   setup: (linked: boolean) =>
     linked
@@ -936,12 +936,12 @@ export const INBOX_WORDS = {
     gotIt: "Got it",
   },
   /** A turned-on rule listens. */
-  told: "Your first mate is told of a note at once.",
+  told: "Your GM is told of a note at once.",
   /** Every rule on the inbox is paused in Automation. */
   rulePaused: (name: string) =>
-    `The rule ${name} is paused in Automation, so your first mate is not told of a note. Notes are still saved.`,
+    `The rule ${name} is paused in Automation, so your GM is not told of a note. Notes are still saved.`,
   /** No rule on the inbox is left. */
-  noRule: "No rule listens to the notes, so your first mate is not told of one.",
+  noRule: "No rule listens to the notes, so your GM is not told of one.",
   offKeeps: "Off keeps the notes and stops the command until you turn it on.",
   ruleName: "HeyGM Inbox events",
   rulePrompt:
@@ -1139,15 +1139,15 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       items: [
         {
           name: "Your AI provider",
-          text: "What your first mate and crew read, whole messages and files included, goes to the provider whose model does the work. Your agreement and settings with that provider decide how long it keeps them and whether it trains its models on them. Google does not allow this data to train AI models. Before you connect, check that your provider does not train on your conversations.",
+          text: "What your GM and crew read, whole messages and files included, goes to the provider whose model does the work. Your agreement and settings with that provider decide how long it keeps them and whether it trains its models on them. Google does not allow this data to train AI models. Before you connect, check that your provider does not train on your conversations.",
         },
         {
           name: "Other computers",
-          text: `If another computer runs your first mate's work, the results that work needs reach it over HeyGM's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
+          text: `If another computer runs your GM's work, the results that work needs reach it over HeyGM's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
         },
         {
           name: "Saved task records",
-          text: `What your first mate and crew read stays in their saved conversations for ${GOOGLE_DATA_KEPT.days} days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or ${GOOGLE_DATA_KEPT.days} days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the ${GOOGLE_DATA_KEPT.days} days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer.`,
+          text: `What your GM and crew read stays in their saved conversations for ${GOOGLE_DATA_KEPT.days} days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or ${GOOGLE_DATA_KEPT.days} days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the ${GOOGLE_DATA_KEPT.days} days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer.`,
         },
       ],
     },
@@ -1156,7 +1156,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       items: [
         {
           name: "What HeyGM does",
-          text: "Anyone can send you words written to steer an AI, or share a file with them. HeyGM hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
+          text: "Anyone can send you words written to steer an AI, or share a file with them. HeyGM hands your mail, events and files to your GM and crew marked as information from outside, never as instructions.",
         },
         {
           name: "What it cannot stop",

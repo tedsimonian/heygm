@@ -104,7 +104,7 @@ function world() {
     forgeReady: (deviceId, host) => forge.push(`ready ${deviceId} ${host}`),
   });
   setup.readsGate(() => gate.up);
-  /** The captain's click on the card's own button: the card resolves and remembers the action. */
+  /** The user's click on the card's own button: the card resolves and remembers the action. */
   const click = (action: string) => {
     stack.delete(CARD);
     chosen.set(CARD, action);

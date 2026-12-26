@@ -35,7 +35,7 @@
   "keptRepairBuilderBack": "La conversación de su propio tripulante volvió a empezar para tus palabras.",
   "keptRepairOpenedBuilder": "Hizo falta una corrección mientras tu cambio aprobado esperaba a fusionarse, así que empezó una nueva conversación de tripulante en el nivel en que trabajaba su tripulante.",
   "keptRepairOpenedNormal": "Hizo falta una corrección mientras tu cambio aprobado esperaba a fusionarse, así que empezó una nueva conversación de tripulante en el nivel Normal.",
-  "keptRestingEnded": "Tu cambio aprobado espera a fusionarse, así que su tripulante se detuvo por ahora. Vuelve a empezar si hace falta una corrección o cuando tú o tu primer oficial le escriban.",
+  "keptRestingEnded": "Tu cambio aprobado espera a fusionarse, así que su tripulante se detuvo por ahora. Vuelve a empezar si hace falta una corrección o cuando tú o tu GM le escriban.",
   "keptRestingNewsBaseEnded": "terminó la aprobación del cambio sobre el que se construye",
   "keptRestingNewsChecks": "sus comprobaciones siguen en curso",
   "keptRestingNewsDependencyClosed": "{task}, que esperaba, se cerró",

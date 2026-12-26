@@ -532,7 +532,7 @@ describe("FirstmateAgent", () => {
     await agent.converse("do a thing");
     session.rejectNextPrompt("provider exploded");
     await tick();
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem") as Card;
+    const card = cards().find((entry) => entry.title === "Your GM hit a problem") as Card;
     expect(card).toBeDefined();
     expect(card.author).toBe("host");
     expect(card.actions.map((action) => action.effect)).toEqual([
@@ -550,10 +550,10 @@ describe("FirstmateAgent", () => {
     expect(card).toBeDefined();
     // Product words naming the provider, never Pi's own sign-in help.
     expect(card.body).toBe(
-      "Your first mate could not reach Grok, which needs you to sign in again.",
+      "Your GM could not reach Grok, which needs you to sign in again.",
     );
     expect(
-      cards().find((entry) => entry.title === "Your first mate hit a problem"),
+      cards().find((entry) => entry.title === "Your GM hit a problem"),
     ).toBeUndefined();
   });
 
@@ -569,7 +569,7 @@ describe("FirstmateAgent", () => {
       taskId: "firstmate",
       error: "fm-mock mock-1: Error Code null: Internal error during token generation",
     });
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem") as Card;
+    const card = cards().find((entry) => entry.title === "Your GM hit a problem") as Card;
     expect(card).toBeDefined();
     expect(card.body).toContain(
       "fm-mock mock-1: Error Code null: Internal error during token generation",
@@ -584,7 +584,7 @@ describe("FirstmateAgent", () => {
     session.emitTurnFailed("Connection error.");
     session.resolveNextPrompt();
     await tick();
-    const errorCards = cards().filter((entry) => entry.title === "Your first mate hit a problem");
+    const errorCards = cards().filter((entry) => entry.title === "Your GM hit a problem");
     expect(errorCards).toHaveLength(1);
     expect(errorCards[0]?.body).toContain("fm-mock mock-1: Connection error.");
   });
@@ -615,7 +615,7 @@ describe("FirstmateAgent", () => {
     session.resolveNextPrompt();
     await tick();
     expect(session.prompts).toHaveLength(2);
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem") as Card;
+    const card = cards().find((entry) => entry.title === "Your GM hit a problem") as Card;
     expect(card.body).toContain("will not try again until you press Retry");
 
     await agent.converse("three");
@@ -645,7 +645,7 @@ describe("FirstmateAgent", () => {
     agent.checkQuiet(start + 21 * MIN);
     await tick();
     const quiet = cards().find((card) => card.id === "card-fm-quiet");
-    expect(quiet?.title).toBe("Your first mate has gone quiet");
+    expect(quiet?.title).toBe("Your GM has gone quiet");
     // Steer-only contract: the card informs, it offers no interrupt.
     expect(quiet?.actions).toEqual([]);
 

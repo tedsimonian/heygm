@@ -1,6 +1,6 @@
 {
   "crewAPart": "부분",
-  "crewFirstmateLabel": "일등항해사 - {state}",
+  "crewFirstmateLabel": "GM - {state}",
   "crewLabelReview": "검토: {name}",
   "crewLabels": "선원 라벨",
   "crewNextComputers": "다음 컴퓨터",
@@ -16,7 +16,7 @@
   "crewStateWorking": "작업 중",
   "crewSummaryAnotherTask": "다른 작업",
   "crewSummaryBlockedBy": "막고 있는 작업",
-  "crewSummaryFirstmate": "일등항해사",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "상위 작업",
   "crewSummaryParts": "부분",
   "crewSummaryReviewing": "검토 중",

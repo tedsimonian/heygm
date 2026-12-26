@@ -565,7 +565,7 @@ describe("independent correction offers", () => {
     );
   });
 
-  // INF-11502 finding 2: a correction to a First mate only rule was offered
+  // INF-11502 finding 2: a correction to a GM only rule was offered
   // as a second rule beside it, because inspect named no kept rule and an
   // offer could not replace one outside a project.
   it("lists the case project's kept directions on inspect, never another project's", async () => {
@@ -580,7 +580,7 @@ describe("independent correction offers", () => {
       op: "add",
       scope: "captain",
       text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
-      reason: "A kept First mate only instruction.",
+      reason: "A kept GM only instruction.",
     });
     h.projects.push({ id: "another-project", name: "Another project", path: "/projects/other" });
     h.knowledge.directions.change({
@@ -603,7 +603,7 @@ describe("independent correction offers", () => {
         {
           directionId: `d:${firstmateOnly.direction.id}`,
           revision: 1,
-          reach: "First mate only",
+          reach: "GM only",
           text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
         },
       ]),
@@ -611,13 +611,13 @@ describe("independent correction offers", () => {
     expect(inspected.keptDirections).toHaveLength(2);
   });
 
-  it("offers new wording for a First mate only rule on the same card and keeps its reach", async () => {
+  it("offers new wording for a GM only rule on the same card and keeps its reach", async () => {
     const h = await fixture();
     const kept = h.knowledge.directions.change({
       op: "add",
       scope: "captain",
       text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
-      reason: "A kept First mate only instruction.",
+      reason: "A kept GM only instruction.",
     });
     const reworded =
       "Every crewmate that ships code changes runs on the build computer; reviews do not.";
@@ -638,7 +638,7 @@ describe("independent correction offers", () => {
       text: reworded,
     });
     const card = h.cardStore.get(h.offer.cardId);
-    expect(card?.body).toContain("Keep this instruction for your first mate only?");
+    expect(card?.body).toContain("Keep this instruction for your GM only?");
     expect(card?.body).toContain(`<blockquote data-inf-before>${kept.direction.text}</blockquote>`);
     expect(card?.actions?.find((action) => action.id === h.offer.keepActionId)?.label).toBe(
       "Keep new wording",
@@ -655,7 +655,7 @@ describe("independent correction offers", () => {
     h.cases.saved(kept.direction.id);
     expect(h.consumer.input(h.inputId)?.offer?.savedRevision).toBe(2);
     expect(h.cardStore.messages(h.originalCard).at(-1)?.text).toBe(
-      `Kept for your first mate only: ${reworded}`,
+      `Kept for your GM only: ${reworded}`,
     );
     const live = h.knowledge.directions
       .standing({ kind: "firstmate", origin: "agent", canCreate: false })
@@ -1161,11 +1161,11 @@ describe("where a kept correction applies", () => {
     await h.cases.handle({ op: "offer", inputId: h.inputId, reach: "captain", text: h.text });
     h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
     expect(h.cardStore.get(h.offer.cardId)?.body).toContain(
-      "<p>Keep this instruction for your first mate only?</p>",
+      "<p>Keep this instruction for your GM only?</p>",
     );
     expect(actionsOf(h)).toEqual([
       { id: "just-this-time", label: "Just this time", default: undefined },
-      { id: "keep", label: "Keep for your first mate only", default: true },
+      { id: "keep", label: "Keep for your GM only", default: true },
     ]);
     h.supervisor.cardActions.act(h.offer.cardId, "keep", "chrome");
     save(h, "captain");
@@ -1173,7 +1173,7 @@ describe("where a kept correction applies", () => {
       status: "kept",
     });
     expect(h.cardStore.messages(h.originalCard).at(-1)?.text).toBe(
-      `Kept for your first mate only: ${h.text}`,
+      `Kept for your GM only: ${h.text}`,
     );
     expect(
       await h.cases.handle({
@@ -1259,7 +1259,7 @@ describe("where a kept correction applies", () => {
     const NAMED: Record<string, string | null> = {
       "Keep for Sample project": "sample-project",
       "Keep everywhere": "everywhere",
-      "Keep for your first mate only": "captain",
+      "Keep for your GM only": "captain",
       "Just this time": null,
     };
     let cases = 0;

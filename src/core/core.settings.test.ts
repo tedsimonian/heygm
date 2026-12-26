@@ -461,7 +461,7 @@ describe("the core, driven with no Electron in the process", () => {
       recent.some((line) => line.text === `Captain · notifications ${initial ? "off" : "on"}`),
     ).toBe(true);
     expect(
-      recent.some((line) => line.text === `First mate · notifications ${initial ? "on" : "off"}`),
+      recent.some((line) => line.text === `GM · notifications ${initial ? "on" : "off"}`),
     ).toBe(true);
     await change.run({
       action: "notifications",
@@ -644,7 +644,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(
       (await core.dispatch("inf:feed:recent", [])).filter(
         (line) =>
-          line.text === `First mate · saved the standing direction "${rule}" (not heard from you)`,
+          line.text === `GM · saved the standing direction "${rule}" (not heard from you)`,
       ),
     ).toHaveLength(1);
     expect(await core.dispatch("inf:knowledge:direction", [{ id: "fix-merge" }])).toMatchObject({
@@ -710,7 +710,7 @@ describe("the core, driven with no Electron in the process", () => {
       (await core.dispatch("inf:feed:recent", [])).filter(
         (line) =>
           line.text ===
-          `First mate · revised the standing direction "${ruleDropped}" (no longer heard from you)`,
+          `GM · revised the standing direction "${ruleDropped}" (no longer heard from you)`,
       ),
     ).toHaveLength(1);
     await change.run({
@@ -1120,7 +1120,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(forgeStore.read("gitlab.example.com")).toBeUndefined();
     expect(
       (await core.dispatch("inf:feed:recent", [])).some(
-        (line) => line.text === "First mate · gitlab.example.com signed out",
+        (line) => line.text === "GM · gitlab.example.com signed out",
       ),
     ).toBe(true);
     const lines = JSON.parse((await state.run({ area: "general" })).text);
@@ -1220,15 +1220,15 @@ describe("the core, driven with no Electron in the process", () => {
         accountId: account.id,
         enabled: false,
       });
-      expect(await feed()).toContain("First mate · account Studio on Mac mini paused");
+      expect(await feed()).toContain("GM · account Studio on Mac mini paused");
 
       await ask("account-disconnect", { accountId: account.id, deviceId: "mini" });
       expect(signOut).toHaveBeenCalledWith("mini", account.id);
-      expect(await feed()).toContain("First mate · account Studio on Mac mini disconnected");
+      expect(await feed()).toContain("GM · account Studio on Mac mini disconnected");
 
       await ask("forge-sign-out", { host: "github.com", deviceId: "mini" });
       expect(signOutForge).toHaveBeenCalledWith("mini", "github.com");
-      expect(await feed()).toContain("First mate · GitHub signed out on Mac mini");
+      expect(await feed()).toContain("GM · GitHub signed out on Mac mini");
       expect(await core.dispatch("inf:accounts:list", [])).toEqual(home);
 
       await core.dispatch("inf:quota:refresh", []);

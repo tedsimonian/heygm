@@ -213,7 +213,7 @@ describe("a record's host lines in the window's language", () => {
     expect(saved.map((line) => line.text)).toEqual([
       `now under "Ship the practice release" (${umbrella.key})`,
       "no longer under a parent",
-      `moved to a stronger model (high) after the captain's review - continues as ${retry.key}`,
+      `moved to a stronger model (high) after the user's review - continues as ${retry.key}`,
       `moved to ${scratch.name} as ${moved.key} (was ${was})`,
     ]);
     const retried = lines(detail(retry.id)).filter((line) => line.kind === "escalated");

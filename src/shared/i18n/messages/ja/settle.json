@@ -81,7 +81,7 @@
   "settleDurationUnderMinute": "1分未満",
   "settleFollowupDeferred": "このマージ後、あなたが開始を押すのを待ちます",
   "settleFollowupDeferredSentence": "このマージを待ち、その後あなたが開始を押すのを待ちます。このマージを止めません。",
-  "settleFollowupFilingVerdict": "一等航海士の判断: {verdict}",
+  "settleFollowupFilingVerdict": "GMの判断: {verdict}",
   "settleHoldAllowance": "プランの利用枠が戻るのを待っています - そのまま待つか、自分でマージしてください",
   "settleHoldAlreadyMerged": "すでにマージされています",
   "settleHoldAnswerTask": "成果は変更ではなく回答なので、マージするものがありません",

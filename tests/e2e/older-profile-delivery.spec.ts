@@ -319,7 +319,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
       ],
       mergeAuthorization: keptApproval(project, "held", held.first, {
         status: "revoked",
-        reason: "the captain withdrew it",
+        reason: "the user withdrew it",
         endedAt: Date.now() - 25 * 60_000,
         holds: true,
       }),

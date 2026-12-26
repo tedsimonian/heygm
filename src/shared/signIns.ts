@@ -741,7 +741,7 @@ export const signInWorkRequests = {
 
 /** A view never starts a sign-in whose older home cannot publish its current state. */
 export const REMOTE_SIGN_IN_UPDATE_NOTE =
-  "Update HeyGM where your first mate lives to sign in here.";
+  "Update HeyGM where your GM lives to sign in here.";
 
 /** A remote sign-in's complete public state, owned by the home, never a typed answer. */
 export const deviceSignInFlowSchema = z

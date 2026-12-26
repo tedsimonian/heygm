@@ -1178,7 +1178,7 @@ describe("a merge the app took under a direction when the directions change", ()
       if (given.end === "a newer version") h.push();
       if (given.end === "another answer at its version") h.directions.push(SWEEP_DIRECTION);
       if (given.end === "a withdrawal")
-        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the captain withdrew it");
+        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the user withdrew it");
       await h.run();
       expect(["invalidated", "revoked"]).toContain(h.approval()?.status);
       if (given.when === "after") change();

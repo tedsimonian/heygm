@@ -79,7 +79,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "info",
-      text: "First mate · remembered: Always squash-merge when landing work.",
+      text: "GM · remembered: Always squash-merge when landing work.",
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "hello" }))).toEqual({
       kind: "you",
@@ -87,7 +87,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "" }))).toEqual({
       kind: "you",
-      text: "Captain: image",
+      text: "You: image",
     });
     // The Firstmate's own failed turn has no task record, so it is still
     // authored here and never silent.
@@ -97,7 +97,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "danger",
-      text: "First mate · problem: could not reach the provider - try again",
+      text: "GM · problem: could not reach the provider - try again",
     });
     // A cut-off the seat paused on is not a problem: its pause line speaks.
     expect(
@@ -124,7 +124,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "danger",
-      text: expect.stringMatching(/^First mate · problem: /),
+      text: expect.stringMatching(/^GM · problem: /),
     });
   });
 

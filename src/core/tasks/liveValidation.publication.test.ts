@@ -84,7 +84,7 @@ function clear(state: LiveValidation, head: string): LiveValidation {
   );
 }
 
-/** The captain's click on the exact-action card at the first version. */
+/** The user's click on the exact-action card at the first version. */
 function approved(): LiveValidation {
   const asked = clear(
     recordValidation(plan(), { kind: "request", request: publish }, at(first)),
