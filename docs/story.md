@@ -58,7 +58,14 @@ Both spend one turn on the person's own subscription and are recorded in the usa
 
 ## Problems the app finds by itself
 
-With no model, `storyProblems` (`src/shared/story/checks.ts`) finds misspelled names, two pages with one name, connections to pages that were taken out, choices that lead nowhere, scenes no path reaches, secrets with no scene, and conditions or effects that cannot be read or name an unknown value.
+With no model,
+`storyProblems` (`src/shared/story/checks.ts`) finds misspelled names,
+two pages with one name,
+connections to pages that were taken out,
+choices that lead nowhere,
+scenes no path reaches,
+secrets with no scene,
+and conditions or effects that cannot be read or name an unknown value.
 The Story screen lists them beside the page as things to fix, and none of them stops an approval.
 
 ## Where it is kept
@@ -69,4 +76,9 @@ Nothing prunes them, and clearing old tasks leaves the story as it is.
 
 ## Where it came from
 
-The name finder, the condition and effect language, and the shape of scenes, choices and values are adapted from Story Boarder by Patrick Simonian (Apache License 2.0; `NOTICE`, `src/shared/story/LICENSE-story-boarder.txt`).
+The name finder,
+the condition and effect language,
+and the shape of scenes,
+choices and values are adapted from Story Boarder by Patrick Simonian (Apache License 2.0;
+`NOTICE`,
+`src/shared/story/LICENSE-story-boarder.txt`).
