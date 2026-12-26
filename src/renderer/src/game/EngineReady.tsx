@@ -1,70 +1,104 @@
-import type { EngineChoice } from "@shared/game/answers";
-import { ENGINES } from "@shared/game/engineFacts";
-import { isEngineId } from "@shared/game/engineRules";
-import type { EngineHere, GameView } from "@shared/game/path";
+import { engineNameOf, engineToolOf, isEngineId } from "@shared/engines";
+import type { GameView } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
-import { useCallback, useEffect, useRef, useState } from "react";
+import type { PlaytestView } from "@shared/playtest";
+import { useState } from "react";
+import { useShellStore } from "../app/store";
+import { usePlaytest } from "../app/usePlaytest";
 import { Button } from "../design";
+import { isView } from "../devices/viewWords";
 import type { HeadingRef } from "./GamePath";
 import { askAbout, changeGame, step as stepBy, useGamePath } from "./gamePathStore";
 import { QuestionHead } from "./Question";
 
-/** Whether the chosen engine is on the computer, and how to get it (docs/game-path.md). */
+const WORDS = {
+  found: m.gameReadyFound,
+  browser: m.gameReadyBrowser,
+  missing: m.gameReadyMissing,
+  "not-checked": m.gameReadyAsk,
+  unknown: m.gameReadyUnknown,
+};
+
+/**
+ * Whether the chosen engine is on the computer, and how to get it
+ * (docs/game-path.md). The app's one engine check answers (docs/playtest.md),
+ * so nothing is looked for before the person says yes.
+ */
 export function EngineReady({ game, heading }: { game: GameView; heading: HeadingRef }) {
   const engine = game.journey.answers.engine;
-  const [here, setHere] = useState<EngineHere | null>(null);
+  const [view, setView] = usePlaytest();
+  const [looking, setLooking] = useState(false);
+  const [failed, setFailed] = useState(false);
   const busy = useGamePath((s) => s.busy);
-  const asked = useRef(0);
-  const look = useCallback((choice: EngineChoice) => {
-    const turn = ++asked.current;
-    setHere(null);
-    window.heygm.game
-      .engineHere(choice)
-      .catch((): EngineHere => ({ state: "unknown" }))
-      .then((answer) => {
-        if (asked.current === turn) setHere(answer);
-      });
-  }, []);
-  // The engine by its content: a saved view brings an equal object anew.
-  const key = JSON.stringify(engine);
-  useEffect(() => {
-    if (key) look(JSON.parse(key) as EngineChoice);
-    return () => {
-      asked.current++;
-    };
-  }, [key, look]);
+  // A folder on another computer cannot be picked from this one.
+  const remote = useShellStore((s) => isView(s.thisMac));
   if (!engine || engine.kind === "none") return null;
-  const facts = engine.kind === "listed" && isEngineId(engine.id) ? ENGINES[engine.id] : null;
-  const name = facts?.name ?? (engine.kind === "other" ? engine.name : engine.id);
-  const ready = here?.state === "found" || here?.state === "browser";
+  const id = engine.kind === "listed" && isEngineId(engine.id) ? engine.id : null;
+  const name = id ? engineNameOf(id) : engine.kind === "other" ? engine.name : engine.id;
+  const here = id ? view?.engines.find((one) => one.id === id) : undefined;
+  const state = here?.state ?? "unknown";
+  const tool = id ? engineToolOf(id) : undefined;
+  const ready = state === "found" || state === "browser";
   const said = game.journey.answers.engineReady === true;
   const have = async () => {
     if (await changeGame({ set: { engineReady: true } })) stepBy(1);
   };
-  const words =
-    here === null
-      ? m.gameReadyLooking()
-      : {
-          found: m.gameReadyFound,
-          browser: m.gameReadyBrowser,
-          missing: m.gameReadyMissing,
-          unknown: m.gameReadyUnknown,
-        }[here.state]();
+  const ask = (work: () => Promise<PlaytestView | null>) => {
+    setLooking(true);
+    setFailed(false);
+    void work()
+      .then((next) => next && setView(next))
+      .catch(() => setFailed(true))
+      .finally(() => setLooking(false));
+  };
+  const api = window.heygm.playtest;
   return (
     <>
       <QuestionHead title={m.gameReadyTitle({ engine: name })} why="" heading={heading} />
-      <p className="fm-game-why" role="status" data-game-engine-here={here?.state ?? "looking"}>
-        {words}
+      <p className="fm-game-why" role="status" data-game-engine-here={looking ? "looking" : state}>
+        {looking ? m.gameReadyLooking() : WORDS[state]()}
       </p>
-      {here?.where && <p className="fm-game-small">{here.where}</p>}
+      {here?.path && <p className="fm-game-small">{here.path}</p>}
+      {tool && <p className="fm-game-small">{m.gameReadyNeeds({ engine: name, tool })}</p>}
       {engine.kind === "other" && <p className="fm-game-note">{m.gameReadyOther()}</p>}
-      {here && !ready && (
+      {failed && (
+        <p role="alert" className="fm-game-error">
+          {m.playtestError()}
+        </p>
+      )}
+      {!ready && (
         <div className="fm-game-row">
-          {facts && (
+          {(state === "not-checked" || state === "missing") && (
+            <Button
+              variant={state === "missing" ? "secondary" : undefined}
+              size="lg"
+              pending={looking}
+              data-game-look=""
+              onClick={() => ask(() => api.look(true))}
+            >
+              {state === "missing" ? m.gameReadyAgain() : m.gameReadyLook()}
+            </Button>
+          )}
+          {here && state === "missing" && !remote && (
             <Button
               variant="secondary"
               size="lg"
-              onClick={() => void window.heygm.app.openExternal(facts.site)}
+              disabled={looking}
+              onClick={() =>
+                ask(async () => {
+                  const folder = await window.heygm.app.chooseFolder();
+                  return folder ? api.place(here.id, folder) : null;
+                })
+              }
+            >
+              {m.playtestChooseFolder()}
+            </Button>
+          )}
+          {here && (
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={() => void window.heygm.app.openExternal(here.page)}
             >
               {m.gameReadyGet()}
             </Button>
@@ -76,11 +110,6 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
           >
             {m.gameReadyTeach()}
           </Button>
-          {here.state === "missing" && (
-            <Button variant="secondary" size="lg" onClick={() => look(engine)}>
-              {m.gameReadyAgain()}
-            </Button>
-          )}
         </div>
       )}
       <div className="fm-game-foot">
@@ -95,7 +124,7 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
         )}
         <Button
           size="lg"
-          disabled={here === null}
+          disabled={looking}
           pending={busy}
           data-game-continue=""
           onClick={() => void have()}

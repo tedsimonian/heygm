@@ -2734,12 +2734,15 @@
 "gamePurposeWhy" = "Trò chơi cho bạn bè cần ít công sức hơn trò chơi để bán.";
 "gameQuestionOf" = "Câu hỏi %1$@/%2$@";
 "gameReadyAgain" = "Tìm lại";
+"gameReadyAsk" = "Tôi tìm nó được không? Tôi chỉ xem những nơi thường gặp trên máy tính này và không cài đặt gì.";
 "gameReadyBrowser" = "Không cần cài gì. Nó chạy trong trình duyệt hoặc đi kèm dự án.";
 "gameReadyFound" = "Tôi đã tìm thấy nó trên máy tính này.";
 "gameReadyGet" = "Lấy từ nhà phát triển";
 "gameReadyHave" = "Tôi có rồi";
+"gameReadyLook" = "Tìm nó";
 "gameReadyLooking" = "Đang tìm...";
 "gameReadyMissing" = "Tôi không thấy nó ở những nơi thường gặp. Có thể nó ở chỗ khác.";
+"gameReadyNeeds" = "%1$@ cần %2$@, nên tôi tìm %2$@.";
 "gameReadyOther" = "Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.";
 "gameReadyTeach" = "Chỉ tôi cách cài";
 "gameReadyTitle" = "%1$@ có trên máy tính của bạn không?";

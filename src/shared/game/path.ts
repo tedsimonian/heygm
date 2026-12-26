@@ -120,18 +120,6 @@ export const pathChangeSchema = z.strictObject({
 });
 export type PathChange = z.infer<typeof pathChangeSchema>;
 
-export const engineHereSchema = z.object({
-  /**
-   * `found`: its program is on this computer. `browser`: it runs in a web
-   * browser or comes with the project. `missing`: not in the places it is
-   * usually put, which does not prove it is absent. `unknown`: the app does
-   * not know where to look.
-   */
-  state: z.enum(["found", "browser", "missing", "unknown"]),
-  where: z.string().optional(),
-});
-export type EngineHere = z.infer<typeof engineHereSchema>;
-
 // Questions
 
 export type QuestionId = Exclude<AnswerId, "way"> | "pictures";

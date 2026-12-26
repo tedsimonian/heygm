@@ -2734,12 +2734,15 @@
 "gamePurposeWhy" = "友達向けのゲームは、売るゲームより作業が少なくて済みます。";
 "gameQuestionOf" = "質問 %1$@/%2$@";
 "gameReadyAgain" = "もう一度探す";
+"gameReadyAsk" = "探してもよいですか？このコンピューターのよくある場所を見るだけで、何もインストールしません。";
 "gameReadyBrowser" = "インストールは不要です。ブラウザーで動くか、プロジェクトに含まれています。";
 "gameReadyFound" = "このコンピューターで見つかりました。";
 "gameReadyGet" = "開発元から入手";
 "gameReadyHave" = "持っています";
+"gameReadyLook" = "探す";
 "gameReadyLooking" = "探しています...";
 "gameReadyMissing" = "いつもの場所には見つかりませんでした。別の場所にあるかもしれません。";
+"gameReadyNeeds" = "%1$@ には %2$@ が必要なので、%2$@ を探します。";
 "gameReadyOther" = "このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。";
 "gameReadyTeach" = "インストール方法を見る";
 "gameReadyTitle" = "%1$@ はコンピューターにありますか？";

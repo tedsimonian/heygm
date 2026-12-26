@@ -2837,12 +2837,15 @@ gamePurposeTitle
 gamePurposeWhy		
 gameQuestionOf	number,total	
 gameReadyAgain		
+gameReadyAsk		
 gameReadyBrowser		
 gameReadyFound		
 gameReadyGet		
 gameReadyHave		
+gameReadyLook		
 gameReadyLooking		
 gameReadyMissing		
+gameReadyNeeds	engine,tool	
 gameReadyOther		
 gameReadyTeach		
 gameReadyTitle	engine	

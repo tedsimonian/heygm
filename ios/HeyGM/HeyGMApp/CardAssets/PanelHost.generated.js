@@ -109120,6 +109120,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Look again`;
   }
+  function gameReadyAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل أبحث عنه؟ أنظر في الأماكن المعتادة على هذا الحاسوب ولا أثبّت شيئًا.`;
+      case "cs":
+        return `Můžu ho vyhledat? Podívám se na obvyklá místa v tomto počítači a nic nenainstaluji.`;
+      case "de":
+        return `Darf ich danach suchen? Ich schaue an den üblichen Orten auf diesem Computer nach und installiere nichts.`;
+      case "es":
+        return `¿Puedo buscarlo? Miro en los sitios habituales de este ordenador y no instalo nada.`;
+      case "fr":
+        return `Puis-je le chercher ? Je regarde aux endroits habituels de cet ordinateur et je n’installe rien.`;
+      case "ja":
+        return `探してもよいですか？このコンピューターのよくある場所を見るだけで、何もインストールしません。`;
+      case "ko":
+        return `찾아봐도 될까요? 이 컴퓨터의 흔한 위치만 살펴보고 아무것도 설치하지 않아요.`;
+      case "pl":
+        return `Czy mogę go poszukać? Sprawdzam zwykłe miejsca na tym komputerze i niczego nie instaluję.`;
+      case "pt-BR":
+        return `Posso procurar? Olho nos lugares comuns deste computador e não instalo nada.`;
+      case "ru":
+        return `Можно его поискать? Я смотрю в обычных местах на этом компьютере и ничего не устанавливаю.`;
+      case "vi":
+        return `Tôi tìm nó được không? Tôi chỉ xem những nơi thường gặp trên máy tính này và không cài đặt gì.`;
+      case "zh-Hans":
+        return `我可以找一下吗？我只看这台电脑上的常见位置，不会安装任何东西。`;
+      case "zh-Hant":
+        return `我可以找一下嗎？我只看這台電腦上的常見位置，不會安裝任何東西。`;
+      case "en-XA":
+        return `[Ṁáý Î ļööķ ƒöŕ îţ? Î ļööķ îñ ţĥé ûšûáļ þļáçéš öñ ţĥîš çöɱþûţéŕ áñð îñšţáļļ ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮May I look for it? I look in the usual places on this computer and install nothing.‬`;
+    }
+    return `May I look for it? I look in the usual places on this computer and install nothing.`;
+  }
   function gameReadyBrowser() {
     switch (currentLanguage()) {
       case "ar":
@@ -109260,6 +109295,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I have it`;
   }
+  function gameReadyLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابحث عنه`;
+      case "cs":
+        return `Vyhledat`;
+      case "de":
+        return `Danach suchen`;
+      case "es":
+        return `Buscarlo`;
+      case "fr":
+        return `Le chercher`;
+      case "ja":
+        return `探す`;
+      case "ko":
+        return `찾아보기`;
+      case "pl":
+        return `Poszukaj`;
+      case "pt-BR":
+        return `Procurar`;
+      case "ru":
+        return `Поискать`;
+      case "vi":
+        return `Tìm nó`;
+      case "zh-Hans":
+        return `找一下`;
+      case "zh-Hant":
+        return `找一下`;
+      case "en-XA":
+        return `[Ļööķ ƒöŕ îţ ~~~~]`;
+      case "ar-XB":
+        return `‮Look for it‬`;
+    }
+    return `Look for it`;
+  }
   function gameReadyLooking() {
     switch (currentLanguage()) {
       case "ar":
@@ -109329,6 +109399,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I did not find it in the usual places. It may be somewhere else.‬`;
     }
     return `I did not find it in the usual places. It may be somewhere else.`;
+  }
+  function gameReadyNeeds(input2) {
+    const engine = input2.engine;
+    const tool = input2.tool;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج ${engine} إلى ${tool}، لذلك أبحث عن ${tool}.`;
+      case "cs":
+        return `${engine} potřebuje ${tool}, proto hledám ${tool}.`;
+      case "de":
+        return `${engine} braucht ${tool}, deshalb suche ich nach ${tool}.`;
+      case "es":
+        return `${engine} necesita ${tool}, así que busco ${tool}.`;
+      case "fr":
+        return `${engine} a besoin de ${tool}, donc je cherche ${tool}.`;
+      case "ja":
+        return `${engine} には ${tool} が必要なので、${tool} を探します。`;
+      case "ko":
+        return `${engine}에는 ${tool}이(가) 필요해서 ${tool}을(를) 찾아요.`;
+      case "pl":
+        return `${engine} potrzebuje ${tool}, więc szukam ${tool}.`;
+      case "pt-BR":
+        return `${engine} precisa de ${tool}, então procuro ${tool}.`;
+      case "ru":
+        return `Для ${engine} нужен ${tool}, поэтому я ищу ${tool}.`;
+      case "vi":
+        return `${engine} cần ${tool}, nên tôi tìm ${tool}.`;
+      case "zh-Hans":
+        return `${engine} 需要 ${tool}，所以我会找 ${tool}。`;
+      case "zh-Hant":
+        return `${engine} 需要 ${tool}，所以我會找 ${tool}。`;
+      case "en-XA":
+        return `[${engine} ñééðš ${tool}, šö Î ļööķ ƒöŕ ${tool}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `${engine}‮ needs ‬${tool}‮, so I look for ‬${tool}‮.‬`;
+    }
+    return `${engine} needs ${tool}, so I look for ${tool}.`;
   }
   function gameReadyOther() {
     switch (currentLanguage()) {
@@ -361356,12 +361463,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePurposeWhy,
     gameQuestionOf,
     gameReadyAgain,
+    gameReadyAsk,
     gameReadyBrowser,
     gameReadyFound,
     gameReadyGet,
     gameReadyHave,
+    gameReadyLook,
     gameReadyLooking,
     gameReadyMissing,
+    gameReadyNeeds,
     gameReadyOther,
     gameReadyTeach,
     gameReadyTitle,
@@ -370517,12 +370627,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePurposeWhy": [],
     "gameQuestionOf": ["number", "total"],
     "gameReadyAgain": [],
+    "gameReadyAsk": [],
     "gameReadyBrowser": [],
     "gameReadyFound": [],
     "gameReadyGet": [],
     "gameReadyHave": [],
+    "gameReadyLook": [],
     "gameReadyLooking": [],
     "gameReadyMissing": [],
+    "gameReadyNeeds": ["engine", "tool"],
     "gameReadyOther": [],
     "gameReadyTeach": [],
     "gameReadyTitle": ["engine"],

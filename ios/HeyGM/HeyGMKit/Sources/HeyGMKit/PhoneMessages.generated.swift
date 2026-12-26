@@ -2843,12 +2843,15 @@ public enum PhoneMessages {
     public static func `gamePurposeWhy`() -> String { PhoneWords.format("gamePurposeWhy", []) }
     public static func `gameQuestionOf`(`number`: String, `total`: String) -> String { PhoneWords.format("gameQuestionOf", [`number`, `total`]) }
     public static func `gameReadyAgain`() -> String { PhoneWords.format("gameReadyAgain", []) }
+    public static func `gameReadyAsk`() -> String { PhoneWords.format("gameReadyAsk", []) }
     public static func `gameReadyBrowser`() -> String { PhoneWords.format("gameReadyBrowser", []) }
     public static func `gameReadyFound`() -> String { PhoneWords.format("gameReadyFound", []) }
     public static func `gameReadyGet`() -> String { PhoneWords.format("gameReadyGet", []) }
     public static func `gameReadyHave`() -> String { PhoneWords.format("gameReadyHave", []) }
+    public static func `gameReadyLook`() -> String { PhoneWords.format("gameReadyLook", []) }
     public static func `gameReadyLooking`() -> String { PhoneWords.format("gameReadyLooking", []) }
     public static func `gameReadyMissing`() -> String { PhoneWords.format("gameReadyMissing", []) }
+    public static func `gameReadyNeeds`(`engine`: String, `tool`: String) -> String { PhoneWords.format("gameReadyNeeds", [`engine`, `tool`]) }
     public static func `gameReadyOther`() -> String { PhoneWords.format("gameReadyOther", []) }
     public static func `gameReadyTeach`() -> String { PhoneWords.format("gameReadyTeach", []) }
     public static func `gameReadyTitle`(`engine`: String) -> String { PhoneWords.format("gameReadyTitle", [`engine`]) }
@@ -13419,12 +13422,15 @@ extension PhoneWords {
         "gamePurposeWhy": [],
         "gameQuestionOf": ["number", "total"],
         "gameReadyAgain": [],
+        "gameReadyAsk": [],
         "gameReadyBrowser": [],
         "gameReadyFound": [],
         "gameReadyGet": [],
         "gameReadyHave": [],
+        "gameReadyLook": [],
         "gameReadyLooking": [],
         "gameReadyMissing": [],
+        "gameReadyNeeds": ["engine", "tool"],
         "gameReadyOther": [],
         "gameReadyTeach": [],
         "gameReadyTitle": ["engine"],

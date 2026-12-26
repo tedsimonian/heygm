@@ -2734,12 +2734,15 @@
 "gamePurposeWhy" = "給朋友玩的遊戲，比拿來賣的遊戲工作量小。";
 "gameQuestionOf" = "第 %1$@ 個問題，共 %2$@ 個";
 "gameReadyAgain" = "再找一次";
+"gameReadyAsk" = "我可以找一下嗎？我只看這台電腦上的常見位置，不會安裝任何東西。";
 "gameReadyBrowser" = "不用安裝。它在瀏覽器裡執行，或隨專案一起提供。";
 "gameReadyFound" = "我在這台電腦上找到了它。";
 "gameReadyGet" = "從官方取得";
 "gameReadyHave" = "我有";
+"gameReadyLook" = "找一下";
 "gameReadyLooking" = "正在尋找...";
 "gameReadyMissing" = "我在常見的位置沒有找到它。它可能在別的地方。";
+"gameReadyNeeds" = "%1$@ 需要 %2$@，所以我會找 %2$@。";
 "gameReadyOther" = "我還沒有這個引擎的指南。我會先讀它的手冊，再做一個很小的測試。你的劇情、美術和聲音計畫適用於任何引擎。";
 "gameReadyTeach" = "教我怎麼安裝";
 "gameReadyTitle" = "你的電腦上有 %1$@ 嗎？";

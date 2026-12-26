@@ -3049,12 +3049,15 @@
     <string name="gamePurposeWhy">友達向けのゲームは、売るゲームより作業が少なくて済みます。</string>
     <string name="gameQuestionOf">質問 %1$s/%2$s</string>
     <string name="gameReadyAgain">もう一度探す</string>
+    <string name="gameReadyAsk">探してもよいですか？このコンピューターのよくある場所を見るだけで、何もインストールしません。</string>
     <string name="gameReadyBrowser">インストールは不要です。ブラウザーで動くか、プロジェクトに含まれています。</string>
     <string name="gameReadyFound">このコンピューターで見つかりました。</string>
     <string name="gameReadyGet">開発元から入手</string>
     <string name="gameReadyHave">持っています</string>
+    <string name="gameReadyLook">探す</string>
     <string name="gameReadyLooking">探しています...</string>
     <string name="gameReadyMissing">いつもの場所には見つかりませんでした。別の場所にあるかもしれません。</string>
+    <string name="gameReadyNeeds">%1$s には %2$s が必要なので、%2$s を探します。</string>
     <string name="gameReadyOther">このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。</string>
     <string name="gameReadyTeach">インストール方法を見る</string>
     <string name="gameReadyTitle">%1$s はコンピューターにありますか？</string>

@@ -2734,12 +2734,15 @@
 "gamePurposeWhy" = "친구들을 위한 게임은 판매할 게임보다 할 일이 적어요.";
 "gameQuestionOf" = "질문 %1$@/%2$@";
 "gameReadyAgain" = "다시 찾기";
+"gameReadyAsk" = "찾아봐도 될까요? 이 컴퓨터의 흔한 위치만 살펴보고 아무것도 설치하지 않아요.";
 "gameReadyBrowser" = "설치할 것이 없어요. 브라우저에서 실행되거나 프로젝트에 들어 있어요.";
 "gameReadyFound" = "이 컴퓨터에서 찾았어요.";
 "gameReadyGet" = "만든 곳에서 받기";
 "gameReadyHave" = "있어요";
+"gameReadyLook" = "찾아보기";
 "gameReadyLooking" = "찾는 중...";
 "gameReadyMissing" = "보통 있는 곳에서 찾지 못했어요. 다른 곳에 있을 수도 있어요.";
+"gameReadyNeeds" = "%1$@에는 %2$@이(가) 필요해서 %2$@을(를) 찾아요.";
 "gameReadyOther" = "이 엔진의 안내서는 아직 없어요. 먼저 설명서를 읽고 아주 작은 테스트를 해 볼게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.";
 "gameReadyTeach" = "설치 방법 보기";
 "gameReadyTitle" = "%1$@이(가) 컴퓨터에 있나요?";
