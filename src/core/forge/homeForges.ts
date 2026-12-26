@@ -321,9 +321,7 @@ export function startHomeForges(options: {
       ? forgeOnHost(target)
       : undefined;
     if (!forge)
-      throw new Error(
-        "This app does not know that project host yet. Ask your GM to add it.",
-      );
+      throw new Error("This app does not know that project host yet. Ask your GM to add it.");
     return forge.listProjectsPaged
       ? forge.listProjectsPaged()
       : { projects: await forge.listProjects(), complete: true };

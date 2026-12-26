@@ -873,7 +873,9 @@ describe("CrewSupervisor", () => {
       expect(guided.authorization()).toMatchObject({ status: "invalidated", holds: true });
       expect(
         await guided.supervisor.settling.settle.settleTask(guided.taskId, "merge-pr"),
-      ).toContain("its crewmate declared that the captain's newer guidance changes the approved work");
+      ).toContain(
+        "its crewmate declared that the captain's newer guidance changes the approved work",
+      );
       expect(guided.forge.merges).toEqual([]);
       await guided.supervisor.disposeAll();
     });

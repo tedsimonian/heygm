@@ -649,9 +649,7 @@ export async function startHomeDevices(options: {
     // Every Mac added now can both control and run work, so no new link
     // makes one that only controls (docs/devices.md, "The link").
     if (request.kind === "view")
-      throw new Error(
-        `A new link adds a ${COMPUTER.one} that can control your GM and run work.`,
-      );
+      throw new Error(`A new link adds a ${COMPUTER.one} that can control your GM and run work.`);
     // A command for another Mac adds a Mac; one for another user here a
     // computer that only runs work.
     if (request.command && (request.command === "another-user") !== (request.kind === "work"))

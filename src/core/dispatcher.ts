@@ -1220,8 +1220,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const name = services.flagship.providerNameOf(model.provider);
         throw new Error(
           account
-            ? (services.flagship.ineligibilityReason(account.id) ??
-                `${name} cannot run your GM.`)
+            ? (services.flagship.ineligibilityReason(account.id) ?? `${name} cannot run your GM.`)
             : providerServesRole(model.provider, "firstmate")
               ? `${name} is not connected.`
               : `${name} cannot run your GM.`,
@@ -1370,8 +1369,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // the orchestrator to an account its seat cannot stand on.
       if (accountId !== null && !services.flagship.isEligible(accountId)) {
         throw new Error(
-          services.flagship.ineligibilityReason(accountId) ??
-            "That account cannot run your GM.",
+          services.flagship.ineligibilityReason(accountId) ?? "That account cannot run your GM.",
         );
       }
       // The seat stands on an account of its model's provider; any other

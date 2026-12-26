@@ -6502,7 +6502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "device-hours": true,
     "device-ability": [
       "consent",
-      "Decides whether another computer may control your first mate or take work"
+      "Decides whether another computer may control your GM or take work"
     ],
     "device-scheduler": ["consent", "Decides whether heavy runs on a computer wait their turn"],
     "device-update": ["other-computer", "Installs a new version on another computer"],
@@ -382752,6 +382752,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       endedBy: ["crewmate"],
       level: "soft",
       restsOn: "record",
+      // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
       name: "the game check"
     },
     story: {
