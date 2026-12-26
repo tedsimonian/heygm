@@ -1354,13 +1354,6 @@ function fileCard(
   return row.id;
 }
 
-/**
- * The one host helper the operate tools report through (P1): after a
- * tool succeeds, file an `operation` task - done/settled, the tool's own
- * result as its outcome - in the repo's project or Scratch, and attach the
- * turn's ask to it. A thrown tool error files nothing; the turn-end
- * fallback still lands the ask.
- */
 /** The story as the first mate reads it: of the project it names, or of the only one there is. */
 function storyFor(host: FirstmateToolHost, story: StoryService): StoryBinding {
   return (input) => {
@@ -1374,6 +1367,13 @@ function storyFor(host: FirstmateToolHost, story: StoryService): StoryBinding {
   };
 }
 
+/**
+ * The one host helper the operate tools report through (P1): after a
+ * tool succeeds, file an `operation` task - done/settled, the tool's own
+ * result as its outcome - in the repo's project or Scratch, and attach the
+ * turn's ask to it. A thrown tool error files nothing; the turn-end
+ * fallback still lands the ask.
+ */
 function filingOperations<Tool extends BoundTool>(
   host: FirstmateToolHost,
   tools: Tool[],

@@ -116,7 +116,7 @@ export class StoryService {
   answerSuggestion(id: string, use: boolean): { pageId: string | null } {
     const { store, now, changed } = this.options;
     const held = store.suggestion(id);
-    if (!held) return { pageId: null };
+    if (!held || (held.pageId !== undefined && !store.page(held.pageId))) return { pageId: null };
     const pageId = store.together(() => {
       store.answerSuggestion(id, use ? "used" : "declined", now());
       if (!use) return held.pageId ?? null;

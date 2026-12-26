@@ -72,7 +72,12 @@ export function useAutosave<T>(
   }, [flush]);
 
   useEffect(() => {
-    if (kept.revision > live.current.revision && !live.current.dirty) adopt();
+    const held = live.current;
+    if (kept.revision <= held.revision || held.dirty) return;
+    // The home's word of this window's own save: redrawing would take the cursor from the field.
+    if (JSON.stringify(held.kept.value) === JSON.stringify(held.value))
+      held.revision = kept.revision;
+    else adopt();
   }, [kept.revision, adopt]);
   useEffect(() => () => void flush(), [flush]);
 

@@ -173,6 +173,16 @@ describe("what a helper can do", () => {
     expect(pageOf(pageId ?? "").approved).toBeUndefined();
     expect(story.answerSuggestion(suggestion?.id ?? "", true)).toEqual({ pageId: null });
   });
+  it("keeps a suggestion with a page that was taken out", () => {
+    const id = add(mara());
+    read({ action: "suggest", page: "Mara", facts: ["Mara fears deep water."] });
+    const [suggestion] = story.book(PROJECT).suggestions;
+    story.setRemoved(id, true);
+    expect(story.shelf().books[0]).toMatchObject({ pages: 0, waiting: 0 });
+    expect(story.answerSuggestion(suggestion?.id ?? "", true)).toEqual({ pageId: null });
+    story.setRemoved(id, false);
+    expect(story.book(PROJECT).suggestions).toHaveLength(1);
+  });
   it("checks its words for a wrong name", () => {
     add(mara());
     expect(read({ action: "check", text: "Marra waves." })).toContain("misspelling of Mara Vell");

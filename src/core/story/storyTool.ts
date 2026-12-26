@@ -59,7 +59,7 @@ export const STORY_TOOL = crewmateTool({
     scene: Type.Optional(
       Type.String({ description: "read, check: the scene the work is for, by title or id" }),
     ),
-    query: Type.Optional(Type.String({ description: "search" })),
+    query: Type.Optional(Type.String({ description: "search: words to find" })),
     text: Type.Optional(
       Type.String({
         description:
@@ -70,7 +70,7 @@ export const STORY_TOOL = crewmateTool({
       Type.String({ description: "suggest: the page to change; leave out for a new page" }),
     ),
     kind: Type.Optional(stringEnum(SUGGESTED_PAGE_KINDS, { description: "suggest: a new page's" })),
-    title: Type.Optional(Type.String({ description: "suggest" })),
+    title: Type.Optional(Type.String({ description: "suggest: the page's name" })),
     facts: Type.Optional(
       Type.Array(Type.String(), { description: "suggest: true facts to add, one each" }),
     ),

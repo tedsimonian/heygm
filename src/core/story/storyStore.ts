@@ -299,12 +299,17 @@ export class StoryStore {
   /** The whole story but its tasks' titles, which the record's own owner knows. */
   book(projectId: string): Omit<StoryBook, "uses"> {
     const { outline, revision } = this.outline(projectId);
+    const pages = this.pages(projectId);
+    const here = new Set(pages.map(({ id }) => id));
     return {
       projectId,
       outline,
       revision,
-      pages: this.pages(projectId).map(({ projectId: _project, ...page }) => page),
-      suggestions: this.suggestions(projectId).map(({ projectId: _project, ...rest }) => rest),
+      pages: pages.map(({ projectId: _project, ...page }) => page),
+      // One for a page that was taken out waits with it, and is back when the page is.
+      suggestions: this.suggestions(projectId)
+        .filter(({ pageId }) => pageId === undefined || here.has(pageId))
+        .map(({ projectId: _project, ...rest }) => rest),
       onPurpose: this.onPurpose(projectId),
     };
   }

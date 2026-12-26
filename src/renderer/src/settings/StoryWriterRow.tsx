@@ -1,9 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryModelRef } from "@shared/story/types";
 import { useEffect } from "react";
-import { FIRSTMATE_SELECT_STYLE } from "../settings/GeneralTab";
-import { SettingRow } from "../settings/settingRows";
-import { useSettingSave } from "../settings/useSettingSave";
+import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { SettingRow } from "./settingRows";
+import { useSettingSave } from "./useSettingSave";
 
 const keyOf = ({ provider, id }: StoryModelRef) => JSON.stringify([provider, id]);
 
